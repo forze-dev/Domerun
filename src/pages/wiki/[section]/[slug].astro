@@ -1,0 +1,239 @@
+---
+import { render } from 'astro:content';
+import WikiShell from '../../../components/wiki/WikiShell.astro';
+import WikiBlocks from '../../../components/wiki/WikiBlocks.astro';
+import SpecCard from '../../../components/wiki/SpecCard.astro';
+import {
+  data, SECTIONS, sectionById, getWikiEntries, urlOf, slugOf, sectionUrl, BLOCK_TITLES, blockSlug, weaponById, mobById, gunImg,
+  CATEGORY, FIRE_MODE, AMMO, fmt, pct, dps, totalDamage, weaponTraits, spawnShare, bossHp, titleOf, descOf, type WikiEntry,
+} from '../../../lib/wiki';
+import golemArt from '../../../assets/boss-golem.png';
+import MobArt from '../../../components/wiki/MobArt.astro';
+import { cardById, cards } from '../../../lib/bestiary';
+import { rankScale } from '../../../lib/bars';
+import { SITE } from '../../../config';
+
+export async function getStaticPaths() {
+  const entries = await getWikiEntries();
+  return entries.map((entry) => ({
+    params: { section: entry.data.section, slug: slugOf(entry) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: WikiEntry };
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const section = sectionById(d.section)!;
+const all = (await getWikiEntries()).filter((e) => e.data.section === d.section);
+const i = all.findIndex((e) => e.id === entry.id);
+const prev = all[i - 1];
+const next = all[i + 1];
+const url = urlOf(entry);
+const title = titleOf(entry);
+const description = descOf(entry);
+
+const toc = [
+  ...headings.filter((h) => h.depth === 2 || h.depth === 3).map((h) => ({ depth: h.depth, slug: h.slug, text: h.text })),
+  ...d.blocks.map((b) => ({ depth: 2, slug: blockSlug(b), text: BLOCK_TITLES[b] })),
+];
+
+const abs = (p: string) => new URL(p, Astro.site).href;
+const crumbs = [
+  { name: 'Головна', href: '/' },
+  { name: 'Вікі', href: '/wiki' },
+  { name: section.title, href: sectionUrl(section.id) },
+  { name: title },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Domerun', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'Вікі', item: abs('/wiki') },
+      { '@type': 'ListItem', position: 3, name: section.title, item: abs(sectionUrl(section.id)) },
+      { '@type': 'ListItem', position: 4, name: title, item: abs(url) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    inLanguage: 'uk',
+    url: abs(url),
+    mainEntityOfPage: abs(url),
+    articleSection: section.title,
+    isPartOf: { '@type': 'WebSite', name: `${SITE.name}: вікі`, url: abs('/wiki') },
+    about: { '@type': 'VideoGame', name: SITE.name, url: abs('/') },
+    publisher: { '@type': 'Organization', name: SITE.name, url: abs('/') },
+    image: abs('/og/home.jpg'),
+  },
+];
+
+// ---- карти характеристик
+const W = data.weapons;
+const bar = (v: number, m: number) => Math.sqrt(v / m) * 10;
+type W1 = (typeof W)[number];
+const wbars = {
+  damage: rankScale(W, (x: W1) => x.damage * x.pellets),
+  rate: rankScale(W, (x: W1) => x.fireRate),
+  mag: rankScale(W, (x: W1) => x.magazine),
+  reload: rankScale(W, (x: W1) => x.reloadS, true),
+};
+let spec: Parameters<typeof SpecCard>[0] | undefined;
+
+if (d.kind === 'weapon' && d.ref) {
+  const w = weaponById(d.ref);
+  const upg = data.upgrades.weapons.find((x) => x.id === w.id);
+  const total = totalDamage(w);
+  spec = {
+    corner: w.id,
+    tags: [{ text: CATEGORY[w.category] }, ...(w.price === 0 ? [{ text: 'стартовий', hot: true }] : [])],
+    img: gunImg(w.id),
+    imgAlt: `${w.nameUk}: 3D-модель зброї з гри Domerun`,
+    bars: [
+      { label: 'Шкода за постріл', value: w.pellets > 1 ? `${w.damage}×${w.pellets}` : String(w.damage), fill: wbars.damage(w) },
+      { label: 'Темп стрільби', value: `${fmt(w.fireRate, 1)}/с`, fill: wbars.rate(w) },
+      { label: 'Магазин', value: String(w.magazine), fill: wbars.mag(w) },
+      { label: 'Перезарядка', value: `${fmt(w.reloadS, 1)} с`, fill: wbars.reload(w) },
+    ],
+    rows: [
+      { label: 'Шкода за секунду (теор.)', value: fmt(dps(w), 1) },
+      { label: 'Стрільба', value: FIRE_MODE[w.fireMode] },
+      { label: 'Запас набоїв', value: w.reserve < 0 ? '∞' : String(w.reserve) },
+      ...(total ? [{ label: 'Уся шкода магазину й запасу', value: Math.round(total).toLocaleString('uk-UA') }] : []),
+      { label: 'Тип набоїв', value: AMMO[w.ammoType] },
+      { label: 'Дальність', value: `${w.range} бл.` },
+      { label: 'Розкид', value: `${fmt(w.spreadDeg, 1)}°` },
+      ...(upg ? [{ label: 'Повна прокачка (усі рівні)', value: `${[...upg.dmg, ...upg.rate, ...upg.ammo, ...upg.acc].reduce((a, b) => a + b, 0)} монет` }] : []),
+      { label: 'Ціна в магазині рану', value: w.price > 0 ? `${w.price} монет` : 'стартовий', gold: true },
+    ],
+    traits: weaponTraits(w),
+  };
+} else if (d.kind === 'mob' && d.ref) {
+  const m = mobById(d.ref);
+  const hp = (r: number) => (m.hpRoom ? m.hpRoom[r] : m.hpBase * data.rooms[r].hpMult);
+  const share = [1, 2, 3].map((r) => spawnShare(m.id, r as 1 | 2 | 3));
+  const card = cardById(m.id);
+  const hasArt = Boolean(card?.art.img);
+  const hpMax = Math.max(...data.mobs.filter((x) => x.kind === 'regular' && x.firstRoom <= 3).map((x) => x.hpBase * 1.44));
+  spec = {
+    view: hasArt,
+    mob: card && hasArt ? { art: card.art, name: card.name, uid: card.id, portal: card.portal } : undefined,
+    corner: m.id,
+    tags: [{ text: 'Моб кімнати' }, { text: `з кімнати ${m.firstRoom}`, hot: true }],
+    bars: [
+      { label: 'HP, кімната 1', value: fmt(hp(0), 1), fill: bar(hp(0), hpMax) },
+      { label: 'Шкода за удар, кімната 1', value: fmt(m.dmgBase * data.mobDamageScale, 1), fill: bar(m.dmgBase, 12) },
+      { label: 'Швидкість, бл/с', value: fmt(m.speedBps, 1), fill: bar(m.speedBps, 5) },
+    ],
+    rows: [
+      { label: 'HP по кімнатах 1 / 2 / 3', value: [0, 1, 2].map((r) => fmt(hp(r), 1)).join(' / ') },
+      { label: 'Шкода по кімнатах 1 / 2 / 3', value: data.rooms.map((r) => fmt(m.dmgBase * r.dmgMult * data.mobDamageScale, 1)).join(' / ') },
+      { label: 'Дальність атаки', value: `${fmt(m.attackRange, 1)} бл.` },
+      ...(m.attackCdS ? [{ label: 'Пауза між атаками', value: `${fmt(m.attackCdS, 1)} с` }] : []),
+      { label: 'Броня', value: m.armorPct ? `${m.armorPct} %` : 'немає' },
+      { label: 'Частка серед мобів кімнати 1 / 2 / 3', value: share.map((s) => (s ? pct(s, 1) : '—')).join(' / ') },
+      { label: 'Монети за вбивство', value: `${data.config.coinsPerKill}`, gold: true },
+    ],
+  };
+} else if (d.kind === 'boss' && d.ref) {
+  if (d.ref === 'golem' || d.ref === 'warden') {
+    const b = data.finalBosses[d.ref];
+    spec = {
+      corner: d.ref,
+      tags: [{ text: 'Бос рівня' }, { text: '3 фази', hot: true }],
+      view: true,
+      tall: true,
+      img: d.ref === 'golem' ? golemArt : cardById('warden')?.art.img,
+      imgAlt: d.ref === 'golem' ? 'Арт боса: Кам’яний Голем-Вартовий із мохом на плечах, помаранчевими очима та руною на грудях' : 'Арт боса: Варден, Сліпий Вартовий Глибин, зі сланцю, з кістяними рогами й бірюзовим серцем у грудній клітці',
+      accent: d.ref === 'golem' ? 'var(--ember)' : 'var(--forest)',
+      rows: [
+        ...[1, 2, 3, 4].map((n) => ({ label: `HP на 1-4, гравців: ${n}`, value: bossHp(n).toLocaleString('uk-UA') })),
+        { label: 'Швидкість', value: `${fmt(b.speedBps, 1)} бл/с` },
+        { label: 'Основа шкоди', value: String(b.dmgBase) },
+        { label: 'Монети острова разом: після 1-4 / після 5-4', value: `${data.config.raidIslandCoins1} / ${data.config.raidIslandCoins5}`, gold: true },
+      ],
+    };
+  } else {
+    const m = mobById(d.ref);
+    const k = data.config.rbPartyHpK;
+    const art = cardById(m.id)?.art.img;
+    spec = {
+      view: Boolean(art),
+      tall: true,
+      img: art,
+      imgAlt: d.ref === 'rb_pyro' ? 'Арт боса: Палій-Вартовий, кубічний залізний шолом зі світною щілиною, під ним магмове ядро й три яруси залізних та обсидіанових пластин' : 'Арт боса: Плакальниця, кубічна кам’яна маска з мохом, квадратними чорними очима, світними блакитними слізьми та дев’ятьма щупальцями',
+      corner: m.id,
+      tags: [{ text: 'Бос кімнати' }, { text: `кімната ${m.firstRoom}`, hot: true }, { text: 'необов’язковий' }],
+      accent: d.ref === 'rb_pyro' ? 'var(--ember)' : 'var(--winter)',
+      rows: [
+        ...[1, 2, 3, 4].map((n) => ({ label: `HP, гравців: ${n}`, value: Math.round(m.hpBase * (1 + k * (n - 1))).toLocaleString('uk-UA') })),
+        { label: 'Швидкість', value: `${fmt(m.speedBps, 1)} бл/с` },
+        { label: 'Монети рану: соло / пул паті', value: `${data.config.rbCoinsSolo} / ${data.config.rbCoinsParty}`, gold: true },
+      ],
+    };
+  }
+}
+---
+
+<WikiShell title={`${title} | Вікі Domerun`} description={description} crumbs={crumbs} sectionId={section.id} currentUrl={url} toc={toc} jsonLd={jsonLd}>
+  <header class="wk-head">
+    <p class="kicker mono">// {section.title}</p>
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+  </header>
+
+  {spec && <SpecCard {...spec} />}
+
+  {entry.id === 'mobs/elites' && (
+    <div class="elite-art">
+      {cards.filter((c) => c.group === 'elite' && c.art.img).map((c) => (
+        <figure>
+          <MobArt art={c.art} name={`${c.name}, ${c.variant}`} uid={c.id} portal={c.portal} eager />
+          <figcaption>Еліта: {c.variant}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
+
+  <article class="wk-prose">
+    <Content />
+  </article>
+
+  {d.blocks.length > 0 && <WikiBlocks ids={d.blocks} />}
+
+  <p class="wk-src">Числа взяті з балансу гри (версія {data.version}) і оновлюються разом із грою.</p>
+
+  <nav class="wk-pn" aria-label="Сусідні статті розділу">
+    {prev ? <a class="prev" href={urlOf(prev)} rel="prev"><small>← Попередня</small><strong>{titleOf(prev)}</strong></a> : <span></span>}
+    {next ? <a class="next" href={urlOf(next)} rel="next"><small>Наступна →</small><strong>{titleOf(next)}</strong></a> : null}
+  </nav>
+</WikiShell>
+
+<style>
+  .elite-art {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 340px));
+    gap: var(--s4);
+    margin-bottom: var(--s7);
+  }
+  .elite-art figure {
+    display: grid;
+    gap: var(--s2);
+    margin: 0;
+  }
+  .elite-art figcaption {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+    text-align: center;
+  }
+  .kicker {
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--portal-text);
+  }
+</style>

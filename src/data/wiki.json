@@ -1,0 +1,2524 @@
+{
+ "version": "0.10.0",
+ "mobDamageScale": 0.5,
+ "weapons": [
+  {
+   "id": "glock17",
+   "nameUk": "Glock 17",
+   "category": "pistol",
+   "rarity": "common",
+   "damage": 4,
+   "pellets": 1,
+   "fireRate": 3,
+   "magazine": 17,
+   "reloadS": 1.4,
+   "spreadDeg": 1.5,
+   "range": 35,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "none",
+   "reserve": -1,
+   "price": 0,
+   "firstRoom": 1,
+   "fireMode": "hold",
+   "behavior": "NONE"
+  },
+  {
+   "id": "beretta_m9",
+   "nameUk": "Beretta M9",
+   "category": "pistol",
+   "rarity": "common",
+   "damage": 10,
+   "pellets": 1,
+   "fireRate": 6,
+   "magazine": 15,
+   "reloadS": 1.5,
+   "spreadDeg": 0.3,
+   "range": 45,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "light",
+   "reserve": 150,
+   "price": 40,
+   "firstRoom": 1,
+   "fireMode": "click",
+   "behavior": "NONE"
+  },
+  {
+   "id": "revolver",
+   "nameUk": "Револьвер",
+   "category": "pistol",
+   "rarity": "common",
+   "damage": 18,
+   "pellets": 1,
+   "fireRate": 3,
+   "magazine": 9,
+   "reloadS": 1.8,
+   "spreadDeg": 0.8,
+   "range": 40,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "light",
+   "reserve": 108,
+   "price": 50,
+   "firstRoom": 1,
+   "fireMode": "both",
+   "behavior": "NONE"
+  },
+  {
+   "id": "deagle",
+   "nameUk": "Desert Eagle",
+   "category": "pistol",
+   "rarity": "common",
+   "damage": 22,
+   "pellets": 1,
+   "fireRate": 2,
+   "magazine": 7,
+   "reloadS": 2,
+   "spreadDeg": 0.5,
+   "range": 50,
+   "projectile": "hitscan",
+   "pierce": 1,
+   "aoeRadius": 0,
+   "ammoType": "light",
+   "reserve": 90,
+   "price": 60,
+   "firstRoom": 1,
+   "fireMode": "click",
+   "behavior": "NONE"
+  },
+  {
+   "id": "ak47",
+   "nameUk": "AK-47",
+   "category": "rifle",
+   "rarity": "rare",
+   "damage": 14,
+   "pellets": 1,
+   "fireRate": 10,
+   "magazine": 30,
+   "reloadS": 2.1,
+   "spreadDeg": 1.5,
+   "range": 45,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "light",
+   "reserve": 480,
+   "price": 140,
+   "firstRoom": 1,
+   "fireMode": "hold",
+   "behavior": "SPREAD_GROWTH:0.5:6.0"
+  },
+  {
+   "id": "m4a1",
+   "nameUk": "M4A1",
+   "category": "rifle",
+   "rarity": "rare",
+   "damage": 14,
+   "pellets": 1,
+   "fireRate": 13,
+   "magazine": 30,
+   "reloadS": 1.9,
+   "spreadDeg": 0.8,
+   "range": 45,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "light",
+   "reserve": 620,
+   "price": 160,
+   "firstRoom": 1,
+   "fireMode": "hold",
+   "behavior": "NONE"
+  },
+  {
+   "id": "scar_h",
+   "nameUk": "SCAR-H",
+   "category": "rifle",
+   "rarity": "rare",
+   "damage": 22,
+   "pellets": 1,
+   "fireRate": 9,
+   "magazine": 25,
+   "reloadS": 2,
+   "spreadDeg": 1,
+   "range": 50,
+   "projectile": "hitscan",
+   "pierce": 1,
+   "aoeRadius": 0,
+   "ammoType": "light",
+   "reserve": 500,
+   "price": 180,
+   "firstRoom": 3,
+   "fireMode": "hold",
+   "behavior": "NONE"
+  },
+  {
+   "id": "remington870",
+   "nameUk": "Remington 870",
+   "category": "shotgun",
+   "rarity": "rare",
+   "damage": 11,
+   "pellets": 7,
+   "fireRate": 1.2,
+   "magazine": 6,
+   "reloadS": 1.6,
+   "spreadDeg": 6,
+   "range": 24,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "shell",
+   "reserve": 70,
+   "price": 100,
+   "firstRoom": 1,
+   "fireMode": "click",
+   "behavior": "KNOCKBACK:1.5"
+  },
+  {
+   "id": "spas12",
+   "nameUk": "SPAS-12",
+   "category": "shotgun",
+   "rarity": "rare",
+   "damage": 14,
+   "pellets": 6,
+   "fireRate": 1.9,
+   "magazine": 6,
+   "reloadS": 2.8,
+   "spreadDeg": 6.5,
+   "range": 24,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "shell",
+   "reserve": 94,
+   "price": 130,
+   "firstRoom": 1,
+   "fireMode": "hold",
+   "behavior": "NONE"
+  },
+  {
+   "id": "aa12",
+   "nameUk": "AA-12",
+   "category": "shotgun",
+   "rarity": "rare",
+   "damage": 11,
+   "pellets": 6,
+   "fireRate": 4,
+   "magazine": 8,
+   "reloadS": 2.8,
+   "spreadDeg": 7,
+   "range": 24,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "shell",
+   "reserve": 136,
+   "price": 170,
+   "firstRoom": 1,
+   "fireMode": "hold",
+   "behavior": "NONE"
+  },
+  {
+   "id": "uzi",
+   "nameUk": "UZI",
+   "category": "smg",
+   "rarity": "common",
+   "damage": 7,
+   "pellets": 1,
+   "fireRate": 12,
+   "magazine": 40,
+   "reloadS": 1.8,
+   "spreadDeg": 4,
+   "range": 30,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "light",
+   "reserve": 320,
+   "price": 70,
+   "firstRoom": 2,
+   "fireMode": "hold",
+   "behavior": "NONE"
+  },
+  {
+   "id": "mp5",
+   "nameUk": "MP5",
+   "category": "smg",
+   "rarity": "common",
+   "damage": 9,
+   "pellets": 1,
+   "fireRate": 8,
+   "magazine": 40,
+   "reloadS": 1.5,
+   "spreadDeg": 2,
+   "range": 35,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "light",
+   "reserve": 300,
+   "price": 75,
+   "firstRoom": 2,
+   "fireMode": "hold",
+   "behavior": "NONE"
+  },
+  {
+   "id": "vector",
+   "nameUk": "Vector",
+   "category": "smg",
+   "rarity": "rare",
+   "damage": 8,
+   "pellets": 1,
+   "fireRate": 12,
+   "magazine": 35,
+   "reloadS": 1.6,
+   "spreadDeg": 3,
+   "range": 32,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "light",
+   "reserve": 300,
+   "price": 85,
+   "firstRoom": 2,
+   "fireMode": "hold",
+   "behavior": "NONE"
+  },
+  {
+   "id": "p90",
+   "nameUk": "P90",
+   "category": "smg",
+   "rarity": "rare",
+   "damage": 9,
+   "pellets": 1,
+   "fireRate": 10,
+   "magazine": 50,
+   "reloadS": 1.9,
+   "spreadDeg": 2.5,
+   "range": 33,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "light",
+   "reserve": 380,
+   "price": 90,
+   "firstRoom": 2,
+   "fireMode": "hold",
+   "behavior": "NONE"
+  },
+  {
+   "id": "rpg7",
+   "nameUk": "RPG-7",
+   "category": "extra",
+   "rarity": "epic",
+   "damage": 800,
+   "pellets": 1,
+   "fireRate": 0.5,
+   "magazine": 1,
+   "reloadS": 3,
+   "spreadDeg": 0,
+   "range": 60,
+   "projectile": "rocket",
+   "pierce": 0,
+   "aoeRadius": 4,
+   "ammoType": "heavy",
+   "reserve": 7,
+   "price": 250,
+   "firstRoom": 3,
+   "fireMode": "click",
+   "behavior": "NONE"
+  },
+  {
+   "id": "m32",
+   "nameUk": "M32",
+   "category": "extra",
+   "rarity": "epic",
+   "damage": 200,
+   "pellets": 1,
+   "fireRate": 2,
+   "magazine": 4,
+   "reloadS": 3.3,
+   "spreadDeg": 0,
+   "range": 45,
+   "projectile": "grenade",
+   "pierce": 0,
+   "aoeRadius": 3,
+   "ammoType": "heavy",
+   "reserve": 38,
+   "price": 220,
+   "firstRoom": 3,
+   "fireMode": "hold",
+   "behavior": "NONE"
+  },
+  {
+   "id": "minigun",
+   "nameUk": "M134 Мініган",
+   "category": "extra",
+   "rarity": "epic",
+   "damage": 12,
+   "pellets": 1,
+   "fireRate": 18.5,
+   "magazine": 300,
+   "reloadS": 5,
+   "spreadDeg": 3,
+   "range": 40,
+   "projectile": "hitscan",
+   "pierce": 0,
+   "aoeRadius": 0,
+   "ammoType": "light",
+   "reserve": 900,
+   "price": 300,
+   "firstRoom": 3,
+   "fireMode": "hold",
+   "behavior": "SPIN_UP:1.0:0.3"
+  }
+ ],
+ "config": {
+  "playerBaseHp": 20,
+  "heartsStart": 3,
+  "heartInvulnS": 3,
+  "critChanceBase": 0.05,
+  "critMultBase": 1.5,
+  "startCapital": 60,
+  "partyHpK": 0.15,
+  "partyBossHpK": 0.38,
+  "aliveCapBase": 50,
+  "aliveCapPerPlayer": 20,
+  "aliveCapHard": 120,
+  "sellRatio": 0.6,
+  "rerollBase": 10,
+  "rerollGrowth": 1.5,
+  "heartRestoreBase": 60,
+  "heartRestoreStep": 40,
+  "coinsPerKill": 1,
+  "eliteCoinsSolo": 30,
+  "eliteCoinsParty": 60,
+  "assistWindowS": 10,
+  "assistCoinsDivisor": 2,
+  "waitingCoinDivisor": 2,
+  "assistMinHpFrac": 0.2,
+  "rbCoinsSolo": 60,
+  "rbCoinsParty": 100,
+  "rbPartyHpK": 0.1,
+  "rbSpawnDelayS": 3,
+  "rbTeleportCdS": 15,
+  "rbTpMarkS": 2,
+  "rbTpDamage": 10,
+  "rbHeartsPerPlayerR1": 1,
+  "rbHeartsPerPlayerR2": 2,
+  "rbHeartsPerPlayerR3": 3,
+  "rbHeartHealMin": 1,
+  "rbHeartHealMax": 2,
+  "rbPyroVolleyCdS": 4,
+  "rbPyroVolleyCount": 3,
+  "rbPyroBallSpeedBps": 13,
+  "rbPyroBallDamage": 6,
+  "rbPyroBallBurnS": 2,
+  "rbPyroRange": 26,
+  "rbPyroStopDist": 7,
+  "rbWeeperBombCdS": 5,
+  "rbWeeperBombMarkS": 2,
+  "rbWeeperBombRadius": 3,
+  "rbWeeperBombDamage": 9,
+  "rbWeeperFireCdS": 8,
+  "rbWeeperFireDamage": 14,
+  "rbWeeperFireRadius": 3,
+  "rbWeeperRageHp": 0.5,
+  "rbWeeperRageCdMult": 0.75,
+  "rbWeeperReflectPct": 3,
+  "armorLeather": 0.05,
+  "armorGold": 0.07,
+  "armorCopper": 0.1,
+  "armorChain": 0.12,
+  "armorIron": 0.15,
+  "armorDiamond": 0.2,
+  "armorNetherite": 0.3,
+  "armorShareHelmet": 0.15,
+  "armorShareChest": 0.4,
+  "armorShareLegs": 0.3,
+  "armorShareBoots": 0.15,
+  "armorProtLevel": 0.01,
+  "armorSpecialLevel": 0.02,
+  "totemHealFraction": 0.5,
+  "totemInvulnS": 3,
+  "molotovDps": 10,
+  "molotovFireS": 7,
+  "molotovRadius": 3.5,
+  "molotovAfterburnS": 3,
+  "molotovAfterburnDps": 5,
+  "molotovFireImmuneMult": 0.5,
+  "fragDamage": 80,
+  "fragRadius": 5.5,
+  "mobPoisonS": 3,
+  "mobPoisonHpPerS": 2,
+  "upgDmgPer": 0.15,
+  "upgRatePer": 0.06,
+  "upgReloadPer": 0.08,
+  "upgAmmoPer": 0.2,
+  "upgSpreadPer": 0.12,
+  "upgRangePer": 0.06,
+  "upgLevels": 5,
+  "refillK": 0.15,
+  "refillMin": 5,
+  "mobDropBase": 0.02,
+  "mobDropAmmoShare": 0.6,
+  "mobDropAmmoRounds": 1,
+  "mobDropCap": 40,
+  "qpassPickupDelayS": 2,
+  "qpassLifetimeS": 60,
+  "raidHpMult1": 1,
+  "raidHpMult2": 1.5,
+  "raidHpMult3": 2.1,
+  "raidHpMult4": 2.8,
+  "raidHpMult5": 3.6,
+  "raidDmgMult1": 1,
+  "raidDmgMult2": 1.15,
+  "raidDmgMult3": 1.3,
+  "raidDmgMult4": 1.45,
+  "raidDmgMult5": 1.6,
+  "raidAliveCapSolo1": 90,
+  "raidAliveCapSolo2": 100,
+  "raidAliveCapSolo3": 110,
+  "raidAliveCapSolo4": 120,
+  "raidAliveCapSolo5": 130,
+  "raidBossHp1": 10000,
+  "raidBossHp2": 15000,
+  "raidBossHp3": 21000,
+  "raidBossHp4": 28000,
+  "raidBossHp5": 27000,
+  "raidElites1": 1,
+  "raidElites2": 1,
+  "raidElites3": 2,
+  "raidElites4": 2,
+  "raidElites5": 3,
+  "raidCoinStep": 0.2,
+  "raidClearStep": 0.1,
+  "raidBossCoins1": 100,
+  "raidBossCoins2": 150,
+  "raidBossCoins3": 200,
+  "raidBossCoins4": 250,
+  "raidIslandCoins1": 30,
+  "raidIslandCoins2": 50,
+  "raidIslandCoins3": 65,
+  "raidIslandCoins4": 75,
+  "raidIslandCoins5": 83,
+  "raidPortalTimeoutS": 120,
+  "raidPortalHoldS": 2
+ },
+ "upgrades": {
+  "levels": 5,
+  "weapons": [
+   {
+    "id": "glock17",
+    "dmg": [
+     20,
+     25,
+     35,
+     45,
+     55
+    ],
+    "rate": [
+     10,
+     15,
+     20,
+     25,
+     35
+    ],
+    "ammo": [],
+    "acc": [
+     10,
+     10,
+     15,
+     20,
+     25
+    ]
+   },
+   {
+    "id": "beretta_m9",
+    "dmg": [
+     25,
+     35,
+     45,
+     55,
+     75
+    ],
+    "rate": [
+     15,
+     20,
+     25,
+     35,
+     45
+    ],
+    "ammo": [
+     15,
+     20,
+     25,
+     35,
+     45
+    ],
+    "acc": [
+     10,
+     15,
+     20,
+     25,
+     35
+    ]
+   },
+   {
+    "id": "revolver",
+    "dmg": [
+     35,
+     40,
+     55,
+     70,
+     90
+    ],
+    "rate": [
+     20,
+     25,
+     35,
+     45,
+     55
+    ],
+    "ammo": [
+     20,
+     25,
+     35,
+     45,
+     55
+    ],
+    "acc": [
+     15,
+     20,
+     25,
+     35,
+     40
+    ]
+   },
+   {
+    "id": "deagle",
+    "dmg": [
+     40,
+     50,
+     65,
+     85,
+     110
+    ],
+    "rate": [
+     25,
+     30,
+     40,
+     55,
+     65
+    ],
+    "ammo": [
+     25,
+     30,
+     40,
+     55,
+     65
+    ],
+    "acc": [
+     20,
+     25,
+     30,
+     40,
+     50
+    ]
+   },
+   {
+    "id": "ak47",
+    "dmg": [
+     90,
+     120,
+     155,
+     200,
+     255
+    ],
+    "rate": [
+     55,
+     75,
+     95,
+     125,
+     155
+    ],
+    "ammo": [
+     55,
+     75,
+     95,
+     125,
+     155
+    ],
+    "acc": [
+     40,
+     55,
+     70,
+     90,
+     120
+    ]
+   },
+   {
+    "id": "m4a1",
+    "dmg": [
+     105,
+     135,
+     175,
+     230,
+     290
+    ],
+    "rate": [
+     65,
+     85,
+     110,
+     140,
+     180
+    ],
+    "ammo": [
+     65,
+     85,
+     110,
+     140,
+     180
+    ],
+    "acc": [
+     50,
+     60,
+     80,
+     105,
+     135
+    ]
+   },
+   {
+    "id": "scar_h",
+    "dmg": [
+     115,
+     150,
+     200,
+     255,
+     330
+    ],
+    "rate": [
+     70,
+     95,
+     120,
+     160,
+     200
+    ],
+    "ammo": [
+     70,
+     95,
+     120,
+     160,
+     200
+    ],
+    "acc": [
+     55,
+     70,
+     90,
+     120,
+     150
+    ]
+   },
+   {
+    "id": "remington870",
+    "dmg": [
+     65,
+     85,
+     110,
+     145,
+     180
+    ],
+    "rate": [
+     40,
+     50,
+     70,
+     90,
+     110
+    ],
+    "ammo": [
+     40,
+     50,
+     70,
+     90,
+     110
+    ],
+    "acc": [
+     30,
+     40,
+     50,
+     65,
+     85
+    ]
+   },
+   {
+    "id": "spas12",
+    "dmg": [
+     85,
+     110,
+     145,
+     185,
+     235
+    ],
+    "rate": [
+     50,
+     70,
+     90,
+     115,
+     145
+    ],
+    "ammo": [
+     50,
+     70,
+     90,
+     115,
+     145
+    ],
+    "acc": [
+     40,
+     50,
+     65,
+     85,
+     110
+    ]
+   },
+   {
+    "id": "aa12",
+    "dmg": [
+     110,
+     145,
+     190,
+     245,
+     310
+    ],
+    "rate": [
+     70,
+     90,
+     115,
+     150,
+     190
+    ],
+    "ammo": [
+     70,
+     90,
+     115,
+     150,
+     190
+    ],
+    "acc": [
+     50,
+     65,
+     85,
+     110,
+     145
+    ]
+   },
+   {
+    "id": "uzi",
+    "dmg": [
+     45,
+     60,
+     75,
+     100,
+     125
+    ],
+    "rate": [
+     30,
+     35,
+     50,
+     60,
+     80
+    ],
+    "ammo": [
+     30,
+     35,
+     50,
+     60,
+     80
+    ],
+    "acc": [
+     20,
+     25,
+     35,
+     45,
+     60
+    ]
+   },
+   {
+    "id": "mp5",
+    "dmg": [
+     50,
+     65,
+     85,
+     105,
+     135
+    ],
+    "rate": [
+     30,
+     40,
+     50,
+     65,
+     85
+    ],
+    "ammo": [
+     30,
+     40,
+     50,
+     65,
+     85
+    ],
+    "acc": [
+     25,
+     30,
+     40,
+     50,
+     65
+    ]
+   },
+   {
+    "id": "vector",
+    "dmg": [
+     55,
+     70,
+     95,
+     120,
+     155
+    ],
+    "rate": [
+     35,
+     45,
+     60,
+     75,
+     95
+    ],
+    "ammo": [
+     35,
+     45,
+     60,
+     75,
+     95
+    ],
+    "acc": [
+     25,
+     35,
+     45,
+     55,
+     70
+    ]
+   },
+   {
+    "id": "p90",
+    "dmg": [
+     60,
+     75,
+     100,
+     130,
+     165
+    ],
+    "rate": [
+     35,
+     45,
+     60,
+     80,
+     100
+    ],
+    "ammo": [
+     35,
+     45,
+     60,
+     80,
+     100
+    ],
+    "acc": [
+     25,
+     35,
+     45,
+     60,
+     75
+    ]
+   },
+   {
+    "id": "rpg7",
+    "dmg": [
+     165,
+     210,
+     275,
+     360,
+     455
+    ],
+    "rate": [
+     100,
+     130,
+     170,
+     220,
+     280
+    ],
+    "ammo": [
+     100,
+     130,
+     170,
+     220,
+     280
+    ],
+    "acc": [
+     45,
+     60,
+     75,
+     100,
+     125
+    ]
+   },
+   {
+    "id": "m32",
+    "dmg": [
+     145,
+     185,
+     245,
+     315,
+     400
+    ],
+    "rate": [
+     90,
+     115,
+     150,
+     195,
+     245
+    ],
+    "ammo": [
+     90,
+     115,
+     150,
+     195,
+     245
+    ],
+    "acc": [
+     40,
+     50,
+     65,
+     85,
+     110
+    ]
+   },
+   {
+    "id": "minigun",
+    "dmg": [
+     195,
+     255,
+     330,
+     430,
+     545
+    ],
+    "rate": [
+     120,
+     155,
+     205,
+     265,
+     335
+    ],
+    "ammo": [
+     120,
+     155,
+     205,
+     265,
+     335
+    ],
+    "acc": [
+     90,
+     115,
+     155,
+     200,
+     250
+    ]
+   }
+  ],
+  "characteristics": [
+   {
+    "id": "vigor",
+    "nameUk": "Міцне тіло",
+    "prices": [
+     40,
+     50,
+     70,
+     90,
+     110
+    ],
+    "hp": [
+     4,
+     8,
+     12,
+     16,
+     20
+    ],
+    "regenS": [
+     10,
+     9,
+     8,
+     7,
+     6
+    ]
+   },
+   {
+    "id": "plate",
+    "nameUk": "Панцир",
+    "prices": [
+     45,
+     60,
+     75,
+     100,
+     125
+    ],
+    "goldHp": [
+     2,
+     4,
+     6,
+     8,
+     10
+    ],
+    "reflect": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5
+    ]
+   },
+   {
+    "id": "agility",
+    "nameUk": "Спритність",
+    "prices": [
+     45,
+     60,
+     75,
+     100,
+     125
+    ],
+    "speed": [
+     0.04,
+     0.08,
+     0.12,
+     0.16,
+     0.2
+    ],
+    "dodgeS": [
+     0.5,
+     0.75,
+     1,
+     1.25,
+     1.5
+    ],
+    "dodgeCdS": [
+     12,
+     11,
+     10,
+     9,
+     8
+    ]
+   },
+   {
+    "id": "luck",
+    "nameUk": "Удача",
+    "prices": [
+     50,
+     65,
+     85,
+     110,
+     140
+    ],
+    "coinDouble": [
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25
+    ],
+    "dropChance": [
+     0.036,
+     0.052,
+     0.068,
+     0.084,
+     0.1
+    ]
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "room": 1,
+   "timerS": 135,
+   "baseSpawnRate": 1,
+   "hpMult": 1,
+   "dmgMult": 1,
+   "coinMult": 1,
+   "clearBonus": 10,
+   "eliteCount": 1,
+   "eliteAt": [
+    0.555556
+   ]
+  },
+  {
+   "room": 2,
+   "timerS": 150,
+   "baseSpawnRate": 1.1,
+   "hpMult": 1.2,
+   "dmgMult": 1.2,
+   "coinMult": 1.1,
+   "clearBonus": 15,
+   "eliteCount": 1,
+   "eliteAt": [
+    0.4
+   ]
+  },
+  {
+   "room": 3,
+   "timerS": 165,
+   "baseSpawnRate": 1.4,
+   "hpMult": 1.44,
+   "dmgMult": 1.4,
+   "coinMult": 1.15,
+   "clearBonus": 20,
+   "eliteCount": 1,
+   "eliteAt": [
+    0.272727
+   ]
+  }
+ ],
+ "bossArena": {
+  "hpMult": 1.8,
+  "dmgMult": 1.9,
+  "baseSpawnRate": 0.5
+ },
+ "mobs": [
+  {
+   "id": "rotwalker",
+   "nameUk": "Гнилоброд",
+   "entity": "ZOMBIE",
+   "kind": "regular",
+   "firstRoom": 1,
+   "hpBase": 20,
+   "dmgBase": 3,
+   "speedBps": 5,
+   "attack": "melee",
+   "attackRange": 1.5,
+   "attackCdS": 1,
+   "armorPct": 0,
+   "weights": {
+    "r1": 38,
+    "r2": 26,
+    "r3": 16
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "bonebow",
+   "nameUk": "Кістолук",
+   "entity": "SKELETON",
+   "kind": "regular",
+   "firstRoom": 1,
+   "hpBase": 16,
+   "dmgBase": 3,
+   "speedBps": 3,
+   "attack": "ranged",
+   "attackRange": 16,
+   "attackCdS": 2,
+   "armorPct": 0,
+   "weights": {
+    "r1": 8.047,
+    "r2": 5.576,
+    "r3": 4.213
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "leaper",
+   "nameUk": "Стрибунець",
+   "entity": "SPIDER",
+   "kind": "regular",
+   "firstRoom": 1,
+   "hpBase": 14,
+   "dmgBase": 2,
+   "speedBps": 4.2,
+   "attack": "melee_leap",
+   "attackRange": 1.5,
+   "attackCdS": 1.2,
+   "armorPct": 0,
+   "weights": {
+    "r1": 26,
+    "r2": 14,
+    "r3": 9
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "jelly",
+   "nameUk": "Драглик",
+   "entity": "SLIME",
+   "kind": "regular",
+   "firstRoom": 1,
+   "hpBase": 26,
+   "dmgBase": 2,
+   "speedBps": 2.4,
+   "attack": "melee",
+   "attackRange": 1.2,
+   "attackCdS": 1,
+   "armorPct": 0,
+   "weights": {
+    "r1": 12,
+    "r2": 10,
+    "r3": 7
+   },
+   "hpRoom": [
+    18,
+    24,
+    32
+   ],
+   "splitCount": 0
+  },
+  {
+   "id": "husk",
+   "nameUk": "Сухотник",
+   "entity": "HUSK",
+   "kind": "regular",
+   "firstRoom": 2,
+   "hpBase": 36,
+   "dmgBase": 4,
+   "speedBps": 4.6,
+   "attack": "melee",
+   "attackRange": 1.5,
+   "attackCdS": 1.2,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 14,
+    "r3": 12
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "hisser",
+   "nameUk": "Шипун",
+   "entity": "CREEPER",
+   "kind": "regular",
+   "firstRoom": 2,
+   "hpBase": 18,
+   "dmgBase": 12,
+   "speedBps": 3.2,
+   "attack": "explode",
+   "attackRange": 3,
+   "attackCdS": 0,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 8,
+    "r3": 8
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "blazer",
+   "nameUk": "Палій",
+   "entity": "BLAZE",
+   "kind": "regular",
+   "firstRoom": 2,
+   "hpBase": 30,
+   "dmgBase": 4,
+   "speedBps": 2.5,
+   "attack": "ranged_fireball",
+   "attackRange": 18,
+   "attackCdS": 3,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "brewer",
+   "nameUk": "Зіллєварка",
+   "entity": "WITCH",
+   "kind": "regular",
+   "firstRoom": 2,
+   "hpBase": 32,
+   "dmgBase": 2,
+   "speedBps": 2.6,
+   "attack": "ranged_potion",
+   "attackRange": 10,
+   "attackCdS": 8,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 3,
+    "r3": 6
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "brute",
+   "nameUk": "Броньоскіп",
+   "entity": "PIGLIN_BRUTE",
+   "kind": "regular",
+   "firstRoom": 2,
+   "hpBase": 52,
+   "dmgBase": 7,
+   "speedBps": 3,
+   "attack": "melee",
+   "attackRange": 2,
+   "attackCdS": 1.4,
+   "armorPct": 30,
+   "weights": {
+    "r1": 0,
+    "r2": 4,
+    "r3": 8
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "magmaling",
+   "nameUk": "Жаробрил",
+   "entity": "MAGMA_CUBE",
+   "kind": "regular",
+   "firstRoom": 3,
+   "hpBase": 34,
+   "dmgBase": 3,
+   "speedBps": 2.6,
+   "attack": "melee",
+   "attackRange": 1.2,
+   "attackCdS": 1,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 3
+  },
+  {
+   "id": "tar_bones",
+   "nameUk": "Смолокіст",
+   "entity": "WITHER_SKELETON",
+   "kind": "regular",
+   "firstRoom": 4,
+   "hpBase": 48,
+   "dmgBase": 6,
+   "speedBps": 2.8,
+   "attack": "melee",
+   "attackRange": 2,
+   "attackCdS": 1.3,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "golem_shard",
+   "nameUk": "Уламок Голема",
+   "entity": "IRON_GOLEM",
+   "kind": "regular",
+   "firstRoom": 5,
+   "hpBase": 900,
+   "dmgBase": 9,
+   "speedBps": 3.4,
+   "attack": "melee",
+   "attackRange": 2.2,
+   "attackCdS": 1.4,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "mordan",
+   "nameUk": "Мордан, Гнилий Король",
+   "entity": "ZOMBIE",
+   "kind": "boss",
+   "firstRoom": 5,
+   "hpBase": 10000,
+   "dmgBase": 9,
+   "speedBps": 2.4,
+   "attack": "phased",
+   "attackRange": 0,
+   "attackCdS": 0,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "wither",
+   "nameUk": "Візер",
+   "entity": "WITHER",
+   "kind": "boss",
+   "firstRoom": 5,
+   "hpBase": 10000,
+   "dmgBase": 10,
+   "speedBps": 3.5,
+   "attack": "phased",
+   "attackRange": 0,
+   "attackCdS": 0,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "warden",
+   "nameUk": "Варден",
+   "entity": "IRON_GOLEM",
+   "kind": "boss",
+   "firstRoom": 5,
+   "hpBase": 10000,
+   "dmgBase": 14,
+   "speedBps": 2.6,
+   "attack": "phased",
+   "attackRange": 0,
+   "attackCdS": 0,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "golem",
+   "nameUk": "Кам'яний Голем-Вартовий",
+   "entity": "IRON_GOLEM",
+   "kind": "boss",
+   "firstRoom": 5,
+   "hpBase": 10000,
+   "dmgBase": 14,
+   "speedBps": 2.4,
+   "attack": "phased",
+   "attackRange": 0,
+   "attackCdS": 0,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "rb_pyro",
+   "nameUk": "Палій-Вартовий",
+   "entity": "BLAZE",
+   "kind": "room_boss",
+   "firstRoom": 2,
+   "hpBase": 1600,
+   "dmgBase": 6,
+   "speedBps": 1.8,
+   "attack": "ranged_fireball",
+   "attackRange": 24,
+   "attackCdS": 4,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "rb_ray",
+   "nameUk": "Нічний Скат",
+   "entity": "PHANTOM",
+   "kind": "room_boss",
+   "firstRoom": 0,
+   "hpBase": 3000,
+   "dmgBase": 8,
+   "speedBps": 5,
+   "attack": "dive",
+   "attackRange": 1.5,
+   "attackCdS": 4,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "rb_weeper",
+   "nameUk": "Плакальниця",
+   "entity": "GHAST",
+   "kind": "room_boss",
+   "firstRoom": 3,
+   "hpBase": 2100,
+   "dmgBase": 9,
+   "speedBps": 1.5,
+   "attack": "ranged_aoe",
+   "attackRange": 40,
+   "attackCdS": 3,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "rb_ray_mini",
+   "nameUk": "Малий Скат",
+   "entity": "PHANTOM",
+   "kind": "room_boss_add",
+   "firstRoom": 2,
+   "hpBase": 20,
+   "dmgBase": 3,
+   "speedBps": 4.5,
+   "attack": "dive",
+   "attackRange": 1.5,
+   "attackCdS": 4,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  },
+  {
+   "id": "rb_fireball",
+   "nameUk": "Відбивна куля",
+   "entity": "BAT",
+   "kind": "room_boss_add",
+   "firstRoom": 3,
+   "hpBase": 1000,
+   "dmgBase": 0,
+   "speedBps": 1,
+   "attack": "none",
+   "attackRange": 0,
+   "attackCdS": 0,
+   "armorPct": 0,
+   "weights": {
+    "r1": 0,
+    "r2": 0,
+    "r3": 0
+   },
+   "splitCount": 0
+  }
+ ],
+ "elites": {
+  "eliteScale": 1.3,
+  "affixes": [
+   {
+    "id": "armored",
+    "nameUk": "Броньований",
+    "hpMult": 6,
+    "dmgMult": 1.2,
+    "speedMult": 0.9,
+    "weight": 10
+   },
+   {
+    "id": "frenzied",
+    "nameUk": "Шалений",
+    "hpMult": 5,
+    "dmgMult": 1.3,
+    "speedMult": 1.4,
+    "weight": 10
+   },
+   {
+    "id": "volatile",
+    "nameUk": "Вибуховий",
+    "hpMult": 5,
+    "dmgMult": 1.2,
+    "speedMult": 1,
+    "weight": 8
+   }
+  ]
+ },
+ "finalBosses": {
+  "golem": {
+   "id": "golem",
+   "hpBase": 10000,
+   "dmgBase": 14,
+   "speedBps": 2.4,
+   "phases": [
+    {
+     "phase": 1,
+     "hpFrom": 1,
+     "hpTo": 0.66,
+     "attacks": [
+      "slam",
+      "stomp",
+      "teleport"
+     ],
+     "speedMult": 1,
+     "adds": {
+      "everyS": 0,
+      "spawn": {}
+     },
+     "cooldownMult": 1
+    },
+    {
+     "phase": 2,
+     "hpFrom": 0.66,
+     "hpTo": 0.33,
+     "attacks": [
+      "slam",
+      "stomp",
+      "boulder",
+      "teleport"
+     ],
+     "speedMult": 1.15,
+     "adds": {
+      "everyS": 0,
+      "spawn": {}
+     },
+     "cooldownMult": 0.85
+    },
+    {
+     "phase": 3,
+     "hpFrom": 0.33,
+     "hpTo": 0,
+     "attacks": [
+      "slam",
+      "stomp",
+      "boulder",
+      "teleport"
+     ],
+     "speedMult": 1.3,
+     "adds": {
+      "everyS": 0,
+      "spawn": {}
+     },
+     "cooldownMult": 0.7
+    }
+   ],
+   "params": {
+    "slamRange": 7,
+    "slamTelegraphS": 0.6,
+    "slamReach": 6.5,
+    "slamHalfAngle": 55,
+    "slamDamage": 14,
+    "slamKnockback": 1.1,
+    "slamCooldownS": 3.5,
+    "stompTelegraphS": 1,
+    "stompRadius": 6,
+    "stompWaveS": 0.35,
+    "stompDamage": 16,
+    "stompKnockback": 1.2,
+    "stompJumpClearance": 0.9,
+    "stompCooldownS": 8,
+    "boulderLiftS": 0.9,
+    "boulderFlightS": 1.2,
+    "boulderArc": 9,
+    "boulderRadius": 3,
+    "boulderDamage": 18,
+    "boulderKnockback": 0.9,
+    "boulderSize": 2.2,
+    "boulderCountP3": 2,
+    "boulderMaxRange": 40,
+    "boulderCooldownS": 7,
+    "tpMarkS": 2,
+    "tpCooldownS": 14,
+    "tpDamage": 14,
+    "tpHitRadius": 4.5,
+    "tpKnockback": 1.3,
+    "tpHideUp": 60,
+    "tpSearchRadius": 8,
+    "crumbleAt": 0.25,
+    "crumbleS": 2.2,
+    "shardCountSolo": 2,
+    "shardCount": 3,
+    "shardCountBigParty": 4,
+    "bigPartyFrom": 3,
+    "shardHpFrac": 0.09,
+    "shieldReduction": 0.6,
+    "slamWeight": 6,
+    "stompWeight": 1,
+    "boulderWeight": 1,
+    "teleportWeight": 1,
+    "spawnMult": 0.5,
+    "aliveCap": 60
+   },
+   "arenaPool": {
+    "rotwalker": 35,
+    "bonebow": 10.714,
+    "leaper": 20,
+    "husk": 20
+   }
+  },
+  "warden": {
+   "id": "warden",
+   "hpBase": 10000,
+   "dmgBase": 14,
+   "speedBps": 2.6,
+   "phases": [
+    {
+     "phase": 1,
+     "hpFrom": 1,
+     "hpTo": 0.66,
+     "attacks": [
+      "dash",
+      "sonic",
+      "teleport"
+     ],
+     "speedMult": 1,
+     "adds": {
+      "everyS": 0,
+      "spawn": {}
+     },
+     "cooldownMult": 1
+    },
+    {
+     "phase": 2,
+     "hpFrom": 0.66,
+     "hpTo": 0.33,
+     "attacks": [
+      "dash",
+      "sonic",
+      "projectile",
+      "teleport"
+     ],
+     "speedMult": 1.15,
+     "adds": {
+      "everyS": 0,
+      "spawn": {}
+     },
+     "cooldownMult": 0.85
+    },
+    {
+     "phase": 3,
+     "hpFrom": 0.33,
+     "hpTo": 0,
+     "attacks": [
+      "dash",
+      "sonic",
+      "projectile",
+      "teleport"
+     ],
+     "speedMult": 1.3,
+     "adds": {
+      "everyS": 0,
+      "spawn": {}
+     },
+     "cooldownMult": 0.7
+    }
+   ],
+   "params": {
+    "dashAimS": 2,
+    "dashSpeedBps": 24,
+    "dashMaxDist": 60,
+    "dashDamage": 14,
+    "dashHitRadius": 2.4,
+    "dashCooldownS": 9,
+    "trailRadius": 1.6,
+    "trailLifeS": 8,
+    "trailDps": 5,
+    "sonicChargeS": 3,
+    "sonicSpeedBps": 5.6,
+    "sonicMaxRadius": 48,
+    "sonicBand": 1.6,
+    "sonicCooldownS": 16,
+    "projCooldownS": 8,
+    "projSpeedBps": 15,
+    "projSize": 1.7,
+    "projBlastRadius": 10,
+    "projBlastDamage": 16,
+    "projBlastMinFrac": 0.25,
+    "spawnMult": 0.5,
+    "aliveCap": 60,
+    "hoverHeight": 0,
+    "tpMarkS": 2,
+    "tpCooldownS": 14,
+    "tpDamage": 14,
+    "tpHitRadius": 4.5,
+    "tpKnockback": 1.3,
+    "tpHideUp": 60,
+    "tpSearchRadius": 8,
+    "dashWeight": 1,
+    "sonicWeight": 1,
+    "projectileWeight": 1,
+    "teleportWeight": 1
+   },
+   "arenaPool": {
+    "bonebow": 10.714,
+    "rotwalker": 35,
+    "leaper": 25,
+    "hisser": 15
+   }
+  }
+ },
+ "boosters": [
+  {
+   "id": "vigor",
+   "nameUk": "Міцне тіло",
+   "kind": "booster",
+   "stat": "max_hp",
+   "perLevel": 4,
+   "maxLevel": 5,
+   "basePrice": 40,
+   "priceGrowth": 1.45,
+   "rarity": "common",
+   "firstRoom": 1,
+   "prices": [
+    40,
+    50,
+    70,
+    90,
+    110
+   ]
+  },
+  {
+   "id": "plate",
+   "nameUk": "Панцир",
+   "kind": "booster",
+   "stat": "gold_hp",
+   "perLevel": 2,
+   "maxLevel": 5,
+   "basePrice": 45,
+   "priceGrowth": 1.45,
+   "rarity": "common",
+   "firstRoom": 1,
+   "prices": [
+    45,
+    60,
+    75,
+    100,
+    125
+   ]
+  },
+  {
+   "id": "agility",
+   "nameUk": "Спритність",
+   "kind": "booster",
+   "stat": "move_speed",
+   "perLevel": 0.04,
+   "maxLevel": 5,
+   "basePrice": 45,
+   "priceGrowth": 1.45,
+   "rarity": "common",
+   "firstRoom": 1,
+   "prices": [
+    45,
+    60,
+    75,
+    100,
+    125
+   ]
+  },
+  {
+   "id": "luck",
+   "nameUk": "Удача",
+   "kind": "booster",
+   "stat": "coin_double",
+   "perLevel": 0.05,
+   "maxLevel": 5,
+   "basePrice": 50,
+   "priceGrowth": 1.45,
+   "rarity": "common",
+   "firstRoom": 1,
+   "prices": [
+    50,
+    65,
+    85,
+    110,
+    140
+   ]
+  },
+  {
+   "id": "medkit",
+   "nameUk": "Аптечка",
+   "kind": "consumable",
+   "stat": "heal",
+   "perLevel": 10,
+   "maxLevel": 3,
+   "basePrice": 25,
+   "priceGrowth": 1,
+   "rarity": "common",
+   "firstRoom": 1,
+   "prices": []
+  },
+  {
+   "id": "heart_restore",
+   "nameUk": "Відновити серце",
+   "kind": "service",
+   "stat": "heart",
+   "perLevel": 1,
+   "maxLevel": 99,
+   "basePrice": 60,
+   "priceGrowth": 0,
+   "rarity": "common",
+   "firstRoom": 1,
+   "prices": []
+  },
+  {
+   "id": "reroll",
+   "nameUk": "Реролл",
+   "kind": "service",
+   "stat": "reroll",
+   "perLevel": 1,
+   "maxLevel": 99,
+   "basePrice": 10,
+   "priceGrowth": 1.5,
+   "rarity": "common",
+   "firstRoom": 1,
+   "prices": []
+  }
+ ],
+ "shop": [
+  {
+   "shopId": "1",
+   "wCommon": 100,
+   "wRare": 0,
+   "wEpic": 0,
+   "weaponOffers": 3,
+   "boosterOffers": 3,
+   "weaponSlots": [
+    "pistol",
+    "pistol",
+    "pistol"
+   ]
+  },
+  {
+   "shopId": "2",
+   "wCommon": 72,
+   "wRare": 26,
+   "wEpic": 2,
+   "weaponOffers": 3,
+   "boosterOffers": 4,
+   "weaponSlots": [
+    "rifle",
+    "shotgun",
+    "smg"
+   ]
+  },
+  {
+   "shopId": "3",
+   "wCommon": 45,
+   "wRare": 42,
+   "wEpic": 12,
+   "weaponOffers": 4,
+   "boosterOffers": 4,
+   "weaponSlots": [
+    "mix",
+    "mix",
+    "mix",
+    "mix"
+   ]
+  },
+  {
+   "shopId": "boss",
+   "wCommon": 25,
+   "wRare": 45,
+   "wEpic": 27,
+   "weaponOffers": 3,
+   "boosterOffers": 4,
+   "weaponSlots": [
+    "extra",
+    "mix",
+    "mix"
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "miner",
+   "order": 1,
+   "nameUk": "Шахтар",
+   "descriptionUk": "Найми шахтаря звичайного світу на своєму острові (шахта «Корені Світу», рівень 1).",
+   "target": 1,
+   "reward": 20
+  },
+  {
+   "id": "boss",
+   "order": 2,
+   "nameUk": "Перемога",
+   "descriptionUk": "Убий боса в рані: перша перемога над босом.",
+   "target": 1,
+   "reward": 25
+  },
+  {
+   "id": "kills",
+   "order": 3,
+   "nameUk": "Тисяча",
+   "descriptionUk": "Убий 1000 ворогів у ранах. Рахуються лише твої вбивства; прикликані й малі желе не рахуються.",
+   "target": 1000,
+   "reward": 30
+  },
+  {
+   "id": "special",
+   "order": 4,
+   "nameUk": "Зброяр",
+   "descriptionUk": "Найми особливого шахтаря (особлива шахта острова, рівень 1).",
+   "target": 1,
+   "reward": 40
+  },
+  {
+   "id": "room_bosses",
+   "order": 5,
+   "nameUk": "Боси кімнат",
+   "descriptionUk": "Убий 5 босів кімнат (необов'язкові боси в кімнатах 2-3). Фінальний бос рану не рахується. Рахується кожному живому учаснику паті в кімнаті в мить смерті боса кімнати (не чекальня й не вибулі).",
+   "target": 5,
+   "reward": 60
+  },
+  {
+   "id": "earn",
+   "order": 6,
+   "nameUk": "Скарбник",
+   "descriptionUk": "Зароби 1000 монет острова нагородами за кімнати й боса. Квести й ринок не рахуються.",
+   "target": 1000,
+   "reward": 100
+  },
+  {
+   "id": "flawless",
+   "order": 7,
+   "nameUk": "Без подряпин",
+   "descriptionUk": "Переможи боса в рані, не розбивши жодного серця за весь ран. Порятунок тотемом не вважається розбитим серцем.",
+   "target": 1,
+   "reward": 100
+  },
+  {
+   "id": "nether",
+   "order": 8,
+   "nameUk": "Незер",
+   "descriptionUk": "Уперше потрап у Незер (вхід у світ Незеру).",
+   "target": 1,
+   "reward": 120
+  },
+  {
+   "id": "miner10",
+   "order": 9,
+   "nameUk": "Майстер-шахтар",
+   "descriptionUk": "Прокачай шахтаря звичайного світу до 10 рівня.",
+   "target": 10,
+   "reward": 150
+  },
+  {
+   "id": "veteran",
+   "order": 10,
+   "nameUk": "Ветеран",
+   "descriptionUk": "Дійди до арени боса в 100 ранах (бос може лишитися непереможеним). Ран, що закінчився до арени, не рахується.",
+   "target": 100,
+   "reward": 200
+  }
+ ],
+ "loot": [
+  {
+   "source": "room1_clear",
+   "type": "resource",
+   "item": "ISLAND_COINS",
+   "min": 4,
+   "max": 6,
+   "chance": 1
+  },
+  {
+   "source": "room1_clear",
+   "type": "resource",
+   "item": "IRON_INGOT",
+   "min": 1,
+   "max": 3,
+   "chance": 1
+  },
+  {
+   "source": "room1_clear",
+   "type": "resource",
+   "item": "DIAMOND",
+   "min": 0,
+   "max": 1,
+   "chance": 1
+  },
+  {
+   "source": "room1_clear",
+   "type": "resource",
+   "item": "RANDOM_FOOD",
+   "min": 4,
+   "max": 8,
+   "chance": 1
+  },
+  {
+   "source": "room2_clear",
+   "type": "resource",
+   "item": "ISLAND_COINS",
+   "min": 5,
+   "max": 7,
+   "chance": 1
+  },
+  {
+   "source": "room2_clear",
+   "type": "resource",
+   "item": "IRON_INGOT",
+   "min": 2,
+   "max": 4,
+   "chance": 1
+  },
+  {
+   "source": "room2_clear",
+   "type": "resource",
+   "item": "DIAMOND",
+   "min": 1,
+   "max": 1,
+   "chance": 1
+  },
+  {
+   "source": "room2_clear",
+   "type": "resource",
+   "item": "RANDOM_FOOD",
+   "min": 6,
+   "max": 10,
+   "chance": 1
+  },
+  {
+   "source": "room3_clear",
+   "type": "resource",
+   "item": "ISLAND_COINS",
+   "min": 6,
+   "max": 8,
+   "chance": 1
+  },
+  {
+   "source": "room3_clear",
+   "type": "resource",
+   "item": "IRON_INGOT",
+   "min": 3,
+   "max": 5,
+   "chance": 1
+  },
+  {
+   "source": "room3_clear",
+   "type": "resource",
+   "item": "DIAMOND",
+   "min": 1,
+   "max": 2,
+   "chance": 1
+  },
+  {
+   "source": "room3_clear",
+   "type": "resource",
+   "item": "COAL",
+   "min": 2,
+   "max": 6,
+   "chance": 1
+  },
+  {
+   "source": "room3_clear",
+   "type": "resource",
+   "item": "RANDOM_ORE",
+   "min": 2,
+   "max": 3,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss1",
+   "type": "resource",
+   "item": "IRON_INGOT",
+   "min": 5,
+   "max": 7,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss1",
+   "type": "resource",
+   "item": "RANDOM_ENCHANTED_BOOK",
+   "min": 1,
+   "max": 1,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss1",
+   "type": "resource",
+   "item": "DIAMOND",
+   "min": 2,
+   "max": 3,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss1",
+   "type": "resource",
+   "item": "OBSIDIAN",
+   "min": 1,
+   "max": 1,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss2",
+   "type": "resource",
+   "item": "IRON_INGOT",
+   "min": 8,
+   "max": 10,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss2",
+   "type": "resource",
+   "item": "RANDOM_ENCHANTED_BOOK",
+   "min": 1,
+   "max": 1,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss2",
+   "type": "resource",
+   "item": "DIAMOND",
+   "min": 3,
+   "max": 4,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss2",
+   "type": "resource",
+   "item": "OBSIDIAN",
+   "min": 1,
+   "max": 1,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss2",
+   "type": "resource",
+   "item": "COAL",
+   "min": 4,
+   "max": 6,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss2",
+   "type": "resource",
+   "item": "RANDOM_ORE",
+   "min": 3,
+   "max": 4,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss3",
+   "type": "resource",
+   "item": "IRON_INGOT",
+   "min": 12,
+   "max": 15,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss3",
+   "type": "resource",
+   "item": "RANDOM_ENCHANTED_BOOK",
+   "min": 1,
+   "max": 1,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss3",
+   "type": "resource",
+   "item": "DIAMOND",
+   "min": 4,
+   "max": 5,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss3",
+   "type": "resource",
+   "item": "OBSIDIAN",
+   "min": 2,
+   "max": 2,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss3",
+   "type": "resource",
+   "item": "COAL",
+   "min": 6,
+   "max": 9,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss3",
+   "type": "resource",
+   "item": "RANDOM_ORE",
+   "min": 5,
+   "max": 6,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss4",
+   "type": "resource",
+   "item": "IRON_INGOT",
+   "min": 16,
+   "max": 20,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss4",
+   "type": "resource",
+   "item": "RANDOM_ENCHANTED_BOOK",
+   "min": 2,
+   "max": 2,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss4",
+   "type": "resource",
+   "item": "DIAMOND",
+   "min": 6,
+   "max": 7,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss4",
+   "type": "resource",
+   "item": "OBSIDIAN",
+   "min": 2,
+   "max": 2,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss4",
+   "type": "resource",
+   "item": "COAL",
+   "min": 8,
+   "max": 12,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss4",
+   "type": "resource",
+   "item": "RANDOM_ORE",
+   "min": 7,
+   "max": 9,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss5",
+   "type": "resource",
+   "item": "IRON_INGOT",
+   "min": 22,
+   "max": 28,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss5",
+   "type": "resource",
+   "item": "RANDOM_ENCHANTED_BOOK",
+   "min": 2,
+   "max": 2,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss5",
+   "type": "resource",
+   "item": "DIAMOND",
+   "min": 8,
+   "max": 9,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss5",
+   "type": "resource",
+   "item": "OBSIDIAN",
+   "min": 3,
+   "max": 3,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss5",
+   "type": "resource",
+   "item": "COAL",
+   "min": 12,
+   "max": 16,
+   "chance": 1
+  },
+  {
+   "source": "raid_boss5",
+   "type": "resource",
+   "item": "RANDOM_ORE",
+   "min": 10,
+   "max": 12,
+   "chance": 1
+  }
+ ],
+ "mines": {
+  "maxLevel": 10,
+  "buyOverworld": 20,
+  "buySpecial": 40,
+  "priceNetherMult": 3,
+  "priceEndMult": 6,
+  "upgradePrices": [
+   10,
+   15,
+   23,
+   34,
+   51,
+   76,
+   114,
+   171,
+   256
+  ],
+  "overworldIntervalMin": 5,
+  "overworldIntervalFactor": 0.85,
+  "groups": {
+   "common": [
+    60,
+    50,
+    38
+   ],
+   "uncommon": [
+    28,
+    31,
+    34
+   ],
+   "rare": [
+    9.5,
+    14,
+    19
+   ],
+   "epic": [
+    2.2,
+    4.2,
+    7.5
+   ],
+   "legendary": [
+    0.3,
+    0.8,
+    1.5
+   ]
+  },
+  "special": {
+   "medkit": [
+    20,
+    5
+   ],
+   "grenade": [
+    8,
+    2
+   ],
+   "molotov": [
+    8,
+    2
+   ],
+   "totem": [
+    240,
+    60
+   ]
+  },
+  "food": {
+   "BREAD": 10,
+   "BAKED_POTATO": 10,
+   "COOKED_PORKCHOP": 15,
+   "COOKED_BEEF": 15,
+   "COOKED_MUTTON": 15,
+   "COOKED_CHICKEN": 15,
+   "COOKED_RABBIT": 15,
+   "COOKED_COD": 12,
+   "COOKED_SALMON": 12,
+   "GOLDEN_CARROT": 30,
+   "CAKE": 45
+  }
+ }
+}

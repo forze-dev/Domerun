@@ -1,0 +1,192 @@
+---
+// HP фінального боса: числа з wiki.json (npm run sync:wiki), формула гри: база x (1 + partyBossHpK x (гравців - 1)).
+import wiki from '../data/wiki.json';
+
+interface Props {
+  boss: keyof typeof wiki.finalBosses;
+}
+const { hpBase, phases } = wiki.finalBosses[Astro.props.boss];
+const k = wiki.config.partyBossHpK;
+const fmt = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const party = [2, 3, 4].map((n) => ({ n, hp: hpBase * (1 + k * (n - 1)) }));
+const marks = phases.map((p) => p.hpTo).filter((x) => x > 0);
+---
+
+<div class="hp">
+  <p class="main">
+    <span class="value">{fmt(hpBase)}</span>
+    <span class="unit">HP</span>
+    <span class="who mono">соло</span>
+  </p>
+  <div class="bar" aria-hidden="true">
+    <span class="fill"></span>
+    {marks.map((m) => <i style={`--at:${m * 100}%`} />)}
+  </div>
+  <p class="phases mono">
+    {phases.length} фази: на {marks.map((m) => `${Math.round(m * 100)} %`).join(' і ')} HP бос стає швидшим
+  </p>
+  <dl>
+    {
+      party.map((p) => (
+        <div>
+          <dt>
+            <span class="heads" aria-hidden="true">
+              {Array.from({ length: p.n }, () => (
+                <svg viewBox="0 0 7 9" width="14" height="18" shape-rendering="crispEdges">
+                  <path fill="currentColor" d="M1 0h5v5H1zM0 6h7v3H0z" />
+                  <path fill="#0a0711" d="M2 2h1v1H2zM4 2h1v1H4z" />
+                </svg>
+              ))}
+            </span>
+            {p.n}&nbsp;{'гравці'}
+          </dt>
+          <dd>{fmt(p.hp)}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  .hp {
+    --bar: #ff5d6e;
+    --bar-hi: #ffb0b8;
+    --bar-lo: #a82c43;
+    display: grid;
+    gap: var(--s3);
+    padding: var(--s4) var(--s5) var(--s5);
+    background: rgb(20 15 32 / 0.88);
+    clip-path: var(--cut);
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tone) 30%, transparent);
+  }
+  .main {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 var(--s3);
+  }
+  .value {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: clamp(3rem, 2rem + 4.4vw, 4.75rem);
+    line-height: 1;
+    color: var(--text);
+    text-shadow: 0 var(--px) 0 var(--bar-lo);
+    font-variant-numeric: tabular-nums;
+  }
+  .unit {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: var(--bar);
+  }
+  .who {
+    margin-left: auto;
+    align-self: center;
+    padding: 6px var(--s3);
+    background: var(--tone);
+    color: #0a0711;
+    clip-path: var(--cut);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .bar {
+    position: relative;
+    height: 34px;
+    padding: var(--px);
+    background: #2a0e15;
+    clip-path: var(--cut);
+    box-shadow:
+      inset 0 var(--px) 0 rgb(0 0 0 / 0.5),
+      inset 0 0 0 2px rgb(255 93 110 / 0.35);
+  }
+  .fill {
+    display: block;
+    height: 100%;
+    transform-origin: left;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 12px, rgb(10 7 17 / 0.38) 12px 16px),
+      linear-gradient(var(--bar-hi) 0 4px, var(--bar) 4px calc(100% - 6px), var(--bar-lo) calc(100% - 6px));
+  }
+  .bar i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--at);
+    width: var(--px);
+    translate: -50% 0;
+    background: #fff4e0;
+    box-shadow: 0 0 0 2px #0a0711;
+  }
+  .phases {
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--text-3);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s2);
+    margin: var(--s1) 0 0;
+  }
+  dl > div {
+    display: grid;
+    gap: var(--s1);
+    justify-items: center;
+    text-align: center;
+    padding: var(--s3) var(--s1);
+    background: rgb(46 38 73 / 0.6);
+    clip-path: var(--cut);
+    box-shadow: var(--bevel);
+  }
+  dt {
+    display: grid;
+    gap: var(--s2);
+    justify-items: center;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    color: var(--text-2);
+  }
+  .heads {
+    display: flex;
+    gap: 3px;
+    color: var(--tone);
+  }
+  .heads svg {
+    width: 11px;
+    height: auto;
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.1875rem, 0.85rem + 1.5vw, 1.625rem);
+    line-height: 1.1;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 420px) {
+    .hp {
+      padding: var(--s4) var(--s3);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .fill {
+        animation-name: hp-fill;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 32%;
+        animation-timing-function: steps(14);
+      }
+    }
+  }
+  @keyframes hp-fill {
+    from {
+      scale: 0 1;
+    }
+  }
+</style>

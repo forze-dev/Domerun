@@ -1,0 +1,225 @@
+{
+  "version": "0.10.0",
+  "hearts": 3,
+  "rooms": [
+    {
+      "room": 1,
+      "timerS": 135
+    },
+    {
+      "room": 2,
+      "timerS": 150
+    },
+    {
+      "room": 3,
+      "timerS": 165
+    }
+  ],
+  "weapons": [
+    {
+      "id": "glock17",
+      "nameUk": "Glock 17",
+      "category": "pistol",
+      "damage": 4,
+      "pellets": 1,
+      "fireRate": 3,
+      "magazine": 17,
+      "reloadS": 1.4,
+      "price": 0
+    },
+    {
+      "id": "beretta_m9",
+      "nameUk": "Beretta M9",
+      "category": "pistol",
+      "damage": 10,
+      "pellets": 1,
+      "fireRate": 6,
+      "magazine": 15,
+      "reloadS": 1.5,
+      "price": 40
+    },
+    {
+      "id": "revolver",
+      "nameUk": "Револьвер",
+      "category": "pistol",
+      "damage": 18,
+      "pellets": 1,
+      "fireRate": 3,
+      "magazine": 9,
+      "reloadS": 1.8,
+      "price": 50
+    },
+    {
+      "id": "deagle",
+      "nameUk": "Desert Eagle",
+      "category": "pistol",
+      "damage": 22,
+      "pellets": 1,
+      "fireRate": 2,
+      "magazine": 7,
+      "reloadS": 2,
+      "price": 60
+    },
+    {
+      "id": "ak47",
+      "nameUk": "AK-47",
+      "category": "rifle",
+      "damage": 14,
+      "pellets": 1,
+      "fireRate": 10,
+      "magazine": 30,
+      "reloadS": 2.1,
+      "price": 140
+    },
+    {
+      "id": "m4a1",
+      "nameUk": "M4A1",
+      "category": "rifle",
+      "damage": 14,
+      "pellets": 1,
+      "fireRate": 13,
+      "magazine": 30,
+      "reloadS": 1.9,
+      "price": 160
+    },
+    {
+      "id": "scar_h",
+      "nameUk": "SCAR-H",
+      "category": "rifle",
+      "damage": 22,
+      "pellets": 1,
+      "fireRate": 9,
+      "magazine": 25,
+      "reloadS": 2,
+      "price": 180
+    },
+    {
+      "id": "remington870",
+      "nameUk": "Remington 870",
+      "category": "shotgun",
+      "damage": 11,
+      "pellets": 7,
+      "fireRate": 1.2,
+      "magazine": 6,
+      "reloadS": 1.6,
+      "price": 100
+    },
+    {
+      "id": "spas12",
+      "nameUk": "SPAS-12",
+      "category": "shotgun",
+      "damage": 14,
+      "pellets": 6,
+      "fireRate": 1.9,
+      "magazine": 6,
+      "reloadS": 2.8,
+      "price": 130
+    },
+    {
+      "id": "aa12",
+      "nameUk": "AA-12",
+      "category": "shotgun",
+      "damage": 11,
+      "pellets": 6,
+      "fireRate": 4,
+      "magazine": 8,
+      "reloadS": 2.8,
+      "price": 170
+    },
+    {
+      "id": "uzi",
+      "nameUk": "UZI",
+      "category": "smg",
+      "damage": 7,
+      "pellets": 1,
+      "fireRate": 12,
+      "magazine": 40,
+      "reloadS": 1.8,
+      "price": 70
+    },
+    {
+      "id": "mp5",
+      "nameUk": "MP5",
+      "category": "smg",
+      "damage": 9,
+      "pellets": 1,
+      "fireRate": 8,
+      "magazine": 40,
+      "reloadS": 1.5,
+      "price": 75
+    },
+    {
+      "id": "vector",
+      "nameUk": "Vector",
+      "category": "smg",
+      "damage": 8,
+      "pellets": 1,
+      "fireRate": 12,
+      "magazine": 35,
+      "reloadS": 1.6,
+      "price": 85
+    },
+    {
+      "id": "p90",
+      "nameUk": "P90",
+      "category": "smg",
+      "damage": 9,
+      "pellets": 1,
+      "fireRate": 10,
+      "magazine": 50,
+      "reloadS": 1.9,
+      "price": 90
+    },
+    {
+      "id": "rpg7",
+      "nameUk": "RPG-7",
+      "category": "extra",
+      "damage": 800,
+      "pellets": 1,
+      "fireRate": 0.5,
+      "magazine": 1,
+      "reloadS": 3,
+      "price": 250
+    },
+    {
+      "id": "m32",
+      "nameUk": "M32",
+      "category": "extra",
+      "damage": 200,
+      "pellets": 1,
+      "fireRate": 2,
+      "magazine": 4,
+      "reloadS": 3.3,
+      "price": 220
+    },
+    {
+      "id": "minigun",
+      "nameUk": "M134 Мініган",
+      "category": "extra",
+      "damage": 12,
+      "pellets": 1,
+      "fireRate": 18.5,
+      "magazine": 300,
+      "reloadS": 5,
+      "price": 300
+    }
+  ],
+  "quests": 10,
+  "questNames": [
+    "Шахтар",
+    "Перемога",
+    "Тисяча",
+    "Зброяр",
+    "Боси кімнат",
+    "Скарбник",
+    "Без подряпин",
+    "Незер",
+    "Майстер-шахтар",
+    "Ветеран"
+  ],
+  "minerMaxLevel": 10,
+  "market": {
+    "feePercent": 5,
+    "lotDays": 30
+  }
+}

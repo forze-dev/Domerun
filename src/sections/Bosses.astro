@@ -1,0 +1,248 @@
+---
+import { Image } from 'astro:assets';
+import Kicker from '../components/Kicker.astro';
+import BossHp from '../components/BossHp.astro';
+import BossAbilities from '../components/BossAbilities.astro';
+import golem from '../assets/boss-golem.png';
+import warden from '../assets/mobs/warden.png';
+
+const golemAbilities = [
+  { icon: 'stomp', title: 'Топче.', text: 'Ударна хвиля розходиться по колу: перестрибни її.' },
+  { icon: 'boulder', title: 'Кидає брили.', text: 'Дивись угору й не стій там, куди вона летить.' },
+  { icon: 'teleport', title: 'Телепортується.', text: 'Спершу з’являється мітка, у тебе є мить відбігти.' },
+  { icon: 'crumble', title: 'Розсипається.', text: 'Під кінець бою з нього виходять менші големи.' },
+] as const;
+const wardenAbilities = [
+  { icon: 'dash', title: 'Ривок.', text: 'Прицілюється, а тоді пролітає арену й лишає за собою слід.' },
+  { icon: 'sonic', title: 'Звукова хвиля.', text: 'Заряджається і б’є кільцем, що росте від нього.' },
+  { icon: 'projectile', title: 'Снаряд.', text: 'З другої фази стріляє зарядом із широким вибухом.' },
+  { icon: 'teleport', title: 'Телепорт.', text: 'Мітка на підлозі означає, що за мить він буде там.' },
+] as const;
+---
+
+<section class="section bosses" id="bosses" aria-labelledby="bosses-title" data-torch>
+  <div class="torch" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <Kicker>Боси</Kicker>
+      <h2 id="bosses-title">Хто чекає на аренах</h2>
+    </div>
+
+    <article class="boss golem" aria-labelledby="boss-golem">
+      <div class="text reveal">
+        <p class="num mono">бос 01</p>
+        <h3 id="boss-golem">Кам’яний Голем-Вартовий</h3>
+        <p class="intro">Гора каменю й моху з руною на грудях. Повільний, доки не вирішить, що ти стоїш заблизько.</p>
+        <BossHp boss="golem" />
+        <BossAbilities items={[...golemAbilities]} />
+      </div>
+      <div class="art">
+        <div class="ember" aria-hidden="true"></div>
+        <Image class="golem-img" src={golem} alt="Арт боса: Кам’яний Голем-Вартовий із мохом на плечах, помаранчевими очима та руною на грудях" widths={[420, 640, 895]} sizes="(max-width: 899px) 84vw, 500px" quality={70} />
+      </div>
+    </article>
+
+    <article class="boss warden" aria-labelledby="boss-warden">
+      <div class="art">
+        <div class="deep" aria-hidden="true"></div>
+        <div class="rings" aria-hidden="true">
+          <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i>
+        </div>
+        <Image class="warden-img" src={warden} alt="Арт боса: Варден, Сліпий Вартовий Глибин, зі сланцю, з кістяними рогами та бірюзовим серцем у грудній клітці" widths={[420, 640, 895]} sizes="(max-width: 899px) 84vw, 500px" quality={70} />
+      </div>
+      <div class="text reveal">
+        <p class="num mono">бос 02</p>
+        <h3 id="boss-warden">Варден</h3>
+        <p class="intro">Сліпий Вартовий Глибин. Очей у нього немає, зате під ребрами світиться серце, а кулаки важать як брили.</p>
+        <BossHp boss="warden" />
+        <BossAbilities items={[...wardenAbilities]} />
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  // «Смолоскип» за курсором: лише там, де є миша і дозволений рух.
+  const section = document.querySelector<HTMLElement>('[data-torch]');
+  if (section && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    let raf = 0, x = 0, y = 0;
+    section.addEventListener(
+      'pointermove',
+      (e) => {
+        const r = section.getBoundingClientRect();
+        x = e.clientX - r.left;
+        y = e.clientY - r.top;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          section.style.setProperty('--x', `${x}px`);
+          section.style.setProperty('--y', `${y}px`);
+          section.classList.add('lit');
+        });
+      },
+      { passive: true },
+    );
+    section.addEventListener('pointerleave', () => section.classList.remove('lit'));
+  }
+</script>
+
+<style>
+  .bosses {
+    background: #0a0711;
+    isolation: isolate;
+    overflow: clip;
+  }
+  .torch {
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    top: 0;
+    width: 900px;
+    height: 900px;
+    translate: calc(var(--x, 0px) - 450px) calc(var(--y, 0px) - 450px);
+    background: radial-gradient(closest-side, rgb(255 154 46 / 0.17), rgb(116 87 163 / 0.1) 55%, transparent);
+    opacity: 0;
+    transition: opacity var(--t-slow) var(--ease);
+    pointer-events: none;
+  }
+  .bosses.lit .torch {
+    opacity: 1;
+  }
+  .boss {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s8);
+    align-items: center;
+  }
+  .warden {
+    margin-top: var(--s9);
+  }
+  .text {
+    display: grid;
+    gap: var(--s4);
+  }
+  .num {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  h3 {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: var(--fs-px-m);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+  @media (min-width: 1200px) {
+    h3 {
+      font-size: 2.5rem;
+    }
+  }
+  .golem {
+    --tone: var(--ember);
+    --tone-hi: #ffd08a;
+    --tone-lo: #a8500f;
+  }
+  .warden {
+    --tone: var(--emerald);
+    --tone-hi: #b6ffe9;
+    --tone-lo: #0f8a66;
+  }
+  .golem h3 {
+    color: var(--ember);
+  }
+  .warden h3 {
+    color: var(--emerald);
+  }
+  .intro {
+    color: var(--text-2);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+  }
+  .art {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .art :global(.golem-img),
+  .art :global(.warden-img) {
+    position: relative;
+    width: min(100%, 500px);
+    height: auto;
+  }
+  .deep {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, rgb(45 244 182 / 0.2), rgb(116 87 163 / 0.14) 60%, transparent);
+  }
+  .ember {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, rgb(255 154 46 / 0.22), rgb(116 87 163 / 0.14) 60%, transparent);
+  }
+  .rings {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+  }
+  .rings i {
+    grid-area: 1 / 1;
+    width: 34%;
+    aspect-ratio: 1;
+    border: var(--px) solid var(--emerald);
+    opacity: 0.18;
+    scale: calc(1 + var(--i) * 0.6);
+  }
+  @media (max-width: 899px) {
+    .boss {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s6);
+    }
+    .golem .art {
+      order: -1;
+    }
+    .art :global(.golem-img),
+    .art :global(.warden-img) {
+      width: min(84%, 420px);
+    }
+    .warden {
+      margin-top: var(--s8);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rings i {
+      animation: sonic 3.6s linear infinite;
+      animation-delay: calc(var(--i) * -1.2s);
+    }
+    @supports (animation-timeline: view()) {
+      .art :global(.golem-img),
+      .art :global(.warden-img) {
+        animation-name: golem-rise;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+    }
+  }
+  @keyframes golem-rise {
+    from {
+      opacity: 0;
+      translate: 0 90px;
+    }
+  }
+  @keyframes sonic {
+    from {
+      scale: 0.6;
+      opacity: 0.55;
+    }
+    to {
+      scale: 2.6;
+      opacity: 0;
+    }
+  }
+</style>

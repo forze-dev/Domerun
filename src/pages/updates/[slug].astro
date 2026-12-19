@@ -1,0 +1,386 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Kicker from '../../components/Kicker.astro';
+import Delta from '../../components/Delta.astro';
+import Prose from '../../components/Prose.astro';
+import CategoryChips from '../../components/CategoryChips.astro';
+import { CATEGORIES, getUpdates, formatDate, isoDate } from '../../lib/updates';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  const all = await getUpdates();
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, newer: all[i - 1], older: all[i + 1] },
+  }));
+}
+
+const { entry, newer, older } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const toc = [
+  ...(d.changes.length > 0 ? [{ slug: 'changes', text: 'Було → стало' }] : []),
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })),
+];
+
+const base = new URL('/', Astro.site).href.replace(/\/$/, '');
+const url = `${base}/updates/${entry.id}`;
+const title = `Оновлення ${d.version}: ${d.title} | Domerun`;
+const full = `Оновлення ${d.version} від ${formatDate(d.date)}: ${d.summary} Що змінилось у Domerun.`;
+const short = `Оновлення ${d.version}: ${d.summary}`;
+const description = full.length <= 160 ? full : short.length <= 160 ? short : `${short.slice(0, 157)}…`;
+const sections = d.categories.map((c) => CATEGORIES[c].label);
+const publisher = { '@type': 'Organization', name: SITE.name, url: `${base}/` };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Головна', item: `${base}/` },
+        { '@type': 'ListItem', position: 2, name: 'Оновлення', item: `${base}/updates` },
+        { '@type': 'ListItem', position: 3, name: `Версія ${d.version}`, item: url },
+      ],
+    },
+    {
+      '@type': 'TechArticle',
+      headline: `Оновлення ${d.version}: ${d.title}`,
+      description: d.summary,
+      datePublished: isoDate(d.date),
+      dateModified: isoDate(d.date),
+      inLanguage: 'uk',
+      url,
+      mainEntityOfPage: url,
+      image: new URL('/og/home.jpg', Astro.site).href,
+      author: publisher,
+      publisher,
+      ...(sections.length > 0 && { articleSection: sections }),
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} type="article" jsonLd={jsonLd}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Оновлення Domerun" href="/updates/rss.xml" />
+  <article class="page">
+    <header class="top">
+      <div class="container">
+        <nav class="crumbs" aria-label="Навігація по сайту">
+          <a href="/updates">← Усі оновлення</a>
+        </nav>
+        <div class="title-wrap">
+          <Kicker>Patch notes</Kicker>
+          <p class="meta">
+            <span class="ver mono" style={`view-transition-name: update-${entry.id}`}>v{d.version}</span>
+            <time class="mono" datetime={isoDate(d.date)}>{formatDate(d.date)}</time>
+          </p>
+          <h1>{d.title}</h1>
+          <p class="lead">{d.summary}</p>
+          <CategoryChips categories={d.categories} />
+        </div>
+      </div>
+    </header>
+
+    <div class="container body">
+      <aside class="side" aria-label="Допоміжне">
+        {
+          toc.length > 1 && (
+            <nav class="toc panel" aria-labelledby="toc-title">
+              <h2 id="toc-title" class="mono">На цій сторінці</h2>
+              <ol role="list">
+                {toc.map((t) => (
+                  <li>
+                    <a href={`#${t.slug}`}>{t.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+        <div class="share panel" data-share hidden>
+          <h2 class="mono">Поділитись</h2>
+          <button type="button" data-copy-link={url}>Скопіювати посилання</button>
+          <span class="sr-only" aria-live="polite" data-share-status></span>
+        </div>
+      </aside>
+
+      <div class="content">
+        {
+          d.changes.length > 0 && (
+            <section class="changes panel" id="changes" aria-labelledby="changes-title">
+              <h2 id="changes-title">Було → стало</h2>
+              <ul role="list">
+                {d.changes.map((c) => (
+                  <Delta {...c} />
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        <Prose>
+          <Content />
+        </Prose>
+      </div>
+    </div>
+
+    <nav class="container pager" aria-label="Інші оновлення">
+      {
+        older ? (
+          <a class="prev panel" href={`/updates/${older.id}`} rel="prev">
+            <span class="dir mono">← Попереднє</span>
+            <strong>v{older.data.version}</strong>
+            <span>{older.data.title}</span>
+          </a>
+        ) : (
+          <span></span>
+        )
+      }
+      {
+        newer ? (
+          <a class="next panel" href={`/updates/${newer.id}`} rel="next">
+            <span class="dir mono">Наступне →</span>
+            <strong>v{newer.data.version}</strong>
+            <span>{newer.data.title}</span>
+          </a>
+        ) : (
+          <span></span>
+        )
+      }
+    </nav>
+  </article>
+</Base>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-share]');
+  const btn = box?.querySelector<HTMLButtonElement>('button');
+  if (box && btn) {
+    box.hidden = false;
+    const status = box.querySelector('[data-share-status]');
+    let timer = 0;
+    btn.addEventListener('click', async () => {
+      let message = 'Посилання скопійовано';
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copyLink ?? location.href);
+      } catch {
+        message = 'Не вийшло скопіювати';
+      }
+      btn.textContent = message;
+      if (status) status.textContent = message;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.textContent = 'Скопіювати посилання';
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  }
+</script>
+
+<style>
+  .top {
+    padding: calc(var(--header-h) + var(--s7)) 0 var(--s7);
+    background: radial-gradient(60% 90% at 15% 0%, rgb(116 87 163 / 0.28), transparent 70%);
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.8125rem;
+    color: var(--text-2);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--emerald);
+  }
+  .title-wrap {
+    display: grid;
+    gap: var(--s4);
+    max-width: 860px;
+    margin-top: var(--s5);
+  }
+  h1 {
+    font-size: var(--fs-px-xl);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3);
+  }
+  .ver {
+    padding: 6px 10px;
+    background: var(--emerald);
+    color: var(--bg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  time {
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: var(--s8);
+    align-items: start;
+    padding-bottom: var(--s9);
+  }
+  .side {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s5));
+    display: grid;
+    gap: var(--s4);
+  }
+  .toc,
+  .share {
+    display: grid;
+    gap: var(--s3);
+    padding: var(--s5);
+  }
+  .share[hidden] {
+    display: none;
+  }
+  .toc h2,
+  .share h2 {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    line-height: 1.3;
+  }
+  .toc ol {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .toc a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding-left: var(--s3);
+    border-left: 2px solid var(--line);
+    font-size: 0.9375rem;
+    color: var(--text-2);
+    text-decoration: none;
+    line-height: 1.3;
+  }
+  .toc a:hover {
+    color: var(--text);
+    border-left-color: var(--emerald);
+  }
+  .share button {
+    min-height: 44px;
+    padding: 0 var(--s4);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 0;
+    box-shadow: inset 0 0 0 2px var(--line);
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .share button:hover {
+      background: var(--emerald);
+      color: var(--bg);
+    }
+  }
+
+  .content {
+    display: grid;
+    gap: var(--s7);
+    min-width: 0;
+  }
+  .changes {
+    display: grid;
+    gap: var(--s2);
+    padding: var(--s6);
+    max-width: 760px;
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .changes h2 {
+    font-size: var(--fs-px-m);
+    margin-bottom: var(--s2);
+  }
+  .changes :global(svg),
+  .changes :global(ins) {
+    animation-name: none !important;
+  }
+  .changes ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4);
+    padding-bottom: var(--s9);
+  }
+  .pager a {
+    display: grid;
+    gap: var(--s1);
+    align-content: start;
+    padding: var(--s5) var(--s6);
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .pager .next {
+    text-align: right;
+    grid-column: 2;
+  }
+  .pager .dir {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--portal-text);
+  }
+  .pager strong {
+    font-family: var(--font-mono), monospace;
+    font-size: 1.25rem;
+  }
+  .pager a span:last-child {
+    color: var(--text-2);
+  }
+  .pager a:focus-visible {
+    outline: none;
+    background: var(--emerald);
+  }
+  @media (hover: hover) {
+    .pager a:hover .dir {
+      color: var(--emerald);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s6);
+    }
+    .side {
+      position: static;
+    }
+    .pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pager .next {
+      grid-column: 1;
+      text-align: left;
+    }
+    .pager > span:empty {
+      display: none;
+    }
+    .changes {
+      padding: var(--s5);
+    }
+  }
+</style>

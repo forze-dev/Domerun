@@ -1,0 +1,95 @@
+// Текст для /llms.txt і /llms-full.txt. Збирається з реального контенту сайту: FAQ, вікі, оновлення, події, дані гри.
+import { SERVER_ADDRESS, SITE } from '../config';
+import { FAQ, POSITIONING } from '../data/faq';
+import game from '../data/game.json';
+import { SECTIONS, getWikiEntries, urlOf, sectionUrl, titleOf, descOf, data, CATEGORY, FIRE_MODE, fmt } from './wiki';
+import { getUpdates, isoDate } from './updates';
+import { getEventGroups } from './events';
+
+export async function buildLlms(site: URL, full: boolean): Promise<string> {
+  const abs = (p: string) => new URL(p, site).href;
+  const [entries, updates, events] = await Promise.all([getWikiEntries(), getUpdates(), getEventGroups()]);
+  // посилання всередині markdown від кореня сайту -> абсолютні
+  const links = (md: string) => md.replace(/\]\((\/[^)\s]*)\)/g, (_, p) => `](${abs(p)})`);
+  // заголовки вкладеного документа опускаємо на `by` рівнів, код не чіпаємо
+  const demote = (md: string, by: number) =>
+    md
+      .split(/(```[\s\S]*?```)/)
+      .map((part, i) => (i % 2 ? part : part.replace(/^(#{1,4}) /gm, (_, h) => `${'#'.repeat(Math.min(6, h.length + by))} `)))
+      .join('');
+
+  const out: string[] = [
+    `# ${SITE.name}`,
+    '',
+    `> ${POSITIONING} Адреса сервера: ${SERVER_ADDRESS}. Minecraft Java Edition ${SITE.mcVersion}, клієнт від ${SITE.minClient}. Мова сервера й сайту: українська.`,
+    '',
+    `Domerun — оригінальна гра на сервері Minecraft Java. Гравець живе на власному острові, стає в портал і йде в ран: рейд із п’яти рівнів, на кожному три кімнати з ордами мобів, магазин із прокачкою зброї й характеристик і бос у кінці. Зараз на сервері версія ${game.version}, стволів: ${game.weapons.length}, життів у рані: ${game.hearts}. Моди не потрібні: ресурс-пак сервер віддає сам.`,
+    '',
+    'The Binding of Isaac, Doom і Vampire Survivors згадуються лише як порівняння жанру. Сервер не пов’язаний із цими іграми та їхніми авторами. NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.',
+    '',
+  ];
+
+  if (!full) {
+    out.push(
+      '## Сторінки',
+      '',
+      `- [Головна](${abs('/')}): що це за сервер, арсенал, боси, як зайти, FAQ`,
+      `- [Як зайти на сервер](${abs('/wiki/start/how-to-join')}): адреса, версія, ресурс-пак, реєстрація`,
+      `- [Вікі](${abs('/wiki')}): довідник по грі`,
+      `- [Оновлення](${abs('/updates')}): історія версій сервера ([RSS](${abs('/updates/rss.xml')}))`,
+      `- [Події](${abs('/events')}): дати, правила й нагороди подій сервера`,
+      `- [Повний текст сайту для LLM](${abs('/llms-full.txt')}): FAQ, усі статті вікі й оновлення одним файлом`,
+      '',
+    );
+    for (const s of SECTIONS) {
+      out.push(`## Вікі: ${s.title}`, '', `- [${s.title}, усі статті](${abs(sectionUrl(s.id))}): ${s.blurb}`);
+      for (const e of entries.filter((x) => x.data.section === s.id)) out.push(`- [${titleOf(e)}](${abs(urlOf(e))}): ${descOf(e)}`);
+      out.push('');
+    }
+    out.push('## Оновлення', '');
+    for (const u of updates) out.push(`- [${u.data.version}: ${u.data.title}](${abs(`/updates/${u.id}`)}) (${isoDate(u.data.date)}): ${u.data.summary}`);
+    out.push('');
+    if (events.all.length) {
+      out.push('## Події', '');
+      for (const e of events.all) out.push(`- [${e.data.title}](${abs(`/events/${e.id}`)}): ${e.data.summary}`);
+      out.push('');
+    }
+    return out.join('\n');
+  }
+
+  out.push('## FAQ', '');
+  for (const g of FAQ) for (const it of g.items) out.push(`### ${it.q}`, '', it.a, '', ...(it.link ? [`[${it.link.label}](${abs(it.link.href)})`, ''] : []));
+
+  out.push('## Зброя в цифрах', '', `Дані балансу гри, версія ${data.version}.`, '');
+  out.push('| Ствол | Клас | Шкода | Шротин | Пострілів/с | Магазин | Перезарядка, с | Стрільба | Ціна, монет рану |', '|---|---|---|---|---|---|---|---|---|');
+  for (const w of data.weapons)
+    out.push(`| ${w.nameUk} | ${CATEGORY[w.category]} | ${w.damage} | ${w.pellets} | ${fmt(w.fireRate, 1)} | ${w.magazine} | ${fmt(w.reloadS, 1)} | ${FIRE_MODE[w.fireMode]} | ${w.price > 0 ? w.price : 'стартовий'} |`);
+  out.push('');
+
+  out.push('## Вікі', '');
+  for (const s of SECTIONS) {
+    for (const e of entries.filter((x) => x.data.section === s.id)) {
+      out.push(`### ${s.title}: ${titleOf(e)}`, '', `URL: ${abs(urlOf(e))}`, '', descOf(e), '');
+      const body = e.body?.trim();
+      if (body) out.push(demote(links(body), 2), '');
+    }
+  }
+
+  out.push('## Оновлення', '');
+  for (const u of updates) {
+    out.push(`### Версія ${u.data.version} (${isoDate(u.data.date)}): ${u.data.title}`, '', `URL: ${abs(`/updates/${u.id}`)}`, '', u.data.summary, '');
+    if (u.data.changes.length) out.push(...u.data.changes.map((c) => `- ${c.label}: ${c.from} → ${c.to}`), '');
+    const body = u.body?.trim();
+    if (body) out.push(demote(links(body), 2), '');
+  }
+
+  if (events.all.length) {
+    out.push('## Події', '');
+    for (const e of events.all) {
+      out.push(`### ${e.data.title}`, '', `URL: ${abs(`/events/${e.id}`)}`, '', `${e.data.start.toISOString()} — ${e.data.end.toISOString()}`, '', e.data.summary, '');
+      const body = e.body?.trim();
+      if (body) out.push(demote(links(body), 2), '');
+    }
+  }
+  return out.join('\n');
+}

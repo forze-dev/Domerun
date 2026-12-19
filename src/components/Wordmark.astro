@@ -1,0 +1,49 @@
+---
+// Назва гри власними піксельними літерами: DOME білим, RUN смарагдовим, в один рядок.
+const glyphs: Record<string, string[]> = {
+  D: ['#####.', '##..##', '##..##', '##..##', '##..##', '##..##', '#####.'],
+  U: ['##..##', '##..##', '##..##', '##..##', '##..##', '##..##', '.####.'],
+  N: ['##..##', '###.##', '###.##', '######', '##.###', '##.###', '##..##'],
+  M: ['##...##', '###.###', '#######', '##.#.##', '##...##', '##...##', '##...##'],
+  E: ['######', '##....', '##....', '#####.', '##....', '##....', '######'],
+  O: ['.####.', '##..##', '##..##', '##..##', '##..##', '##..##', '.####.'],
+  R: ['#####.', '##..##', '##..##', '#####.', '##.##.', '##..##', '##..##'],
+};
+
+const path = (word: string, left: number) => {
+  let d = '';
+  let x = left;
+  for (const ch of word) {
+    const rows = glyphs[ch];
+    rows.forEach((row, y) => {
+      for (const run of row.matchAll(/#+/g)) d += `M${x + run.index} ${y}h${run[0].length}v1h-${run[0].length}z`;
+    });
+    x += rows[0].length + 1;
+  }
+  return { d, end: x - 1 };
+};
+
+interface Props {
+  class?: string;
+}
+const depth = 0.6;
+const a = path('DOME', 0);
+const b = path('RUN', a.end + 1);
+const width = b.end;
+const height = 7 + depth;
+---
+
+<svg class:list={['wordmark', Astro.props.class]} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" shape-rendering="crispEdges">
+  <path d={a.d} fill="#4b3a70" transform={`translate(0 ${depth})`}></path>
+  <path d={b.d} fill="#0b7a5c" transform={`translate(0 ${depth})`}></path>
+  <path d={a.d} fill="#f4f1fb"></path>
+  <path d={b.d} fill="#2df4b6"></path>
+</svg>
+
+<style>
+  .wordmark {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

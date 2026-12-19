@@ -1,0 +1,57 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  /** 0..10 заповнених поділок */
+  fill: number;
+}
+const { label, value, fill } = Astro.props;
+const n = Math.max(1, Math.min(10, Math.round(fill)));
+---
+
+<div class="stat">
+  <dt>{label}</dt>
+  <dd>
+    <span class="bar" aria-hidden="true">
+      <span class="cells" style={`--n:${n}`}></span>
+    </span>
+    <span class="value mono">{value}</span>
+  </dd>
+</div>
+
+<style>
+  .stat {
+    display: grid;
+    gap: 6px;
+  }
+  dt {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+    line-height: 1.2;
+  }
+  dd {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 6.5ch;
+    align-items: center;
+    gap: var(--s3);
+  }
+  .bar {
+    height: 12px;
+    position: relative;
+    background: repeating-linear-gradient(90deg, var(--panel-2) 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
+  }
+  .cells {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, var(--accent, var(--emerald)) 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
+    /* +2px: обріз припадає на щілину між поділками, інакше від наступної лишається скалка */
+    clip-path: inset(0 calc(100% - var(--n) * 10% + 2px) 0 0);
+  }
+  .value {
+    text-align: right;
+    font-size: 0.875rem;
+    color: var(--text);
+    line-height: 1;
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+import Logo from './Logo.astro';
+import CopyField from './CopyField.astro';
+import { NAV, SERVER_ADDRESS, SITE } from '../config';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container grid">
+    <div class="brand">
+      <Logo />
+      <p>Кооперативний рогалик-шутер на сервері Minecraft Java.</p>
+    </div>
+    <nav aria-label="Меню у футері">
+      {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <div class="legal">
+      <p class="caps mono" lang="en">NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      <p>
+        {SITE.name} — незалежний фанатський сервер. Не є офіційним продуктом Minecraft, не схвалений Mojang чи Microsoft і не
+        пов’язаний з ними.
+      </p>
+    </div>
+    <div class="bottom">
+      <p class="year mono">© {year} {SITE.name}</p>
+      {SERVER_ADDRESS && (
+        <div class="ip">
+          <CopyField value={SERVER_ADDRESS} label="IP" />
+        </div>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--bg-deep);
+    border-top: 2px solid var(--line);
+    padding-block: var(--s8) var(--s6);
+  }
+  .grid {
+    display: grid;
+    gap: var(--s6);
+    grid-template-columns: 1.2fr 1fr 1.6fr;
+  }
+  .brand {
+    display: grid;
+    gap: var(--s4);
+    align-content: start;
+    justify-items: start;
+  }
+  .brand p {
+    color: var(--text-2);
+    font-size: var(--fs-small);
+    max-width: 32ch;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--text-2);
+  }
+  nav a:hover {
+    color: var(--emerald);
+  }
+  .legal {
+    display: grid;
+    gap: var(--s3);
+    align-content: start;
+    padding-left: var(--s4);
+    border-left: var(--px) solid var(--gold);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .caps {
+    font-size: 0.8125rem;
+    color: var(--gold);
+  }
+  .bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s4);
+    padding-top: var(--s5);
+    border-top: 1px solid var(--line);
+  }
+  .year {
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+  .ip {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .ip :global(.copy) {
+    min-width: 0;
+    padding: 4px 4px 4px var(--s3);
+  }
+  .ip :global(.addr) {
+    font-size: 0.8125rem;
+  }
+  @media (max-width: 420px) {
+    .ip {
+      width: 100%;
+    }
+    .ip :global(.copy) {
+      flex: 1;
+    }
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,51 @@
+{
+  "island-dome": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Edit the attached image: keep the floating voxel island, its temple with three portals, trees, lanterns, mine entrance and the transparent glass dome exactly as they are (same design, same camera, same colors). Remove the sky, the stars, the clouds and the small loose cubes floating around. COMPOSITION: the island with its dome centered, fully inside the frame with a 5% margin, square 1:1. BACKGROUND: fully transparent (PNG with a real alpha channel) outside the dome and the island, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "boss-golem": {
+    "refs": [
+      "art/refs/hero-island.png",
+      "art/refs/golem_model.png"
+    ],
+    "prompt": "Use the first attached image ONLY as a style reference (voxel block size, lighting, render quality). The second attached image shows the real in-game model of the character: keep its silhouette and proportions (huge square shoulders with green moss on top, small head with a moss cube on top, massive fists), its neutral GREY stone and cracked stone bricks, hanging green vines, ORANGE glowing eyes, an ORANGE glowing rune plate on the chest and ORANGE glowing ember cracks on the fists. No emerald eyes, no emerald crystal, no purple stone, no gold ornaments. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: huge voxel stone golem guardian. View: full body, three-quarter front, slightly low camera angle, menacing idle pose. COMPOSITION: single character centered, fully inside the frame with a small margin, portrait 2:3. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "biome-jungle": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: interior of a huge voxel dungeon chamber, jungle: vines, giant leaves, mossy ruins, shallow water, green light #7BD65A, multiple floor levels visible. COMPOSITION: wide landscape 3:2, deep perspective, the focal point is in the center third so the image also works cropped to a tall narrow panel, lower third darker for text overlay, no characters. Opaque. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "biome-desert": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: interior of a huge voxel dungeon chamber, desert: sandstone terraces, a glowing lava crack, drifting dust, amber light #F2A65A, multiple floor levels visible. COMPOSITION: wide landscape 3:2, deep perspective, the focal point is in the center third so the image also works cropped to a tall narrow panel, lower third darker for text overlay, no characters. Opaque. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "biome-winter": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: interior of a huge voxel dungeon chamber, winter: snow-covered stone, ice pillars, falling square snowflakes, ice-blue light #8FD8FF, multiple floor levels visible. COMPOSITION: wide landscape 3:2, deep perspective, the focal point is in the center third so the image also works cropped to a tall narrow panel, lower third darker for text overlay, no characters. Opaque. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "biome-forest": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: interior of a huge voxel dungeon chamber, forest: dark voxel pines, shallow water pools, fireflies, teal-green light #4FC98B, multiple floor levels visible. COMPOSITION: wide landscape 3:2, deep perspective, the focal point is in the center third so the image also works cropped to a tall narrow panel, lower third darker for text overlay, no characters. Opaque. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "boss-dark-bg": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: a pitch dark voxel cavern, teal bioluminescent cracks spreading over black stone blocks like veins, heavy shadow, no creatures, no faces. COMPOSITION: wide landscape 3:2, the glowing cracks concentrated on the right half, left half darkest for text. Opaque. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "cta-portal": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: close-up of an arched stone voxel portal with a swirling emerald square-pixel vortex, gold inlays, floating cubes pulled toward it. COMPOSITION: wide landscape 3:2, portal centered, dark margins on all sides, very dark indigo surroundings. Opaque. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  }
+}

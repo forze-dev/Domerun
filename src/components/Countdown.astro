@@ -1,0 +1,126 @@
+---
+// Без JS показує лише дату. Зі скриптом: живий відлік і статус.
+import { formatDateTime, formatDayYear, type EventState } from '../lib/events';
+interface Props {
+  start: Date;
+  end: Date;
+  state: EventState;
+}
+const { start, end, state } = Astro.props;
+const text = {
+  active: `Триває до ${formatDateTime(end)}`,
+  upcoming: `Починається ${formatDateTime(start)}`,
+  past: `Завершилась ${formatDayYear(end)}`,
+}[state];
+---
+
+<div class:list={['cd', state]} data-countdown data-start={start.toISOString()} data-end={end.toISOString()}>
+  <p class="state mono"><time datetime={(state === 'upcoming' ? start : end).toISOString()} data-state>{text}</time></p>
+  {
+    state !== 'past' && (
+      <div class="boxes" data-boxes hidden>
+        <p class="label mono" data-label></p>
+        <div class="row" role="timer" aria-live="off">
+          <div class="box"><b class="num mono" data-d>00</b><span>дн</span></div>
+          <div class="box"><b class="num mono" data-h>00</b><span>год</span></div>
+          <div class="box"><b class="num mono" data-m>00</b><span>хв</span></div>
+          <div class="box"><b class="num mono" data-s>00</b><span>с</span></div>
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const dateFmt = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Kyiv' });
+  const roots = document.querySelectorAll<HTMLElement>('[data-countdown]');
+  const tick = () => {
+    roots.forEach((el) => {
+      const boxes = el.querySelector<HTMLElement>('[data-boxes]');
+      if (!boxes) return;
+      const now = Date.now();
+      const start = Date.parse(el.dataset.start!);
+      const end = Date.parse(el.dataset.end!);
+      if (now >= end) {
+        boxes.hidden = true;
+        el.classList.remove('active', 'upcoming');
+        el.classList.add('past');
+        el.querySelector('[data-state]')!.textContent = `Завершилась ${dateFmt.format(end)}`;
+        return;
+      }
+      const upcoming = now < start;
+      el.classList.toggle('upcoming', upcoming);
+      el.classList.toggle('active', !upcoming);
+      const s = Math.floor(((upcoming ? start : end) - now) / 1000);
+      boxes.hidden = false;
+      boxes.querySelector('[data-label]')!.textContent = upcoming ? 'До початку' : 'До кінця';
+      boxes.querySelector('[data-d]')!.textContent = pad(Math.floor(s / 86400));
+      boxes.querySelector('[data-h]')!.textContent = pad(Math.floor(s / 3600) % 24);
+      boxes.querySelector('[data-m]')!.textContent = pad(Math.floor(s / 60) % 60);
+      boxes.querySelector('[data-s]')!.textContent = pad(s % 60);
+    });
+  };
+  if (roots.length) {
+    tick();
+    setInterval(tick, 1000);
+  }
+</script>
+
+<style>
+  .cd {
+    --tone: var(--emerald);
+    display: grid;
+    gap: var(--s3);
+  }
+  .upcoming {
+    --tone: var(--gold);
+  }
+  .past {
+    --tone: var(--text-3);
+  }
+  .state {
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    color: var(--tone);
+  }
+  .boxes {
+    display: grid;
+    gap: var(--s2);
+  }
+  .boxes[hidden] {
+    display: none;
+  }
+  .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 72px));
+    gap: var(--s2);
+  }
+  .box {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: var(--s2) 0;
+    background: var(--bg);
+    box-shadow:
+      inset 0 0 0 2px var(--line),
+      var(--bevel);
+  }
+  .num {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--tone);
+    font-variant-numeric: tabular-nums;
+  }
+  .box span {
+    font-size: 0.75rem;
+    color: var(--text-3);
+  }
+</style>

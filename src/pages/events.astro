@@ -1,0 +1,262 @@
+---
+import Base from '../layouts/Base.astro';
+import Kicker from '../components/Kicker.astro';
+import Button from '../components/Button.astro';
+import Countdown from '../components/Countdown.astro';
+import { getEventGroups, formatDay, formatDayYear } from '../lib/events';
+
+const { all, active, upcoming, past } = await getEventGroups();
+const base = new URL('/', Astro.site).href.replace(/\/$/, '');
+const live = [
+  { id: 'active', title: 'Зараз іде', items: active },
+  { id: 'upcoming', title: 'Скоро', items: upcoming },
+].filter((g) => g.items.length > 0);
+
+const title = 'Події Domerun на українському майнкрафт-сервері';
+const description =
+  all.length === 0
+    ? 'Події майнкрафт-сервера Domerun, кооперативного рогалика-шутера: дати, таймери, правила й нагороди. Зараз подій немає, слідкуй за оновленнями.'
+    : 'Події майнкрафт-сервера Domerun: що триває зараз, що скоро почнеться і що вже минуло. Дати, таймери, правила й нагороди.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Головна', item: `${base}/` },
+        { '@type': 'ListItem', position: 2, name: 'Події', item: `${base}/events` },
+      ],
+    },
+    {
+      '@type': 'CollectionPage',
+      name: 'Події Domerun',
+      url: `${base}/events`,
+      inLanguage: 'uk',
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <section class="head">
+    <div class="container">
+      <div class="head-in">
+        <Kicker>Події</Kicker>
+        <h1>Події</h1>
+        <p class="lead">Тут з’являтимуться події сервера: коли починаються, коли закінчуються і що за них дають.</p>
+      </div>
+    </div>
+  </section>
+
+  {
+    all.length === 0 && (
+      <section class="container empty-wrap" aria-labelledby="empty-title">
+        <div class="empty panel">
+          <svg class="cal" viewBox="0 0 16 16" width="128" height="128" aria-hidden="true" shape-rendering="crispEdges">
+            <path fill="#4b3a70" d="M1 3h14v12H1z" />
+            <path fill="#7457a3" d="M1 3h14v4H1z" />
+            <path fill="#b794f6" d="M4 1h2v4H4zM10 1h2v4h-2z" />
+            <path fill="#221c38" d="M3 9h2v2H3zM7 9h2v2H7zM11 9h2v2h-2zM3 12h2v2H3zM7 12h2v2H7z" />
+            <path fill="#2df4b6" d="M11 12h2v2h-2z" />
+          </svg>
+          <h2 id="empty-title">Подій поки нема</h2>
+          <p class="lead">Слідкуй за оновленнями: коли подія з’явиться, тут будуть її дати, таймер і нагороди.</p>
+          <div class="acts">
+            <Button href="/updates">Історія оновлень</Button>
+            <Button href="/" variant="ghost">На головну</Button>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    all.length > 0 && live.length === 0 && (
+      <section class="container note" aria-label="Стан подій">
+        <p class="lead">Активних і запланованих подій зараз нема. Слідкуй за <a href="/updates">оновленнями</a>.</p>
+      </section>
+    )
+  }
+
+  {
+    live.map((g) => (
+      <section class="section group" aria-labelledby={`g-${g.id}`}>
+        <div class="container">
+          <h2 id={`g-${g.id}`}>{g.title}</h2>
+          <ul class="cards" role="list">
+            {g.items.map((e) => (
+              <li class={`card panel ${g.id}`}>
+                <p class="badge mono">{g.id === 'active' ? 'Триває' : 'Скоро'}</p>
+                <h3>
+                  <a href={`/events/${e.id}`}>{e.data.title}</a>
+                </h3>
+                <p class="sum">{e.data.summary}</p>
+                <Countdown start={e.data.start} end={e.data.end} state={g.id === 'active' ? 'active' : 'upcoming'} />
+                <div>
+                  <Button href={`/events/${e.id}`} size="sm">
+                    Докладніше
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  {
+    past.length > 0 && (
+      <section class="section group" aria-labelledby="g-past">
+        <div class="container">
+          <h2 id="g-past">Минулі</h2>
+          <ul class="past" role="list">
+            {past.map((e) => (
+              <li>
+                <a href={`/events/${e.id}`}>
+                  <span class="p-title">{e.data.title}</span>
+                  <span class="p-date mono">
+                    {formatDay(e.data.start)} — {formatDayYear(e.data.end)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .head {
+    padding: calc(var(--header-h) + var(--s8)) 0 var(--s7);
+    background: radial-gradient(60% 80% at 20% 0%, rgb(116 87 163 / 0.28), transparent 70%);
+  }
+  .head-in {
+    display: grid;
+    gap: var(--s4);
+    max-width: 860px;
+  }
+  .head h1 {
+    font-size: var(--fs-px-xl);
+  }
+  .empty-wrap {
+    padding-bottom: var(--s9);
+  }
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--s4);
+    padding: var(--s8) var(--gutter);
+    text-align: center;
+    background: var(--line);
+  }
+  .empty h2 {
+    font-size: var(--fs-px-l);
+  }
+  .empty .lead {
+    max-width: 44ch;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s3);
+    margin-top: var(--s3);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cal {
+      animation: bob 5s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes bob {
+    to {
+      translate: 0 -12px;
+    }
+  }
+  .note {
+    padding-bottom: var(--s8);
+  }
+  .note a {
+    color: var(--portal-text);
+  }
+  .group {
+    padding-block: var(--s7);
+  }
+  .group h2 {
+    font-size: var(--fs-px-l);
+    margin-bottom: var(--s6);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    display: grid;
+    gap: var(--s3);
+    align-content: start;
+    padding: var(--s6);
+  }
+  .card.active {
+    background: rgb(45 244 182 / 0.5);
+  }
+  .badge {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--emerald);
+  }
+  .upcoming .badge {
+    color: var(--gold);
+  }
+  .card h3 {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: var(--fs-px-s);
+    line-height: var(--lh-display);
+  }
+  .card h3 a {
+    text-decoration: none;
+  }
+  .card h3 a:hover {
+    color: var(--emerald);
+  }
+  .sum {
+    color: var(--text-2);
+  }
+  .past {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--line);
+  }
+  .past a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2) var(--s5);
+    min-height: 56px;
+    padding: var(--s3) 0;
+    border-bottom: 2px solid var(--line);
+    text-decoration: none;
+  }
+  .p-title {
+    font-weight: 600;
+  }
+  .p-date {
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+  @media (hover: hover) {
+    .past a:hover .p-title {
+      color: var(--emerald);
+    }
+  }
+</style>

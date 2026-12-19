@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+art/raw/logs/
+*.log
+# не публікуємо: чужі скріншоти-референси і сирі генерації арту
+references/
+art/raw/

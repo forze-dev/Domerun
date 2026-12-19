@@ -1,0 +1,21 @@
+---
+import Kicker from '../components/Kicker.astro';
+import StartSteps from '../components/StartSteps.astro';
+---
+
+<section class="section start" id="start" aria-labelledby="start-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <Kicker>Як зайти</Kicker>
+      <h2 id="start-title">Зайти за дві хвилини</h2>
+      <p class="lead">Модів ставити не треба: стволи, моделі та інтерфейс сервер підвантажує сам.</p>
+    </div>
+    <StartSteps />
+  </div>
+</section>
+
+<style>
+  .start {
+    background: var(--bg-deep);
+  }
+</style>

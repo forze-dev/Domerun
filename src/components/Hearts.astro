@@ -1,0 +1,44 @@
+---
+interface Props {
+  count?: number;
+  size?: number;
+  label?: string;
+}
+const { count = 3, size = 36, label } = Astro.props;
+---
+
+<span class="hearts" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {
+    Array.from({ length: count }, (_, i) => (
+      <svg class="heart" style={`--i:${i}`} viewBox="0 0 11 10" width={size} height={(size * 10) / 11} shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="#5e1a2c" d="M1 0h3v1H1zM7 0h3v1H7zM0 1h1v4H0zM10 1h1v4h-1zM4 1h1v1H4zM6 1h1v1H6zM5 2h1v1H5zM1 5h1v1H1zM9 5h1v1H9zM2 6h1v1H2zM8 6h1v1H8zM3 7h1v1H3zM7 7h1v1H7zM4 8h1v1H4zM6 8h1v1H6zM5 9h1v1H5z" />
+        <path fill="#ff4d63" d="M1 1h3v1H1zM7 1h3v1H7zM1 2h4v1H1zM6 2h4v1H6zM1 3h9v2H1zM2 5h7v1H2zM3 6h5v1H3zM4 7h3v1H4zM5 8h1v1H5z" />
+        <path fill="#ffc2ca" d="M2 2h1v2H2zM3 2h1v1H3z" />
+        <path fill="#c22b46" d="M9 3h1v2H9zM8 5h1v1H8zM7 6h1v1H7zM6 7h1v1H6z" />
+      </svg>
+    ))
+  }
+</span>
+
+<style>
+  .hearts {
+    display: inline-flex;
+    gap: 6px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .heart {
+      animation: beat 2.4s steps(2) infinite;
+      animation-delay: calc(var(--i) * 0.28s);
+    }
+  }
+  @keyframes beat {
+    0%,
+    30%,
+    100% {
+      scale: 1;
+    }
+    12% {
+      scale: 1.18;
+    }
+  }
+</style>

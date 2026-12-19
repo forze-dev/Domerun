@@ -1,0 +1,596 @@
+---
+import { Picture } from 'astro:assets';
+import Button from '../components/Button.astro';
+import Kicker from '../components/Kicker.astro';
+import Wordmark from '../components/Wordmark.astro';
+import game from '../data/game.json';
+import island from '../assets/island.png';
+
+// Зірки та хмари генеруються на збірці (детерміновано), у браузер їде звичайний SVG.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const stars = Array.from({ length: 90 }, () => ({
+  x: Math.round(rnd() * 1600),
+  y: Math.round(rnd() * 760),
+  s: rnd() > 0.82 ? 6 : rnd() > 0.5 ? 4 : 3,
+  o: (0.25 + rnd() * 0.65).toFixed(2),
+  c: rnd() > 0.88 ? '#2df4b6' : rnd() > 0.8 ? '#fac324' : '#b794f6',
+}));
+const clouds = (step: number, max: number, min: number) => {
+  let d = 'M0 240';
+  let h = min + rnd() * (max - min);
+  for (let x = 0; x < 1600; x += step) {
+    h = Math.max(min, Math.min(max, h + (rnd() - 0.5) * step * 1.6));
+    const y = 240 - Math.round(h / 16) * 16;
+    d += `V${y}H${x + step}`;
+  }
+  return d + 'V240Z';
+};
+const cloudBack = clouds(64, 210, 60);
+const cloudFront = clouds(48, 130, 26);
+
+const cubes = [
+  { x: 47, y: 17, s: 34, d: -140 },
+  { x: 94, y: 12, s: 22, d: -70 },
+  { x: 51, y: 70, s: 48, d: -210 },
+  { x: 91, y: 66, s: 40, d: -170 },
+  { x: 42, y: 47, s: 18, d: -60 },
+  { x: 84, y: 88, s: 26, d: -110 },
+];
+// Іконки плиток: піксельна сітка, літера = колір, сусідні пікселі одного кольору їдуть одним path.
+const palette: Record<string, string> = {
+  l: '#d9d1ee', m: '#9384bd', d: '#57447f', w: '#c8862b', W: '#8a5620',
+  g: '#7bd65a', G: '#3f8f38', h: '#b6ee8f', b: '#a06a32', B: '#6b4320',
+  y: '#fac324', Y: '#c98f0b', r: '#ff6b7a', k: '#1b1330',
+  e: '#2df4b6', E: '#13a87c', p: '#b794f6', P: '#7457a3',
+};
+const icon = (rows: string[]) => {
+  const d: Record<string, string> = {};
+  rows.forEach((row, y) =>
+    [...row].forEach((c, x) => {
+      if (palette[c]) d[palette[c]] = (d[palette[c]] ?? '') + `M${x} ${y}h1v1h-1z`;
+    }),
+  );
+  return { box: `0 0 ${rows[0].length} ${rows.length}`, paths: Object.entries(d) };
+};
+const facts = [
+  [String(game.weapons.length), 'стволів', icon([
+    '..............',
+    '...........d..',
+    '.lllllllllllll',
+    '.mmmmmmmmmmmmm',
+    '.ddddddddddddd',
+    '.mmmmmmmddddd.',
+    '.wwWm.d.......',
+    '.wwWmdd.......',
+    'wwWW..........',
+    'wwWW..........',
+    'wwW...........',
+    '..............',
+  ])],
+  ['4', 'біоми', icon([
+    '....hggg....',
+    '...hhggggG..',
+    '..hhggggggG.',
+    '.hhggggggGG.',
+    '.hggggggggG.',
+    '.gggggggGGG.',
+    '..GggggGGG..',
+    '...GGGGGG...',
+    '.....bB.....',
+    '.....bB.....',
+    '....bbBB....',
+    '.GggggggggG.',
+  ])],
+  ['2', 'фінальні боси', icon([
+    '.y...yy...y.',
+    '.yy.yyyy.yy.',
+    '.yyyyrryyyy.',
+    '.YYYYYYYYYY.',
+    '..llllllll..',
+    '.llllllllll.',
+    '.lkklllkklm.',
+    '.lkrlllkrlm.',
+    '.llllkkllmm.',
+    '..llllllmm..',
+    '..lklklkmm..',
+    '...mmmmmm...',
+  ])],
+  ['до 4', 'гравців', icon([
+    '.....eeee.....',
+    '.....ekek.....',
+    '.....eeee.....',
+    '.....EEEE.....',
+    'pppp..EE..yyyy',
+    'pkpk.eeee.ykyk',
+    'PPPPeeeeeeYYYY',
+    '.pp.eeeeee.yy.',
+    'ppppEeeeeEyyyy',
+    'pppp.eeee.yyyy',
+    'P..P.E..E.Y..Y',
+    'P..P.E..E.Y..Y',
+  ])],
+] as const;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="sky layer" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+      {stars.map((p, i) => <rect x={p.x} y={p.y} width={p.s} height={p.s} fill={p.c} opacity={p.o} class={i % 7 === 0 ? 'twinkle' : undefined} style={i % 7 === 0 ? `animation-delay:${(i % 5) * 0.7}s` : undefined} />)}
+    </svg>
+  </div>
+  <div class="clouds back layer" aria-hidden="true">
+    <svg viewBox="0 0 1600 240" preserveAspectRatio="none" shape-rendering="crispEdges"><path d={cloudBack} fill="#241940" /></svg>
+  </div>
+
+  <div class="stage">
+    <div class="island-drift">
+      <div class="island-float">
+        <div class="glow" aria-hidden="true"></div>
+        <Picture
+          src={island}
+          alt="Воксельний острів гравця під скляним куполом: храм із трьома порталами, дерева, ліхтарі й вхід у шахту"
+          formats={['webp']}
+          fallbackFormat="webp"
+          widths={[480, 720, 1112]}
+          sizes="(max-width: 719px) 92vw, (max-width: 1023px) 70vw, 640px"
+          quality={72}
+          priority
+          class="island"
+        />
+        <div class="portal-glow" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="cubes" aria-hidden="true">
+      {
+        cubes.map((c, i) => (
+          <span class="cube" style={`--x:${c.x}%;--y:${c.y}%;--size:${c.s}px;--depth:${c.d}px;--i:${i}`}>
+            <svg viewBox="0 0 20 22">
+              <path fill="#8a72b8" d="M10 0l10 5.5-10 5.5L0 5.5z" />
+              <path fill="#4b3a70" d="M0 5.5L10 11v11L0 16.5z" />
+              <path fill="#34274f" d="M20 5.5L10 11v11l10-5.5z" />
+              <path fill="none" stroke="#2df4b6" stroke-width=".6" opacity=".7" d="M.3 5.6L10 .4l9.7 5.2" />
+            </svg>
+          </span>
+        ))
+      }
+    </div>
+    <canvas class="sparks" data-particles="sparks" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="clouds front layer" aria-hidden="true">
+    <svg viewBox="0 0 1600 240" preserveAspectRatio="none" shape-rendering="crispEdges"><path d={cloudFront} fill="#1a142e" /></svg>
+  </div>
+
+  <div class="container copy">
+    <Kicker>Кооп до 4 гравців</Kicker>
+    <h1 id="hero-title"><span class="sr-only">Domerun</span><Wordmark /></h1>
+    <p class="lead">
+      <strong>Кооперативний рогалик-шутер у Minecraft.</strong> Бери ствол, клич друзів, пройди п’ять рівнів орд і завали
+      босів.
+    </p>
+    <div class="ctas">
+      <Button href="#start">Як почати грати</Button>
+      <Button href="#arsenal" variant="ghost">Подивитись арсенал</Button>
+    </div>
+    <ul class="facts" role="list">
+      {facts.map(([n, label, art], i) => (
+        <li style={`--i:${i}`}>
+          <span class="tile">
+            <span class="slot" aria-hidden="true">
+              <svg viewBox={art.box} shape-rendering="crispEdges">
+                {art.paths.map(([fill, d]) => <path fill={fill} d={d} />)}
+              </svg>
+            </span>
+            <span class="txt">
+              <span class="num">{n}</span>{" "}
+              <span class="what">{label}</span>
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p class="version mono">
+      <span class="dot" aria-hidden="true"></span>На сервері зараз версія {game.version}
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    overflow: clip;
+    background:
+      radial-gradient(70% 75% at 74% 42%, rgb(116 87 163 / 0.42), transparent 70%),
+      radial-gradient(40% 40% at 90% 8%, rgb(45 244 182 / 0.1), transparent 70%),
+      linear-gradient(#100c1d, #1b1330 70%, #14111f);
+  }
+  .layer {
+    position: absolute;
+    pointer-events: none;
+  }
+  .sky {
+    inset: 0;
+    z-index: -3;
+  }
+  .sky svg {
+    width: 100%;
+    height: 100%;
+  }
+  .clouds {
+    left: -2%;
+    right: -2%;
+    bottom: 0;
+  }
+  .clouds svg {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+  .clouds.back {
+    height: 34%;
+    z-index: -2;
+    opacity: 0.85;
+  }
+  .clouds.front {
+    height: 15%;
+    z-index: 1;
+    bottom: -2px;
+  }
+  .clouds.front path {
+    fill: var(--bg);
+  }
+
+  .stage {
+    position: absolute;
+    z-index: -1;
+    top: var(--header-h);
+    bottom: 0;
+    right: 0;
+    width: 55%;
+    display: grid;
+    place-items: center;
+  }
+  .island-drift {
+    width: min(90%, 650px, 82svh);
+    translate: 0 0;
+  }
+  .island-float {
+    position: relative;
+  }
+  .island-float :global(.island) {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+  .glow {
+    position: absolute;
+    inset: -14%;
+    background: radial-gradient(closest-side, rgb(116 87 163 / 0.55), rgb(116 87 163 / 0.16) 60%, transparent);
+  }
+  .portal-glow {
+    position: absolute;
+    left: 42.5%;
+    top: 35.5%;
+    width: 34%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, rgb(45 244 182 / 0.55), rgb(45 244 182 / 0.12) 55%, transparent);
+    mix-blend-mode: screen;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .cubes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .cube {
+    position: absolute;
+    left: calc((var(--x) - 42%) * 1.72);
+    top: var(--y);
+    width: var(--size);
+  }
+  .cube svg {
+    width: 100%;
+    height: auto;
+  }
+  .sparks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--s5);
+    justify-items: start;
+    padding-block: calc(var(--header-h) + var(--s7)) var(--s9);
+    pointer-events: none;
+  }
+  .copy > * {
+    pointer-events: auto;
+    max-width: min(100%, 540px);
+  }
+  h1 {
+    width: min(100%, 588px);
+    max-width: none !important;
+    margin-block: var(--s2);
+    filter: drop-shadow(0 8px 0 rgb(0 0 0 / 0.4));
+  }
+  .lead {
+    max-width: 520px !important;
+  }
+  .lead strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin-top: var(--s1);
+  }
+  /* плитки-слоти: кам'яний блок із фаскою, іконка у вдавленій комірці */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s2);
+    width: 100%;
+    margin-top: var(--s2);
+  }
+  .facts li {
+    display: grid;
+  }
+  .tile {
+    display: grid;
+    gap: var(--s2);
+    justify-items: center;
+    align-content: start;
+    text-align: center;
+    padding: var(--s3) var(--s1);
+    background: rgb(46 38 73 / 0.88);
+    border: 2px solid #000;
+    box-shadow:
+      inset 3px 3px 0 rgb(255 255 255 / 0.11),
+      inset -3px -3px 0 rgb(0 0 0 / 0.42);
+    transition:
+      translate var(--t-mid) steps(3, jump-end),
+      background-color var(--t-mid) var(--ease);
+  }
+  .slot {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    background: rgb(13 10 22 / 0.72);
+    box-shadow:
+      inset 3px 3px 0 rgb(0 0 0 / 0.55),
+      inset -3px -3px 0 rgb(255 255 255 / 0.1);
+  }
+  .slot svg {
+    width: 42px;
+    height: 36px;
+    transition: scale var(--t-mid) steps(3, jump-end);
+  }
+  .txt {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .num {
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.625rem;
+    font-weight: 700;
+    font-synthesis: none;
+    text-transform: uppercase; /* мала «д» у Tektur читається як g */
+    color: var(--gold);
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.55);
+  }
+  .what {
+    font-size: 0.75rem;
+    color: var(--text-2);
+    line-height: 1.25;
+  }
+  @media (hover: hover) {
+    .facts li:hover .tile {
+      translate: 0 -4px;
+      background-color: rgb(116 87 163 / 0.5);
+    }
+    .facts li:hover .slot svg {
+      scale: 1.12;
+    }
+  }
+  .version {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    font-size: 0.75rem;
+    color: var(--text-3);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--emerald);
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .stage {
+      width: 52%;
+    }
+    .island-drift {
+      width: min(96%, 82svh);
+    }
+    h1 {
+      width: 450px;
+    }
+    .copy > *,
+    .lead {
+      max-width: 440px !important;
+    }
+    .facts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .tile {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      align-content: center;
+      justify-items: start;
+      text-align: left;
+      padding: var(--s2);
+    }
+    .slot {
+      width: 48px;
+      height: 48px;
+    }
+    .slot svg {
+      width: 35px;
+      height: 30px;
+    }
+  }
+  @media (max-width: 1023px) {
+    .hero {
+      align-items: start;
+      min-height: 0;
+    }
+    .stage {
+      position: relative;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      width: 100%;
+      padding-top: calc(var(--header-h) + var(--s2));
+      z-index: 0;
+    }
+    .island-drift {
+      width: min(78%, 520px);
+    }
+    .cube {
+      display: none;
+    }
+    .copy {
+      padding-block: var(--s2) var(--s10);
+    }
+    .clouds.front {
+      height: 8%;
+    }
+    .clouds.back {
+      height: 22%;
+    }
+  }
+  @media (max-width: 520px) {
+    .island-drift {
+      width: 84%;
+    }
+    .facts {
+      grid-template-columns: 1fr 1fr;
+    }
+    .tile {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      align-content: center;
+      justify-items: start;
+      text-align: left;
+      padding: var(--s2);
+    }
+    .slot {
+      width: 48px;
+      height: 48px;
+    }
+    .slot svg {
+      width: 35px;
+      height: 30px;
+    }
+    .num {
+      font-size: 1.5rem;
+    }
+    .ctas,
+    .ctas > :global(*) {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* поява на li, hover на .tile: дві різні властивості не б'ються */
+    .facts li {
+      animation: fact-in 420ms steps(5, jump-end) both;
+      animation-delay: calc(150ms + var(--i) * 90ms);
+    }
+    .island-float {
+      animation: float 7s ease-in-out infinite alternate;
+    }
+    .portal-glow {
+      animation: breathe 4s ease-in-out infinite alternate;
+    }
+    .twinkle {
+      animation: twinkle 3.6s steps(3) infinite alternate;
+    }
+    .dot {
+      animation: twinkle 2.4s steps(2) infinite alternate;
+    }
+    @supports (animation-timeline: scroll()) {
+      .island-drift,
+      .sky,
+      .clouds.back,
+      .cube {
+        animation-name: drift;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100svh;
+      }
+      .island-drift {
+        --depth: 90px;
+      }
+      .sky {
+        --depth: 200px;
+      }
+      .clouds.back {
+        --depth: 90px;
+      }
+    }
+  }
+  @media (max-width: 720px) {
+    .island-drift,
+    .sky,
+    .clouds.back {
+      --depth: 36px !important;
+    }
+  }
+  @keyframes fact-in {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+  @keyframes drift {
+    to {
+      translate: 0 var(--depth, 60px);
+    }
+  }
+  @keyframes float {
+    to {
+      translate: 0 -18px;
+    }
+  }
+  @keyframes breathe {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes twinkle {
+    to {
+      opacity: 0.1;
+    }
+  }
+</style>

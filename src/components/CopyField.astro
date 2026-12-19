@@ -1,0 +1,103 @@
+---
+interface Props {
+  value: string;
+  /** короткий підпис усередині рамки, перед адресою */
+  label?: string;
+}
+const { value, label } = Astro.props;
+---
+
+<div class="copy panel">
+  {label && <span class="label mono">{label}</span>}
+  {
+    value ? (
+      <>
+        <code class="addr mono">{value}</code>
+        <button type="button" data-copy={value}>Скопіювати</button>
+      </>
+    ) : (
+      <>
+        <span class="addr mono muted">адреса сервера</span>
+        <button type="button" disabled>Скоро</button>
+      </>
+    )
+  }
+  <span class="sr-only" aria-live="polite" data-copy-status></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((btn) => {
+    const status = btn.parentElement?.querySelector('[data-copy-status]');
+    let timer = 0;
+    btn.addEventListener('click', async () => {
+      let message = 'Скопійовано';
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+      } catch {
+        message = 'Не вийшло';
+      }
+      btn.textContent = message;
+      if (status) status.textContent = message;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.textContent = 'Скопіювати';
+        if (status) status.textContent = '';
+      }, 1800);
+    });
+  });
+</script>
+
+<style>
+  .copy {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: 6px 6px 6px var(--s4);
+    max-width: 440px;
+  }
+  .addr {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 0.9375rem;
+  }
+  .label {
+    flex: none;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding-right: var(--s2);
+    border-right: 2px solid var(--line);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    color: var(--portal-text);
+  }
+  .muted {
+    color: var(--text-3);
+  }
+  button {
+    min-height: 44px;
+    min-width: 112px;
+    padding: 0 var(--s4);
+    border: 0;
+    cursor: pointer;
+    background: var(--emerald);
+    color: var(--bg);
+    font: inherit;
+    font-weight: 650;
+    clip-path: var(--cut);
+    box-shadow: var(--bevel);
+  }
+  button:focus-visible {
+    outline: 0;
+    box-shadow: inset 0 0 0 3px var(--bg);
+  }
+  button:active:not(:disabled) {
+    translate: 0 2px;
+  }
+  button:disabled {
+    cursor: default;
+    background: var(--panel-2);
+    color: var(--gold);
+  }
+</style>

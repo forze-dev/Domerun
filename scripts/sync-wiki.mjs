@@ -1,0 +1,87 @@
+// Копіює числа для вікі з експортованих JSON балансу гри в src/data/wiki.json. Результат комітиться.
+// Запуск (проєкт лежить у <репозиторій гри>/website):  npm run sync:wiki
+// Статті зброї, моби, боси, таблиці рану й острова беруть числа лише звідси; руками wiki.json не правити.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const repo = resolve(here, '..', '..');
+const balance = (name) => JSON.parse(readFileSync(resolve(repo, `plugin/src/main/resources/balance/${name}.json`), 'utf8'));
+const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => k in obj).map((k) => [k, obj[k]]));
+
+const releases = readFileSync(resolve(repo, 'docs/releases.md'), 'utf8');
+const version = releases.match(/\|\s*Працює зараз\s*\|\s*\*\*(\d+\.\d+\.\d+)\b/)?.[1];
+if (!version) throw new Error('sync-wiki: не знайдено версію в docs/releases.md');
+
+// Шкода мобів у рані ще множиться на density^-damage_exponent (Formulas.mobDamage, config.yml combat.density).
+const yml = readFileSync(resolve(repo, 'plugin/src/main/resources/config.yml'), 'utf8');
+const density = yml.match(/^\s*density:\s*\{[^}]*multiplier:\s*([\d.]+)[^}]*damage_exponent:\s*([\d.]+)/m);
+if (!density) throw new Error('sync-wiki: не знайдено combat.density у config.yml');
+
+const config = balance('config');
+const weapons = balance('weapons');
+const mobs = balance('mobs');
+const rooms = balance('rooms');
+const boss = balance('boss');
+const mines = balance('mines');
+
+const mobFields = ['id', 'nameUk', 'entity', 'kind', 'firstRoom', 'hpBase', 'dmgBase', 'speedBps', 'attack', 'attackRange', 'attackCdS', 'armorPct', 'weights', 'hpRoom', 'splitCount'];
+const finalBoss = (id) => {
+  const b = boss.apex.find((a) => a.id === id) ?? (boss.id === id ? boss : undefined);
+  if (!b) throw new Error(`sync-wiki: немає боса ${id}`);
+  return pick(b, ['id', 'hpBase', 'dmgBase', 'speedBps', 'phases', 'params', 'arenaPool']);
+};
+
+const data = {
+  version,
+  mobDamageScale: Number(density[1]) ** -Number(density[2]),
+  weapons: weapons.weapons.map((w) => pick(w, ['id', 'nameUk', 'category', 'rarity', 'damage', 'pellets', 'fireRate', 'magazine', 'reloadS', 'spreadDeg', 'range', 'projectile', 'pierce', 'aoeRadius', 'ammoType', 'reserve', 'price', 'firstRoom', 'fireMode', 'upgradeCosts', 'behavior'])),
+  config: pick(config, [
+    'playerBaseHp', 'heartsStart', 'heartInvulnS', 'critChanceBase', 'critMultBase', 'startCapital',
+    'partyHpK', 'partyBossHpK', 'aliveCapBase', 'aliveCapPerPlayer', 'aliveCapHard',
+    'upgradeCost1', 'upgradeCost2', 'upgradeCost3', 'upgradeDmg1', 'upgradeDmg2', 'upgradeDmg3', 'upgradeRate',
+    'sellRatio', 'ammoPackAll', 'rerollBase', 'rerollGrowth', 'heartRestoreBase', 'heartRestoreStep',
+    'coinsPerKill', 'eliteCoinsSolo', 'eliteCoinsParty', 'assistWindowS', 'assistCoinsDivisor', 'waitingCoinDivisor', 'assistMinHpFrac',
+    'rbCoinsSolo', 'rbCoinsParty', 'rbPartyHpK', 'rbSpawnDelayS', 'rbTeleportCdS', 'rbTpMarkS', 'rbTpDamage',
+    'rbHeartsPerPlayerR1', 'rbHeartsPerPlayerR2', 'rbHeartsPerPlayerR3', 'rbHeartHealMin', 'rbHeartHealMax',
+    'rbPyroVolleyCdS', 'rbPyroVolleyCount', 'rbPyroBallSpeedBps', 'rbPyroBallDamage', 'rbPyroBallBurnS', 'rbPyroRange', 'rbPyroStopDist',
+    'rbWeeperBombCdS', 'rbWeeperBombMarkS', 'rbWeeperBombRadius', 'rbWeeperBombDamage', 'rbWeeperFireCdS', 'rbWeeperFireDamage', 'rbWeeperFireRadius',
+    'rbWeeperRageHp', 'rbWeeperRageCdMult', 'rbWeeperReflectPct',
+    'armorLeather', 'armorGold', 'armorCopper', 'armorChain', 'armorIron', 'armorDiamond', 'armorNetherite',
+    'armorShareHelmet', 'armorShareChest', 'armorShareLegs', 'armorShareBoots', 'armorProtLevel', 'armorSpecialLevel',
+    'totemHealFraction', 'totemInvulnS',
+    'molotovDps', 'molotovFireS', 'molotovRadius', 'molotovAfterburnS', 'molotovAfterburnDps', 'molotovFireImmuneMult', 'fragDamage', 'fragRadius',
+    'mobPoisonS', 'mobPoisonHpPerS',
+    // 0.10.0: прокачка зброї, дроп з мобів, передача на Q, рейд на 5 рівнів
+    'upgDmgPer', 'upgRatePer', 'upgReloadPer', 'upgAmmoPer', 'upgSpreadPer', 'upgRangePer', 'upgLevels', 'refillK', 'refillMin',
+    'mobDropBase', 'mobDropAmmoShare', 'mobDropAmmoRounds', 'mobDropCap', 'qpassPickupDelayS', 'qpassLifetimeS',
+    'raidHpMult1', 'raidHpMult2', 'raidHpMult3', 'raidHpMult4', 'raidHpMult5',
+    'raidDmgMult1', 'raidDmgMult2', 'raidDmgMult3', 'raidDmgMult4', 'raidDmgMult5',
+    'raidAliveCapSolo1', 'raidAliveCapSolo2', 'raidAliveCapSolo3', 'raidAliveCapSolo4', 'raidAliveCapSolo5',
+    'raidBossHp1', 'raidBossHp2', 'raidBossHp3', 'raidBossHp4', 'raidBossHp5',
+    'raidElites1', 'raidElites2', 'raidElites3', 'raidElites4', 'raidElites5',
+    'raidCoinStep', 'raidClearStep', 'raidBossCoins1', 'raidBossCoins2', 'raidBossCoins3', 'raidBossCoins4',
+    'raidIslandCoins1', 'raidIslandCoins2', 'raidIslandCoins3', 'raidIslandCoins4', 'raidIslandCoins5',
+    'raidPortalTimeoutS', 'raidPortalHoldS',
+  ]),
+  upgrades: (({ levels, weapons, characteristics }) => ({ levels, weapons, characteristics }))(balance('upgrades')),
+  rooms: rooms.rooms.map((r) => pick(r, ['room', 'timerS', 'baseSpawnRate', 'hpMult', 'dmgMult', 'coinMult', 'clearBonus', 'eliteCount', 'eliteAt'])),
+  bossArena: pick(rooms.bossArena, ['hpMult', 'dmgMult', 'baseSpawnRate']),
+  mobs: mobs.mobs.map((m) => pick(m, mobFields)),
+  elites: balance('elites'),
+  finalBosses: { golem: finalBoss('golem'), warden: finalBoss('warden') },
+  boosters: balance('boosters').boosters,
+  shop: balance('shop').shops,
+  quests: balance('quests').quests.sort((a, b) => a.order - b.order).map((q) => pick(q, ['id', 'order', 'nameUk', 'descriptionUk', 'target', 'reward'])),
+  loot: balance('loot').entries,
+  mines: {
+    ...pick(mines, ['maxLevel', 'buyOverworld', 'buySpecial', 'priceNetherMult', 'priceEndMult', 'upgradePrices', 'overworldIntervalMin', 'overworldIntervalFactor', 'groups', 'special', 'food']),
+  },
+};
+delete data.elites._meta;
+
+const out = resolve(here, '..', 'src', 'data');
+mkdirSync(out, { recursive: true });
+writeFileSync(resolve(out, 'wiki.json'), JSON.stringify(data, null, 1) + '\n');
+console.log(`wiki.json: v${version}, ${data.weapons.length} стволів, ${data.mobs.length} мобів, ${data.quests.length} квестів`);

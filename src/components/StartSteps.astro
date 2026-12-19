@@ -1,0 +1,248 @@
+---
+// Інструкція «Як зайти»: одне джерело для секції на головній і для вікна StartDialog.
+// Клавіші стандартні, без переназначень у Minecraft: стрільба = «Використати предмет» (ПКМ), перезарядка = «друга рука» (F).
+import CopyField from './CopyField.astro';
+import { SERVER_ADDRESS, SITE } from '../config';
+
+interface Props {
+  variant?: 'section' | 'dialog';
+}
+const { variant = 'section' } = Astro.props;
+const reveal = variant === 'section';
+---
+
+<ol class:list={['steps', variant]} role="list">
+  <li class:list={['step panel', { reveal }]}>
+    <span class="num" aria-hidden="true">01</span>
+    <h3>Запусти Minecraft Java</h3>
+    <p>Сервер працює на версії <span class="mono">{SITE.mcVersion}</span>. Рекомендований мінімум для клієнта: <span class="mono">{SITE.minClient}</span>.</p>
+  </li>
+  <li class:list={['step panel wide', { reveal }]}>
+    <span class="num" aria-hidden="true">02</span>
+    <h3>Додай сервер</h3>
+    <p>
+      {SERVER_ADDRESS
+        ? 'Мережева гра → Додати сервер → встав адресу.'
+        : 'Адресу сервера скоро опублікуємо тут. Далі все просто: Мережева гра → Додати сервер.'}
+    </p>
+    <CopyField value={SERVER_ADDRESS} />
+  </li>
+  <li class:list={['step panel', { reveal }]}>
+    <span class="num" aria-hidden="true">03</span>
+    <h3>Зареєструйся</h3>
+    <p>Прийми ресурс-пак і придумай пароль. Двічі, в чат:</p>
+    <code class="cmd mono">/register пароль пароль<i aria-hidden="true"></i></code>
+    <p class="small">Наступного разу вистачить <span class="mono">/login пароль</span>.</p>
+  </li>
+  <li class:list={['step panel wide', { reveal }]}>
+    <span class="num" aria-hidden="true">04</span>
+    <h3>Біжи в портал</h3>
+    <p>Стань у зелений портал «Корені Світу» на своєму острові, і ти в грі.</p>
+    <dl class="keys">
+      <div>
+        <dt>
+          <kbd class="mouse">
+            <svg viewBox="0 0 9 12" width="21" height="28" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#2df4b6" d="M5 1h2v1h1v3H5z" />
+              <path fill="currentColor" d="M2 0h5v1H2zM1 1h1v1H1zM7 1h1v1H7zM0 2h1v8H0zM8 2h1v8H8zM1 10h1v1H1zM7 10h1v1H7zM2 11h5v1H2zM4 1h1v5H4zM1 5h7v1H1z" />
+            </svg>
+            <span>ПКМ</span>
+          </kbd>
+        </dt>
+        <dd><b>Стрільба</b>Права кнопка миші</dd>
+      </div>
+      <div>
+        <dt><kbd>F</kbd></dt>
+        <dd><b>Перезарядка</b>Порожній магазин перезарядиться і сам</dd>
+      </div>
+      <div>
+        <dt><kbd>9</kbd></dt>
+        <dd><b>Не забудь перевірити планшет</b>Останній слот: квести, ринок, друзі</dd>
+      </div>
+    </dl>
+  </li>
+</ol>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--s4);
+  }
+  .step {
+    grid-column: span 2;
+    display: grid;
+    gap: var(--s3);
+    align-content: start;
+    padding: var(--s5);
+    min-width: 0;
+  }
+  .step.wide {
+    grid-column: span 3;
+  }
+  .num {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: 3.375rem;
+    line-height: 0.85;
+    color: var(--emerald);
+  }
+  .step p {
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+  .step p .mono {
+    color: var(--text);
+    font-size: 0.9375em;
+  }
+  .small {
+    font-size: var(--fs-small);
+  }
+  .cmd {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--s3) var(--s4);
+    background: #07050c;
+    box-shadow: inset 0 0 0 2px var(--line);
+    font-size: 0.875rem;
+    color: var(--gold);
+    overflow-wrap: anywhere;
+  }
+  .cmd i {
+    width: 0.55em;
+    height: 1.1em;
+    background: var(--emerald);
+    flex: none;
+  }
+  .keys {
+    display: grid;
+    gap: var(--s3);
+    margin: var(--s1) 0 0;
+  }
+  .keys div {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: var(--s4);
+    align-items: center;
+  }
+  .keys dd {
+    margin: 0;
+    display: grid;
+    gap: 2px;
+    font-size: var(--fs-small);
+    line-height: 1.35;
+    color: var(--text-3);
+  }
+  .keys b {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  /* піксельна клавіша: кам'яний блок із фаскою */
+  kbd {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 3px;
+    width: 64px;
+    height: 56px;
+    padding-bottom: 4px;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 2px solid #000;
+    box-shadow:
+      inset 3px 3px 0 rgb(255 255 255 / 0.17),
+      inset -3px -7px 0 rgb(0 0 0 / 0.42);
+  }
+  kbd.mouse {
+    height: 68px;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    color: var(--emerald);
+  }
+  kbd.mouse svg {
+    color: var(--text);
+  }
+  @media (max-width: 1023px) {
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .step,
+    .step.wide {
+      grid-column: auto;
+    }
+  }
+
+  /* у вікні: одна щільна колонка */
+  .steps.dialog {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s3);
+  }
+  .dialog .step,
+  .dialog .step.wide {
+    grid-column: auto;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: var(--s3);
+    row-gap: var(--s2);
+    padding: var(--s3) var(--s4);
+  }
+  .dialog :global(.copy) {
+    flex-wrap: wrap;
+  }
+  .dialog :global(.addr) {
+    flex: 1 1 auto;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+  .dialog .step::before {
+    background: var(--bg);
+  }
+  .dialog .step > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .dialog .step > .num {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    font-size: 1.875rem;
+  }
+  .dialog h3 {
+    font-size: 1.125rem;
+  }
+  .dialog p {
+    font-size: 0.9375rem;
+  }
+  .dialog .keys {
+    gap: var(--s2);
+  }
+  @media (max-width: 767px) {
+    .dialog :global(.copy) {
+      padding-left: var(--s3);
+    }
+    .dialog .step,
+    .dialog .step.wide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .dialog .step > *,
+    .dialog .step > .num {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cmd i {
+      animation: caret 1.1s steps(2) infinite;
+    }
+  }
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>

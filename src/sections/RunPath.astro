@@ -1,0 +1,825 @@
+---
+import { Image } from 'astro:assets';
+import Kicker from '../components/Kicker.astro';
+import Hearts from '../components/Hearts.astro';
+import game from '../data/game.json';
+import iconIsland from '../assets/icon-island.png';
+import iconRoom from '../assets/icon-room.png';
+import iconShop from '../assets/icon-shop.png';
+import iconBoss from '../assets/icon-boss.png';
+import iconRooms from '../assets/icon-rooms.png';
+// Сцени карток (лише ПК): наявна графіка сайту.
+import island from '../assets/island.png';
+import jungle from '../assets/biome-jungle.png';
+import desert from '../assets/biome-desert.png';
+import winter from '../assets/biome-winter.png';
+import darkBg from '../assets/boss-dark-bg.png';
+import golem from '../assets/boss-golem.png';
+import gunRevolver from '../assets/guns/revolver.png';
+import gunM4 from '../assets/guns/m4a1.png';
+import gunSpas from '../assets/guns/spas12.png';
+
+const shelf = (
+  [
+    ['revolver', gunRevolver],
+    ['m4a1', gunM4],
+    ['spas12', gunSpas],
+  ] as const
+).map(([id, src]) => ({ src, ...game.weapons.find((w) => w.id === id)! }));
+
+const time = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const [r1, r2, r3] = game.rooms.map((r) => time(r.timerS));
+
+const steps = [
+  {
+    short: 'Острів',
+    facts: ['стенд спорядження', 'паті до 4', 'портал «Корені Світу»'],
+    title: 'Збираєшся вдома',
+    tag: 'старт',
+    text: 'Кладеш броню й припаси на стенд біля порталу і стаєш у портал «Корені Світу». Якщо ви в паті, відлік бачать усі.',
+    icon: iconIsland,
+  },
+  {
+    short: 'Кімната 1',
+    facts: ['кілька поверхів', 'орда звідусіль', 'еліта посеред бою'],
+    title: 'Перша орда',
+    tag: r1,
+    text: `Кімната на кілька поверхів, моби йдуть звідусіль, посеред бою виходить еліта. Протримайся ${r1} і йди до виходу.`,
+    icon: iconRoom,
+  },
+  {
+    short: 'Магазин',
+    facts: ['стволи', 'прокачка', 'характеристики', 'серця'],
+    title: 'Витрачаєш здобуте',
+    tag: 'безпечна зона',
+    text: 'Між кімнатами стоїть торговець. Монети за вбивства стають стволами, прокачкою зброї, характеристиками і, якщо треба, серцями.',
+    icon: iconShop,
+  },
+  {
+    short: 'Кімнати 2 і 3',
+    facts: ['інші теми', 'густіша орда', 'бос кімнати за бажанням'],
+    title: 'Далі стає тісно',
+    tag: `${r2} і ${r3}`,
+    text: 'Інші теми, густіша орда. Коли вихід відкрито, можна ризикнути й побитися з босом кімнати: у другій чекає Палій-Вартовий, у третій Плакальниця.',
+    icon: iconRooms,
+  },
+  {
+    short: 'Арена',
+    facts: ['бос рівня', 'два портали', 'п’ять рівнів'],
+    title: 'Бос і вибір',
+    tag: 'рівень 1-5',
+    text: 'Варден, Кам’яний Голем-Вартовий, а глибше й Плакальниця з Палієм. Після боса червоний портал виводить додому з нагородою, зелений веде на наступний рівень. Нагороду за боса отримують усі, навіть ті, хто впав на арені.',
+    icon: iconBoss,
+  },
+];
+---
+
+<section class="section run" id="run" aria-labelledby="run-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <Kicker>Ран</Kicker>
+      <h2 id="run-title">Шлях одного рану</h2>
+    </div>
+    <div class="layout">
+      <aside class="hud" aria-hidden="true">
+        <div class="hud-box panel">
+          <div class="hud-top mono">
+            <span>ран // корені світу</span>
+            <Hearts size={26} count={game.hearts} />
+          </div>
+          <div class="screen">
+            {steps.map((s, i) => (
+              <div class="frame" data-frame={i}>
+                <Image src={s.icon} alt="" widths={[260, 440]} sizes="220px" quality={72} />
+              </div>
+            ))}
+          </div>
+          <div class="track"><span class="bar"></span></div>
+          <ol class="nodes mono" role="list">
+            {steps.map((s, i) => (
+              <li data-node={i}>
+                <span class="pip"></span>
+                {s.short}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </aside>
+      <ol class="steps" role="list">
+        {steps.map((s, i) => (
+          <li class="step" data-step={i}>
+            <div class="rail" aria-hidden="true">
+              <span class="node">{String(i + 1).padStart(2, '0')}</span>
+              <span class="link"></span>
+            </div>
+            <div class="card panel">
+              <div class:list={['scene', `scene-${i}`]} aria-hidden="true">
+                {i === 0 && (
+                  <>
+                    <Image class="island" src={island} alt="" widths={[260, 440]} sizes="220px" quality={70} />
+                    <div class="say">
+                      <b>Дім</b>
+                      <span class="mono">портал відкритий</span>
+                    </div>
+                  </>
+                )}
+                {i === 1 && (
+                  <>
+                    <Image class="bg" src={jungle} alt="" widths={[640, 1024]} sizes="580px" quality={66} />
+                    <div class="say">
+                      <b>{r1}</b>
+                      <span class="mono">протриматися</span>
+                    </div>
+                  </>
+                )}
+                {i === 2 && (
+                  <div class="shelf">
+                    {shelf.map((w) => (
+                      <div class="good">
+                        <Image src={w.src} alt="" widths={[200, 360]} sizes="150px" quality={72} />
+                        <span class="mono">{w.nameUk}</span>
+                        <strong class="mono">
+                          <i class="coin" />
+                          {w.price}
+                        </strong>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {i === 3 && (
+                  <div class="duo">
+                    <div class="half">
+                      <Image class="bg" src={desert} alt="" widths={[420, 700]} sizes="290px" quality={66} />
+                      <div class="say">
+                        <span class="mono">кімната 2 · {r2}</span>
+                        <b>Палій-Вартовий</b>
+                      </div>
+                    </div>
+                    <div class="half">
+                      <Image class="bg" src={winter} alt="" widths={[420, 700]} sizes="290px" quality={66} />
+                      <div class="say">
+                        <span class="mono">кімната 3 · {r3}</span>
+                        <b>Плакальниця</b>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {i === 4 && (
+                  <>
+                    <Image class="bg" src={darkBg} alt="" widths={[640, 1024]} sizes="580px" quality={66} />
+                    <div class="versus">
+                      <b>Варден</b>
+                      <span class="mono">або</span>
+                      <b>Голем</b>
+                    </div>
+                    <Image class="golem" src={golem} alt="" widths={[220, 380]} sizes="190px" quality={72} />
+                  </>
+                )}
+              </div>
+              <div class="head">
+                <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="tag mono">{s.tag}</span>
+              </div>
+              <Image class="icon" src={s.icon} alt="" widths={[160, 260]} sizes="112px" quality={72} />
+              <h3>
+                <span class="short">{s.short}.</span> {s.title}
+              </h3>
+              <p>{s.text}</p>
+              <ul class="facts mono" role="list">
+                {s.facts.map((f) => <li>{f}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Активний крок для HUD. Без JS видно всі кроки й перший кадр HUD.
+  const run = document.getElementById('run');
+  const steps = run?.querySelectorAll<HTMLElement>('[data-step]');
+  if (run && steps?.length) {
+    const mark = (i: string) => {
+      run.dataset.active = i;
+      steps.forEach((s, n) => (s.dataset.state = n < +i ? 'done' : n === +i ? 'active' : 'next'));
+    };
+    mark('0');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const i = (e.target as HTMLElement).dataset.step!;
+          mark(i);
+        }
+      },
+      { rootMargin: '-48% 0px -48% 0px' },
+    );
+    steps.forEach((s) => io.observe(s));
+  }
+</script>
+
+<style>
+  .run {
+    background: var(--bg-deep);
+    view-timeline-name: --run;
+    view-timeline-axis: block;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) 1.15fr;
+    gap: var(--s8);
+  }
+  .hud-box {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s5));
+    display: grid;
+    gap: var(--s4);
+    padding: var(--s5);
+  }
+  .hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .screen {
+    display: grid;
+    height: clamp(150px, 26svh, 250px);
+    place-items: center;
+    background:
+      radial-gradient(closest-side, rgb(116 87 163 / 0.42), transparent),
+      repeating-linear-gradient(0deg, rgb(183 148 246 / 0.05) 0 2px, transparent 2px 6px), var(--bg);
+    box-shadow: inset 0 0 0 2px var(--line);
+  }
+  .frame {
+    grid-area: 1 / 1;
+    opacity: 0;
+    scale: 0.85;
+    transition:
+      opacity var(--t-slow) var(--ease),
+      scale var(--t-slow) var(--ease);
+  }
+  .frame :global(img) {
+    width: auto;
+    height: clamp(130px, 23svh, 220px);
+    object-fit: contain;
+  }
+  .run:not([data-active]) .frame[data-frame='0'],
+  .run[data-active='0'] .frame[data-frame='0'],
+  .run[data-active='1'] .frame[data-frame='1'],
+  .run[data-active='2'] .frame[data-frame='2'],
+  .run[data-active='3'] .frame[data-frame='3'],
+  .run[data-active='4'] .frame[data-frame='4'] {
+    opacity: 1;
+    scale: 1;
+  }
+  .track {
+    height: 12px;
+    background: var(--panel-2);
+    position: relative;
+  }
+  .bar {
+    position: absolute;
+    inset: 0;
+    transform-origin: left;
+    background: repeating-linear-gradient(90deg, var(--emerald) 0 14px, #1cbf8d 14px 18px);
+  }
+  .nodes {
+    display: grid;
+    gap: 2px;
+    font-size: 0.8125rem;
+  }
+  .nodes li {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    padding: 7px var(--s2);
+    color: var(--text-3);
+    transition:
+      color var(--t-mid) var(--ease),
+      background-color var(--t-mid) var(--ease);
+  }
+  .pip {
+    width: 10px;
+    height: 10px;
+    background: var(--panel-2);
+    box-shadow: inset 0 0 0 2px var(--portal);
+  }
+  .run:not([data-active]) [data-node='0'],
+  .run[data-active='0'] [data-node='0'],
+  .run[data-active='1'] [data-node='1'],
+  .run[data-active='2'] [data-node='2'],
+  .run[data-active='3'] [data-node='3'],
+  .run[data-active='4'] [data-node='4'] {
+    color: var(--text);
+    background: rgb(45 244 182 / 0.1);
+  }
+  .run:not([data-active]) [data-node='0'] .pip,
+  .run[data-active='0'] [data-node='0'] .pip,
+  .run[data-active='1'] [data-node='1'] .pip,
+  .run[data-active='2'] [data-node='2'] .pip,
+  .run[data-active='3'] [data-node='3'] .pip,
+  .run[data-active='4'] [data-node='4'] .pip {
+    background: var(--emerald);
+    box-shadow: none;
+  }
+
+  .steps {
+    display: grid;
+    gap: var(--s6);
+  }
+  .step {
+    display: grid;
+    align-items: center;
+    min-height: 44svh;
+  }
+  .card {
+    display: grid;
+    gap: var(--s3);
+    padding: var(--s6);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .num {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: 4.5rem;
+    line-height: 0.85;
+    color: var(--portal);
+  }
+  .tag {
+    font-size: 0.8125rem;
+    color: var(--gold);
+    padding: 6px 10px;
+    background: rgb(250 195 36 / 0.1);
+  }
+  .card :global(.icon) {
+    display: none;
+  }
+  .short {
+    color: var(--emerald);
+  }
+  .card p {
+    color: var(--text-2);
+  }
+  .rail,
+  .scene,
+  .facts {
+    display: none;
+  }
+
+  /* ПК: рейка з номерами, сцена зверху картки, факти кроку, стан за скролом */
+  @media (min-width: 900px) {
+    .layout {
+      gap: var(--s7);
+    }
+    .steps {
+      --gap: var(--s7);
+      --node: 48px;
+      gap: var(--gap);
+      align-content: start;
+      padding-bottom: 8svh;
+    }
+    .step {
+      position: relative;
+      min-height: 0;
+      padding-left: calc(var(--node) + var(--s5));
+    }
+    .rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: calc(-1 * var(--gap));
+      width: var(--node);
+    }
+    .step:last-child .rail {
+      bottom: 0;
+    }
+    .node {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: var(--node);
+      height: var(--node);
+      font-family: var(--font-display), sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--portal-text);
+      background: var(--panel-2);
+      border: 2px solid #000;
+      box-shadow:
+        inset 3px 3px 0 rgb(255 255 255 / 0.14),
+        inset -3px -3px 0 rgb(0 0 0 / 0.45);
+      transition:
+        color var(--t-slow) var(--ease),
+        background-color var(--t-slow) var(--ease),
+        box-shadow var(--t-slow) var(--ease);
+    }
+    .link {
+      flex: 1;
+      width: 6px;
+      margin: 6px 0;
+      background-image:
+        linear-gradient(var(--emerald) 0 0),
+        repeating-linear-gradient(rgb(183 148 246 / 0.28) 0 10px, transparent 10px 16px);
+      background-repeat: no-repeat, repeat-y;
+      background-size:
+        100% 0%,
+        100% auto;
+      transition: background-size 520ms var(--ease);
+    }
+    .step:last-child .link {
+      display: none;
+    }
+    .step[data-state='done'] .link {
+      background-size:
+        100% 100%,
+        100% auto;
+    }
+    .step[data-state='done'] .node {
+      color: var(--bg);
+      background-color: #1cbf8d;
+    }
+    .step[data-state='active'] .node {
+      color: var(--bg);
+      background-color: var(--emerald);
+      box-shadow:
+        inset 3px 3px 0 rgb(255 255 255 / 0.4),
+        inset -3px -3px 0 rgb(0 0 0 / 0.25),
+        0 0 24px rgb(45 244 182 / 0.55);
+    }
+
+    .card {
+      gap: var(--s3);
+      padding: 0 var(--s5) var(--s5);
+      transition:
+        opacity var(--t-slow) var(--ease),
+        translate var(--t-slow) var(--ease),
+        background-color var(--t-slow) var(--ease);
+    }
+    .step[data-state='done'] .card {
+      opacity: 0.72;
+    }
+    .step[data-state='next'] .card {
+      opacity: 0.5;
+      translate: 16px 0;
+    }
+    .step[data-state='active'] .card {
+      background-color: rgb(45 244 182 / 0.55);
+    }
+    .head {
+      position: absolute;
+      z-index: 2;
+      top: var(--s3);
+      right: var(--s3);
+    }
+    .num {
+      display: none;
+    }
+    .tag {
+      background: rgb(13 10 22 / 0.88);
+      box-shadow: inset 0 0 0 2px rgb(250 195 36 / 0.34);
+      line-height: 1.2;
+    }
+    .card h3 {
+      margin-top: var(--s1);
+    }
+    .card p {
+      line-height: 1.55;
+    }
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s2);
+      margin-top: var(--s1);
+    }
+    .facts li {
+      display: flex;
+      align-items: center;
+      gap: var(--s2);
+      padding: 7px 10px;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      color: var(--text);
+      background: var(--bg);
+      box-shadow: inset 0 0 0 2px var(--line);
+    }
+    .facts li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--emerald);
+    }
+
+    .scene {
+      display: block;
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+      height: 176px;
+      margin: 2px calc(2px - var(--s5)) var(--s1);
+      background:
+        radial-gradient(70% 90% at 72% 55%, rgb(116 87 163 / 0.5), transparent 75%),
+        linear-gradient(rgb(183 148 246 / 0.06) 1px, transparent 1px) 0 0 / 100% 24px,
+        linear-gradient(90deg, rgb(183 148 246 / 0.06) 1px, transparent 1px) 0 0 / 24px 100%,
+        var(--bg);
+      clip-path: var(--cut);
+      transition: filter var(--t-slow) var(--ease);
+    }
+    .step[data-state='next'] .scene {
+      filter: grayscale(0.7);
+    }
+    .scene::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: var(--px);
+      z-index: 2;
+      background: repeating-linear-gradient(90deg, var(--emerald) 0 14px, transparent 14px 20px);
+      opacity: 0.3;
+      transition: opacity var(--t-slow) var(--ease);
+    }
+    .step[data-state='active'] .scene::after {
+      opacity: 1;
+    }
+    .scene :global(.bg) {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      scale: 1.01;
+      transition: scale 900ms var(--ease);
+    }
+    .step[data-state='active'] .scene :global(.bg) {
+      scale: 1.09;
+    }
+    .scene-1::before,
+    .scene-4::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgb(13 10 22 / 0.9) 8%, rgb(13 10 22 / 0.35) 60%, transparent);
+    }
+    .scene-1 :global(.bg),
+    .scene-4 :global(.bg) {
+      z-index: -2;
+    }
+    .scene-4 :global(.bg) {
+      object-position: 80% 38%;
+    }
+    .say {
+      position: absolute;
+      left: var(--s5);
+      bottom: var(--s5);
+      display: grid;
+      gap: var(--s2);
+    }
+    .say b,
+    .versus b {
+      font-family: var(--font-display), sans-serif;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--text);
+      text-shadow: 0 3px 0 rgb(0 0 0 / 0.6);
+    }
+    .say b {
+      font-size: 2.75rem;
+    }
+    .say span {
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: var(--emerald);
+    }
+    .scene :global(.island) {
+      position: absolute;
+      right: 14%;
+      top: 8px;
+      width: auto;
+      height: 162px;
+      filter: drop-shadow(0 0 18px rgb(116 87 163 / 0.8));
+      transition: scale 600ms var(--ease);
+    }
+    .step[data-state='active'] .scene :global(.island) {
+      scale: 1.06;
+    }
+    .shelf {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s2);
+      height: 100%;
+      padding: 50px var(--s3) var(--s4);
+    }
+    .good {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto auto;
+      justify-items: center;
+      gap: 5px;
+      min-height: 0;
+      padding: var(--s2) var(--s1);
+      background: rgb(13 10 22 / 0.78);
+      box-shadow:
+        inset 0 var(--px) 0 rgb(0 0 0 / 0.4),
+        inset 0 0 0 2px var(--line);
+      transition: translate var(--t-slow) var(--ease);
+    }
+    .step[data-state='active'] .good:nth-child(2) {
+      translate: 0 -6px;
+    }
+    .good :global(img) {
+      width: auto;
+      max-width: 90%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgb(183 148 246 / 0.7));
+    }
+    .good span {
+      font-size: 0.6875rem;
+      line-height: 1.1;
+      color: var(--text-2);
+    }
+    .good strong {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+    .coin {
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      box-shadow: inset 0 0 0 3px #a97d05;
+    }
+    .duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--px);
+      height: 100%;
+    }
+    .half {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+    }
+    .half::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(rgb(13 10 22 / 0.15) 25%, rgb(13 10 22 / 0.9) 85%);
+    }
+    .half :global(.bg) {
+      z-index: -2;
+    }
+    .half .say {
+      left: var(--s4);
+      right: var(--s3);
+      bottom: var(--s4);
+    }
+    .half .say b {
+      font-size: 1.25rem;
+    }
+    .versus {
+      position: absolute;
+      left: var(--s5);
+      top: 50%;
+      translate: 0 -50%;
+      display: grid;
+      gap: var(--s1);
+      justify-items: start;
+    }
+    .versus b {
+      font-size: 2rem;
+    }
+    .versus span {
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: var(--emerald);
+    }
+    .scene :global(.golem) {
+      position: absolute;
+      right: 9%;
+      bottom: -22px;
+      width: auto;
+      height: 192px;
+      filter: drop-shadow(0 0 16px rgb(45 244 182 / 0.45));
+      transition: translate 600ms var(--ease);
+    }
+    .step[data-state='active'] .scene :global(.golem) {
+      translate: 0 -8px;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .hud {
+      display: none;
+    }
+    .steps {
+      gap: var(--s4);
+      position: relative;
+      padding-left: var(--s5);
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: var(--s4);
+      bottom: var(--s4);
+      width: var(--px);
+      background: repeating-linear-gradient(var(--emerald) 0 12px, transparent 12px 20px);
+    }
+    .step {
+      min-height: 0;
+      position: relative;
+    }
+    .step::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--s5));
+      top: var(--s7);
+      width: 12px;
+      height: 12px;
+      background: var(--emerald);
+    }
+    .card {
+      padding: var(--s5);
+      grid-template-columns: 1fr auto;
+    }
+    .head {
+      grid-column: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s3);
+    }
+    .num {
+      font-size: 3.375rem;
+    }
+    .card :global(.icon) {
+      display: block;
+      grid-column: 2;
+      grid-row: 1;
+      width: clamp(84px, 24vw, 112px);
+      height: auto;
+      align-self: start;
+    }
+    .card h3,
+    .card p {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frame,
+    .node,
+    .link,
+    .card,
+    .scene,
+    .scene::after,
+    .scene :global(*),
+    .good {
+      transition: none !important;
+    }
+    .step[data-state='next'] .card {
+      translate: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: --run) {
+      .bar {
+        animation-name: fill;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --run;
+        animation-range: contain 0% contain 100%;
+      }
+    }
+  }
+  @keyframes fill {
+    from {
+      scale: 0.04 1;
+    }
+  }
+</style>

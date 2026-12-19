@@ -1,0 +1,587 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Kicker from '../components/Kicker.astro';
+import StatBar from '../components/StatBar.astro';
+import game from '../data/game.json';
+import { rankScale } from '../lib/bars';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/guns/*.png', { eager: true });
+const img = (id: string) => {
+  const f = files[`../assets/guns/${id}.png`];
+  if (!f) throw new Error(`Немає рендера ствола src/assets/guns/${id}.png`);
+  return f.default;
+};
+
+const categories = [
+  { id: 'pistol', name: 'Пістолети' },
+  { id: 'smg', name: 'ПП' },
+  { id: 'rifle', name: 'Автомати' },
+  { id: 'shotgun', name: 'Дробовики' },
+  { id: 'extra', name: 'Екстра' },
+];
+const weapons = game.weapons;
+type Weapon = (typeof weapons)[number];
+const scale = (f: (w: Weapon) => number, lessIsBetter = false) => rankScale(weapons, f, lessIsBetter);
+const bars = {
+  damage: scale((w) => w.damage * w.pellets),
+  rate: scale((w) => w.fireRate),
+  mag: scale((w) => w.magazine),
+  reload: scale((w) => w.reloadS, true),
+};
+const first = weapons.find((w) => w.id === 'ak47')?.id ?? weapons[0].id;
+
+// Перемикач працює без JS: радіокнопки + :has(). Правила генеруються під кожен ствол.
+const scope = '.arsenal';
+let css = '';
+for (const w of weapons) {
+  const on = `${scope}:has(#w-${w.id}:checked)`;
+  css += `${on} [data-gun="${w.id}"]{display:grid}`;
+  css += `${on} [data-slot="${w.id}"]{background:rgb(45 244 182 / .1);box-shadow:inset 0 0 0 2px var(--emerald)}`;
+  css += `${scope}:has(#w-${w.id}:focus-visible) [data-slot="${w.id}"]{outline:2px solid var(--text);outline-offset:2px}`;
+  css += `${on} [data-group="${w.category}"]{display:grid}`;
+  css += `${on} [data-tab="${w.category}"]{background:var(--emerald);color:var(--bg)}`;
+  css += `${on} [data-current="${w.category}"]{display:flex}`;
+  css += `${on} [data-option="${w.category}"]{color:var(--bg);background:var(--emerald)}`;
+  // телефон: стаття розчиняється в сітці, щоб вибір став між картинкою і характеристиками
+  css += `@media (max-width:767px){${on} [data-gun="${w.id}"]{display:contents}}`;
+}
+---
+
+<section class="section arsenal" id="arsenal" aria-labelledby="arsenal-title">
+  <Fragment set:html={`<style>${css}</style>`} />
+  <div class="container">
+    <div class="section-head reveal">
+      <Kicker>Арсенал</Kicker>
+      <h2 id="arsenal-title">{weapons.length} стволів. Обери свій.</h2>
+      <p class="lead">
+        Починаєш із Glock 17, решту купуєш за монети прямо в рані. Моделі та цифри нижче взяті з гри, версія {game.version}.
+      </p>
+    </div>
+
+    <fieldset class="ui panel">
+      <legend class="sr-only">Вибір зброї</legend>
+      {weapons.map((w) => <input class="sr-only" type="radio" name="weapon" id={`w-${w.id}`} checked={w.id === first} aria-label={w.nameUk} />)}
+
+      <div class="left">
+        <details class="catselect">
+          <summary aria-haspopup="listbox">
+            <span class="sr-only">Категорія зброї: </span>
+            {categories.map((c) => (
+              <span class="current" data-current={c.id}>
+                {c.name}
+                <span class="count mono">{weapons.filter((w) => w.category === c.id).length}</span>
+              </span>
+            ))}
+            <svg class="chev" viewBox="0 0 9 5" width="27" height="15" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="currentColor" d="M0 0h1v1h1v1h1v1h1v1h1V3h1V2h1V1h1V0h1v2H8v1H7v1H6v1H3V4H2V3H1V2H0z" />
+            </svg>
+          </summary>
+          <div class="options" role="listbox" aria-label="Категорія зброї">
+            {categories.map((c) => (
+              <label class="option" role="option" tabindex="0" data-option={c.id} for={`w-${weapons.find((w) => w.category === c.id)!.id}`}>
+                {c.name}
+                <span class="count mono">{weapons.filter((w) => w.category === c.id).length}</span>
+              </label>
+            ))}
+          </div>
+        </details>
+        <div class="tabs">
+          {categories.map((c) => (
+            <label class="tab" data-tab={c.id} for={`w-${weapons.find((w) => w.category === c.id)!.id}`}>
+              {c.name}
+              <span class="count mono">{weapons.filter((w) => w.category === c.id).length}</span>
+            </label>
+          ))}
+        </div>
+        {categories.map((c) => (
+          <div class="slots" data-group={c.id}>
+            {weapons
+              .filter((w) => w.category === c.id)
+              .map((w) => (
+                <label class="slot" data-slot={w.id} for={`w-${w.id}`}>
+                  <Image src={img(w.id)} alt="" widths={[160, 320]} sizes="112px" quality={70} />
+                  <span>{w.nameUk}</span>
+                </label>
+              ))}
+          </div>
+        ))}
+      </div>
+
+      {weapons.map((w) => (
+        <article class="gun" data-gun={w.id} aria-labelledby={`gun-${w.id}`}>
+          <div class="view">
+            <span class="corner mono" aria-hidden="true">{w.id}</span>
+            <div class="pedestal" aria-hidden="true" />
+            <Image
+              class="render"
+              src={img(w.id)}
+              alt={`${w.nameUk}: 3D-модель зброї з гри Domerun`}
+              widths={[420, 700, 1000]}
+              sizes="(max-width: 1023px) 88vw, 520px"
+              quality={76}
+            />
+          </div>
+          <div class="info">
+            <p class="cat mono">{categories.find((c) => c.id === w.category)!.name}</p>
+            <h3 id={`gun-${w.id}`}>{w.nameUk}</h3>
+            <dl>
+              <StatBar label="Шкода за постріл" value={w.pellets > 1 ? `${w.damage}×${w.pellets}` : String(w.damage)} fill={bars.damage(w)} />
+              <StatBar label="Темп стрільби" value={`${w.fireRate}/с`} fill={bars.rate(w)} />
+              <StatBar label="Магазин" value={String(w.magazine)} fill={bars.mag(w)} />
+              <StatBar label="Перезарядка" value={`${w.reloadS} с`} fill={bars.reload(w)} />
+            </dl>
+            <p class="price">
+              <span>Ціна в магазині рану</span>
+              {w.price > 0 ? (
+                <strong class="mono">
+                  <svg viewBox="0 0 8 8" width="20" height="20" aria-hidden="true" shape-rendering="crispEdges">
+                    <path fill="#fac324" d="M2 0h4v1h1v1h1v4H7v1H6v1H2V7H1V6H0V2h1V1h1z" />
+                    <path fill="#a97d05" d="M3 2h2v4H3z" />
+                  </svg>
+                  {w.price}
+                  <span class="sr-only"> монет</span>
+                </strong>
+              ) : (
+                <strong class="mono">стартовий</strong>
+              )}
+            </p>
+          </div>
+        </article>
+      ))}
+    </fieldset>
+    <p class="more">Ще є гранати й коктейль Молотова — для моментів, коли орда вже на сходах.</p>
+  </div>
+</section>
+
+<script>
+  // Селект категорії на телефоні. Без JS працює як <details> + label; скрипт додає клавіатуру, aria й закриття.
+  const root = document.getElementById('arsenal');
+  const box = root?.querySelector<HTMLDetailsElement>('.catselect');
+  const summary = box?.querySelector<HTMLElement>('summary');
+  if (root && box && summary) {
+    const options = [...box.querySelectorAll<HTMLLabelElement>('.option')];
+    const current = () => root.querySelector<HTMLInputElement>('input[name="weapon"]:checked')?.id.slice(2);
+    const category = () => root.querySelector<HTMLElement>(`[data-slot="${current()}"]`)?.closest<HTMLElement>('[data-group]')?.dataset.group;
+    const sync = () => options.forEach((o) => o.setAttribute('aria-selected', String(o.dataset.option === category())));
+    const selected = () => options.find((o) => o.dataset.option === category()) ?? options[0];
+    const close = (refocus: boolean) => {
+      box.open = false;
+      if (refocus) summary.focus({ preventScroll: true });
+    };
+    const pick = (o: HTMLLabelElement) => {
+      if (o.dataset.option !== category()) {
+        const input = document.getElementById(o.htmlFor) as HTMLInputElement;
+        input.checked = true;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      close(true);
+    };
+    sync();
+    root.addEventListener('change', sync);
+    options.forEach((o) =>
+      o.addEventListener('click', (e) => {
+        e.preventDefault();
+        pick(o);
+      }),
+    );
+    summary.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      e.stopPropagation(); // інакше та сама стрілка дійде до обробника списку і перескочить пункт
+      box.open = true;
+      selected().focus();
+    });
+    box.addEventListener('keydown', (e) => {
+      if (!box.open) return;
+      if (e.key === 'Escape') return close(true);
+      const i = options.indexOf(document.activeElement as HTMLLabelElement);
+      if (i < 0) return;
+      const to = { ArrowDown: (i + 1) % options.length, ArrowUp: (i + options.length - 1) % options.length, Home: 0, End: options.length - 1 }[e.key];
+      if (to !== undefined) {
+        e.preventDefault();
+        options[to].focus();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pick(options[i]);
+      }
+    });
+    box.addEventListener('focusout', (e) => {
+      // у Safari label після тапу може не отримати фокус (relatedTarget = null): тоді закриває pointerdown нижче
+      if (e.relatedTarget && !box.contains(e.relatedTarget as Node)) close(false);
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (box.open && !box.contains(e.target as Node)) close(false);
+    });
+  }
+</script>
+
+<style>
+  .arsenal {
+    --accent: var(--emerald);
+    background:
+      radial-gradient(60% 50% at 60% 55%, rgb(116 87 163 / 0.2), transparent 70%),
+      var(--bg);
+  }
+  .ui {
+    display: grid;
+    grid-template-columns: 252px 1fr;
+    gap: var(--s5);
+    margin: 0;
+    padding: var(--s5);
+    border: 0;
+    min-width: 0;
+  }
+  input {
+    position: absolute;
+  }
+  .left {
+    display: grid;
+    gap: var(--s4);
+    align-content: start;
+    min-width: 0;
+  }
+  .tabs {
+    display: grid;
+    gap: 6px;
+  }
+  .tab {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 44px;
+    padding: 0 var(--s3);
+    cursor: pointer;
+    background: var(--panel-2);
+    font-weight: 600;
+    clip-path: var(--cut);
+    transition: background-color var(--t-mid) var(--ease);
+  }
+  .count {
+    font-size: 0.75rem;
+  }
+  .catselect {
+    display: none;
+  }
+  .slots {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .slot {
+    display: grid;
+    grid-template-rows: 62px auto;
+    gap: 4px;
+    justify-items: center;
+    align-content: center;
+    min-height: 108px;
+    padding: var(--s2) var(--s1);
+    cursor: pointer;
+    background: var(--bg);
+    box-shadow:
+      inset 0 var(--px) 0 rgb(0 0 0 / 0.4),
+      inset 0 -2px 0 rgb(255 255 255 / 0.04);
+    transition:
+      background-color var(--t-mid) var(--ease),
+      box-shadow var(--t-mid) var(--ease);
+  }
+  .slot :global(img) {
+    width: 100%;
+    height: 62px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgb(183 148 246 / 0.6));
+  }
+  .slot span {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--text-2);
+    overflow-wrap: anywhere;
+  }
+  .gun {
+    display: none;
+    grid-template-columns: minmax(0, 1.35fr) minmax(230px, 0.85fr);
+    gap: var(--s5);
+    min-width: 0;
+  }
+  .view {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 400px;
+    padding: var(--s6) var(--s5) var(--s9);
+    overflow: clip;
+    background:
+      radial-gradient(56% 42% at 50% 45%, rgb(183 148 246 / 0.34), transparent 72%),
+      linear-gradient(rgb(183 148 246 / 0.06) 1px, transparent 1px) 0 0 / 100% 32px,
+      linear-gradient(90deg, rgb(183 148 246 / 0.06) 1px, transparent 1px) 0 0 / 32px 100%,
+      var(--bg);
+    box-shadow: inset 0 0 0 2px var(--line);
+  }
+  .corner {
+    position: absolute;
+    left: var(--s3);
+    top: var(--s2);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .pedestal {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    width: 76%;
+    height: 74px;
+    translate: -50% 0;
+    background:
+      linear-gradient(rgb(45 244 182 / 0.95) 0 0) 0 26px / 100% var(--px) no-repeat,
+      linear-gradient(#3b3060 0 26px, #241c3d 26px);
+    clip-path: polygon(8% 0, 92% 0, 100% 26px, 100% 100%, 0 100%, 0 26px);
+  }
+  .view :global(.render) {
+    position: relative;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 270px;
+    filter: drop-shadow(0 0 24px rgb(116 87 163 / 0.75)) drop-shadow(0 10px 8px rgb(0 0 0 / 0.5));
+  }
+  .info {
+    display: grid;
+    gap: var(--s4);
+    align-content: center;
+    min-width: 0;
+  }
+  .cat {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--portal-text);
+  }
+  h3 {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: var(--fs-px-m);
+    line-height: var(--lh-display);
+    margin-top: -6px;
+  }
+  dl {
+    display: grid;
+    gap: var(--s4);
+    margin: 0;
+  }
+  .price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s3);
+    padding-top: var(--s4);
+    border-top: 2px solid var(--line);
+  }
+  .price span {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+    line-height: 1.25;
+  }
+  .price strong {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    font-size: 1.5rem;
+    color: var(--gold);
+  }
+  .more {
+    margin-top: var(--s5);
+    color: var(--text-2);
+  }
+
+  @media (max-width: 1179px) {
+    .gun {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .view {
+      min-height: 340px;
+    }
+  }
+  @media (max-width: 767px) {
+    .ui {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--s3);
+      gap: var(--s4);
+    }
+    .view {
+      order: 1;
+    }
+    .left {
+      order: 2;
+      gap: var(--s2);
+    }
+    .info {
+      order: 3;
+    }
+    .tabs {
+      display: none;
+    }
+    .catselect {
+      display: block;
+      position: relative;
+      z-index: 3;
+    }
+    .catselect summary {
+      display: flex;
+      align-items: center;
+      gap: var(--s3);
+      min-height: 52px;
+      padding: 0 var(--s4);
+      list-style: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--bg);
+      background: var(--emerald);
+      border: 2px solid #000;
+      box-shadow:
+        inset 3px 3px 0 rgb(255 255 255 / 0.38),
+        inset -3px -3px 0 rgb(0 0 0 / 0.25);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .catselect summary::-webkit-details-marker {
+      display: none;
+    }
+    .catselect summary:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+    .current {
+      display: none;
+      align-items: center;
+      gap: var(--s2);
+      min-width: 0;
+    }
+    .current .count {
+      padding: 4px 7px;
+      line-height: 1;
+      color: var(--emerald);
+      background: var(--bg);
+    }
+    .chev {
+      flex: none;
+      margin-left: auto;
+      transition: rotate 260ms var(--ease);
+    }
+    .catselect[open] .chev {
+      rotate: 180deg;
+    }
+    .options {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      display: grid;
+      gap: 4px;
+      padding: 6px;
+      background: var(--bg-deep);
+      border: 2px solid #000;
+      box-shadow:
+        inset 0 0 0 2px rgb(183 148 246 / 0.34),
+        0 16px 32px rgb(0 0 0 / 0.6);
+    }
+    .option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s2);
+      min-height: 48px;
+      padding: 0 var(--s4);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--panel-2);
+      clip-path: var(--cut);
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color var(--t-mid) var(--ease);
+    }
+    .option:focus-visible {
+      outline: 0;
+      box-shadow: inset 0 0 0 3px var(--text);
+    }
+    .slots {
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    }
+    .view {
+      min-height: 260px;
+      padding: var(--s6) var(--s3) 84px;
+    }
+    .pedestal {
+      height: 58px;
+      bottom: 20px;
+      width: 88%;
+    }
+    .view :global(.render) {
+      max-height: 180px;
+    }
+    .info {
+      padding: var(--s2) var(--s2) var(--s3);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chev,
+    .option {
+      transition: none !important;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @media (max-width: 767px) {
+      .catselect[open] .options {
+        animation: options-in 240ms var(--ease) both;
+      }
+      .catselect[open] .option {
+        animation: option-in 240ms var(--ease) both;
+      }
+      .catselect[open] .option:nth-child(2) {
+        animation-delay: 35ms;
+      }
+      .catselect[open] .option:nth-child(3) {
+        animation-delay: 70ms;
+      }
+      .catselect[open] .option:nth-child(4) {
+        animation-delay: 105ms;
+      }
+    }
+    .view :global(.render) {
+      animation: gun-in var(--t-slow) var(--ease) both;
+    }
+    .info :global(.cells) {
+      animation: bars-in var(--t-slow) var(--ease) both;
+    }
+  }
+  @keyframes gun-in {
+    from {
+      opacity: 0;
+      translate: 16px 0;
+    }
+  }
+  @keyframes options-in {
+    from {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+  @keyframes option-in {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+  @keyframes bars-in {
+    from {
+      scale: 0 1;
+    }
+  }
+  .info :global(.cells) {
+    transform-origin: left;
+  }
+</style>

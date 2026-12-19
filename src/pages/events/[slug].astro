@@ -1,0 +1,256 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Kicker from '../../components/Kicker.astro';
+import Button from '../../components/Button.astro';
+import Prose from '../../components/Prose.astro';
+import Countdown from '../../components/Countdown.astro';
+import { getEventGroups, stateOf, formatDateTime } from '../../lib/events';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  const { all } = await getEventGroups();
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const state = stateOf(entry);
+const hasBody = Boolean(entry.body?.trim());
+const badge = { active: 'Триває', upcoming: 'Скоро', past: 'Завершена' }[state];
+
+const base = new URL('/', Astro.site).href.replace(/\/$/, '');
+const url = `${base}/events/${entry.id}`;
+const title = `${d.title}: подія Domerun`;
+const description = d.summary.length > 158 ? `${d.summary.slice(0, 155)}…` : d.summary;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Головна', item: `${base}/` },
+        { '@type': 'ListItem', position: 2, name: 'Події', item: `${base}/events` },
+        { '@type': 'ListItem', position: 3, name: d.title, item: url },
+      ],
+    },
+    {
+      '@type': 'Event',
+      name: d.title,
+      description: d.summary,
+      startDate: d.start.toISOString(),
+      endDate: d.end.toISOString(),
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+      location: { '@type': 'VirtualLocation', url: `${base}/` },
+      image: [new URL('/og/home.jpg', Astro.site).href],
+      inLanguage: 'uk',
+      url,
+      organizer: { '@type': 'Organization', name: SITE.name, url: `${base}/` },
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <article class="page">
+    <header class="top">
+      <div class="container">
+        <nav class="crumbs" aria-label="Навігація по сайту">
+          <a href="/events">← Усі події</a>
+        </nav>
+        <div class="title-wrap">
+          <Kicker>Подія</Kicker>
+          <p class={`badge mono ${state}`}>{badge}</p>
+          <h1>{d.title}</h1>
+          <p class="lead">{d.summary}</p>
+          <div class="when panel">
+            <dl class="dates">
+              <div>
+                <dt class="mono">Початок</dt>
+                <dd>{formatDateTime(d.start)}</dd>
+              </div>
+              <div>
+                <dt class="mono">Кінець</dt>
+                <dd>{formatDateTime(d.end)}</dd>
+              </div>
+            </dl>
+            <p class="tz">Час київський.</p>
+            <Countdown start={d.start} end={d.end} state={state} />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container body">
+      {
+        d.rewards.length > 0 && (
+          <section class="block" aria-labelledby="rewards-title">
+            <h2 id="rewards-title">Нагороди</h2>
+            <ul class="rewards" role="list">
+              {d.rewards.map((r) => (
+                <li class="reward panel">{r}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      {
+        d.rules.length > 0 && (
+          <section class="block" aria-labelledby="rules-title">
+            <h2 id="rules-title">Правила</h2>
+            <ol class="rules" role="list">
+              {d.rules.map((r) => (
+                <li>{r}</li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+      {
+        hasBody && (
+          <section class="block" aria-label="Опис події">
+            <Prose>
+              <Content />
+            </Prose>
+          </section>
+        )
+      }
+      {
+        d.link && (
+          <div class="more">
+            <Button href={d.link}>Перейти</Button>
+          </div>
+        )
+      }
+    </div>
+  </article>
+</Base>
+
+<style>
+  .top {
+    padding: calc(var(--header-h) + var(--s7)) 0 var(--s7);
+    background: radial-gradient(60% 90% at 15% 0%, rgb(116 87 163 / 0.28), transparent 70%);
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.8125rem;
+    color: var(--text-2);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--emerald);
+  }
+  .title-wrap {
+    display: grid;
+    gap: var(--s4);
+    max-width: 860px;
+    margin-top: var(--s5);
+  }
+  h1 {
+    font-size: var(--fs-px-xl);
+  }
+  .badge {
+    justify-self: start;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--emerald);
+    color: var(--bg);
+  }
+  .badge.upcoming {
+    background: var(--gold);
+  }
+  .badge.past {
+    background: var(--panel-2);
+    color: var(--text-2);
+  }
+  .when {
+    display: grid;
+    gap: var(--s4);
+    padding: var(--s6);
+    margin-top: var(--s3);
+  }
+  .dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3) var(--s7);
+    margin: 0;
+  }
+  .dates dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .dates dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .tz {
+    margin-top: calc(-1 * var(--s3));
+    font-size: var(--fs-small);
+    color: var(--text-3);
+  }
+  .body {
+    display: grid;
+    gap: var(--s8);
+    padding-bottom: var(--s9);
+    max-width: 860px;
+    margin-left: max(var(--gutter), calc((100% - var(--container)) / 2));
+  }
+  .block h2 {
+    font-size: var(--fs-px-m);
+    margin-bottom: var(--s5);
+  }
+  .rewards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: var(--s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .reward {
+    padding: var(--s5);
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .rules {
+    display: grid;
+    gap: var(--s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: rule;
+  }
+  .rules li {
+    position: relative;
+    padding-left: var(--s7);
+    counter-increment: rule;
+    color: var(--text-2);
+  }
+  .rules li::before {
+    content: counter(rule, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-mono), monospace;
+    font-weight: 600;
+    color: var(--emerald);
+  }
+  @media (max-width: 899px) {
+    .body {
+      margin-left: var(--gutter);
+    }
+    .when {
+      padding: var(--s5);
+    }
+  }
+</style>

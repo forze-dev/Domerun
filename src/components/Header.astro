@@ -1,0 +1,381 @@
+---
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import { NAV } from '../config';
+const path = Astro.url.pathname.replace(/\.html$/, '');
+---
+
+<header class="header">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="container row">
+    <a class="home" href="/" aria-label="Domerun: на головну"><Logo /></a>
+    <nav class="desktop" aria-label="Головне меню">
+      {NAV.map((item) => (
+        <a href={item.href} aria-current={path === item.href ? 'page' : !item.href.includes('#') && item.href.length > 1 && path.startsWith(item.href + '/') ? 'true' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <div class="actions">
+      <span class="cta"><Button href="/#start" size="sm">Як зайти</Button></span>
+      <details class="mobile">
+        <summary aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="burger" viewBox="0 0 5 5" width="25" height="25" aria-hidden="true" shape-rendering="crispEdges">
+            {[0, 2, 4].map((y) => [0, 1, 2, 3, 4].map((x) => {
+              const dx = y === 2 ? 2 - x : 0;
+              const dy = y === 2 ? 0 : (2 - Math.abs(2 - x)) * (y === 0 ? 1 : -1);
+              return <rect x={x} y={y} width="1" height="1" fill="currentColor" style={`--dx:${dx}px;--dy:${dy}px`} />;
+            }))}
+          </svg>
+        </summary>
+        <div class="overlay" id="mobile-menu">
+        <nav aria-label="Головне меню, мобільне">
+          {NAV.map((item, i) => (
+            <a href={item.href} style={`--i:${i}`} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+          ))}
+          <a href="/#start" class="accent" style={`--i:${NAV.length}`}>Як зайти</a>
+        </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Повноекранне мобільне меню: <details> працює і без JS, скрипт додає блокування прокрутки та фокус.
+  const menu = document.querySelector<HTMLDetailsElement>('details.mobile');
+  const summary = menu?.querySelector<HTMLElement>('summary');
+  const root = document.documentElement;
+  const body = document.body;
+  let lockedAt: number | null = null;
+
+  const outside = () => document.querySelectorAll<HTMLElement>('main, footer, .skip-link, .header .cta');
+
+  // iOS Safari ігнорує overflow:hidden на body, тому body фіксується зі зсувом на поточний скрол.
+  function lock() {
+    if (lockedAt !== null) return;
+    lockedAt = window.scrollY;
+    // класичний скролбар зникає разом зі скролом: його ширину тримають body і хедер (--sbw)
+    root.style.setProperty('--sbw', `${window.innerWidth - root.clientWidth}px`);
+    root.classList.add('menu-open');
+    Object.assign(body.style, { position: 'fixed', top: `-${lockedAt}px`, left: '0', right: 'var(--sbw)', width: 'auto' });
+    outside().forEach((el) => (el.inert = true));
+    summary?.setAttribute('aria-expanded', 'true');
+  }
+  function unlock() {
+    if (lockedAt === null) return;
+    const y = lockedAt;
+    lockedAt = null;
+    Object.assign(body.style, { position: '', top: '', left: '', right: '', width: '' });
+    root.classList.remove('menu-open');
+    root.style.removeProperty('--sbw');
+    window.scrollTo({ top: y, behavior: 'instant' });
+    outside().forEach((el) => (el.inert = false));
+    summary?.setAttribute('aria-expanded', 'false');
+  }
+  function close(refocus = false) {
+    if (!menu) return;
+    menu.open = false;
+    unlock();
+    if (refocus) summary?.focus({ preventScroll: true });
+  }
+
+  if (menu && summary) {
+    summary.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (menu.open) return close(true);
+      lock();
+      menu.open = true;
+      menu.querySelector<HTMLElement>('.overlay a')?.focus({ preventScroll: true });
+    });
+    menu.addEventListener('toggle', () => (menu.open ? lock() : unlock()));
+    // Розблокувати до переходу за посиланням, інакше якір на цій самій сторінці нікуди не проскролить.
+    document.querySelector('.header')?.addEventListener('click', (e) => {
+      if (menu.open && (e.target as Element).closest('a')) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!menu.open) return;
+      if (e.key === 'Escape') return close(true);
+      if (e.key !== 'Tab') return;
+      const items = [...document.querySelectorAll<HTMLElement>('.header .home'), summary, ...menu.querySelectorAll<HTMLElement>('.overlay a')];
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      e.preventDefault();
+      items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+    });
+    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches && menu.open) close();
+    });
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted && menu.open) close();
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    background: rgb(20 17 31 / 0.94);
+    border-bottom: 2px solid var(--line);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s4);
+    height: 100%;
+  }
+  .home {
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .desktop {
+    display: flex;
+    gap: var(--s1);
+  }
+  .desktop a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s3);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-2);
+    background: linear-gradient(var(--emerald) 0 0) left calc(100% - 6px) / 0% 3px no-repeat;
+    transition:
+      color var(--t-mid) var(--ease),
+      background-size var(--t-mid) var(--ease);
+  }
+  .desktop a:hover,
+  .desktop a[aria-current] {
+    color: var(--text);
+    background-size: 100% 3px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+  .mobile {
+    display: none;
+  }
+  /* кнопка: кам'яний блок із фаскою, смужки складаються в хрестик */
+  .mobile summary {
+    --lt: rgb(255 255 255 / 0.2);
+    --dk: rgb(0 0 0 / 0.5);
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    list-style: none;
+    cursor: pointer;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 2px solid #000;
+    box-shadow:
+      inset 3px 3px 0 var(--lt),
+      inset -3px -3px 0 var(--dk);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile summary:active {
+    box-shadow:
+      inset 3px 3px 0 var(--dk),
+      inset -3px -3px 0 var(--lt);
+  }
+  .mobile[open] summary {
+    color: var(--emerald);
+    background: var(--portal);
+  }
+  .burger rect {
+    transform: translate(0, 0);
+    transition: transform 260ms steps(4, jump-end);
+  }
+  .mobile[open] .burger rect {
+    transform: translate(var(--dx), var(--dy));
+  }
+
+  /* меню на весь екран, як пауза в грі */
+  .overlay {
+    position: fixed;
+    z-index: 1;
+    inset: var(--header-h) 0 auto;
+    height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: var(--s4)
+      max(var(--gutter), env(safe-area-inset-right))
+      calc(var(--s5) + env(safe-area-inset-bottom))
+      max(var(--gutter), env(safe-area-inset-left));
+    background-color: var(--bg-deep);
+    background-image:
+      radial-gradient(90% 55% at 50% 45%, rgb(116 87 163 / 0.22), transparent 75%),
+      conic-gradient(rgb(183 148 246 / 0.035) 25%, transparent 0 50%, rgb(183 148 246 / 0.035) 0 75%, transparent 0);
+    background-size:
+      auto,
+      32px 32px;
+  }
+  .overlay nav {
+    display: grid;
+    gap: var(--s3);
+    width: min(100%, 400px);
+    margin: auto;
+  }
+  .overlay nav a {
+    --lt: rgb(255 255 255 / 0.17);
+    --dk: rgb(0 0 0 / 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: var(--s2) var(--s4);
+    text-align: center;
+    text-decoration: none;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: 1.1875rem;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.6);
+    background: var(--panel-2);
+    border: 2px solid #000;
+    box-shadow:
+      inset 3px 3px 0 var(--lt),
+      inset -3px -3px 0 var(--dk);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .overlay nav a[aria-current] {
+    color: var(--emerald);
+  }
+  .overlay nav a.accent {
+    --lt: rgb(255 255 255 / 0.4);
+    --dk: rgb(0 0 0 / 0.3);
+    margin-top: var(--s3);
+    color: var(--bg);
+    text-shadow: none;
+    background: var(--emerald);
+  }
+  @media (hover: hover) {
+    .overlay nav a:hover {
+      background: var(--portal);
+    }
+    .overlay nav a.accent:hover {
+      background: #62f8cb;
+    }
+  }
+  .overlay nav a:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 0;
+  }
+  .overlay nav a:active {
+    translate: 0 2px;
+    box-shadow:
+      inset 3px 3px 0 var(--dk),
+      inset -3px -3px 0 var(--lt);
+  }
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+  /* body зафіксований, скрол-анімації хедера показали б верх сторінки */
+  :global(html.menu-open) .header {
+    animation: none;
+    background: var(--bg-deep);
+    border-bottom-color: var(--line);
+    padding-right: var(--sbw, 0px);
+  }
+  :global(html.menu-open) .progress {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile[open] .overlay {
+      animation: menu-fade 160ms steps(3, jump-end) both;
+    }
+    .mobile[open] .overlay nav a {
+      animation: menu-step 240ms steps(4, jump-end) both;
+      animation-delay: calc(60ms + var(--i) * 55ms);
+    }
+  }
+  @keyframes menu-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes menu-step {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .burger rect {
+      transition: none;
+    }
+  }
+  @media (max-width: 1023px) {
+    .desktop {
+      display: none;
+    }
+    .mobile {
+      display: block;
+    }
+  }
+  @media (max-width: 520px) {
+    .cta {
+      display: none;
+    }
+  }
+
+  .progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: var(--emerald);
+    transform-origin: left;
+    scale: 0 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .header {
+        animation-name: header-solid;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 120px;
+      }
+      .progress {
+        animation-name: page-progress;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+  @keyframes header-solid {
+    from {
+      background-color: rgb(20 17 31 / 0);
+      border-bottom-color: rgb(183 148 246 / 0);
+    }
+  }
+  @keyframes page-progress {
+    to {
+      scale: 1 1;
+    }
+  }
+</style>

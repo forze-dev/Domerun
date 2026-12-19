@@ -1,0 +1,68 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'ghost';
+  size?: 'md' | 'sm';
+}
+const { href, variant = 'primary', size = 'md' } = Astro.props;
+---
+
+<a href={href} class:list={['btn', variant, size]}>
+  <span class="face"><slot /></span>
+</a>
+
+<style>
+  /* focus-ринг на зовнішньому елементі: clip-path обрізав би outline */
+  .btn {
+    display: inline-flex;
+    text-decoration: none;
+    font-weight: 650;
+    line-height: 1.2;
+  }
+  .face {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s2);
+    width: 100%;
+    min-height: 52px;
+    padding: var(--s2) var(--s5);
+    clip-path: var(--cut);
+    box-shadow: var(--bevel);
+    transition:
+      translate var(--t-fast) var(--ease),
+      box-shadow var(--t-fast) var(--ease),
+      background-color var(--t-fast) var(--ease);
+  }
+  .sm .face {
+    min-height: 44px;
+    padding: var(--s2) var(--s4);
+    font-size: 0.9375rem;
+  }
+  .primary .face {
+    background: var(--emerald);
+    color: var(--bg);
+  }
+  .primary {
+    filter: drop-shadow(0 0 18px rgb(45 244 182 / 0.28));
+  }
+  .ghost .face {
+    background: rgb(34 28 56 / 0.85);
+    color: var(--text);
+    box-shadow:
+      inset 0 0 0 2px rgb(183 148 246 / 0.34),
+      var(--bevel);
+  }
+  @media (hover: hover) {
+    .primary:hover .face {
+      background: #6dffd3;
+    }
+    .ghost:hover .face {
+      background: var(--panel-2);
+    }
+  }
+  .btn:active .face {
+    translate: 0 3px;
+    box-shadow: none;
+  }
+</style>

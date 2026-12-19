@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SECTIONS, getWikiEntries, urlOf, sectionUrl, titleOf, articles, type SectionId } from '../../lib/wiki';
+import '../../styles/wiki.css';
+
+export interface Crumb {
+  name: string;
+  href?: string;
+}
+interface Props {
+  title: string;
+  description: string;
+  crumbs: Crumb[];
+  sectionId?: SectionId;
+  currentUrl?: string;
+  toc?: { depth: number; slug: string; text: string }[];
+  jsonLd?: object | object[];
+  type?: 'website' | 'article';
+}
+const { title, description, crumbs, sectionId, currentUrl, toc = [], jsonLd, type = 'article' } = Astro.props;
+
+const entries = await getWikiEntries();
+const bySection = SECTIONS.map((s) => ({ ...s, items: entries.filter((e) => e.data.section === s.id) }));
+const here = bySection.find((s) => s.id === sectionId);
+const tocItems = toc.filter((h) => h.depth <= 3);
+---
+
+<Base title={title} description={description} type={type} jsonLd={jsonLd}>
+  <div class="wk">
+    <div class="wk-grid">
+      <aside class="wk-side" aria-label="Навігація вікі">
+        <nav class="wk-nav" aria-label="Розділи вікі">
+          <span class="wk-nav-title"><a href="/wiki">// Вікі</a></span>
+          {bySection.map((s) => (
+            <details open={s.id === sectionId} class:list={{ 'is-current': s.id === sectionId }}>
+              <summary>
+                {s.title}
+                <span class="count">{s.items.length}</span>
+              </summary>
+              <ul>
+                <li><a href={sectionUrl(s.id)} aria-current={currentUrl === sectionUrl(s.id) ? 'page' : undefined}>Усі статті розділу</a></li>
+                {s.items.map((e) => (
+                  <li><a href={urlOf(e)} aria-current={urlOf(e) === currentUrl ? 'page' : undefined}>{titleOf(e)}</a></li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </nav>
+      </aside>
+
+      <details class="wk-mnav">
+        <summary><span>Вікі</span>{here ? here.title : 'Розділи'}</summary>
+        <nav class="wk-nav" aria-label="Розділи вікі, мобільне меню">
+          <ul style="margin-left:0;border-left:0;padding-left:0">
+            <li><a href="/wiki" aria-current={currentUrl === '/wiki' ? 'page' : undefined}>Головна вікі</a></li>
+            {bySection.map((s) => (
+              <li><a href={sectionUrl(s.id)} aria-current={currentUrl === sectionUrl(s.id) ? 'page' : undefined}>{s.title}</a></li>
+            ))}
+          </ul>
+          {here && (
+            <ul>
+              {here.items.map((e) => (
+                <li><a href={urlOf(e)} aria-current={urlOf(e) === currentUrl ? 'page' : undefined}>{titleOf(e)}</a></li>
+              ))}
+            </ul>
+          )}
+        </nav>
+      </details>
+
+      {tocItems.length > 1 ? (
+        <details class="wk-toc">
+          <summary>На цій сторінці</summary>
+          <ol>
+            {tocItems.map((h) => (
+              <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>
+            ))}
+          </ol>
+        </details>
+      ) : (
+        <div class="wk-toc is-hidden" hidden></div>
+      )}
+
+      <div class="wk-main">
+        <nav class="wk-crumbs" aria-label="Хлібні крихти">
+          <ol>
+            {crumbs.map((c, i) => (
+              <li>{c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+        <slot />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Плавне розкриття <details> у вікі (WAAPI: працює і в Safari). З reduced-motion лишається нативне.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const desktopToc = matchMedia('(min-width: 1280px)');
+  document.querySelectorAll<HTMLDetailsElement>('.wk-side details, .wk-mnav, details.wk-toc').forEach((d) => {
+    const summary = d.querySelector<HTMLElement>(':scope > summary');
+    if (!summary) return;
+    let anim: Animation | null = null;
+    summary.addEventListener('click', (e) => {
+      if (reduce.matches || (desktopToc.matches && d.matches('.wk-toc'))) return;
+      e.preventDefault();
+      const opening = !d.open || d.classList.contains('is-closing');
+      const from = d.getBoundingClientRect().height;
+      anim?.cancel();
+      d.classList.toggle('is-closing', !opening);
+      if (opening) d.open = true;
+      const to = opening ? d.getBoundingClientRect().height : summary.getBoundingClientRect().height;
+      d.style.overflow = 'hidden';
+      anim = d.animate({ height: [`${from}px`, `${to}px`] }, { duration: 300, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+      anim.onfinish = () => {
+        if (!opening) d.open = false;
+        d.classList.remove('is-closing');
+        d.style.overflow = '';
+        anim = null;
+      };
+    });
+  });
+</script>

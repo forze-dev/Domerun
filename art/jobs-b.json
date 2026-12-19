@@ -1,0 +1,62 @@
+{
+  "icon-island": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: a single game icon of a tiny floating voxel island with a small glass dome and a glowing emerald portal arch. View: isometric. COMPOSITION: centered, fills 75% of the frame, square 1:1, must read clearly at 96 px. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "icon-room": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: a single game icon of a chunky stone dungeon doorway with a lit torch and vines. View: isometric. COMPOSITION: centered, fills 75% of the frame, square 1:1, must read clearly at 96 px. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "icon-shop": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: a single game icon of a small merchant counter with a stack of gold coins and a red voxel heart on it. View: isometric. COMPOSITION: centered, fills 75% of the frame, square 1:1, must read clearly at 96 px. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "icon-boss": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: a single game icon of a cracked grey stone golem head with moss on top and ORANGE glowing eyes. View: isometric. COMPOSITION: centered, fills 75% of the frame, square 1:1, must read clearly at 96 px. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "icon-miner": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: a single game icon of a miner's pickaxe stuck in a grey stone block with glowing turquoise ore, a small lantern next to it. View: isometric. COMPOSITION: centered, fills 75% of the frame, square 1:1, must read clearly at 96 px. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "icon-market": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: a single game icon of an open wooden crate full of gold coins and gems under a small striped awning. View: isometric. COMPOSITION: centered, fills 75% of the frame, square 1:1, must read clearly at 96 px. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "icon-quests": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: a single game icon of a rolled parchment scroll with a red wax seal and a gold ribbon. View: isometric. COMPOSITION: centered, fills 75% of the frame, square 1:1, must read clearly at 96 px. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "portal-nether-locked": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: a single game icon of a sealed arched stone portal bound with heavy dark chains and a padlock, ember-orange light in the cracks. View: isometric. COMPOSITION: centered, fills 75% of the frame, square 1:1, must read clearly at 96 px. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "portal-end-locked": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: a single game icon of a sealed arched stone portal bound with heavy dark chains and a padlock, faint starry violet light in the cracks. View: isometric. COMPOSITION: centered, fills 75% of the frame, square 1:1, must read clearly at 96 px. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "icon-rooms": {
+    "refs": [
+      "art/refs/hero-island.png"
+    ],
+    "prompt": "Use the attached image ONLY as a style reference (voxel block size, material, lighting, palette). Do not repeat the island or the dome. STYLE: premium stylized 3D voxel render for an original dungeon game, chunky cubic blocks, soft global illumination, crisp bevels, deep indigo-violet night palette (#14111F background, #221C38 shadows), portal purple glow #7457A3, emerald rim light #2DF4B6, small warm gold accents #FAC324. Clean readable silhouette, large shapes. SUBJECT: a single game icon of two chunky stone dungeon doorways standing on two stepped floor levels one behind and above the other, connected by stone stairs, a burning brazier between them. View: isometric. COMPOSITION: centered, fills 75% of the frame, square 1:1, must read clearly at 96 px. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  }
+}

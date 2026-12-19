@@ -1,0 +1,6 @@
+{
+  "what-rooms-doors": {
+    "refs": ["art/raw/what-rooms.png"],
+    "prompt": "Edit the attached image. Keep everything exactly as it is (the three cutaway rooms, blocks, stairs, props, camera, framing, square 1:1 format) except the glow inside the three arched doorways, which is purple now. Make each doorway glow match its own room: the lowest jungle room doorway glows EMERALD GREEN #3BFF9A, the middle desert room doorway glows AMBER ORANGE #FF9F33, the top winter room doorway glows ICE BLUE #8FD8FF, including the light each doorway casts on its floor. No purple doorway light anywhere. BACKGROUND: fully transparent (PNG with a real alpha channel), no glow outside the object. CONSTRAINTS: no text, no letters, no numbers, no logos, no watermark, no UI, no frame, no border, no characters."
+  }
+}

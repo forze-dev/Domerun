@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../sections/Hero.astro';
+import Ticker from '../sections/Ticker.astro';
+import What from '../sections/What.astro';
+import RunPath from '../sections/RunPath.astro';
+import Biomes from '../sections/Biomes.astro';
+import Arsenal from '../sections/Arsenal.astro';
+import Bosses from '../sections/Bosses.astro';
+import Island from '../sections/Island.astro';
+import Start from '../sections/Start.astro';
+import Updates from '../sections/Updates.astro';
+import Events from '../sections/Events.astro';
+import Faq from '../sections/Faq.astro';
+import Cta from '../sections/Cta.astro';
+import { SITE } from '../config';
+import { FAQ } from '../data/faq';
+
+const home = new URL('/', Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${home}#organization`,
+      url: home,
+      name: SITE.name,
+      description: SITE.description,
+      logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', Astro.site).href, width: 512, height: 512 },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      url: home,
+      name: SITE.name,
+      description: SITE.description,
+      inLanguage: 'uk',
+      publisher: { '@id': `${home}#organization` },
+      about: { '@id': `${home}#game` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${home}#faq`,
+      url: `${home}#faq`,
+      inLanguage: 'uk',
+      isPartOf: { '@id': `${home}#website` },
+      mainEntity: FAQ.flatMap((g) => g.items).map((it) => ({
+        '@type': 'Question',
+        name: it.q,
+        acceptedAnswer: { '@type': 'Answer', text: it.a },
+      })),
+    },
+    {
+      '@type': 'VideoGame',
+      '@id': `${home}#game`,
+      url: home,
+      name: SITE.name,
+      description: SITE.description,
+      inLanguage: 'uk',
+      image: new URL('/og/home.jpg', Astro.site).href,
+      gamePlatform: 'Minecraft Java Edition',
+      genre: ['Roguelite', 'Shooter', 'Survival', 'Co-op'],
+      publisher: { '@id': `${home}#organization` },
+      playMode: ['SinglePlayer', 'CoOp'],
+      numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 4 },
+    },
+  ],
+};
+---
+
+<Base jsonLd={jsonLd}>
+  <Hero />
+  <Ticker />
+  <What />
+  <RunPath />
+  <Biomes />
+  <Arsenal />
+  <Bosses />
+  <Island />
+  <Start />
+  <Updates />
+  <Events />
+  <Faq />
+  <Cta />
+</Base>
+
+<script>
+  import '../scripts/particles.ts';
+</script>

@@ -1,0 +1,116 @@
+{
+  "warden": {
+    "refs": [
+      "art/raw/mobs/warden.png"
+    ],
+    "prompt": "Edit the attached image. Keep absolutely everything as it is (body, horns with glowing teal tips, bone ribcage with the glowing teal heart, fists, pose, camera, framing, portrait 2:3, lighting, voxel style) except the FACE. The creature is BLIND: it has no eyes and nothing glowing at eye level. Make the upper face flat dark slate stone crossed by one wide, empty, pitch-black horizontal slit with no light in it at all. Low on the face, where the mouth is, put a single irregular glowing teal patch. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "rotwalker-desert": {
+    "refs": [
+      "art/raw/mobs/rotwalker-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the creature itself exactly as it is: same body, material, face, eyes, proportions, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY its headgear and its armor (the bark headband, skull charm, leaves and leaf-and-bark armor) with DESERT gear: a sand-colored turban with a red stripe and a gold clasp at the front, a cloth veil covering the mouth, and body armor of sand-colored cloth wraps with bronze plates. No leaves, no bark, no skull charm anywhere. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "husk-desert": {
+    "refs": [
+      "art/raw/mobs/husk-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the creature itself exactly as it is: same body, material, face, eyes, proportions, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY its headgear and its armor (the bark headband, skull charm, leaves and leaf-and-bark armor) with DESERT gear: a sand-colored turban with a red stripe and a gold clasp at the front, a cloth veil covering the mouth, and body armor of sand-colored cloth wraps with bronze plates. No leaves, no bark, no skull charm anywhere. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "brute-desert": {
+    "refs": [
+      "art/raw/mobs/brute-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the creature itself exactly as it is: same body, material, face, eyes, proportions, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY its headgear and its armor (the bark headband, skull charm, leaves and leaf-and-bark armor) with DESERT gear: a sand-colored turban with a red stripe and a gold clasp at the front, a cloth veil covering the mouth, and body armor of sand-colored cloth wraps with bronze plates. No leaves, no bark, no skull charm anywhere. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "bonebow-desert": {
+    "refs": [
+      "art/raw/mobs/bonebow-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep absolutely everything as it is (the skeleton, horned skull helmet, bow, quiver, pose, camera, framing, lighting, square 1:1) except the accent color: every green accent (the feather, the cloth sash, the quiver trim, any other green cloth) becomes SAND GOLD (warm golden-ochre). No green cloth or green feather remains. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "elite-stone-desert": {
+    "refs": [
+      "art/raw/mobs/elite-stone-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the champion itself exactly as it is: same body, gold crown with three prongs, gold pauldrons, breastplate and belt, glowing yellow eyes, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY the cloak of green leaves (and any loose leaves that belong to it) with a sand-colored desert cloak tied with a wide red sash. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "elite-bone-desert": {
+    "refs": [
+      "art/raw/mobs/elite-bone-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the champion itself exactly as it is: same body, gold crown with three prongs, gold pauldrons, breastplate and belt, glowing yellow eyes, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY the cloak of green leaves (and any loose leaves that belong to it) with a sand-colored desert cloak tied with a wide red sash. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "rotwalker-winter": {
+    "refs": [
+      "art/raw/mobs/rotwalker-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the creature itself exactly as it is: same body, material, face, eyes, proportions, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY its headgear and its armor (the bark headband, skull charm, leaves and leaf-and-bark armor) with WINTER gear: a thick fur hood, an ice crown made of icicles on top of the hood, and body armor of white-grey fur with plates of pale blue ice. No leaves, no bark, no skull charm anywhere. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "husk-winter": {
+    "refs": [
+      "art/raw/mobs/husk-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the creature itself exactly as it is: same body, material, face, eyes, proportions, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY its headgear and its armor (the bark headband, skull charm, leaves and leaf-and-bark armor) with WINTER gear: a thick fur hood, an ice crown made of icicles on top of the hood, and body armor of white-grey fur with plates of pale blue ice. No leaves, no bark, no skull charm anywhere. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "brute-winter": {
+    "refs": [
+      "art/raw/mobs/brute-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the creature itself exactly as it is: same body, material, face, eyes, proportions, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY its headgear and its armor (the bark headband, skull charm, leaves and leaf-and-bark armor) with WINTER gear: a thick fur hood, an ice crown made of icicles on top of the hood, and body armor of white-grey fur with plates of pale blue ice. No leaves, no bark, no skull charm anywhere. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "bonebow-winter": {
+    "refs": [
+      "art/raw/mobs/bonebow-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep absolutely everything as it is (the skeleton, horned skull helmet, bow, quiver, pose, camera, framing, lighting, square 1:1) except the accent color: every green accent (the feather, the cloth sash, the quiver trim, any other green cloth) becomes ICE BLUE (vivid cold blue). No green cloth or green feather remains. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "elite-stone-winter": {
+    "refs": [
+      "art/raw/mobs/elite-stone-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the champion itself exactly as it is: same body, gold crown with three prongs, gold pauldrons, breastplate and belt, glowing yellow eyes, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY the cloak of green leaves (and any loose leaves that belong to it) with a thick fur cloak with pale blue icicles hanging from its edges. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "elite-bone-winter": {
+    "refs": [
+      "art/raw/mobs/elite-bone-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the champion itself exactly as it is: same body, gold crown with three prongs, gold pauldrons, breastplate and belt, glowing yellow eyes, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY the cloak of green leaves (and any loose leaves that belong to it) with a thick fur cloak with pale blue icicles hanging from its edges. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "rotwalker-forest": {
+    "refs": [
+      "art/raw/mobs/rotwalker-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the creature itself exactly as it is: same body, material, face, eyes, proportions, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY its headgear and its armor (the bark headband, skull charm, leaves and leaf-and-bark armor) with FOREST gear: a big fly agaric mushroom cap (red with white spots) worn as a hat, a headband of moss under it, one small mushroom growing at the side, and body armor of brown bark covered with moss and a few fly agaric mushrooms. No big leaves, no skull charm. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "husk-forest": {
+    "refs": [
+      "art/raw/mobs/husk-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the creature itself exactly as it is: same body, material, face, eyes, proportions, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY its headgear and its armor (the bark headband, skull charm, leaves and leaf-and-bark armor) with FOREST gear: a big fly agaric mushroom cap (red with white spots) worn as a hat, a headband of moss under it, one small mushroom growing at the side, and body armor of brown bark covered with moss and a few fly agaric mushrooms. No big leaves, no skull charm. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "brute-forest": {
+    "refs": [
+      "art/raw/mobs/brute-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the creature itself exactly as it is: same body, material, face, eyes, proportions, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY its headgear and its armor (the bark headband, skull charm, leaves and leaf-and-bark armor) with FOREST gear: a big fly agaric mushroom cap (red with white spots) worn as a hat, a headband of moss under it, one small mushroom growing at the side, and body armor of brown bark covered with moss and a few fly agaric mushrooms. No big leaves, no skull charm. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "bonebow-forest": {
+    "refs": [
+      "art/raw/mobs/bonebow-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep absolutely everything as it is (the skeleton, horned skull helmet, bow, quiver, pose, camera, framing, lighting, square 1:1) except the accent color: every green accent (the feather, the cloth sash, the quiver trim, any other green cloth) becomes CRIMSON RED. No green cloth or green feather remains. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "elite-stone-forest": {
+    "refs": [
+      "art/raw/mobs/elite-stone-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the champion itself exactly as it is: same body, gold crown with three prongs, gold pauldrons, breastplate and belt, glowing yellow eyes, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY the cloak of green leaves (and any loose leaves that belong to it) with a cloak of dense green moss with red white-spotted fly agaric mushrooms growing on it. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  },
+  "elite-bone-forest": {
+    "refs": [
+      "art/raw/mobs/elite-bone-jungle.png"
+    ],
+    "prompt": "Edit the attached image. Keep the champion itself exactly as it is: same body, gold crown with three prongs, gold pauldrons, breastplate and belt, glowing yellow eyes, pose, camera, framing, lighting, voxel render style, square 1:1. Replace ONLY the cloak of green leaves (and any loose leaves that belong to it) with a cloak of dense green moss with red white-spotted fly agaric mushrooms growing on it. BACKGROUND: fully transparent (PNG with a real alpha channel), no floor, no cast shadow, no particles, no glow outside the object. CONSTRAINTS: no text, no letters, no logos, no watermark, no UI, no frame, no border, no Minecraft characters or mobs."
+  }
+}

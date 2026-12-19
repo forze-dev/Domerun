@@ -1,0 +1,75 @@
+---
+// Декоративна стрічка під hero. Той самий текст є в секціях нижче, тому для скрінрідерів прихована.
+const items = ['Корені Світу', 'Рейд на 5 рівнів', 'Магазин між кімнатами', 'Прокачка стволів', 'Боси кімнат', 'Варден', 'Голем-Вартовий', 'Свій острів', 'Паті до 4'];
+---
+
+<div class="clip" aria-hidden="true">
+<div class="ticker">
+  <div class="track">
+    {[0, 1].map(() => (
+      <ul>
+        {items.map((t) => (
+          <li>
+            {t}
+            <svg viewBox="0 0 5 5" width="15" height="15" shape-rendering="crispEdges">
+              <path fill="currentColor" d="M2 0h1v1h1v1h1v1H4v1H3v1H2V4H1V3H0V2h1V1h1z" />
+            </svg>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+</div>
+
+<style>
+  .clip {
+    position: relative;
+    z-index: 3;
+    overflow-x: clip;
+    margin-top: -26px;
+  }
+  .ticker {
+    overflow: clip;
+    background: var(--emerald);
+    color: var(--bg);
+    padding-block: var(--s3);
+    rotate: -1.2deg;
+    width: 104%;
+    margin-left: -2%;
+    box-shadow: var(--bevel);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+  }
+  ul {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--s5);
+    padding-right: var(--s5);
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: var(--fs-px-s);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      animation: ticker 46s linear infinite;
+    }
+  }
+  @keyframes ticker {
+    to {
+      translate: -50% 0;
+    }
+  }
+</style>

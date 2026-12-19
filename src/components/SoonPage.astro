@@ -1,0 +1,57 @@
+---
+import Button from './Button.astro';
+import Kicker from './Kicker.astro';
+interface Props {
+  kicker: string;
+  title: string;
+  text: string;
+}
+const { kicker, title, text } = Astro.props;
+---
+
+<section class="soon">
+  <div class="container inner">
+    <svg class="cube" viewBox="0 0 16 16" width="144" height="144" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="#7bd65a" d="M7 1h2v1h2v1h2v1h2v1h-2v1h-2v1H9v1H7V7H5V6H3V5H1V4h2V3h2V2h2z" />
+      <path fill="#7457a3" d="M1 6h2v1h2v1h2v7H5v-1H3v-1H1z" />
+      <path fill="#4b3a70" d="M15 6h-2v1h-2v1H9v7h2v-1h2v-1h2z" />
+      <path fill="#2df4b6" d="M11 9h2v3h-2z" />
+    </svg>
+    <Kicker>{kicker}</Kicker>
+    <h1>{title}</h1>
+    <p class="lead">{text}</p>
+    <div class="actions"><Button href="/">На головну</Button></div>
+  </div>
+</section>
+
+<style>
+  .soon {
+    min-height: 82svh;
+    display: grid;
+    align-items: center;
+    padding: calc(var(--header-h) + var(--s7)) 0 var(--s9);
+    background: radial-gradient(60% 55% at 50% 30%, rgb(116 87 163 / 0.28), transparent 70%);
+  }
+  .inner {
+    display: grid;
+    gap: var(--s5);
+    justify-items: center;
+    text-align: center;
+  }
+  h1 {
+    font-size: var(--fs-px-l);
+  }
+  .actions {
+    margin-top: var(--s3);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cube {
+      animation: bob 5s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes bob {
+    to {
+      translate: 0 -14px;
+    }
+  }
+</style>

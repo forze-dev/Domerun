@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import Kicker from '../components/Kicker.astro';
+import Button from '../components/Button.astro';
+
+// Секція рендериться лише коли є активна або майбутня подія в src/content/events.
+const now = Date.now();
+const events = (await getCollection('events'))
+  .filter((e) => e.data.end.getTime() > now)
+  .sort((a, b) => a.data.start.getTime() - b.data.start.getTime())
+  .slice(0, 3);
+---
+
+{
+  events.length > 0 && (
+    <section class="section events" id="events" aria-labelledby="events-title" data-events>
+      <div class="container">
+        <div class="section-head reveal">
+          <Kicker>Події</Kicker>
+          <h2 id="events-title">Зараз на сервері</h2>
+        </div>
+        <ul class="list" role="list">
+          {events.map((e) => (
+            <li class="event panel" data-start={e.data.start.toISOString()} data-end={e.data.end.toISOString()}>
+              <p class="status mono" data-status>подія</p>
+              <h3>{e.data.title}</h3>
+              <p>{e.data.summary}</p>
+              <p class="timer mono" data-timer>
+                <time datetime={e.data.end.toISOString()}>
+                  до {new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', timeZone: 'Europe/Kyiv' }).format(e.data.end)}
+                </time>
+              </p>
+              <div>
+                <Button href={e.data.link ?? `/events/${e.id}`} size="sm">Докладніше</Button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  const items = document.querySelectorAll<HTMLElement>('[data-events] .event');
+  if (items.length) {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const tick = () => {
+      let left = 0;
+      items.forEach((el) => {
+        const now = Date.now();
+        const start = Date.parse(el.dataset.start!);
+        const end = Date.parse(el.dataset.end!);
+        if (now >= end) {
+          el.hidden = true;
+          return;
+        }
+        left++;
+        const soon = now < start;
+        const s = Math.floor(((soon ? start : end) - now) / 1000);
+        el.querySelector('[data-status]')!.textContent = soon ? 'скоро' : 'триває';
+        el.querySelector('[data-timer]')!.textContent =
+          `${soon ? 'почнеться через' : 'залишилось'} ${Math.floor(s / 86400)} дн ${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+      });
+      const section = document.querySelector<HTMLElement>('[data-events]');
+      if (section) section.hidden = left === 0;
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+</script>
+
+<style>
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .event {
+    display: grid;
+    gap: var(--s3);
+    align-content: start;
+    padding: var(--s6);
+  }
+  .event[hidden] {
+    display: none;
+  }
+  .status {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--emerald);
+  }
+  .timer {
+    min-height: 1.65em;
+    color: var(--gold);
+  }
+</style>

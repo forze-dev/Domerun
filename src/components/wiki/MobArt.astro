@@ -1,0 +1,169 @@
+---
+// Ілюстрація моба. Якщо в нього є стилі під локацію, під картинкою перемикач тем:
+// радіокнопки + :has(), працює без JS і з клавіатури (Tab до групи, далі стрілки).
+import { Image } from 'astro:assets';
+import type { Art } from '../../lib/bestiary';
+
+interface Props {
+  art: Art;
+  name: string;
+  uid: string;
+  portal?: number;
+  sizes?: string;
+  eager?: boolean;
+  tall?: boolean;
+}
+const { art, name, uid, portal, sizes = '(max-width: 640px) 88vw, 300px', eager = false, tall = false } = Astro.props;
+const widths = [280, 420, 640];
+---
+
+<div class:list={['ma', { tall }]}>
+  <div class="ma-view">
+    {portal && <span class="ma-portal">Портал {portal}</span>}
+    {art.themes.length
+      ? art.themes.map((t, i) => (
+          <Image class="ma-img" data-theme-img={t.id} src={t.img} alt={`Ілюстрація: ${name}, стиль «${t.label}»`} widths={widths} sizes={sizes} quality={72} loading={eager && i === 0 ? 'eager' : 'lazy'} />
+        ))
+      : art.img && (
+          <Image class="ma-img solo" src={art.img} alt={`Ілюстрація: ${name}`} widths={widths} sizes={sizes} quality={72} loading={eager ? 'eager' : 'lazy'} />
+        )}
+  </div>
+  {art.themes.length > 1 && (
+    <fieldset class="ma-themes">
+      <legend class="sr-only">Стиль під локацію: {name}</legend>
+      {art.themes.map((t, i) => (
+        <label style={`--t:${t.color}`}>
+          <input class="sr-only" type="radio" name={`theme-${uid}`} value={t.id} checked={i === 0} />
+          <i aria-hidden="true" />
+          {t.label}
+        </label>
+      ))}
+    </fieldset>
+  )}
+</div>
+
+<style>
+  .ma {
+    --glow: rgb(183 148 246 / 0.3);
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    align-self: start;
+  }
+  .ma:has(input[value='jungle']:checked) {
+    --glow: rgb(123 214 90 / 0.3);
+  }
+  .ma:has(input[value='desert']:checked) {
+    --glow: rgb(242 166 90 / 0.32);
+  }
+  .ma:has(input[value='winter']:checked) {
+    --glow: rgb(143 216 255 / 0.3);
+  }
+  .ma:has(input[value='forest']:checked) {
+    --glow: rgb(79 201 139 / 0.3);
+  }
+  .ma-view {
+    position: relative;
+    display: grid;
+    aspect-ratio: 1;
+    overflow: clip;
+    background:
+      radial-gradient(58% 46% at 50% 52%, var(--glow), transparent 74%),
+      linear-gradient(rgb(183 148 246 / 0.06) 1px, transparent 1px) 0 0 / 100% 32px,
+      linear-gradient(90deg, rgb(183 148 246 / 0.06) 1px, transparent 1px) 0 0 / 32px 100%,
+      var(--bg);
+    box-shadow: inset 0 0 0 2px var(--line);
+  }
+  .tall .ma-view {
+    aspect-ratio: 4 / 5;
+  }
+  .ma-view :global(.ma-img) {
+    position: absolute;
+    left: 7%;
+    top: 13%;
+    width: 86%;
+    height: 82%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px rgb(116 87 163 / 0.65)) drop-shadow(0 8px 6px rgb(0 0 0 / 0.5));
+  }
+  .ma-view :global([data-theme-img]) {
+    display: none;
+  }
+  .ma:has(input[value='jungle']:checked) :global([data-theme-img='jungle']),
+  .ma:has(input[value='desert']:checked) :global([data-theme-img='desert']),
+  .ma:has(input[value='winter']:checked) :global([data-theme-img='winter']),
+  .ma:has(input[value='forest']:checked) :global([data-theme-img='forest']),
+  .ma:not(:has(input)) :global([data-theme-img]:first-of-type) {
+    display: block;
+  }
+  .ma-portal {
+    position: absolute;
+    z-index: 1;
+    left: var(--s2);
+    top: var(--s2);
+    padding: 5px 9px;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    background: rgb(20 17 31 / 0.9);
+    box-shadow: inset 0 0 0 2px var(--emerald);
+  }
+  .ma-themes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .ma-themes label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 44px;
+    min-width: 0;
+    padding: 0 var(--s2);
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-2);
+    background: var(--panel-2);
+    box-shadow: inset 0 0 0 2px transparent;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--t-mid) var(--ease),
+      box-shadow var(--t-mid) var(--ease);
+  }
+  .ma-themes label:hover {
+    color: var(--text);
+  }
+  .ma-themes i {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    background: var(--t);
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.3);
+  }
+  .ma-themes label:has(:checked) {
+    color: var(--text);
+    background: color-mix(in srgb, var(--t) 16%, var(--panel-2));
+    box-shadow: inset 0 0 0 2px var(--t);
+  }
+  .ma-themes label:has(:focus-visible) {
+    outline: 2px solid var(--emerald);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ma-themes label {
+      transition: none;
+    }
+  }
+</style>

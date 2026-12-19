@@ -1,0 +1,267 @@
+---
+import { Image } from 'astro:assets';
+import Kicker from '../components/Kicker.astro';
+import game from '../data/game.json';
+import miner from '../assets/icon-miner.png';
+import market from '../assets/icon-market.png';
+import quests from '../assets/icon-quests.png';
+import nether from '../assets/portal-nether-locked.png';
+import end from '../assets/portal-end-locked.png';
+---
+
+<section class="section home" id="island" aria-labelledby="island-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <Kicker>Між ранами</Kicker>
+      <h2 id="island-title">Дім, який росте з тобою</h2>
+    </div>
+    <ul class="bento" role="list">
+      <li class="cell miners panel reveal">
+        <Image class="art big" src={miner} alt="" widths={[260, 520]} sizes="260px" quality={72} />
+        <div class="txt">
+          <h3>Шахтарі</h3>
+          <p>
+            На острові чотири ділянки шахт і алмазна жила. Найми шахтаря, прокачай його до {game.minerMaxLevel} рівня, а здобич
+            забирай зі скрині без дна.
+          </p>
+        </div>
+      </li>
+      <li class="cell market panel reveal">
+        <Image class="art" src={market} alt="" widths={[180, 360]} sizes="150px" quality={72} />
+        <div class="txt">
+          <h3>Ринок</h3>
+          <p>
+            Продавай знайдене іншим гравцям. Комісія <b class="gold mono">{game.market.feePercent}%</b>, лот стоїть{" "}
+            <b class="gold mono">{game.market.lotDays} днів</b>.
+          </p>
+        </div>
+      </li>
+      <li class="cell party panel reveal">
+        <div class="seats" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <div class="txt">
+          <h3>Паті до 4 і гості</h3>
+          <p>Запрошуй друзів із планшета: у паті або просто на свій острів (до храму). Паті йде в портал разом, відлік бачить уся група.</p>
+        </div>
+      </li>
+      <li class="cell quests panel reveal">
+        <Image class="art" src={quests} alt="" widths={[180, 360]} sizes="150px" quality={72} />
+        <div class="txt">
+          <h3>{game.quests} квестів</h3>
+          <p>Нагороди в монетах острова. Від першого шахтаря до перемоги без жодного розбитого серця.</p>
+          <ul class="chips mono" role="list" aria-label="Назви квестів">
+            {game.questNames.map((q) => <li>{q}</li>)}
+          </ul>
+        </div>
+      </li>
+      <li class="cell portals panel reveal">
+        <div class="txt">
+          <h3>Ще два портали зачинені</h3>
+          <p>У храмі три арки. Поки відкрита одна.</p>
+        </div>
+        <ul class="gates" role="list">
+          <li>
+            <Image src={nether} alt="" widths={[180, 360]} sizes="150px" quality={72} />
+            <span class="name">«Попелисті Кузні»</span>
+            <span class="badge mono">скоро</span>
+          </li>
+          <li>
+            <Image src={end} alt="" widths={[180, 360]} sizes="150px" quality={72} />
+            <span class="name">«Зоряна Безодня»</span>
+            <span class="badge mono">скоро</span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cell {
+    padding: var(--s5);
+    display: grid;
+    gap: var(--s4);
+    align-content: start;
+    min-width: 0;
+  }
+  .miners {
+    grid-column: span 7;
+    grid-row: span 2;
+    align-content: space-between;
+  }
+  .miners::before {
+    background:
+      radial-gradient(70% 55% at 55% 32%, rgb(45 244 182 / 0.14), transparent 75%),
+      var(--panel);
+  }
+  .market,
+  .party {
+    grid-column: span 5;
+  }
+  .quests {
+    grid-column: span 6;
+  }
+  .portals {
+    grid-column: span 6;
+  }
+  .market {
+    grid-template-columns: 1fr 130px;
+    align-items: center;
+    align-content: center;
+  }
+  .market .art {
+    order: 2;
+  }
+  .txt {
+    display: grid;
+    gap: var(--s2);
+    align-content: start;
+    min-width: 0;
+  }
+  .txt p {
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+  .art {
+    width: 130px;
+    height: auto;
+  }
+  .art.big {
+    width: min(78%, 330px);
+    justify-self: center;
+    filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.45));
+  }
+  .gold {
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: var(--s2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li {
+    padding: 6px 9px;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    color: var(--text-2);
+    background: var(--panel-2);
+    clip-path: var(--cut);
+  }
+  .seats {
+    display: flex;
+    gap: var(--s2);
+  }
+  .seats i {
+    width: 44px;
+    height: 44px;
+    background: var(--panel-2);
+    box-shadow:
+      var(--bevel),
+      inset 0 0 0 2px var(--emerald);
+  }
+  .seats i:nth-child(1) {
+    background: var(--emerald);
+  }
+  .seats i:nth-child(2) {
+    background: var(--jungle);
+  }
+  .seats i:nth-child(3) {
+    background: var(--winter);
+  }
+  .seats i:nth-child(4) {
+    background: var(--desert);
+  }
+  .gates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gates li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--s2);
+    padding: var(--s4) var(--s2);
+    background: var(--bg);
+    text-align: center;
+    box-shadow: inset 0 0 0 2px var(--line);
+  }
+  .gates :global(img) {
+    width: min(100%, 150px);
+    height: auto;
+    filter: saturate(0.75) brightness(0.9);
+  }
+  .gates .name {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+  .badge {
+    padding: 5px 9px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgb(250 195 36 / 0.1);
+  }
+  @media (max-width: 1023px) {
+    .miners,
+    .market,
+    .party,
+    .quests,
+    .portals {
+      grid-column: span 12;
+      grid-row: auto;
+    }
+    .art.big {
+      width: min(62%, 280px);
+    }
+  }
+  @media (max-width: 480px) {
+    .cell {
+      padding: var(--s4);
+    }
+    .market {
+      grid-template-columns: 1fr;
+    }
+    .market .art {
+      order: 0;
+      width: 110px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gates :global(img) {
+      animation: hum 5s steps(5) infinite alternate;
+    }
+    .art.big {
+      animation: bob 6s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes hum {
+    to {
+      filter: saturate(1.15) brightness(1.08);
+    }
+  }
+  @keyframes bob {
+    to {
+      translate: 0 -10px;
+    }
+  }
+</style>

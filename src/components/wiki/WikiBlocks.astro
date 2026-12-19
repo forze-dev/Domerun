@@ -1,0 +1,775 @@
+---
+// Блоки з числами з гри (src/data/wiki.json). Увесь вивід генерується, руками тут нічого не вписано.
+import { Image } from 'astro:assets';
+import {
+  data, BLOCK_TITLES, blockSlug, CATEGORY, CATEGORY_PLURAL, FIRE_MODE, fmt, pct, mmss, dps, sustainedDps, gunImg, weaponUrl, bossHp,
+} from '../../lib/wiki';
+import Bestiary from './Bestiary.astro';
+
+interface Props {
+  ids: string[];
+}
+const { ids } = Astro.props;
+const cfg = data.config;
+const CAT_ORDER = Object.keys(CATEGORY);
+// Порядок у weapons.json не збігається з порядком класів (ПП додані в кінець), тому сортуємо за класом; усередині класу порядок файлу.
+const W = [...data.weapons].sort((a, b) => CAT_ORDER.indexOf(a.category) - CAT_ORDER.indexOf(b.category));
+const bestOf = (vals: number[], dir: 'max' | 'min') => (dir === 'max' ? Math.max(...vals) : Math.min(...vals));
+
+const ITEM: Record<string, string> = {
+  ISLAND_COINS: 'Монети острова',
+  IRON_INGOT: 'Залізні злитки',
+  DIAMOND: 'Алмази',
+  RANDOM_FOOD: 'Їжа',
+  COAL: 'Вугілля',
+  RANDOM_ORE: 'Випадкова руда',
+  RANDOM_ENCHANTED_BOOK: 'Зачарована книга',
+  OBSIDIAN: 'Обсидіан',
+};
+const SLOT: Record<string, string> = { pistol: 'пістолет', smg: 'ПП', rifle: 'автомат', shotgun: 'дробовик', mix: 'автомат або дробовик', extra: 'екстра' };
+const FOOD: Record<string, string> = {
+  BREAD: 'Хліб', BAKED_POTATO: 'Печена картопля', COOKED_PORKCHOP: 'Смажена свинина', COOKED_BEEF: 'Смажена яловичина',
+  COOKED_MUTTON: 'Смажена баранина', COOKED_CHICKEN: 'Смажена курка', COOKED_RABBIT: 'Смажений кролик', COOKED_COD: 'Смажена тріска',
+  COOKED_SALMON: 'Смажений лосось', GOLDEN_CARROT: 'Золота морква', CAKE: 'Торт',
+};
+const range = (a: number, b: number) => (a === b ? String(a) : `${a}–${b}`);
+
+// --- розрахунки
+const rooms = data.rooms;
+const loot = (source: string, item: string) => data.loot.find((l) => l.source === source && l.item === item);
+const lootSources = ['room1_clear', 'room2_clear', 'room3_clear'];
+const lootItems = ['ISLAND_COINS', 'IRON_INGOT', 'DIAMOND', 'RANDOM_FOOD', 'COAL', 'RANDOM_ORE', 'RANDOM_ENCHANTED_BOOK', 'OBSIDIAN'];
+const shopName: Record<string, string> = { '1': 'Перед кімнатою 1', '2': 'Перед кімнатою 2', '3': 'Перед кімнатою 3', boss: 'Перед босом' };
+const up = data.upgrades;
+const cfgNum = cfg as Record<string, number>;
+const LVL = [1, 2, 3, 4, 5];
+const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+const slash = (a: number[]) => a.join(' / ');
+const UP_NAME: Record<string, string> = { dmg: 'Шкода', rate: 'Темп', ammo: 'Патронташ', acc: 'Точність' };
+const upWeapons = W.map((w) => ({ w, u: up.weapons.find((x) => x.id === w.id) })).filter((x): x is { w: (typeof W)[number]; u: (typeof up.weapons)[number] } => !!x.u);
+const upTotal = (u: (typeof up.weapons)[number]) => sum(u.dmg) + sum(u.rate) + sum(u.ammo) + sum(u.acc);
+const chars = up.characteristics;
+const charAll = sum(chars.flatMap((c) => c.prices));
+const charEffect = (c: (typeof chars)[number], i: number): string => {
+  const x = c as Record<string, number[] | string>;
+  const n = (k: string) => (x[k] as number[])[i];
+  if (c.id === 'vigor') return `+${n('hp')} HP, лікування ½ серця за ${n('regenS')} с`;
+  if (c.id === 'plate') return `+${n('goldHp')} золотих HP на кімнату, віддача ${pct(n('reflect'))}`;
+  if (c.id === 'agility') return `+${pct(n('speed'))} швидкості, ухил ${fmt(n('dodgeS'))} с (готовий за ${n('dodgeCdS')} с)`;
+  return `подвійна монета ${pct(n('coinDouble'))}, шанс дропу ${fmt(n('dropChance') * 100, 1)} %`;
+};
+const raid = LVL.map((L) => ({
+  L,
+  hp: cfgNum[`raidHpMult${L}`],
+  dmg: cfgNum[`raidDmgMult${L}`],
+  cap: cfgNum[`raidAliveCapSolo${L}`],
+  elites: cfgNum[`raidElites${L}`],
+  bossHp: cfgNum[`raidBossHp${L}`],
+  coin: 1 + cfg.raidCoinStep * (L - 1),
+  clear: 1 + cfg.raidClearStep * (L - 1),
+  drop: L < 5 ? cfgNum[`raidBossCoins${L}`] : 0,
+  island: cfgNum[`raidIslandCoins${L}`],
+}));
+const raidLoot = (L: number, item: string) => data.loot.find((l) => l.source === `raid_boss${L}` && l.item === item);
+const mines = data.mines;
+const levels = Array.from({ length: mines.maxLevel }, (_, i) => i + 1);
+const interval = (min: number, level: number) => min * mines.overworldIntervalFactor ** (level - 1);
+const RARITY: [string, string][] = [['common', 'Звичайне'], ['uncommon', 'Непоширене'], ['rare', 'Рідкісне'], ['epic', 'Епічне'], ['legendary', 'Легендарне']];
+const SPECIAL: Record<string, string> = { medkit: 'Аптечка', grenade: 'Граната', molotov: 'Коктейль Молотова', totem: 'Тотем безсмертя' };
+const ARMOR: [string, number][] = [
+  ['Шкіра', cfg.armorLeather], ['Золото', cfg.armorGold], ['Мідь', cfg.armorCopper], ['Кольчуга', cfg.armorChain],
+  ['Залізо', cfg.armorIron], ['Алмаз', cfg.armorDiamond], ['Незерит', cfg.armorNetherite],
+];
+const aff = data.elites.affixes;
+const affTotal = aff.reduce((s, a) => s + a.weight, 0);
+const gol = data.finalBosses.golem;
+const war = data.finalBosses.warden;
+const dpsMax = bestOf(W.map(dps), 'max');
+const magDmg = (w: (typeof W)[number]) => w.damage * w.pellets * w.magazine;
+const magMax = bestOf(W.map(magDmg), 'max');
+const gp = gol.params as Record<string, number>;
+const wp = war.params as Record<string, number>;
+const phaseRow = (b: typeof gol) =>
+  b.phases.map((p) => ({
+    from: Math.round(p.hpFrom * 100),
+    to: Math.round(p.hpTo * 100),
+    speed: p.speedMult,
+    cd: p.cooldownMult,
+  }));
+---
+
+{
+  ids.map((id) => (
+    <section class="wk-block" aria-labelledby={blockSlug(id)}>
+      <h2 id={blockSlug(id)} class="wk-block-h">{BLOCK_TITLES[id]}</h2>
+
+      {id === 'weapons-table' && (
+        <div class="hud" data-weapons-table>
+          <div class="hud-cap"><span>Стволи <b>{W.length}</b></span><span>Версія гри {data.version}</span></div>
+          <div class="chips" role="group" aria-label="Фільтр за класом">
+            <button class="chip" type="button" data-cat="all" aria-pressed="true">Усі</button>
+            {Object.entries(CATEGORY_PLURAL).map(([k, v]) => (
+              <button class="chip" type="button" data-cat={k} aria-pressed="false">{v}</button>
+            ))}
+          </div>
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Таблиця зброї, прокручується по горизонталі">
+            <table data-sortable>
+              <caption class="sr-only">Характеристики всіх стволів. Клікни на заголовок колонки, щоб відсортувати.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-sort="text">Ствол</th>
+                  <th scope="col" data-sort="text">Клас</th>
+                  <th scope="col" class="n" data-sort="num">Шкода</th>
+                  <th scope="col" class="n" data-sort="num">Шротин</th>
+                  <th scope="col" class="n" data-sort="num">Темп, 1/с</th>
+                  <th scope="col" class="n" data-sort="num">Шкода/с</th>
+                  <th scope="col" class="n" data-sort="num">Стійка шкода/с</th>
+                  <th scope="col" class="n" data-sort="num">Магазин</th>
+                  <th scope="col" class="n" data-sort="num">Запас</th>
+                  <th scope="col" class="n" data-sort="num">Перезар., с</th>
+                  <th scope="col" class="n" data-sort="num">Дальн., бл.</th>
+                  <th scope="col" class="n" data-sort="num">Розкид, °</th>
+                  <th scope="col" class="n" data-sort="num">Ціна</th>
+                  <th scope="col" data-sort="text">Стрільба</th>
+                </tr>
+              </thead>
+              <tbody>
+                {W.map((w) => {
+                  const best = (key: string, v: number, dir: 'max' | 'min') => {
+                    const vals = W.filter((x) => !(key === 'reserve' && x.reserve < 0)).map((x) => (key === 'dps' ? dps(x) : key === 'sustained' ? sustainedDps(x) : (x as Record<string, any>)[key] * (key === 'damage' ? 1 : 1)));
+                    return v === bestOf(vals, dir) ? 'best' : '';
+                  };
+                  return (
+                    <tr data-cat={w.category}>
+                      <th scope="row" data-v={w.nameUk}>
+                        <Image class="thumb" src={gunImg(w.id)} alt="" width={112} height={56} quality={60} loading="lazy" />
+                        <a href={weaponUrl(w.id)}>{w.nameUk}</a>
+                      </th>
+                      <td data-v={w.category}>{CATEGORY[w.category]}</td>
+                      <td class={`n ${best('damage', w.damage, 'max')}`} data-v={w.damage}>{w.damage}</td>
+                      <td class="n" data-v={w.pellets}>{w.pellets}</td>
+                      <td class={`n ${best('fireRate', w.fireRate, 'max')}`} data-v={w.fireRate}>{fmt(w.fireRate, 1)}</td>
+                      <td class={`n ${best('dps', dps(w), 'max')}`} data-v={dps(w)}>{fmt(dps(w), 1)}</td>
+                      <td class={`n ${best('sustained', sustainedDps(w), 'max')}`} data-v={sustainedDps(w)}>{fmt(sustainedDps(w), 1)}</td>
+                      <td class={`n ${best('magazine', w.magazine, 'max')}`} data-v={w.magazine}>{w.magazine}</td>
+                      <td class={`n ${w.reserve < 0 ? '' : best('reserve', w.reserve, 'max')}`} data-v={w.reserve < 0 ? 1e9 : w.reserve}>{w.reserve < 0 ? '∞' : w.reserve}</td>
+                      <td class={`n ${best('reloadS', w.reloadS, 'min')}`} data-v={w.reloadS}>{fmt(w.reloadS, 1)}</td>
+                      <td class={`n ${best('range', w.range, 'max')}`} data-v={w.range}>{w.range}</td>
+                      <td class={`n ${best('spreadDeg', w.spreadDeg, 'min')}`} data-v={w.spreadDeg}>{fmt(w.spreadDeg, 1)}</td>
+                      <td class="n gold" data-v={w.price}>{w.price > 0 ? w.price : 'старт'}</td>
+                      <td data-v={w.fireMode}>{FIRE_MODE[w.fireMode]}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">
+            Шкода/с = шкода x шротини x темп: теоретична, без критичних влучань (базовий шанс {pct(cfg.critChanceBase)}, множник x{fmt(cfg.critMultBase, 1)}) і промахів.
+            Стійка шкода/с = шкода x шротини x магазин / ((магазин − 1) / темп + перезарядка): враховує перезарядку.
+            Для вибухових (RPG-7, M32) це шкода по одному мобу; вибух б’є по площі, тож по групі виходить більше.
+            Смарагдовим виділено найкраще значення в колонці. Ціна в монетах рану; Glock 17 вже є на старті.
+          </p>
+        </div>
+      )}
+
+      {id === 'weapons-bars' && (
+        <div class="wk-two">
+          {[
+            { cap: 'Шкода за секунду', unit: 'од./с', val: (w: (typeof W)[number]) => dps(w), max: dpsMax, digits: 1 },
+            { cap: 'Шкода за один магазин', unit: 'од.', val: magDmg, max: magMax, digits: 0 },
+          ].map((chart) => (
+            <div class="hud">
+              <div class="hud-cap"><span>{chart.cap}</span><b>{chart.unit}</b></div>
+              <ul class="bars">
+                {[...W].sort((a, b) => chart.val(b) - chart.val(a)).map((w) => (
+                  <li>
+                    <a href={weaponUrl(w.id)}>{w.nameUk}</a>
+                    <span class="track" aria-hidden="true"><span class="fill" style={`--v:${(chart.val(w) / chart.max) * 100}`}></span></span>
+                    <span class="val">{fmt(chart.val(w), chart.digits)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {id === 'grenades' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Граната й Молотов, таблиця">
+            <table>
+              <thead><tr><th scope="col">Параметр</th><th scope="col">Граната</th><th scope="col">Коктейль Молотова</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Шкода</th><td class="n">{cfg.fragDamage} разом</td><td class="n">{cfg.molotovDps} за с у вогні</td></tr>
+                <tr><th scope="row">Радіус, бл.</th><td class="n">{fmt(cfg.fragRadius, 1)}</td><td class="n">{fmt(cfg.molotovRadius, 1)}</td></tr>
+                <tr><th scope="row">Тривалість</th><td class="n">миттєво</td><td class="n">{cfg.molotovFireS} с</td></tr>
+                <tr><th scope="row">Догоряння після виходу з вогню</th><td class="n">немає</td><td class="n">{cfg.molotovAfterburnS} с по {cfg.molotovAfterburnDps}/с</td></tr>
+                <tr><th scope="row">Невразливі до вогню</th><td class="n">шкода повна</td><td class="n">x{fmt(cfg.molotovFireImmuneMult, 1)} шкоди</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Шкода гранати й Молотова множиться на коефіцієнт HP кімнати.</p>
+        </div>
+      )}
+
+      {id === 'rooms' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Кімнати в цифрах, таблиця">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Кімната</th><th scope="col" class="n">Таймер</th><th scope="col" class="n">Еліта, від початку</th>
+                  <th scope="col" class="n">HP мобів</th><th scope="col" class="n">Шкода мобів</th><th scope="col" class="n">Темп спавну</th>
+                  <th scope="col" class="n">Монети рану в сейв-зоні</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rooms.map((r) => (
+                  <tr>
+                    <th scope="row">Кімната {r.room}</th>
+                    <td class="n">{mmss(r.timerS)}</td>
+                    <td class="n">{mmss(Math.round(r.eliteAt[0] * r.timerS))}</td>
+                    <td class="n">x{fmt(r.hpMult)}</td>
+                    <td class="n">x{fmt(r.dmgMult)}</td>
+                    <td class="n">x{fmt(r.baseSpawnRate)}</td>
+                    <td class="n gold">+{r.clearBonus}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row">Арена боса</th>
+                  <td class="n muted">—</td><td class="n muted">—</td>
+                  <td class="n">x{fmt(data.bossArena.hpMult)}</td><td class="n">x{fmt(data.bossArena.dmgMult)}</td><td class="n muted">—</td>
+                  <td class="n muted">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Коефіцієнти застосовуються до значень моба для одного гравця. «Еліта, від початку»: через скільки після початку бою в кімнаті з’являється еліта.</p>
+        </div>
+      )}
+
+      {id === 'room-rewards' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Нагороди за кімнати, таблиця">
+            <table>
+              <thead>
+                <tr><th scope="col">Нагорода</th><th scope="col" class="n">Кімната 1-1</th><th scope="col" class="n">Кімната 1-2</th><th scope="col" class="n">Кімната 1-3</th></tr>
+              </thead>
+              <tbody>
+                {lootItems.map((it) => (
+                  <tr>
+                    <th scope="row">{ITEM[it]}</th>
+                    {lootSources.map((s) => {
+                      const e = loot(s, it);
+                      return <td class={`n ${e ? '' : 'muted'}`}>{e ? range(e.min, e.max) : '—'}</td>;
+                    })}
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row">Монети рану в сейв-зоні</th>
+                  {rooms.map((r) => <td class="n gold">{r.clearBonus}</td>)}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Нагорода йде кожному, хто дійшов. Діапазон: кидок випадковий; правило смерті бере нижню або верхню межу (див. статтю про нагороди). Це кімнати першого рівня рейду, до першого боса; за боса рівня див. таблицю «Нагорода за боса рівня».</p>
+        </div>
+      )}
+
+      {id === 'shop' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Асортимент магазинів, таблиця">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Магазин</th><th scope="col" class="n">Стволів</th>
+                  <th scope="col">Слоти зброї</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.shop.map((s) => (
+                  <tr>
+                    <th scope="row">{shopName[s.shopId]}</th>
+                    <td class="n">{s.weaponOffers}</td>
+                    <td class="wrap">{s.weaponSlots.map((x) => SLOT[x]).join(', ')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Реролл змінює зброю в межах слота: {cfg.rerollBase} монет, кожен наступний дорожчий у {fmt(cfg.rerollGrowth, 1)} раза. Продаж зброї: {pct(cfg.sellRatio)} вкладеного (сам ствол плюс його покращення). Характеристики й покращення зброї доступні у вкладках «Характеристики» й «Арсенал» магазину.</p>
+        </div>
+      )}
+
+      {id === 'weapon-upgrades' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Ціни покращень зброї, таблиця">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Ствол</th>
+                  {Object.values(UP_NAME).map((n) => <th scope="col">{n}, ціна рівнів 1-5</th>)}
+                  <th scope="col" class="n">Усе разом</th>
+                </tr>
+              </thead>
+              <tbody>
+                {upWeapons.map(({ w, u }) => (
+                  <tr>
+                    <th scope="row"><a href={weaponUrl(w.id)}>{w.nameUk}</a></th>
+                    <td class="n gold">{slash(u.dmg)}</td>
+                    <td class="n gold">{slash(u.rate)}</td>
+                    <td class="n gold">{u.ammo.length ? slash(u.ammo) : 'немає: набої безлімітні'}</td>
+                    <td class="n gold">{slash(u.acc)}</td>
+                    <td class="n gold">{upTotal(u)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">
+            Ціни в монетах рану. Кожен рівень: шкода +{pct(cfg.upgDmgPer)}, темп +{pct(cfg.upgRatePer)} (перезарядка на {pct(cfg.upgReloadPer)} швидша), запас набоїв +{pct(cfg.upgAmmoPer)} (щонайменше +1), розкид −{pct(cfg.upgSpreadPer)} і дальність +{pct(cfg.upgRangePer)}. Рівень N відкривається з рівня рейду N.
+            «Поповнити набої» (окремо для кожного ствола): x{fmt(cfg.refillK)} від стійкої шкоди за секунду ствола з усіма покращеннями, округлено до 5, але не менше {cfg.refillMin} монет. Ціна завжди повна.
+          </p>
+        </div>
+      )}
+
+      {id === 'characteristics' && (
+        <div class="wk-two">
+          <div class="hud">
+            <div class="hud-cap"><span>Ціни рівнів</span><b>монети рану</b></div>
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Ціни характеристик, таблиця">
+              <table>
+                <thead><tr><th scope="col">Характеристика</th>{LVL.map((l) => <th scope="col" class="n">{l}</th>)}<th scope="col" class="n">Разом</th></tr></thead>
+                <tbody>
+                  {chars.map((c) => (
+                    <tr><th scope="row">{c.nameUk}</th>{c.prices.map((v) => <td class="n gold">{v}</td>)}<td class="n gold">{sum(c.prices)}</td></tr>
+                  ))}
+                  <tr><th scope="row">Усі чотири</th><td class="n muted" colspan="5"></td><td class="n gold">{charAll}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="hud">
+            <div class="hud-cap"><span>Ефект за рівнем</span><b>1 серце = 2 HP</b></div>
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Ефекти характеристик, таблиця">
+              <table>
+                <thead><tr><th scope="col" class="n">Рівень</th>{chars.map((c) => <th scope="col">{c.nameUk}</th>)}</tr></thead>
+                <tbody>
+                  {LVL.map((l, i) => (
+                    <tr><th scope="row" class="n">{l}</th>{chars.map((c) => <td class="wrap">{charEffect(c, i)}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="hud-note">Рівень N відкривається з рівня рейду N. «Відновити серце»: {cfg.heartRestoreBase} монет і ще +{cfg.heartRestoreStep} за кожне попереднє відновлення на цьому рівні рейду.</p>
+          </div>
+        </div>
+      )}
+
+      {id === 'raid-levels' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Рівні рейду, таблиця">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Рівень</th><th scope="col" class="n">HP мобів</th><th scope="col" class="n">Шкода мобів</th>
+                  <th scope="col" class="n">Мобів одночасно (соло)</th><th scope="col" class="n">Еліт у кімнаті</th>
+                  <th scope="col" class="n">HP боса (соло)</th><th scope="col" class="n">Монети за еліту й босів</th>
+                  <th scope="col" class="n">Бонус за кімнату</th><th scope="col" class="n">Дроп боса, монети рану</th>
+                </tr>
+              </thead>
+              <tbody>
+                {raid.map((r) => (
+                  <tr>
+                    <th scope="row">{r.L}</th>
+                    <td class="n">x{fmt(r.hp, 1)}</td>
+                    <td class="n">x{fmt(r.dmg)}</td>
+                    <td class="n">{r.cap}</td>
+                    <td class="n">{r.elites}</td>
+                    <td class="n">{r.L === 5 ? `2 x ${r.bossHp.toLocaleString('uk-UA')}` : r.bossHp.toLocaleString('uk-UA')}</td>
+                    <td class="n gold">x{fmt(r.coin, 1)}</td>
+                    <td class="n gold">x{fmt(r.clear, 1)}</td>
+                    <td class="n gold">{r.drop || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">
+            Множники рівня стоять зверху від зростання між кімнатами всередині рівня (таблиця «Кімнати в цифрах»). Мобів одночасно в паті: 120 / 150 / 180 на всіх рівнях.
+            HP босів у паті більше: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого. Плакальниця на 3-4 має близько 4 400 HP, Палій на 4-4 близько 4 500.
+            Монета за звичайного моба скрізь одна.
+          </p>
+        </div>
+      )}
+
+      {id === 'raid-rewards' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Нагорода за боса рівня, таблиця">
+            <table>
+              <thead>
+                <tr><th scope="col">Нагорода</th>{LVL.map((l) => <th scope="col" class="n">Бос {l}-4</th>)}</tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Монети острова разом за рейд</th>
+                  {raid.map((r) => <td class="n gold">{r.island}</td>)}
+                </tr>
+                {lootItems.filter((it) => it !== 'ISLAND_COINS' && it !== 'RANDOM_FOOD').map((it) => (
+                  <tr>
+                    <th scope="row">{ITEM[it]}</th>
+                    {LVL.map((l) => {
+                      const e = raidLoot(l, it);
+                      return <td class={`n ${e ? '' : 'muted'}`}>{e ? range(e.min, e.max) : '—'}</td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Монети острова накопичуються: кожен бос доплачує різницю до суми в таблиці. Ресурси виплачуються за кожного боса окремо. Усе виплачується один раз, після повернення на острів. За весь рейд не більше 32 алмазів. Дроп боса в монетах рану, життя, гранату, Молотов і аптечку дивись у таблиці «Рівні рейду» й статті про рейд.</p>
+        </div>
+      )}
+
+      {id === 'mines' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Рівні шахтаря, таблиця">
+            <table>
+              <thead><tr><th scope="col" class="n">Рівень</th><th scope="col" class="n">Видобуток 1 предмета кожні</th><th scope="col" class="n">Ціна покращення до наступного</th></tr></thead>
+              <tbody>
+                {levels.map((l) => (
+                  <tr>
+                    <th scope="row" class="n">{l}</th>
+                    <td class="n">{mmss(Math.round(interval(mines.overworldIntervalMin, l) * 60))}</td>
+                    <td class="n gold">{l < mines.maxLevel ? mines.upgradePrices[l - 1] : 'максимум'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Купівля шахтаря: {mines.buyOverworld} монет для звичайної шахти, {mines.buySpecial} для особливої. Інтервал кожного рівня x{fmt(mines.overworldIntervalFactor)} від попереднього. Незер і Енд поки без шахтарів (множники цін x{mines.priceNetherMult} і x{mines.priceEndMult}, коли відкриються).</p>
+        </div>
+      )}
+
+      {id === 'mine-drops' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Шанси видобутку, таблиця">
+            <table>
+              <thead><tr><th scope="col">Рідкість</th><th scope="col" class="n">Рівень 1</th><th scope="col" class="n">Рівень 5</th><th scope="col" class="n">Рівень 10</th></tr></thead>
+              <tbody>
+                {RARITY.map(([k, label]) => (
+                  <tr>
+                    <th scope="row">{label}</th>
+                    {(mines.groups as Record<string, number[]>)[k].map((v) => <td class="n">{fmt(v, 1)} %</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Шанс групи; усередині групи предмет випадковий. Між рівнями 1, 5 і 10 значення ростуть лінійно.</p>
+        </div>
+      )}
+
+      {id === 'mine-special' && (
+        <div class="wk-two">
+          <div class="hud">
+            <div class="hud-cap"><span>Особлива шахта</span><b>рівень 1 → 10</b></div>
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Особлива шахта, таблиця">
+              <table>
+                <thead><tr><th scope="col">Предмет</th><th scope="col" class="n">Кожні, хв (рівень 1)</th><th scope="col" class="n">Кожні, хв (рівень 10)</th></tr></thead>
+                <tbody>
+                  {Object.entries(mines.special as Record<string, number[]>).map(([k, v]) => (
+                    <tr><th scope="row">{SPECIAL[k]}</th><td class="n">{v[0]}</td><td class="n">{v[1]}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="hud">
+            <div class="hud-cap"><span>Їжа шахтаря</span><b>хвилин роботи</b></div>
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Їжа шахтаря, таблиця">
+              <table>
+                <thead><tr><th scope="col">Їжа</th><th scope="col" class="n">На скільки вистачає, хв</th></tr></thead>
+                <tbody>
+                  {Object.entries(mines.food as Record<string, number>).map(([k, v]) => (
+                    <tr><th scope="row">{FOOD[k]}</th><td class="n">{v}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {id === 'quests' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Квести, таблиця">
+            <table>
+              <thead><tr><th scope="col" class="n">№</th><th scope="col">Квест</th><th scope="col">Умова</th><th scope="col" class="n">Ціль</th><th scope="col" class="n">Нагорода, монет</th></tr></thead>
+              <tbody>
+                {data.quests.map((q) => (
+                  <tr>
+                    <td class="n muted">{q.order}</td>
+                    <th scope="row">{q.nameUk}</th>
+                    <td class="wrap" style="min-width:34ch">{q.descriptionUk}</td>
+                    <td class="n">{q.target}</td>
+                    <td class="n gold">{q.reward}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row" colspan="4">Разом за всі квести</th>
+                  <td class="n gold">{data.quests.reduce((s, q) => s + q.reward, 0)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {id === 'armor' && (
+        <div class="wk-two">
+          <div class="hud">
+            <div class="hud-cap"><span>Повний комплект</span><b>зменшення шкоди</b></div>
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Броня за матеріалами, таблиця">
+              <table>
+                <thead><tr><th scope="col">Матеріал</th><th scope="col" class="n">Зменшення шкоди</th></tr></thead>
+                <tbody>{ARMOR.map(([n, v]) => <tr><th scope="row">{n}</th><td class="n">{pct(v)}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+          <div class="hud">
+            <div class="hud-cap"><span>Частки частин</span><b>можна змішувати</b></div>
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Частки частин броні, таблиця">
+              <table>
+                <thead><tr><th scope="col">Частина</th><th scope="col" class="n">Частка</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Шолом</th><td class="n">{pct(cfg.armorShareHelmet)}</td></tr>
+                  <tr><th scope="row">Нагрудник</th><td class="n">{pct(cfg.armorShareChest)}</td></tr>
+                  <tr><th scope="row">Штани</th><td class="n">{pct(cfg.armorShareLegs)}</td></tr>
+                  <tr><th scope="row">Чоботи</th><td class="n">{pct(cfg.armorShareBoots)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="hud-note">Захист на частині: +{pct(cfg.armorProtLevel)} за рівень. Захист від снарядів, вибухів, вогню: +{pct(cfg.armorSpecialLevel)} за рівень проти свого типу шкоди.</p>
+          </div>
+        </div>
+      )}
+
+      {id === 'bestiary-mobs' && <Bestiary group="mob" />}
+      {id === 'bestiary-elites' && <Bestiary group="elite" />}
+      {id === 'bestiary-room-bosses' && <Bestiary group="room-boss" />}
+      {id === 'bestiary-final-bosses' && <Bestiary group="final-boss" />}
+
+      {id === 'elite-affixes' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Афікси еліт, таблиця">
+            <table>
+              <thead><tr><th scope="col">Афікс</th><th scope="col" class="n">Шкода</th><th scope="col" class="n">Швидкість</th><th scope="col" class="n">Шанс</th></tr></thead>
+              <tbody>
+                {aff.map((a) => (
+                  <tr><th scope="row">{a.nameUk}</th><td class="n">x{fmt(a.dmgMult)}</td><td class="n">x{fmt(a.speedMult)}</td><td class="n">{pct(a.weight / affTotal)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Афікс не міняє HP: HP еліти задано окремо за кімнатою й розміром паті.</p>
+        </div>
+      )}
+
+      {id === 'party-scaling' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Паті в цифрах, таблиця">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Гравців</th><th scope="col" class="n">HP звичайних мобів</th><th scope="col" class="n">HP боса кімнати</th><th scope="col" class="n">HP фінального боса</th>
+                  <th scope="col" class="n">Уламків Голема</th><th scope="col" class="n">Монети за еліту</th><th scope="col" class="n">Монети за боса кімнати</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[1, 2, 3, 4].map((n) => (
+                  <tr>
+                    <th scope="row" class="n">{n}</th>
+                    <td class="n">x{fmt(1 + cfg.partyHpK * (n - 1))}</td>
+                    <td class="n">x{fmt(1 + cfg.rbPartyHpK * (n - 1))}</td>
+                    <td class="n">{bossHp(n).toLocaleString('uk-UA')}</td>
+                    <td class="n">{n === 1 ? gp.shardCountSolo : n >= gp.bigPartyFrom ? gp.shardCountBigParty : gp.shardCount}</td>
+                    <td class="n gold">{n === 1 ? cfg.eliteCoinsSolo : Math.floor(cfg.eliteCoinsParty / n)}</td>
+                    <td class="n gold">{n === 1 ? cfg.rbCoinsSolo : Math.floor(cfg.rbCoinsParty / n)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Монети: пул ділиться порівну між усіма, хто ще в рані, остача не виплачується. Множник HP фінального боса: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого.</p>
+        </div>
+      )}
+
+      {id === 'boss-golem' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Атаки Голема, таблиця">
+            <table>
+              <thead><tr><th scope="col">Атака</th><th scope="col" class="n">Шкода</th><th scope="col">Параметри</th><th scope="col" class="n">Перезарядка, с</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Удар (slam)</th><td class="n">{gp.slamDamage}</td><td class="wrap">сектор ±{gp.slamHalfAngle}°, досяг {fmt(gp.slamReach, 1)} бл., попередження {fmt(gp.slamTelegraphS, 1)} с</td><td class="n">{fmt(gp.slamCooldownS, 1)}</td></tr>
+                <tr><th scope="row">Топтання (stomp)</th><td class="n">{gp.stompDamage}</td><td class="wrap">хвиля по колу, радіус {gp.stompRadius} бл., попередження {fmt(gp.stompTelegraphS, 1)} с; можна перестрибнути</td><td class="n">{gp.stompCooldownS}</td></tr>
+                <tr><th scope="row">Брила (boulder)</th><td class="n">{gp.boulderDamage}</td><td class="wrap">з 2 фази; зона приземлення радіус {gp.boulderRadius} бл., політ {fmt(gp.boulderFlightS, 1)} с, до {gp.boulderMaxRange} бл.; у 3 фазі {gp.boulderCountP3} брили</td><td class="n">{gp.boulderCooldownS}</td></tr>
+                <tr><th scope="row">Телепорт</th><td class="n">{gp.tpDamage}</td><td class="wrap">мітка {gp.tpMarkS} с, радіус удару {fmt(gp.tpHitRadius, 1)} бл.</td><td class="n">{gp.tpCooldownS}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Фази Голема, таблиця">
+            <table>
+              <thead><tr><th scope="col">Фаза</th><th scope="col" class="n">HP боса</th><th scope="col">Атаки</th><th scope="col" class="n">Швидкість</th><th scope="col" class="n">Перезарядки</th></tr></thead>
+              <tbody>
+                {gol.phases.map((p, i) => (
+                  <tr>
+                    <th scope="row">{p.phase}</th>
+                    <td class="n">{Math.round(p.hpFrom * 100)}–{Math.round(p.hpTo * 100)} %</td>
+                    <td class="wrap">{p.attacks.map((a) => ({ slam: 'удар', stomp: 'топтання', boulder: 'брила', teleport: 'телепорт' } as Record<string, string>)[a]).join(', ')}</td>
+                    <td class="n">x{fmt(phaseRow(gol)[i].speed)}</td>
+                    <td class="n">x{fmt(phaseRow(gol)[i].cd)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Шкода в одиницях HP гравця (у гравця {cfg.playerBaseHp} HP; смертельний удар розбиває серце). Базова швидкість {fmt(gol.speedBps, 1)} бл/с.</p>
+        </div>
+      )}
+
+      {id === 'boss-warden' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Атаки Вардена, таблиця">
+            <table>
+              <thead><tr><th scope="col">Атака</th><th scope="col" class="n">Шкода</th><th scope="col">Параметри</th><th scope="col" class="n">Перезарядка, с</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Ривок</th><td class="n">{wp.dashDamage}</td><td class="wrap">цілиться {wp.dashAimS} с, мчить {wp.dashSpeedBps} бл/с до точки, де стояв гравець, до {wp.dashMaxDist} бл.; слід радіус {fmt(wp.trailRadius, 1)} бл. тримається {wp.trailLifeS} с</td><td class="n">{wp.dashCooldownS}</td></tr>
+                <tr><th scope="row">Звукова хвиля</th><td class="n">розбите серце</td><td class="wrap">заряджається {wp.sonicChargeS} с, кільце розходиться {fmt(wp.sonicSpeedBps, 1)} бл/с до {wp.sonicMaxRadius} бл.; за стіною можна сховатися</td><td class="n">{wp.sonicCooldownS}</td></tr>
+                <tr><th scope="row">Снаряд</th><td class="n">{wp.projBlastDamage}</td><td class="wrap">з 2 фази; швидкість {wp.projSpeedBps} бл/с, вибух радіусом {wp.projBlastRadius} бл. (на краю шкода менша)</td><td class="n">{wp.projCooldownS}</td></tr>
+                <tr><th scope="row">Телепорт</th><td class="n">{wp.tpDamage}</td><td class="wrap">мітка {wp.tpMarkS} с, радіус удару {fmt(wp.tpHitRadius, 1)} бл.</td><td class="n">{wp.tpCooldownS}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Фази Вардена, таблиця">
+            <table>
+              <thead><tr><th scope="col">Фаза</th><th scope="col" class="n">HP боса</th><th scope="col" class="n">Швидкість</th><th scope="col" class="n">Перезарядки</th></tr></thead>
+              <tbody>
+                {war.phases.map((p, i) => (
+                  <tr><th scope="row">{p.phase}</th><td class="n">{Math.round(p.hpFrom * 100)}–{Math.round(p.hpTo * 100)} %</td><td class="n">x{fmt(phaseRow(war)[i].speed)}</td><td class="n">x{fmt(phaseRow(war)[i].cd)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Шкода в одиницях HP гравця (у гравця {cfg.playerBaseHp} HP). Базова швидкість {fmt(war.speedBps, 1)} бл/с.</p>
+        </div>
+      )}
+
+      {id === 'boss-pyro' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Палій-Вартовий, таблиця">
+            <table>
+              <thead><tr><th scope="col">Параметр</th><th scope="col" class="n">Значення</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">HP для одного гравця</th><td class="n">{data.mobs.find((m) => m.id === 'rb_pyro')!.hpBase}</td></tr>
+                <tr><th scope="row">Швидкість, бл/с</th><td class="n">{fmt(data.mobs.find((m) => m.id === 'rb_pyro')!.speedBps, 1)}</td></tr>
+                <tr><th scope="row">Залп</th><td class="n">{cfg.rbPyroVolleyCount} кулі раз на {cfg.rbPyroVolleyCdS} с</td></tr>
+                <tr><th scope="row">Шкода кулі</th><td class="n">{cfg.rbPyroBallDamage} + підпал {cfg.rbPyroBallBurnS} с</td></tr>
+                <tr><th scope="row">Швидкість кулі, бл/с</th><td class="n">{cfg.rbPyroBallSpeedBps}</td></tr>
+                <tr><th scope="row">Дальність, бл.</th><td class="n">{cfg.rbPyroRange}</td></tr>
+                <tr><th scope="row">Тримає дистанцію, бл.</th><td class="n">{cfg.rbPyroStopDist}</td></tr>
+                <tr><th scope="row">Телепорт до гравця</th><td class="n">раз на {cfg.rbTeleportCdS} с, мітка {fmt(cfg.rbTpMarkS, 0)} с, шкода {cfg.rbTpDamage}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {id === 'boss-weeper' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Плакальниця, таблиця">
+            <table>
+              <thead><tr><th scope="col">Параметр</th><th scope="col" class="n">Значення</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">HP для одного гравця</th><td class="n">{data.mobs.find((m) => m.id === 'rb_weeper')!.hpBase}</td></tr>
+                <tr><th scope="row">Сльоза-бомба</th><td class="n">раз на {cfg.rbWeeperBombCdS} с, кільце за {fmt(cfg.rbWeeperBombMarkS, 0)} с, радіус {fmt(cfg.rbWeeperBombRadius, 0)} бл., шкода {cfg.rbWeeperBombDamage}</td></tr>
+                <tr><th scope="row">Вогняна куля</th><td class="n">раз на {cfg.rbWeeperFireCdS} с, радіус {fmt(cfg.rbWeeperFireRadius, 0)} бл., шкода {cfg.rbWeeperFireDamage}</td></tr>
+                <tr><th scope="row">Відбита куля</th><td class="n">знімає {fmt(cfg.rbWeeperReflectPct, 0)} % максимального HP боса</td></tr>
+                <tr><th scope="row">Нижче {pct(cfg.rbWeeperRageHp)} HP</th><td class="n">перезарядки x{fmt(cfg.rbWeeperRageCdMult)}, піднімається ближче до склепіння</td></tr>
+                <tr><th scope="row">Телепорт до гравця</th><td class="n">раз на {cfg.rbTeleportCdS} с, мітка {fmt(cfg.rbTpMarkS, 0)} с, шкода {cfg.rbTpDamage}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </section>
+  ))
+}
+
+<style>
+  .wk-block {
+    margin-top: var(--s8);
+  }
+  .wk-block-h {
+    margin-bottom: var(--s4);
+    padding-top: var(--s5);
+    border-top: 2px solid var(--line);
+    font-size: var(--fs-px-m);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .wk-two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: var(--s5);
+    align-items: start;
+  }
+  .wk-two :global(.hud) {
+    margin-block: 0;
+  }
+</style>
+
+<script>
+  // Сортування колонок і фільтр за класом. Без JS таблиці лишаються повними.
+  document.querySelectorAll<HTMLTableElement>('table[data-sortable]').forEach((table) => {
+    const body = table.tBodies[0];
+    const heads = [...table.querySelectorAll<HTMLTableCellElement>('thead th[data-sort]')];
+    heads.forEach((th, col) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.innerHTML = th.innerHTML;
+      btn.title = 'Сортувати';
+      th.replaceChildren(btn);
+      btn.addEventListener('click', () => {
+        const asc = th.getAttribute('aria-sort') !== 'ascending';
+        heads.forEach((h) => h.removeAttribute('aria-sort'));
+        th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+        const num = th.dataset.sort === 'num';
+        const val = (tr: HTMLTableRowElement) => {
+          const c = tr.cells[col];
+          return c.dataset.v ?? c.textContent ?? '';
+        };
+        const rows = [...body.rows].sort((a, b) => {
+          const x = val(a);
+          const y = val(b);
+          const r = num ? Number(x) - Number(y) : x.localeCompare(y, 'uk');
+          return asc ? r : -r;
+        });
+        body.append(...rows);
+      });
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-weapons-table]').forEach((box) => {
+    const chips = [...box.querySelectorAll<HTMLButtonElement>('.chip')];
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        const cat = chip.dataset.cat;
+        box.querySelectorAll<HTMLTableRowElement>('tbody tr').forEach((tr) => {
+          tr.hidden = cat !== 'all' && tr.dataset.cat !== cat;
+        });
+      }),
+    );
+  });
+</script>

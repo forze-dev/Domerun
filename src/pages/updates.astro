@@ -1,0 +1,405 @@
+---
+import Base from '../layouts/Base.astro';
+import Kicker from '../components/Kicker.astro';
+import Button from '../components/Button.astro';
+import Delta from '../components/Delta.astro';
+import CategoryChips from '../components/CategoryChips.astro';
+import { CATEGORIES, getUpdates, formatDate, isoDate, type Category } from '../lib/updates';
+
+const all = await getUpdates();
+const [latest, ...older] = all;
+const base = new URL('/', Astro.site).href.replace(/\/$/, '');
+const shown = latest ? latest.data.changes.slice(0, 5) : [];
+const hidden = latest ? latest.data.changes.length - shown.length : 0;
+const cats = Object.keys(CATEGORIES) as Category[];
+
+const title = 'Оновлення Domerun: історія версій майнкрафт-сервера';
+const description = `Оновлення українського майнкрафт-сервера Domerun від 0.1.0 до ${latest?.data.version ?? ''}: нова механіка, баланс і виправлення, «було → стало».`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Головна', item: `${base}/` },
+        { '@type': 'ListItem', position: 2, name: 'Оновлення', item: `${base}/updates` },
+      ],
+    },
+    {
+      '@type': 'CollectionPage',
+      name: 'Історія оновлень Domerun',
+      url: `${base}/updates`,
+      inLanguage: 'uk',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: all.map((u, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          url: `${base}/updates/${u.id}`,
+          name: `Версія ${u.data.version}: ${u.data.title}`,
+        })),
+      },
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Оновлення Domerun" href="/updates/rss.xml" />
+  <section class="head">
+    <div class="container">
+      <div class="head-in">
+        <Kicker>Patch notes</Kicker>
+        <h1>Історія оновлень</h1>
+        <p class="lead">Усе, що змінювалось на сервері: що нового, що підкрутили в балансі й що виправили. Найновіша версія зверху.</p>
+        <p class="rss"><a href="/updates/rss.xml">RSS-стрічка оновлень</a></p>
+      </div>
+    </div>
+  </section>
+
+  {
+    latest && (
+      <section class="container latest-wrap" aria-labelledby="latest-title">
+        <article class="latest panel">
+          <div class="l-main">
+            <p class="badge-row">
+              <span class="now mono">Остання версія</span>
+              <span class="ver mono" style={`view-transition-name: update-${latest.id}`}>v{latest.data.version}</span>
+              <time class="mono" datetime={isoDate(latest.data.date)}>{formatDate(latest.data.date)}</time>
+            </p>
+            <h2 id="latest-title">{latest.data.title}</h2>
+            <p class="lead">{latest.data.summary}</p>
+            <CategoryChips categories={latest.data.categories} />
+            <div class="read">
+              <Button href={`/updates/${latest.id}`}>Читати оновлення</Button>
+            </div>
+          </div>
+          {shown.length > 0 && (
+            <div class="l-delta">
+              <h3 class="mono small-h">Було → стало</h3>
+              <ul role="list">
+                {shown.map((c) => (
+                  <Delta {...c} />
+                ))}
+              </ul>
+              {hidden > 0 && <p class="more"><a href={`/updates/${latest.id}#changes`}>і ще {hidden} змін у повному записі</a></p>}
+            </div>
+          )}
+        </article>
+      </section>
+    )
+  }
+
+  <section class="section older" aria-labelledby="older-title">
+    <div class="container">
+      <div class="bar">
+        <h2 id="older-title">Раніше</h2>
+        <div class="filter" data-filter hidden role="group" aria-label="Фільтр за типом змін">
+          <button type="button" aria-pressed="true" data-cat="all">Усі</button>
+          {cats.map((c) => (
+            <button type="button" aria-pressed="false" data-cat={c}>{CATEGORIES[c].label}</button>
+          ))}
+        </div>
+      </div>
+      <ol class="timeline" role="list">
+        {
+          older.map((u) => (
+            <li class="node" data-cats={u.data.categories.join(' ')}>
+              <span class="dot" aria-hidden="true"></span>
+              <article class="card panel">
+                <header>
+                  <span class="ver mono" style={`view-transition-name: update-${u.id}`}>v{u.data.version}</span>
+                  <time class="mono" datetime={isoDate(u.data.date)}>{formatDate(u.data.date)}</time>
+                </header>
+                <h3><a href={`/updates/${u.id}`}>{u.data.title}</a></h3>
+                <p>{u.data.summary}</p>
+                <CategoryChips categories={u.data.categories} />
+                <p class="open">
+                  <a href={`/updates/${u.id}`}>
+                    Докладніше про {u.data.version}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </p>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="none" data-none hidden>Для цього типу змін у старих версіях записів нема. Зніми фільтр, щоб побачити все.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('.timeline .node');
+  const none = document.querySelector<HTMLElement>('[data-none]');
+  if (bar) {
+    bar.hidden = false;
+    bar.addEventListener('click', (e) => {
+      const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-cat]');
+      if (!btn) return;
+      const cat = btn.dataset.cat!;
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let left = 0;
+      items.forEach((li) => {
+        const ok = cat === 'all' || (li.dataset.cats ?? '').split(' ').includes(cat);
+        li.hidden = !ok;
+        if (ok) left++;
+      });
+      if (none) none.hidden = left > 0;
+    });
+  }
+</script>
+
+<style>
+  .head {
+    padding: calc(var(--header-h) + var(--s8)) 0 var(--s7);
+    background: radial-gradient(60% 80% at 20% 0%, rgb(116 87 163 / 0.28), transparent 70%);
+  }
+  .head-in {
+    display: grid;
+    gap: var(--s4);
+    max-width: 860px;
+  }
+  .head h1 {
+    font-size: var(--fs-px-xl);
+  }
+  .rss a {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+  .rss a:hover {
+    color: var(--portal-text);
+  }
+
+  .latest {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--s7);
+    padding: var(--s7);
+    background: rgb(45 244 182 / 0.5);
+  }
+  .l-main {
+    display: grid;
+    gap: var(--s4);
+    align-content: start;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3);
+  }
+  .now {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--emerald);
+  }
+  .latest h2 {
+    font-size: var(--fs-px-l);
+  }
+  .latest .ver {
+    background: var(--emerald);
+    color: var(--bg);
+  }
+  .read {
+    margin-top: var(--s2);
+  }
+  .l-delta {
+    align-self: start;
+    padding: var(--s5);
+    background: var(--bg);
+    box-shadow: inset 0 0 0 2px var(--line);
+  }
+  .small-h {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: var(--s2);
+  }
+  .l-delta ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Дельти тут стоять на першому екрані: scroll-анімація «друку» їх би недомальовувала */
+  .l-delta :global(svg),
+  .l-delta :global(ins) {
+    animation-name: none !important;
+  }
+  .more {
+    padding-top: var(--s3);
+    border-top: 2px solid var(--line);
+    font-size: var(--fs-small);
+  }
+  .more a {
+    color: var(--portal-text);
+  }
+
+  .ver {
+    padding: 6px 10px;
+    background: var(--panel-2);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  time {
+    font-size: 0.75rem;
+    color: var(--text-3);
+  }
+
+  .older {
+    padding-top: var(--s9);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--s4);
+    margin-bottom: var(--s6);
+  }
+  .bar h2 {
+    font-size: var(--fs-px-l);
+  }
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+  .filter[hidden] {
+    display: none;
+  }
+  .filter button {
+    min-height: 44px;
+    padding: 0 var(--s4);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    color: var(--text-2);
+    background: var(--panel);
+    border: 0;
+    box-shadow: inset 0 0 0 2px var(--line);
+    cursor: pointer;
+    transition:
+      background-color var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease);
+  }
+  .filter button[aria-pressed='true'] {
+    background: var(--emerald);
+    color: var(--bg);
+    box-shadow: var(--bevel);
+  }
+  @media (hover: hover) {
+    .filter button[aria-pressed='false']:hover {
+      background: var(--panel-2);
+      color: var(--text);
+    }
+  }
+
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: var(--s5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .node {
+    position: relative;
+    padding-left: 44px;
+  }
+  .node[hidden] {
+    display: none;
+  }
+  .node::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: calc(-1 * var(--s5));
+    width: 2px;
+    background: var(--line);
+  }
+  .node:last-child::before {
+    bottom: 0;
+  }
+  .dot {
+    position: absolute;
+    left: 0;
+    top: 28px;
+    width: 16px;
+    height: 16px;
+    background: var(--portal);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .card {
+    display: grid;
+    gap: var(--s3);
+    align-content: start;
+    padding: var(--s6);
+  }
+  .card header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3);
+  }
+  .card h3 {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: var(--fs-px-s);
+    line-height: var(--lh-display);
+  }
+  .card h3 a {
+    text-decoration: none;
+  }
+  .card h3 a:hover {
+    color: var(--emerald);
+  }
+  .card p {
+    color: var(--text-2);
+    line-height: 1.55;
+    max-width: 62ch;
+  }
+  .open a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 44px;
+    color: var(--portal-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .open a:hover {
+    color: var(--emerald);
+  }
+  .none {
+    margin-top: var(--s5);
+    color: var(--text-2);
+  }
+  .none[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 899px) {
+    .latest {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s5);
+      padding: var(--s5);
+    }
+  }
+  @media (max-width: 520px) {
+    .node {
+      padding-left: 28px;
+    }
+    .card {
+      padding: var(--s5);
+    }
+  }
+</style>

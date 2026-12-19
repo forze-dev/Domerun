@@ -1,0 +1,367 @@
+---
+// Інструкція «Як зайти» поверх будь-якої сторінки: модалка на ПК, bottom sheet на телефоні.
+// Відкривається з кожного посилання на /#start; без JS посилання веде до секції на головній.
+import StartSteps from './StartSteps.astro';
+---
+
+<dialog class="sd" id="start-dialog" aria-labelledby="start-dialog-title">
+  <div class="shade" aria-hidden="true"></div>
+  <div class="sheet">
+    <div class="top">
+      <span class="grabber" aria-hidden="true"></span>
+      <h2 id="start-dialog-title">Зайти за дві хвилини</h2>
+      <button type="button" class="x" aria-label="Закрити" autofocus>
+        <svg viewBox="0 0 7 7" width="21" height="21" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M0 0h2v1h1v1h1V1h1V0h2v2H6v1H5v1h1v1h1v2H5V6H4V5H3v1H2v1H0V5h1V4h1V3H1V2H0z" />
+        </svg>
+      </button>
+    </div>
+    <div class="body">
+      <p class="lead">Модів ставити не треба: усе сервер підвантажує сам.</p>
+      <StartSteps variant="dialog" />
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('start-dialog') as HTMLDialogElement | null;
+  const sheet = dialog?.querySelector<HTMLElement>('.sheet');
+  const shade = dialog?.querySelector<HTMLElement>('.shade');
+  const body = dialog?.querySelector<HTMLElement>('.body');
+
+  if (dialog && sheet && shade && body && typeof dialog.showModal === 'function') {
+    const root = document.documentElement;
+    const phone = matchMedia('(max-width: 767px)');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    // пружина: легкий перельот і заспокоєння
+    const spring = CSS.supports('animation-timing-function', 'linear(0, 1)')
+      ? 'linear(0, 0.063, 0.21, 0.39, 0.566, 0.716, 0.833, 0.916, 0.971, 1.003, 1.018, 1.022, 1.02, 1.015, 1.01, 1.006, 1.003, 1.001, 1)'
+      : 'cubic-bezier(.2, .9, .25, 1)';
+    let opener: HTMLElement | null = null;
+    let lockedAt: number | null = null;
+    let closing = false;
+    let running: Animation[] = [];
+
+    // Те саме блокування, що й у мобільному меню: iOS Safari ігнорує overflow:hidden на body.
+    function lock() {
+      if (lockedAt !== null) return;
+      lockedAt = window.scrollY;
+      // класичний скролбар зникає разом зі скролом: його ширину тримають body і хедер (--sbw)
+      root.style.setProperty('--sbw', `${window.innerWidth - root.clientWidth}px`);
+      root.classList.add('start-open');
+      Object.assign(document.body.style, { position: 'fixed', top: `-${lockedAt}px`, left: '0', right: 'var(--sbw)', width: 'auto' });
+    }
+    function unlock() {
+      if (lockedAt === null) return;
+      const y = lockedAt;
+      lockedAt = null;
+      Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '' });
+      root.classList.remove('start-open');
+      root.style.removeProperty('--sbw');
+      window.scrollTo({ top: y, behavior: 'instant' });
+    }
+    function reset() {
+      running.forEach((a) => a.cancel());
+      running = [];
+      sheet!.style.translate = '';
+      shade!.style.opacity = '';
+    }
+    function open(from: HTMLElement) {
+      if (dialog!.open) return;
+      const menu = from.closest<HTMLDetailsElement>('details.mobile');
+      if (menu) menu.open = false;
+      opener = menu ? menu.querySelector('summary') : from;
+      closing = false;
+      lock();
+      dialog!.showModal();
+      body!.scrollTop = 0;
+      if (reduced.matches) return;
+      running = phone.matches
+        ? [sheet!.animate([{ translate: '0 100%' }, { translate: '0 0' }], { duration: 560, easing: spring })]
+        : [sheet!.animate([{ opacity: 0, scale: '.94', translate: '0 14px' }, { opacity: 1, scale: '1', translate: '0 0' }], { duration: 300, easing: 'cubic-bezier(.2, .8, .2, 1)' })];
+      running.push(shade!.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' }));
+    }
+    function finish() {
+      dialog!.close();
+    }
+    function close() {
+      if (!dialog!.open || closing) return;
+      if (reduced.matches) return finish();
+      closing = true;
+      const fromY = getComputedStyle(sheet!).translate;
+      const fromShade = getComputedStyle(shade!).opacity;
+      running.forEach((a) => a.cancel());
+      const opts: KeyframeAnimationOptions = { duration: phone.matches ? 260 : 180, easing: 'cubic-bezier(.4, 0, .7, .2)', fill: 'forwards' };
+      running = [
+        phone.matches
+          ? sheet!.animate([{ translate: fromY === 'none' ? '0 0' : fromY }, { translate: '0 105%' }], { ...opts, easing: 'cubic-bezier(.32, .72, .35, 1)' })
+          : sheet!.animate([{ opacity: 1, scale: '1' }, { opacity: 0, scale: '.96' }], opts),
+        shade!.animate([{ opacity: fromShade }, { opacity: 0 }], opts),
+      ];
+      running[0].finished.then(finish, () => {});
+    }
+
+    dialog.addEventListener('close', () => {
+      closing = false;
+      reset();
+      unlock();
+      opener?.focus({ preventScroll: true });
+      opener = null;
+    });
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      close();
+    });
+    // Chrome дозволяє скасувати Esc лише раз поспіль, тому клавіша ловиться ще до dialog.
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      close();
+    });
+    dialog.querySelector('.x')!.addEventListener('click', close);
+    let downOutside = false;
+    dialog.addEventListener('pointerdown', (e) => (downOutside = !sheet.contains(e.target as Node)));
+    dialog.addEventListener('click', (e) => {
+      if (downOutside && !sheet.contains(e.target as Node)) close();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element).closest?.<HTMLAnchorElement>('a[href="#start"], a[href="/#start"]');
+      if (!link || link.target === '_blank') return;
+      e.preventDefault();
+      open(link);
+    });
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted && dialog.open) finish();
+    });
+
+    // Свайп вниз. Жест належить листу, якщо почався на шапці або коли вміст прокручений до верху;
+    // інакше це звичайний скрол вмісту, і до кінця жесту лист не рухається.
+    let startX = 0, startY = 0, lastY = 0, lastT = 0, velocity = 0, offset = 0;
+    let mode: 'idle' | 'pending' | 'drag' | 'scroll' = 'idle';
+    let fromTop = false;
+    sheet.addEventListener('touchstart', (e) => {
+      if (!phone.matches || closing || e.touches.length !== 1) return void (mode = 'idle');
+      const t = e.touches[0];
+      startX = t.clientX;
+      startY = lastY = t.clientY;
+      lastT = e.timeStamp;
+      velocity = offset = 0;
+      mode = 'pending';
+      fromTop = !body.contains(e.target as Node) || body.scrollTop <= 0;
+    }, { passive: true });
+    sheet.addEventListener('touchmove', (e) => {
+      if (mode === 'idle' || mode === 'scroll') return;
+      const t = e.touches[0];
+      const dx = t.clientX - startX, dy = t.clientY - startY;
+      if (mode === 'pending') {
+        const inBody = body.contains(e.target as Node);
+        if (!fromTop || (inBody && dy < 0) || Math.abs(dx) > Math.abs(dy)) {
+          if (Math.abs(dx) + Math.abs(dy) > 3) mode = 'scroll';
+          return;
+        }
+        if (dy <= 0) return void e.preventDefault();
+        if (e.cancelable) e.preventDefault();
+        if (dy < 6) return;
+        mode = 'drag';
+        running.forEach((a) => a.cancel());
+        running = [];
+      }
+      if (e.cancelable) e.preventDefault();
+      offset = dy > 0 ? dy : -Math.sqrt(-dy); // вгору: гумовий опір
+      const dt = e.timeStamp - lastT;
+      if (dt > 0) velocity = 0.7 * ((t.clientY - lastY) / dt) + 0.3 * velocity;
+      lastY = t.clientY;
+      lastT = e.timeStamp;
+      sheet.style.translate = `0 ${offset}px`;
+      shade.style.opacity = String(1 - Math.min(1, Math.max(0, offset) / sheet.offsetHeight));
+    }, { passive: false });
+    const release = (e: TouchEvent) => {
+      if (mode !== 'drag') return void (mode = 'idle');
+      mode = 'idle';
+      const still = e.timeStamp - lastT > 120; // палець зупинився перед відпусканням
+      const fling = !still && velocity > 0.5 && offset > 24;
+      const far = offset > Math.min(160, sheet.offsetHeight * 0.3) && (still || velocity > -0.2);
+      if (e.type === 'touchend' && (fling || far)) return close();
+      const from = offset;
+      const fromShade = shade.style.opacity || '1';
+      sheet.style.translate = '';
+      shade.style.opacity = '';
+      if (reduced.matches) return;
+      running = [
+        sheet.animate([{ translate: `0 ${from}px` }, { translate: '0 0' }], { duration: 460, easing: spring }),
+        shade.animate([{ opacity: fromShade }, { opacity: 1 }], { duration: 260 }),
+      ];
+    };
+    sheet.addEventListener('touchend', release);
+    sheet.addEventListener('touchcancel', release);
+  }
+</script>
+
+<style>
+  .sd {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--s5);
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  .sd[open] {
+    display: grid;
+    place-items: center;
+  }
+  .sd::backdrop {
+    background: transparent;
+  }
+  .shade {
+    position: absolute;
+    inset: 0;
+    background: rgb(7 5 12 / 0.78);
+    touch-action: none;
+  }
+  .sheet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 620px);
+    max-height: 100%;
+    min-height: 0;
+    background-color: var(--panel);
+    background-image: radial-gradient(90% 40% at 50% 0%, rgb(116 87 163 / 0.28), transparent 75%);
+    border: 2px solid #000;
+    box-shadow:
+      inset 3px 3px 0 rgb(255 255 255 / 0.1),
+      inset -3px -3px 0 rgb(0 0 0 / 0.4),
+      0 0 0 2px rgb(45 244 182 / 0.4),
+      0 24px 64px rgb(0 0 0 / 0.65);
+  }
+  .top {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding: var(--s4) var(--s4) var(--s3) var(--s5);
+    border-bottom: 2px solid var(--line);
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  .grabber {
+    display: none;
+  }
+  .x {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    cursor: pointer;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 2px solid #000;
+    border-radius: 0;
+    box-shadow:
+      inset 3px 3px 0 rgb(255 255 255 / 0.2),
+      inset -3px -3px 0 rgb(0 0 0 / 0.5);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .x:active {
+    box-shadow:
+      inset 3px 3px 0 rgb(0 0 0 / 0.5),
+      inset -3px -3px 0 rgb(255 255 255 / 0.2);
+  }
+  @media (hover: hover) {
+    .x:hover {
+      color: var(--emerald);
+      background: var(--portal);
+    }
+  }
+  .body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    display: grid;
+    gap: var(--s4);
+    align-content: start;
+    padding: var(--s4) var(--s5) var(--s5);
+    scrollbar-width: thin;
+    scrollbar-color: var(--portal) transparent;
+  }
+  .lead {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  :global(html.start-open) {
+    overflow: hidden;
+  }
+  /* body зафіксований: скрол-анімація хедера показала б його стан для верху сторінки */
+  :global(html.start-open header.header) {
+    animation: none;
+    padding-right: var(--sbw, 0px);
+  }
+
+  @media (max-width: 767px) {
+    .sd {
+      padding: 0;
+    }
+    .sd[open] {
+      place-items: end stretch;
+    }
+    .sheet {
+      width: 100%;
+      max-height: calc(100% - max(28px, env(safe-area-inset-top) + 8px));
+      border-bottom: 0;
+      border-radius: 26px 26px 0 0;
+      box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.1),
+        0 -2px 0 rgb(45 244 182 / 0.45),
+        0 -16px 48px rgb(0 0 0 / 0.55);
+    }
+    /* продовження листа вниз: на перельоті пружини знизу не видно щілини */
+    .sheet::after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 100%;
+      height: 120px;
+      background: var(--panel);
+    }
+    .top {
+      padding: 26px var(--s3) var(--s3) var(--s4);
+      touch-action: none;
+    }
+    h2 {
+      font-size: 1.3125rem;
+    }
+    .grabber {
+      display: block;
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      width: 44px;
+      height: 6px;
+      translate: -50% 0;
+      border-radius: 3px;
+      background: rgb(183 148 246 / 0.55);
+      box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.3);
+    }
+    .body {
+      padding: var(--s4) var(--s4) calc(var(--s5) + env(safe-area-inset-bottom));
+    }
+  }
+</style>

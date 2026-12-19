@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import WikiShell from '../../components/wiki/WikiShell.astro';
+import WikiSearch from '../../components/wiki/WikiSearch.astro';
+import { SECTIONS, sectionById, getWikiEntries, urlOf, sectionUrl, gunImg, titleOf, descOf, articles } from '../../lib/wiki';
+import { SITE } from '../../config';
+
+export function getStaticPaths() {
+  return SECTIONS.map((s) => ({ params: { section: s.id } }));
+}
+const section = sectionById(Astro.params.section!)!;
+const items = (await getWikiEntries()).filter((e) => e.data.section === section.id);
+const abs = (p: string) => new URL(p, Astro.site).href;
+const url = sectionUrl(section.id);
+const title = `${section.title}: вікі Domerun`;
+const description = `${section.blurb} Розділ «${section.title}» у вікі майнкрафт-сервера Domerun, ${articles(items.length)}.`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Domerun', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'Вікі', item: abs('/wiki') },
+      { '@type': 'ListItem', position: 3, name: section.title, item: abs(url) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    inLanguage: 'uk',
+    url: abs(url),
+    isPartOf: { '@type': 'WebSite', name: `${SITE.name}: вікі`, url: abs('/wiki') },
+    mainEntity: { '@type': 'ItemList', itemListElement: items.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(urlOf(e)), name: titleOf(e) })) },
+  },
+];
+---
+
+<WikiShell
+  title={title}
+  description={description}
+  crumbs={[{ name: 'Головна', href: '/' }, { name: 'Вікі', href: '/wiki' }, { name: section.title }]}
+  sectionId={section.id}
+  currentUrl={url}
+  jsonLd={jsonLd}
+  type="website"
+>
+  <header class="wk-head" style={`--accent:${section.accent}`}>
+    <p class="kicker mono">// Вікі</p>
+    <h1>{section.title}</h1>
+    <p class="lead">{section.blurb}</p>
+  </header>
+  <WikiSearch />
+  <h2 class="sr-only">Статті розділу</h2>
+  <ol class="wk-list" role="list" style="margin-top:var(--s6)">
+    {items.map((e, i) => (
+      <li>
+        <a href={urlOf(e)}>
+          {e.data.kind === 'weapon' && e.data.ref ? (
+            <Image src={gunImg(e.data.ref)} alt="" width={112} height={56} quality={60} style="width:56px;height:34px;object-fit:contain;filter:drop-shadow(0 0 6px rgb(183 148 246 / .5))" loading="lazy" />
+          ) : (
+            <span class="no mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          )}
+          <span>
+            <strong>{titleOf(e)}</strong>
+            <span class="d">{descOf(e)}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</WikiShell>
+
+<style>
+  .kicker {
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent, var(--portal-text));
+  }
+</style>

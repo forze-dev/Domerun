@@ -1,0 +1,187 @@
+---
+// Пошук по сторінках вікі: індекс /wiki/search-index.json вантажиться при першому фокусі, далі все локально.
+interface Props {
+  autofocus?: boolean;
+}
+---
+
+<div class="wk-search" data-wiki-search data-index="/wiki/search-index.json">
+  <label for="wk-q">Пошук по вікі</label>
+  <div class="field">
+    <svg class="glass" viewBox="0 0 8 8" width="24" height="24" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="currentColor" d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM5 5h1v1H5zM2 6h3v1H2zM6 6h1v1H6zM7 7h1v1H7z" />
+    </svg>
+    <input
+      id="wk-q"
+      type="search"
+      name="q"
+      placeholder="AK-47, серце, Голем…"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="search"
+      aria-describedby="wk-status"
+      aria-controls="wk-results"
+    />
+    <span class="kbd" aria-hidden="true">/</span>
+  </div>
+  <p class="status" id="wk-status" role="status" aria-live="polite">Пошук працює по назвах, описах і заголовках сторінок.</p>
+  <ul class="wk-results" id="wk-results" hidden></ul>
+</div>
+
+<script>
+  import { normalize, squash } from '../../lib/normalize';
+
+  interface Doc {
+    t: string;
+    d: string;
+    u: string;
+    s: string;
+    k: string;
+  }
+  interface Prepared extends Doc {
+    nt: string;
+    sq: string;
+    nk: string;
+    nd: string;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-wiki-search]');
+  if (root) {
+    const input = root.querySelector<HTMLInputElement>('input')!;
+    const list = root.querySelector<HTMLUListElement>('.wk-results')!;
+    const status = root.querySelector<HTMLElement>('.status')!;
+    const hint = status.textContent ?? '';
+    let docs: Prepared[] | null = null;
+    let loading: Promise<void> | null = null;
+
+    const load = () =>
+      (loading ??= fetch(root.dataset.index!)
+        .then((r) => {
+          if (!r.ok) throw new Error(String(r.status));
+          return r.json() as Promise<Doc[]>;
+        })
+        .then((raw) => {
+          docs = raw.map((x) => ({ ...x, nt: normalize(x.t), sq: squash(x.t + ' ' + x.k), nk: normalize(x.k), nd: normalize(x.d) }));
+        })
+        .catch(() => {
+          status.textContent = 'Не вдалося завантажити індекс пошуку. Скористайся меню розділів.';
+        }));
+
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    // Підсвітка: нормалізація може змінити довжину рядка, тому підсвічуємо лише коли довжини збігаються символ у символ.
+    const mark = (text: string, tokens: string[]) => {
+      const n = text.toLowerCase();
+      if (n.length !== text.length) return esc(text);
+      let out = '';
+      let i = 0;
+      const ranges: [number, number][] = [];
+      for (const t of tokens) {
+        const j = n.indexOf(t);
+        if (j >= 0) ranges.push([j, j + t.length]);
+      }
+      ranges.sort((a, b) => a[0] - b[0]);
+      for (const [a, b] of ranges) {
+        if (a < i) continue;
+        out += esc(text.slice(i, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>';
+        i = b;
+      }
+      return out + esc(text.slice(i));
+    };
+
+    const search = (q: string) => {
+      const nq = normalize(q);
+      const sq = squash(q);
+      const tokens = nq.split(' ').filter(Boolean);
+      if (!tokens.length) return [];
+      const scored: { doc: Prepared; score: number }[] = [];
+      for (const doc of docs!) {
+        let score = 0;
+        let ok = true;
+        for (const tok of tokens) {
+          if (doc.nt.startsWith(tok)) score += 12;
+          else if (doc.nt.includes(' ' + tok)) score += 9;
+          else if (doc.nt.includes(tok)) score += 7;
+          else if (doc.nk.includes(tok)) score += 4;
+          else if (doc.nd.includes(tok)) score += 2;
+          else {
+            ok = false;
+            break;
+          }
+        }
+        if (!ok && sq.length > 1 && doc.sq.includes(sq)) {
+          ok = true;
+          score = 6;
+        }
+        if (ok) scored.push({ doc, score });
+      }
+      return scored.sort((a, b) => b.score - a.score || a.doc.t.localeCompare(b.doc.t, 'uk')).slice(0, 12);
+    };
+
+    const render = () => {
+      const q = input.value;
+      if (!normalize(q)) {
+        list.hidden = true;
+        list.innerHTML = '';
+        status.textContent = hint;
+        return;
+      }
+      if (!docs) {
+        status.textContent = 'Завантажую індекс…';
+        return;
+      }
+      const res = search(q);
+      const tokens = normalize(q).split(' ').filter(Boolean);
+      list.hidden = false;
+      list.innerHTML = res
+        .map(
+          ({ doc }) =>
+            `<li><a href="${doc.u}"><span class="sec">${esc(doc.s)}</span><strong>${mark(doc.t, tokens)}</strong><span class="d">${esc(doc.d)}</span></a></li>`,
+        )
+        .join('');
+      status.textContent = res.length ? `Знайдено сторінок: ${res.length}` : 'Нічого не знайдено. Спробуй коротше слово або назву зброї.';
+    };
+
+    input.addEventListener('focus', () => void load().then(render), { once: true });
+    input.addEventListener('input', () => {
+      void load().then(render);
+      render();
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const first = list.querySelector<HTMLAnchorElement>('a');
+        if (first) location.href = first.href;
+      } else if (e.key === 'Escape') {
+        input.value = '';
+        render();
+      } else if (e.key === 'ArrowDown') {
+        const first = list.querySelector<HTMLAnchorElement>('a');
+        if (first) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    list.addEventListener('keydown', (e) => {
+      const a = document.activeElement as HTMLElement | null;
+      if (e.key === 'ArrowDown') {
+        (a?.closest('li')?.nextElementSibling?.querySelector('a') as HTMLElement | null)?.focus();
+        e.preventDefault();
+      } else if (e.key === 'ArrowUp') {
+        const prev = a?.closest('li')?.previousElementSibling?.querySelector('a') as HTMLElement | null;
+        (prev ?? input).focus();
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) {
+        e.preventDefault();
+        input.focus();
+      }
+    });
+    if (new URLSearchParams(location.search).has('q')) {
+      input.value = new URLSearchParams(location.search).get('q') ?? '';
+      void load().then(render);
+    }
+  }
+</script>

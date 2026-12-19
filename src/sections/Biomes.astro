@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets';
+import Kicker from '../components/Kicker.astro';
+import jungle from '../assets/biome-jungle.png';
+import desert from '../assets/biome-desert.png';
+import winter from '../assets/biome-winter.png';
+import forest from '../assets/biome-forest.png';
+
+const biomes = [
+  { id: 'jungle', name: 'Джунглі', text: 'Ліани, мох, водойми під ногами та кущі ягід.', img: jungle },
+  { id: 'desert', name: 'Пустеля', text: 'Пісковик, пісок душ, що сповільнює, і ями з лавою.', img: desert },
+  { id: 'winter', name: 'Зима', text: 'Сніг, крига й холодне світло.', img: winter },
+  { id: 'forest', name: 'Ліс', text: 'Темна хвоя й багато води: дивись, куди відступаєш.', img: forest },
+];
+---
+
+<section class="section biomes" aria-labelledby="biomes-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <Kicker>Біоми</Kicker>
+      <h2 id="biomes-title">Чотири світи, по три на ран</h2>
+      <p class="lead">Три кімнати одного рівня завжди різних тем. Яких саме, вирішує випадок.</p>
+    </div>
+    <ul class="row reveal" role="list">
+      {
+        biomes.map((b, i) => (
+          <li class={`biome ${b.id}`} tabindex="0" data-biome={b.id}>
+            <Image src={b.img} alt={`Арт біому «${b.name}»: воксельна зала підземелля`} widths={[480, 800, 1200]} sizes="(max-width: 899px) 80vw, 560px" quality={62} />
+            <canvas data-particles={b.id} aria-hidden="true" />
+            <div class="info">
+              <span class="idx mono" aria-hidden="true">{String(i + 1).padStart(2, '0')} / 04</span>
+              <h3>{b.name}</h3>
+              <p>{b.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="note mono">Зображення біомів — арт, а не скриншоти з гри.</p>
+  </div>
+</section>
+
+<style>
+  .biomes {
+    overflow: clip;
+  }
+  .row {
+    display: flex;
+    gap: var(--s3);
+    height: clamp(420px, 42vw, 520px);
+  }
+  /* акценти під портали на арті кожного світу */
+  .biome {
+    --accent: #3fe58e;
+    --focus-x: 57%;
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    clip-path: var(--cut);
+    background: var(--panel);
+    outline: none;
+    transition: flex-grow 520ms var(--ease);
+  }
+  .desert {
+    --accent: #ff9f33;
+    --focus-x: 66%;
+  }
+  .winter {
+    --accent: #7ccbff;
+    --focus-x: 50%;
+  }
+  .forest {
+    --accent: #f2d347;
+    --focus-x: 70%;
+  }
+  .row:not(:has(.biome:hover, .biome:focus)) .biome:first-child,
+  .biome:hover,
+  .biome:focus {
+    flex-grow: 3.1;
+  }
+  .row:has(.biome:hover) .biome:focus:not(:hover) {
+    flex-grow: 1;
+  }
+  .biome :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus-x) 50%;
+    transition: scale 900ms var(--ease);
+  }
+  .biome:hover :global(img),
+  .biome:focus :global(img) {
+    scale: 1.05;
+  }
+  .biome::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 38%, rgb(20 17 31 / 0.82) 66%, rgb(20 17 31 / 0.96));
+    box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--accent);
+    pointer-events: none;
+  }
+  .biome:focus-visible::after {
+    box-shadow: inset 0 0 0 3px var(--accent);
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .info {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    gap: var(--s2);
+    padding: var(--s5);
+  }
+  .idx {
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+  }
+  h3 {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: var(--fs-px-s);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+  .info p {
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    max-width: 34ch;
+  }
+  .note {
+    margin-top: var(--s4);
+    font-size: 0.75rem;
+    color: var(--text-3);
+  }
+  @media (min-width: 900px) {
+    .info p {
+      opacity: 0;
+      translate: 0 8px;
+      transition:
+        opacity var(--t-slow) var(--ease),
+        translate var(--t-slow) var(--ease);
+      width: 260px;
+    }
+    .row:not(:has(.biome:hover, .biome:focus)) .biome:first-child p,
+    .biome:hover p,
+    .biome:focus p {
+      opacity: 1;
+      translate: 0 0;
+      transition-delay: 160ms;
+    }
+    .info {
+      padding: var(--s5) var(--s4);
+    }
+  }
+  @media (max-width: 899px) {
+    .row {
+      height: auto;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: thin;
+      padding-bottom: var(--s2);
+    }
+    .biome {
+      flex: 0 0 min(82%, 380px);
+      height: 420px;
+      scroll-snap-align: start;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .biome,
+    .biome :global(img),
+    .info p {
+      transition: none;
+    }
+  }
+</style>
