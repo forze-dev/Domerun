@@ -1,5 +1,5 @@
 {
- "version": "0.10.0",
+ "version": "0.10.1",
  "mobDamageScale": 0.5,
  "weapons": [
   {
@@ -1979,9 +1979,6 @@
  "shop": [
   {
    "shopId": "1",
-   "wCommon": 100,
-   "wRare": 0,
-   "wEpic": 0,
    "weaponOffers": 3,
    "boosterOffers": 3,
    "weaponSlots": [
@@ -1992,42 +1989,36 @@
   },
   {
    "shopId": "2",
-   "wCommon": 72,
-   "wRare": 26,
-   "wEpic": 2,
-   "weaponOffers": 3,
+   "weaponOffers": 4,
    "boosterOffers": 4,
    "weaponSlots": [
-    "rifle",
+    "pistol",
+    "smg",
     "shotgun",
-    "smg"
+    "rifle"
    ]
   },
   {
    "shopId": "3",
-   "wCommon": 45,
-   "wRare": 42,
-   "wEpic": 12,
    "weaponOffers": 4,
    "boosterOffers": 4,
    "weaponSlots": [
-    "mix",
-    "mix",
-    "mix",
-    "mix"
+    "pistol",
+    "smg",
+    "shotgun",
+    "rifle"
    ]
   },
   {
    "shopId": "boss",
-   "wCommon": 25,
-   "wRare": 45,
-   "wEpic": 27,
-   "weaponOffers": 3,
+   "weaponOffers": 5,
    "boosterOffers": 4,
    "weaponSlots": [
-    "extra",
-    "mix",
-    "mix"
+    "pistol",
+    "smg",
+    "shotgun",
+    "rifle",
+    "extra"
    ]
   }
  ],
