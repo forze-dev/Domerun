@@ -54,6 +54,14 @@ export function fmt(n: number, digits = 2): string {
   const r = Math.round(n * 10 ** digits) / 10 ** digits;
   return String(r).replace('.', ',');
 }
+/** Форма слова «постріл» для чисел: 1 постріл, 2-4 постріли, 5+ пострілів, дробові числа дають «пострілу». */
+export function shotsWord(n: number): string {
+  if (!Number.isInteger(n)) return 'пострілу';
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return 'постріл';
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'постріли';
+  return 'пострілів';
+}
 export const pct = (n: number, digits = 0) => `${fmt(n * 100, digits)} %`;
 export const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
@@ -178,7 +186,7 @@ export function descOf(e: WikiEntry): string {
     const w = weaponById(e.data.ref);
     const dmg = w.pellets > 1 ? `${w.damage}×${w.pellets}` : String(w.damage);
     const reserve = w.reserve < 0 ? 'безкінечний запас' : `запас ${w.reserve}`;
-    return `${w.nameUk} у Domerun: ${CATEGORY[w.category].toLowerCase()}, шкода ${dmg}, ${fmt(w.fireRate, 1)} пострілу за секунду, магазин ${w.magazine}, ${reserve}, ${w.price > 0 ? `ціна ${w.price} монет` : 'стартова зброя'}.`;
+    return `${w.nameUk} у Domerun: ${CATEGORY[w.category].toLowerCase()}, шкода ${dmg}, ${fmt(w.fireRate, 1)} ${shotsWord(Number(fmt(w.fireRate, 1).replace(',', '.')))} за секунду, магазин ${w.magazine}, ${reserve}, ${w.price > 0 ? `ціна ${w.price} монет` : 'стартова зброя'}.`;
   }
   if (e.data.kind === 'mob' && e.data.ref) {
     const m = mobById(e.data.ref);

@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { existsSync, readdirSync } from 'node:fs';
 import { z } from 'astro/zod';
 
 // Файли, назва яких починається з "_", у колекції не потрапляють (шаблони).
@@ -25,8 +26,11 @@ const updates = defineCollection({
   }),
 });
 
+// Поки подій немає (лише шаблон _shablon.md), glob-завантажувач пише попередження «No files found».
+// Тоді підставляємо порожній завантажувач. Читати події треба через getEvents() з src/lib/events.ts.
+const hasEvents = existsSync('./src/content/events') && readdirSync('./src/content/events').some((f) => /^[^_].*\.md$/.test(f));
 const events = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/events' }),
+  loader: hasEvents ? glob({ pattern: '**/[^_]*.md', base: './src/content/events' }) : { name: 'events-empty', load: async () => {} },
   schema: z.object({
     title: z.string(),
     summary: z.string(),

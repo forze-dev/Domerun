@@ -24,6 +24,7 @@ type Props = SeoProps;
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" preload={[{ subset: 'cyrillic' }]} />
     <Font cssVariable="--font-mono" />
+    <link rel="alternate" type="application/rss+xml" title="Оновлення Domerun" href="/updates/rss.xml" />
     <Seo {...Astro.props} />
     <slot name="head" />
   </head>

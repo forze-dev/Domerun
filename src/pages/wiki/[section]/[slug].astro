@@ -32,6 +32,12 @@ const next = all[i + 1];
 const url = urlOf(entry);
 const title = titleOf(entry);
 const description = descOf(entry);
+// Назви зброї, мобів і босів самі по собі короткі: додаємо, що це, щоб заголовок у видачі був змістовним.
+const pageTitle =
+  d.kind === 'weapon' ? `${title}: характеристики зброї | Domerun`
+  : d.kind === 'mob' ? `${title}: моб Domerun, HP і поведінка`
+  : d.kind === 'boss' ? `${title}: бос Domerun, атаки й HP`
+  : `${title} | Вікі Domerun`;
 
 const toc = [
   ...headings.filter((h) => h.depth === 2 || h.depth === 3).map((h) => ({ depth: h.depth, slug: h.slug, text: h.text })),
@@ -179,7 +185,7 @@ if (d.kind === 'weapon' && d.ref) {
 }
 ---
 
-<WikiShell title={`${title} | Вікі Domerun`} description={description} crumbs={crumbs} sectionId={section.id} currentUrl={url} toc={toc} jsonLd={jsonLd}>
+<WikiShell title={pageTitle} description={description} crumbs={crumbs} sectionId={section.id} currentUrl={url} toc={toc} jsonLd={jsonLd}>
   <header class="wk-head">
     <p class="kicker mono">// {section.title}</p>
     <h1>{title}</h1>

@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
+import { getEvents } from '../lib/events';
 import Kicker from '../components/Kicker.astro';
 import Button from '../components/Button.astro';
 
 // Секція рендериться лише коли є активна або майбутня подія в src/content/events.
 const now = Date.now();
-const events = (await getCollection('events'))
+const events = (await getEvents())
   .filter((e) => e.data.end.getTime() > now)
   .sort((a, b) => a.data.start.getTime() - b.data.start.getTime())
   .slice(0, 3);

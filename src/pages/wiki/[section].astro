@@ -12,7 +12,7 @@ const section = sectionById(Astro.params.section!)!;
 const items = (await getWikiEntries()).filter((e) => e.data.section === section.id);
 const abs = (p: string) => new URL(p, Astro.site).href;
 const url = sectionUrl(section.id);
-const title = `${section.title}: вікі Domerun`;
+const title = `${section.title}: вікі майнкрафт-сервера Domerun`;
 const description = `${section.blurb} Розділ «${section.title}» у вікі майнкрафт-сервера Domerun, ${articles(items.length)}.`;
 const jsonLd = [
   {
