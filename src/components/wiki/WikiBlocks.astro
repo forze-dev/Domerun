@@ -398,7 +398,7 @@ const phaseRow = (b: typeof gol) =>
           </div>
           <p class="hud-note">
             Множники рівня стоять зверху від зростання між кімнатами всередині рівня (таблиця «Кімнати в цифрах»). Мобів одночасно в паті: 120 / 150 / 180 на всіх рівнях.
-            HP босів у паті більше: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого. Плакальниця на 3-4 має близько 4 400 HP, Палій на 4-4 близько 4 500.
+            HP босів у паті більше: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого. Мінібоси на аренах мають HP за місцем: Плакальниця на 3-4 соло 8 610, Палій на 4-4 соло 9 760; еліт у кімнаті стільки, який номер рівня.
             Монета за звичайного моба скрізь одна.
           </p>
         </div>
@@ -672,7 +672,7 @@ const phaseRow = (b: typeof gol) =>
             <table>
               <thead><tr><th scope="col">Параметр</th><th scope="col" class="n">Значення</th></tr></thead>
               <tbody>
-                <tr><th scope="row">HP для одного гравця</th><td class="n">{data.mobs.find((m) => m.id === 'rb_pyro')!.hpBase}</td></tr>
+                <tr><th scope="row">HP, рівень 1, один гравець (далі за місцем)</th><td class="n">{cfg.rbSlotHpR2}</td></tr>
                 <tr><th scope="row">Швидкість, бл/с</th><td class="n">{fmt(data.mobs.find((m) => m.id === 'rb_pyro')!.speedBps, 1)}</td></tr>
                 <tr><th scope="row">Залп</th><td class="n">{cfg.rbPyroVolleyCount} кулі раз на {cfg.rbPyroVolleyCdS} с</td></tr>
                 <tr><th scope="row">Шкода кулі</th><td class="n">{cfg.rbPyroBallDamage} + підпал {cfg.rbPyroBallBurnS} с</td></tr>
@@ -692,7 +692,7 @@ const phaseRow = (b: typeof gol) =>
             <table>
               <thead><tr><th scope="col">Параметр</th><th scope="col" class="n">Значення</th></tr></thead>
               <tbody>
-                <tr><th scope="row">HP для одного гравця</th><td class="n">{data.mobs.find((m) => m.id === 'rb_weeper')!.hpBase}</td></tr>
+                <tr><th scope="row">HP, рівень 1, один гравець (далі за місцем)</th><td class="n">{cfg.rbSlotHpR3}</td></tr>
                 <tr><th scope="row">Сльоза-бомба</th><td class="n">раз на {cfg.rbWeeperBombCdS} с, кільце за {fmt(cfg.rbWeeperBombMarkS, 0)} с, радіус {fmt(cfg.rbWeeperBombRadius, 0)} бл., шкода {cfg.rbWeeperBombDamage}</td></tr>
                 <tr><th scope="row">Вогняна куля</th><td class="n">раз на {cfg.rbWeeperFireCdS} с, радіус {fmt(cfg.rbWeeperFireRadius, 0)} бл., шкода {cfg.rbWeeperFireDamage}</td></tr>
                 <tr><th scope="row">Відбита куля</th><td class="n">знімає {fmt(cfg.rbWeeperReflectPct, 0)} % максимального HP боса</td></tr>

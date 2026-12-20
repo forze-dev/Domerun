@@ -40,7 +40,7 @@ const ENTRIES: Entry[] = [
   { id: 'brewer', group: 'mob', portal: 1, art: 'brewer', desc: 'Кидає колби, що сповільнюють і труять, та лікує інших мобів.' },
   { id: 'brute', group: 'mob', portal: 1, art: 'brute', themed: true, desc: 'Важкий бугай у броні: твої постріли б’ють його слабше. Повільний, але удар найсильніший серед мобів ближнього бою.' },
   { id: 'elite-stone', group: 'elite', portal: 1, art: 'elite-stone', themed: true, name: 'Еліта', variant: 'кам’яне тіло', href: '/wiki/mobs/elites', desc: 'Міні-бос кімнати: жовте світіння, нік і смуга HP, великий запас HP і випадковий афікс.' },
-  { id: 'elite-bone', group: 'elite', portal: 1, art: 'elite-bone', themed: true, name: 'Еліта', variant: 'кістяне тіло', href: '/wiki/mobs/elites', desc: 'Еліта може бути й на кістяному тілі. Одна еліта на кімнату, монети за неї отримує вся паті.' },
+  { id: 'elite-bone', group: 'elite', portal: 1, art: 'elite-bone', themed: true, name: 'Еліта', variant: 'кістяне тіло', href: '/wiki/mobs/elites', desc: 'Еліта може бути й на кістяному тілі. У кімнаті стільки еліт, який номер рівня рейду; монети за еліту отримує вся паті.' },
   { id: 'rb_pyro', group: 'room-boss', portal: 1, art: 'rb-pyro', href: '/wiki/bosses/pyro', desc: 'Магмове ядро в ковальському шоломі. Тримає дистанцію, б’є залпами вогняних куль і телепортується.' },
   { id: 'rb_weeper', group: 'room-boss', portal: 1, art: 'rb-weeper', href: '/wiki/bosses/weeper', desc: 'Кам’яна маска під склепінням. Скидає сльози-бомби, а її вогняну кулю можна відбити назад.' },
   { id: 'golem', group: 'final-boss', portal: 1, art: 'golem', href: '/wiki/bosses/golem', desc: 'Топче по колу, кидає брили, телепортується, а під кінець бою розсипається на менших големів.' },
@@ -103,7 +103,7 @@ function statsOf(e: Entry): Card['stats'] {
   const m = mobById(e.id);
   if (e.group === 'room-boss')
     return [
-      { label: 'HP, соло', value: m.hpBase.toLocaleString('uk-UA') },
+      { label: 'HP, рівень 1, соло (далі за місцем)', value: m.hpBase.toLocaleString('uk-UA') },
       { label: 'Швидкість', value: `${fmt(m.speedBps, 1)} бл/с` },
       { label: 'Де', value: `кімната ${m.firstRoom}` },
       { label: 'Монети рану, соло', value: String(data.config.rbCoinsSolo), gold: true },

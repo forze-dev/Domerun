@@ -61,6 +61,12 @@ const data = {
     'raidAliveCapSolo1', 'raidAliveCapSolo2', 'raidAliveCapSolo3', 'raidAliveCapSolo4', 'raidAliveCapSolo5',
     'raidBossHp1', 'raidBossHp2', 'raidBossHp3', 'raidBossHp4', 'raidBossHp5',
     'raidElites1', 'raidElites2', 'raidElites3', 'raidElites4', 'raidElites5',
+    // 0.11.3: HP мінібосів за місцем, множник HP еліт, проміжок між елітами
+    'rbSlotHpR2', 'rbSlotHpR3', 'rbArenaHp3', 'rbArenaHp4',
+    'rbLevelMult1', 'rbLevelMult2', 'rbLevelMult3', 'rbLevelMult4', 'rbLevelMult5',
+    'rbPartyK1', 'rbPartyK2', 'rbPartyK3', 'rbPartyK4', 'rbPartyK5',
+    'eliteLevelMult1', 'eliteLevelMult2', 'eliteLevelMult3', 'eliteLevelMult4', 'eliteLevelMult5',
+    'eliteGapMaxS', 'eliteGapMinS',
     'raidCoinStep', 'raidClearStep', 'raidBossCoins1', 'raidBossCoins2', 'raidBossCoins3', 'raidBossCoins4',
     'raidIslandCoins1', 'raidIslandCoins2', 'raidIslandCoins3', 'raidIslandCoins4', 'raidIslandCoins5',
     'raidPortalTimeoutS', 'raidPortalHoldS',
