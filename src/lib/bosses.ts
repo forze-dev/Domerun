@@ -203,22 +203,30 @@ export const bossArt = (b: Boss): ImageMetadata => {
 
 const cfg = data.config as Record<string, number>;
 const num = (n: number) => n.toLocaleString('uk-UA');
-export const LEVELS = [1, 2, 3, 4, 5] as const;
+export const LEVELS = [1, 2, 3] as const;
+
+/** Кімнати з мінібосом на рівні: у 1-1 його нема; 2-1 і 3-1 мають власне фіксоване HP (з 0.13.0). */
+export const MINI_PLACES: readonly (readonly [number, 1 | 2 | 3])[] = LEVELS.flatMap((l) => ([1, 2, 3] as const).filter((r) => !(l === 1 && r === 1)).map((r) => [l, r] as const));
 
 /** Гра округлює HP мінібоса до десятків (RoomBossRules.hp). */
 const round10 = (n: number) => Math.round(n / 10) * 10;
 
 /** HP великого боса арени X-4: raidBossHp рівня x (1 + partyBossHpK x (гравців - 1)). */
 export const bigHp = (level: number, players: number) => Math.round(cfg[`raidBossHp${level}`] * (1 + cfg.partyBossHpK * (players - 1)));
-/** HP мінібоса в кімнаті X-2 / X-3: база слота x множник рівня x (1 + k рівня x (гравців - 1)). */
-export const miniHp = (level: number, room: 2 | 3, players: number) =>
-  round10(cfg[room === 2 ? 'rbSlotHpR2' : 'rbSlotHpR3'] * cfg[`rbLevelMult${level}`] * (1 + cfg[`rbPartyK${level}`] * (players - 1)));
-/** HP ескорт-мінібоса арени 3-4 (Плакальниця) і 4-4 (Палій): база арени x (1 + k рівня x (гравців - 1)). */
-export const escortHp = (level: 3 | 4, players: number) =>
-  round10(cfg[level === 3 ? 'rbArenaHp3' : 'rbArenaHp4'] * (1 + cfg[`rbPartyK${level}`] * (players - 1)));
+/**
+ * HP мінібоса в кімнаті. X-2 / X-3: база слота x множник рівня x (1 + k рівня x (гравців - 1)).
+ * 2-1 і 3-1 (з 0.13.0): фіксоване соло-HP (rbSlotHpL2R1 / rbSlotHpL3R1) без множника рівня, паті як у решти.
+ */
+export const miniHp = (level: number, room: 1 | 2 | 3, players: number) => {
+  const party = 1 + cfg[`rbPartyK${level}`] * (players - 1);
+  if (room === 1) return round10(cfg[`rbSlotHpL${level}R1`] * party);
+  return round10(cfg[room === 2 ? 'rbSlotHpR2' : 'rbSlotHpR3'] * cfg[`rbLevelMult${level}`] * party);
+};
+/** HP ескорт-мінібоса арени 3-4 (будь-який мінібос із пулу): база арени x (1 + k рівня x (гравців - 1)). */
+export const escortHp = (players: number) => round10(cfg.rbArenaHp3 * (1 + cfg.rbPartyK3 * (players - 1)));
 
 const miniRange = (players: number) => {
-  const vals = LEVELS.flatMap((l) => ([2, 3] as const).map((r) => miniHp(l, r, players)));
+  const vals = MINI_PLACES.map(([l, r]) => miniHp(l, r, players));
   return [Math.min(...vals), Math.max(...vals)];
 };
 
@@ -226,8 +234,8 @@ const miniRange = (players: number) => {
 export function hpSummary(b: Boss): { solo: string; party: string; note: string } {
   if (b.kind === 'big') {
     return {
-      solo: `${num(bigHp(1, 1))} – ${num(bigHp(5, 1))}`,
-      party: `${num(bigHp(1, 4))} – ${num(bigHp(5, 4))}`,
+      solo: `${num(bigHp(1, 1))} – ${num(bigHp(3, 1))}`,
+      party: `${num(bigHp(1, 4))} – ${num(bigHp(3, 4))}`,
       note: 'за рівнем арени',
     };
   }
@@ -358,7 +366,7 @@ export function bigRows(ref: string): SkillRow[] {
         { name: 'Серпи-магніт', dmg: `${p.scytheDamage} x ${p.scytheHits}`, text: `крутиться ${p.scytheSpinS} с і тягне гравців із радіуса ${p.scythePullRadius} бл. зі силою ${p.scythePullBps} бл/с, далі ${p.scytheHits} удари в радіусі ${p.scytheHitRadius} бл.; спринт гравця 5,6 бл/с ледь віддаляє, ходьба затягує`, cd: String(p.scytheCooldownS) },
         { name: 'Хвіст-жало', dmg: String(p.tailDamage), text: `${p.tailCount} удари по лініях довжиною ${p.tailLength} бл., попередження ${fmt(p.tailTelegraphS, 1)} с`, cd: String(p.tailCooldownS) },
         { name: 'Піщана буря', dmg: `${p.stormDps} за с`, text: `${p.stormCount} смерчі радіусом ${fmt(p.stormRadius, 1)} бл. дрейфують ${p.stormLifeS} с зі швидкістю ${p.stormSpeedBps} бл/с`, cd: String(p.stormCooldownS) },
-        { name: 'Стрибок-падіння', dmg: `${p.leapDamage} + кільце ${p.leapRingDamage}`, text: `з 2 фази; тінь-коло ${fmt(p.leapTelegraphS, 1)} с, радіус ${fmt(p.leapRadius, 0)} бл., кільце до ${fmt(p.leapRingRadius, 0)} бл. (його перестрибують)`, cd: String(p.leapCooldownS) },
+        { name: 'Стрибок-падіння', dmg: `${p.leapDamage} + кільце ${p.leapRingDamage}`, text: `з 2 фази; тінь-коло ${fmt(p.leapTelegraphS + (p.leapWindupS ?? 0), 1)} с, радіус ${fmt(p.leapRadius, 0)} бл., кільце до ${fmt(p.leapRingRadius, 0)} бл. (його перестрибують)`, cd: String(p.leapCooldownS) },
         { name: 'Підкоп', dmg: String(p.burrowDamage), text: `з 3 фази; лінія видна ${fmt(p.burrowAimS, 1)} с, ривок під землею ${p.burrowSpeedBps} бл/с, стан ${fmt(p.burrowStunS, 0)} с`, cd: String(p.burrowCooldownS) },
         { name: 'Скарабеї', dmg: String(p.scarabDamage), text: `перша хвиля через ${p.scarabFirstS} с, далі раз на ${p.scarabEveryS} с по ${p.scarabCount}, HP ${p.scarabHp}; у 3 фазі ${p.bombCount} самопідривників (шкода ${p.bombDamage}, радіус ${fmt(p.bombRadius, 0)} бл.)`, cd: String(p.scarabEveryS) },
         t,

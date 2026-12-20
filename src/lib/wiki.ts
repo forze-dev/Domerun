@@ -21,7 +21,7 @@ export interface Section {
 
 export const SECTIONS: Section[] = [
   { id: 'start', title: 'Початок', blurb: 'Як зайти на сервер, команди /dr, клавіші й перший ран.', img: iconQuests, accent: 'var(--emerald)' },
-  { id: 'run', title: 'Ран', blurb: 'Рейд на 5 рівнів, кімнати, магазин із прокачкою, характеристики, серця, чекальня й монети.', img: iconRooms, accent: 'var(--portal-text)' },
+  { id: 'run', title: 'Ран', blurb: 'Рейд на 3 рівні, кімнати, магазин із прокачкою, характеристики, серця, чекальня, монети й рекорди.', img: iconRooms, accent: 'var(--portal-text)' },
   { id: 'island', title: 'Острів', blurb: 'Купол, храм, день і ніч, гості, шахти, ринок, квести й енергія.', img: iconIsland, accent: 'var(--gold)' },
   { id: 'weapons', title: 'Зброя', blurb: '17 стволів із цифрами з гри, прокачка кожного, гранати й коктейль Молотова.', img: ak47, accent: 'var(--emerald)' },
   { id: 'mobs', title: 'Моби', blurb: 'Бестіарій, еліти й те, як моби з’являються в кімнаті.', img: iconRoom, accent: 'var(--danger)' },
@@ -134,7 +134,7 @@ export const BLOCK_TITLES: Record<string, string> = {
   'weapons-bars': 'Порівняння стволів',
   grenades: 'Граната й Молотов у цифрах',
   rooms: 'Кімнати в цифрах',
-  'room-rewards': 'Нагороди за кімнати першого рівня',
+  'room-rewards': 'Нагороди за кімнати рівня',
   shop: 'Асортимент магазинів',
   'weapon-upgrades': 'Ціни покращень зброї',
   characteristics: 'Характеристики в цифрах',
@@ -143,7 +143,7 @@ export const BLOCK_TITLES: Record<string, string> = {
   mines: 'Шахтар: рівні й ціни',
   'mine-drops': 'Що видобуває звичайна шахта',
   'mine-special': 'Особлива шахта та їжа шахтаря',
-  quests: 'Усі десять квестів',
+  quests: 'Усі квести',
   armor: 'Броня в цифрах',
   'bestiary-mobs': 'Звичайні моби',
   'bestiary-elites': 'Еліти',

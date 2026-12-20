@@ -7,6 +7,9 @@ import market from '../assets/icon-market.png';
 import quests from '../assets/icon-quests.png';
 import nether from '../assets/portal-nether-locked.png';
 import end from '../assets/portal-end-locked.png';
+
+// Останні квести в balance/quests.json: по одному «убий боса» на кожного з 16 босів (вони йдуть після звичайних).
+const BOSS_QUESTS = 16;
 ---
 
 <section class="section home" id="island" aria-labelledby="island-title">
@@ -49,9 +52,10 @@ import end from '../assets/portal-end-locked.png';
         <Image class="art" src={quests} alt="" widths={[180, 360]} sizes="150px" quality={72} />
         <div class="txt">
           <h3>{game.quests} квестів</h3>
-          <p>Нагороди в монетах острова. Від першого шахтаря до перемоги без жодного розбитого серця.</p>
+          <p>Нагороди в монетах острова. Від першого шахтаря до мисливця на всіх босів: 16 квестів «убий боса» живуть на окремій вкладці вікна «Активність».</p>
           <ul class="chips mono" role="list" aria-label="Назви квестів">
-            {game.questNames.map((q) => <li>{q}</li>)}
+            {game.questNames.slice(0, game.questNames.length - BOSS_QUESTS).map((q) => <li>{q}</li>)}
+            <li>+ {BOSS_QUESTS} квестів на босів</li>
           </ul>
         </div>
       </li>

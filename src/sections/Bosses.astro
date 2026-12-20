@@ -7,7 +7,7 @@ import { BOSSES, BIG, MINI, bossArt, bossUrl, hpSummary, type Boss } from '../li
 
 const total = BOSSES.length;
 const where = (b: Boss) =>
-  b.kind === 'big' ? 'Арена X-4: випадковий із п’яти, у рейді кожен раз по одному' : 'Кімнати X-2 і X-3: випадковий із одинадцяти, без повторів';
+  b.kind === 'big' ? 'Арена X-4: випадковий із п’яти, у рейді кожен раз по одному' : 'Кімнати рейду: випадковий із одинадцяти, без повторів';
 const anchor = (i: number) => `boss-slide-${i + 1}`;
 const prevOf = (i: number) => anchor((i + total - 1) % total);
 const nextOf = (i: number) => anchor((i + 1) % total);

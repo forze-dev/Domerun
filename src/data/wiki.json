@@ -1,5 +1,5 @@
 {
- "version": "0.12.0",
+ "version": "0.13.0",
  "mobDamageScale": 0.5,
  "weapons": [
   {
@@ -139,18 +139,18 @@
    "nameUk": "SCAR-H",
    "category": "rifle",
    "rarity": "rare",
-   "damage": 22,
+   "damage": 23,
    "pellets": 1,
    "fireRate": 9,
-   "magazine": 25,
+   "magazine": 22,
    "reloadS": 2,
    "spreadDeg": 1,
    "range": 50,
    "projectile": "hitscan",
-   "pierce": 1,
+   "pierce": 0,
    "aoeRadius": 0,
    "ammoType": "light",
-   "reserve": 500,
+   "reserve": 480,
    "price": 180,
    "firstRoom": 3,
    "fireMode": "hold",
@@ -459,7 +459,7 @@
   "upgAmmoPer": 0.2,
   "upgSpreadPer": 0.12,
   "upgRangePer": 0.06,
-  "upgLevels": 5,
+  "upgLevels": 3,
   "refillK": 0.15,
   "refillMin": 5,
   "mobDropBase": 0.02,
@@ -471,62 +471,41 @@
   "raidHpMult1": 1,
   "raidHpMult2": 1.5,
   "raidHpMult3": 2.1,
-  "raidHpMult4": 2.8,
-  "raidHpMult5": 3.6,
   "raidDmgMult1": 1,
   "raidDmgMult2": 1.15,
   "raidDmgMult3": 1.3,
-  "raidDmgMult4": 1.45,
-  "raidDmgMult5": 1.6,
   "raidAliveCapSolo1": 90,
   "raidAliveCapSolo2": 100,
   "raidAliveCapSolo3": 110,
-  "raidAliveCapSolo4": 120,
-  "raidAliveCapSolo5": 130,
   "raidBossHp1": 10000,
   "raidBossHp2": 15000,
   "raidBossHp3": 21000,
-  "raidBossHp4": 28000,
-  "raidBossHp5": 36000,
   "raidElites1": 1,
   "raidElites2": 2,
   "raidElites3": 3,
-  "raidElites4": 4,
-  "raidElites5": 5,
   "rbSlotHpR2": 1600,
   "rbSlotHpR3": 2100,
   "rbArenaHp3": 8610,
-  "rbArenaHp4": 9760,
   "rbLevelMult1": 1,
   "rbLevelMult2": 2.2,
   "rbLevelMult3": 3.6,
-  "rbLevelMult4": 5.2,
-  "rbLevelMult5": 7,
   "rbPartyK1": 0.1,
   "rbPartyK2": 0.15,
   "rbPartyK3": 0.2,
-  "rbPartyK4": 0.25,
-  "rbPartyK5": 0.3,
   "eliteLevelMult1": 1,
   "eliteLevelMult2": 2,
   "eliteLevelMult3": 3.2,
-  "eliteLevelMult4": 4.6,
-  "eliteLevelMult5": 6.2,
   "eliteGapMaxS": 30,
   "eliteGapMinS": 10,
   "raidCoinStep": 0.2,
   "raidClearStep": 0.1,
   "raidBossCoins1": 100,
   "raidBossCoins2": 150,
-  "raidBossCoins3": 200,
-  "raidBossCoins4": 250,
-  "raidIslandCoins1": 30,
-  "raidIslandCoins2": 50,
-  "raidIslandCoins3": 65,
-  "raidIslandCoins4": 75,
-  "raidIslandCoins5": 83,
+  "raidBossCoins3": 0,
   "raidPortalTimeoutS": 120,
   "raidPortalHoldS": 2,
+  "rbSlotHpL2R1": 2800,
+  "rbSlotHpL3R1": 5200,
   "rbTpHitRadius": 4.5,
   "rbTpKnockback": 1.3,
   "rbTpHideUp": 40,
@@ -729,527 +708,393 @@
   "rbQueenRageHp": 0.5
  },
  "upgrades": {
-  "levels": 5,
+  "levels": 3,
   "weapons": [
    {
     "id": "glock17",
     "dmg": [
+     15,
      20,
-     25,
-     35,
-     45,
-     55
+     30
     ],
     "rate": [
      10,
-     15,
-     20,
-     25,
-     35
+     10,
+     15
     ],
     "ammo": [],
     "acc": [
      10,
      10,
+     10
+    ]
+   },
+   {
+    "id": "beretta_m9",
+    "dmg": [
+     20,
+     30,
+     35
+    ],
+    "rate": [
+     10,
+     15,
+     20
+    ],
+    "ammo": [
+     10,
+     15,
+     20
+    ],
+    "acc": [
+     10,
+     10,
+     15
+    ]
+   },
+   {
+    "id": "revolver",
+    "dmg": [
+     30,
+     30,
+     45
+    ],
+    "rate": [
+     15,
+     20,
+     30
+    ],
+    "ammo": [
+     15,
+     20,
+     30
+    ],
+    "acc": [
+     10,
+     15,
+     20
+    ]
+   },
+   {
+    "id": "deagle",
+    "dmg": [
+     30,
+     40,
+     50
+    ],
+    "rate": [
+     20,
+     25,
+     30
+    ],
+    "ammo": [
+     20,
+     25,
+     30
+    ],
+    "acc": [
      15,
      20,
      25
     ]
    },
    {
-    "id": "beretta_m9",
-    "dmg": [
-     25,
-     35,
-     45,
-     55,
-     75
-    ],
-    "rate": [
-     15,
-     20,
-     25,
-     35,
-     45
-    ],
-    "ammo": [
-     15,
-     20,
-     25,
-     35,
-     45
-    ],
-    "acc": [
-     10,
-     15,
-     20,
-     25,
-     35
-    ]
-   },
-   {
-    "id": "revolver",
-    "dmg": [
-     35,
-     40,
-     55,
-     70,
-     90
-    ],
-    "rate": [
-     20,
-     25,
-     35,
-     45,
-     55
-    ],
-    "ammo": [
-     20,
-     25,
-     35,
-     45,
-     55
-    ],
-    "acc": [
-     15,
-     20,
-     25,
-     35,
-     40
-    ]
-   },
-   {
-    "id": "deagle",
-    "dmg": [
-     40,
-     50,
-     65,
-     85,
-     110
-    ],
-    "rate": [
-     25,
-     30,
-     40,
-     55,
-     65
-    ],
-    "ammo": [
-     25,
-     30,
-     40,
-     55,
-     65
-    ],
-    "acc": [
-     20,
-     25,
-     30,
-     40,
-     50
-    ]
-   },
-   {
     "id": "ak47",
     "dmg": [
-     90,
-     120,
-     155,
-     200,
-     255
+     70,
+     95,
+     125
     ],
     "rate": [
-     55,
-     75,
-     95,
-     125,
-     155
+     45,
+     60,
+     75
     ],
     "ammo": [
-     55,
-     75,
-     95,
-     125,
-     155
+     45,
+     60,
+     75
     ],
     "acc": [
-     40,
-     55,
-     70,
-     90,
-     120
+     30,
+     45,
+     55
     ]
    },
    {
     "id": "m4a1",
     "dmg": [
-     105,
-     135,
-     175,
-     230,
-     290
-    ],
-    "rate": [
-     65,
      85,
      110,
-     140,
-     180
-    ],
-    "ammo": [
-     65,
-     85,
-     110,
-     140,
-     180
-    ],
-    "acc": [
-     50,
-     60,
-     80,
-     105,
-     135
-    ]
-   },
-   {
-    "id": "scar_h",
-    "dmg": [
-     115,
-     150,
-     200,
-     255,
-     330
-    ],
-    "rate": [
-     70,
-     95,
-     120,
-     160,
-     200
-    ],
-    "ammo": [
-     70,
-     95,
-     120,
-     160,
-     200
-    ],
-    "acc": [
-     55,
-     70,
-     90,
-     120,
-     150
-    ]
-   },
-   {
-    "id": "remington870",
-    "dmg": [
-     65,
-     85,
-     110,
-     145,
-     180
-    ],
-    "rate": [
-     40,
-     50,
-     70,
-     90,
-     110
-    ],
-    "ammo": [
-     40,
-     50,
-     70,
-     90,
-     110
-    ],
-    "acc": [
-     30,
-     40,
-     50,
-     65,
-     85
-    ]
-   },
-   {
-    "id": "spas12",
-    "dmg": [
-     85,
-     110,
-     145,
-     185,
-     235
+     140
     ],
     "rate": [
      50,
      70,
-     90,
-     115,
-     145
+     90
     ],
     "ammo": [
      50,
      70,
-     90,
-     115,
-     145
+     90
     ],
     "acc": [
-     40,
-     50,
-     65,
-     85,
-     110
-    ]
-   },
-   {
-    "id": "aa12",
-    "dmg": [
-     110,
-     145,
-     190,
-     245,
-     310
-    ],
-    "rate": [
-     70,
-     90,
-     115,
-     150,
-     190
-    ],
-    "ammo": [
-     70,
-     90,
-     115,
-     150,
-     190
-    ],
-    "acc": [
-     50,
-     65,
-     85,
-     110,
-     145
-    ]
-   },
-   {
-    "id": "uzi",
-    "dmg": [
-     45,
-     60,
-     75,
-     100,
-     125
-    ],
-    "rate": [
-     30,
-     35,
-     50,
-     60,
-     80
-    ],
-    "ammo": [
-     30,
-     35,
-     50,
-     60,
-     80
-    ],
-    "acc": [
-     20,
-     25,
-     35,
-     45,
-     60
-    ]
-   },
-   {
-    "id": "mp5",
-    "dmg": [
-     50,
-     65,
-     85,
-     105,
-     135
-    ],
-    "rate": [
-     30,
-     40,
-     50,
-     65,
-     85
-    ],
-    "ammo": [
-     30,
-     40,
-     50,
-     65,
-     85
-    ],
-    "acc": [
-     25,
-     30,
      40,
      50,
      65
     ]
    },
    {
-    "id": "vector",
+    "id": "scar_h",
     "dmg": [
-     55,
-     70,
-     95,
+     90,
      120,
-     155
+     160
     ],
     "rate": [
-     35,
-     45,
-     60,
+     55,
      75,
      95
     ],
     "ammo": [
-     35,
-     45,
-     60,
+     55,
      75,
      95
     ],
     "acc": [
-     25,
-     35,
      45,
      55,
      70
     ]
    },
    {
-    "id": "p90",
+    "id": "remington870",
     "dmg": [
-     60,
-     75,
-     100,
-     130,
-     165
+     50,
+     70,
+     90
     ],
     "rate": [
-     35,
-     45,
-     60,
-     80,
-     100
+     30,
+     40,
+     55
     ],
     "ammo": [
-     35,
-     45,
-     60,
-     80,
-     100
+     30,
+     40,
+     55
     ],
     "acc": [
      25,
+     30,
+     40
+    ]
+   },
+   {
+    "id": "spas12",
+    "dmg": [
+     70,
+     90,
+     115
+    ],
+    "rate": [
+     40,
+     55,
+     70
+    ],
+    "ammo": [
+     40,
+     55,
+     70
+    ],
+    "acc": [
+     30,
+     40,
+     50
+    ]
+   },
+   {
+    "id": "aa12",
+    "dmg": [
+     90,
+     115,
+     150
+    ],
+    "rate": [
+     55,
+     70,
+     90
+    ],
+    "ammo": [
+     55,
+     70,
+     90
+    ],
+    "acc": [
+     40,
+     50,
+     70
+    ]
+   },
+   {
+    "id": "uzi",
+    "dmg": [
      35,
+     50,
+     60
+    ],
+    "rate": [
+     25,
+     30,
+     40
+    ],
+    "ammo": [
+     25,
+     30,
+     40
+    ],
+    "acc": [
+     15,
+     20,
+     30
+    ]
+   },
+   {
+    "id": "mp5",
+    "dmg": [
+     40,
+     50,
+     70
+    ],
+    "rate": [
+     25,
+     30,
+     40
+    ],
+    "ammo": [
+     25,
+     30,
+     40
+    ],
+    "acc": [
+     20,
+     25,
+     30
+    ]
+   },
+   {
+    "id": "vector",
+    "dmg": [
      45,
-     60,
+     55,
      75
+    ],
+    "rate": [
+     30,
+     35,
+     50
+    ],
+    "ammo": [
+     30,
+     35,
+     50
+    ],
+    "acc": [
+     20,
+     30,
+     35
+    ]
+   },
+   {
+    "id": "p90",
+    "dmg": [
+     50,
+     60,
+     80
+    ],
+    "rate": [
+     30,
+     35,
+     50
+    ],
+    "ammo": [
+     30,
+     35,
+     50
+    ],
+    "acc": [
+     20,
+     30,
+     35
     ]
    },
    {
     "id": "rpg7",
     "dmg": [
-     165,
-     210,
-     275,
-     360,
-     455
+     130,
+     170,
+     220
     ],
     "rate": [
-     100,
-     130,
-     170,
-     220,
-     280
+     80,
+     105,
+     135
     ],
     "ammo": [
-     100,
-     130,
-     170,
-     220,
-     280
+     80,
+     105,
+     135
     ],
     "acc": [
-     45,
-     60,
-     75,
-     100,
-     125
+     35,
+     50,
+     60
     ]
    },
    {
     "id": "m32",
     "dmg": [
-     145,
-     185,
-     245,
-     315,
-     400
+     115,
+     150,
+     195
     ],
     "rate": [
+     70,
      90,
-     115,
-     150,
-     195,
-     245
+     120
     ],
     "ammo": [
+     70,
      90,
-     115,
-     150,
-     195,
-     245
+     120
     ],
     "acc": [
+     30,
      40,
-     50,
-     65,
-     85,
-     110
+     50
     ]
    },
    {
     "id": "minigun",
     "dmg": [
-     195,
-     255,
-     330,
-     430,
-     545
+     155,
+     205,
+     265
     ],
     "rate": [
-     120,
-     155,
-     205,
-     265,
-     335
+     95,
+     125,
+     165
     ],
     "ammo": [
-     120,
-     155,
-     205,
-     265,
-     335
+     95,
+     125,
+     165
     ],
     "acc": [
+     70,
      90,
-     115,
-     155,
-     200,
-     250
+     125
     ]
    }
   ],
@@ -1258,107 +1103,81 @@
     "id": "vigor",
     "nameUk": "Міцне тіло",
     "prices": [
+     30,
      40,
-     50,
-     70,
-     90,
-     110
+     55
     ],
     "hp": [
      4,
      8,
-     12,
-     16,
-     20
+     12
     ],
     "regenS": [
-     10,
-     9,
-     8,
-     7,
-     6
-    ]
-   },
-   {
-    "id": "plate",
-    "nameUk": "Панцир",
-    "prices": [
-     45,
-     60,
-     75,
-     100,
-     125
-    ],
-    "goldHp": [
-     2,
-     4,
-     6,
-     8,
-     10
-    ],
-    "reflect": [
-     0.1,
-     0.2,
-     0.3,
-     0.4,
-     0.5
-    ]
-   },
-   {
-    "id": "agility",
-    "nameUk": "Спритність",
-    "prices": [
-     45,
-     60,
-     75,
-     100,
-     125
-    ],
-    "speed": [
-     0.04,
-     0.08,
-     0.12,
-     0.16,
-     0.2
-    ],
-    "dodgeS": [
-     0.5,
-     0.75,
-     1,
-     1.25,
-     1.5
-    ],
-    "dodgeCdS": [
-     12,
-     11,
      10,
      9,
      8
     ]
    },
    {
+    "id": "plate",
+    "nameUk": "Панцир",
+    "prices": [
+     35,
+     50,
+     60
+    ],
+    "goldHp": [
+     2,
+     4,
+     6
+    ],
+    "reflect": [
+     0.1,
+     0.2,
+     0.3
+    ]
+   },
+   {
+    "id": "agility",
+    "nameUk": "Спритність",
+    "prices": [
+     35,
+     50,
+     60
+    ],
+    "speed": [
+     0.04,
+     0.08,
+     0.12
+    ],
+    "dodgeS": [
+     0.5,
+     0.75,
+     1
+    ],
+    "dodgeCdS": [
+     12,
+     11,
+     10
+    ]
+   },
+   {
     "id": "luck",
     "nameUk": "Удача",
     "prices": [
+     40,
      50,
-     65,
-     85,
-     110,
-     140
+     70
     ],
     "coinDouble": [
      0.05,
      0.1,
-     0.15,
-     0.2,
-     0.25
+     0.15
     ],
     "dropChance": [
      0.036,
      0.052,
-     0.068,
-     0.084,
-     0.1
+     0.068
     ]
    }
   ]
@@ -1366,7 +1185,7 @@
  "rooms": [
   {
    "room": 1,
-   "timerS": 135,
+   "timerS": 120,
    "baseSpawnRate": 1,
    "hpMult": 1,
    "dmgMult": 1,
@@ -1379,7 +1198,7 @@
   },
   {
    "room": 2,
-   "timerS": 150,
+   "timerS": 135,
    "baseSpawnRate": 1.1,
    "hpMult": 1.2,
    "dmgMult": 1.2,
@@ -1392,7 +1211,7 @@
   },
   {
    "room": 3,
-   "timerS": 165,
+   "timerS": 150,
    "baseSpawnRate": 1.4,
    "hpMult": 1.44,
    "dmgMult": 1.4,
@@ -2638,6 +2457,7 @@
     "stormDps": 6,
     "stormCooldownS": 22,
     "leapTelegraphS": 1.4,
+    "leapWindupS": 0.5,
     "leapRadius": 5,
     "leapRingRadius": 8,
     "leapRingS": 0.4,
@@ -2797,7 +2617,7 @@
     "blizzardZones": 3,
     "blizzardRadius": 3,
     "blizzardChargeS": 4,
-    "blizzardDurationS": 8,
+    "blizzardDurationS": 4,
     "blizzardSlowPct": 40,
     "blizzardDps": 4,
     "blizzardReach": 12,
@@ -2841,17 +2661,15 @@
    "kind": "booster",
    "stat": "max_hp",
    "perLevel": 4,
-   "maxLevel": 5,
+   "maxLevel": 3,
    "basePrice": 40,
    "priceGrowth": 1.45,
    "rarity": "common",
    "firstRoom": 1,
    "prices": [
+    30,
     40,
-    50,
-    70,
-    90,
-    110
+    55
    ]
   },
   {
@@ -2860,17 +2678,15 @@
    "kind": "booster",
    "stat": "gold_hp",
    "perLevel": 2,
-   "maxLevel": 5,
+   "maxLevel": 3,
    "basePrice": 45,
    "priceGrowth": 1.45,
    "rarity": "common",
    "firstRoom": 1,
    "prices": [
-    45,
-    60,
-    75,
-    100,
-    125
+    35,
+    50,
+    60
    ]
   },
   {
@@ -2879,17 +2695,15 @@
    "kind": "booster",
    "stat": "move_speed",
    "perLevel": 0.04,
-   "maxLevel": 5,
+   "maxLevel": 3,
    "basePrice": 45,
    "priceGrowth": 1.45,
    "rarity": "common",
    "firstRoom": 1,
    "prices": [
-    45,
-    60,
-    75,
-    100,
-    125
+    35,
+    50,
+    60
    ]
   },
   {
@@ -2898,17 +2712,15 @@
    "kind": "booster",
    "stat": "coin_double",
    "perLevel": 0.05,
-   "maxLevel": 5,
+   "maxLevel": 3,
    "basePrice": 50,
    "priceGrowth": 1.45,
    "rarity": "common",
    "firstRoom": 1,
    "prices": [
+    40,
     50,
-    65,
-    85,
-    110,
-    140
+    70
    ]
   },
   {
@@ -3007,12 +2819,12 @@
    "reward": 20
   },
   {
-   "id": "boss",
+   "id": "boss_hunter",
    "order": 2,
-   "nameUk": "Перемога",
-   "descriptionUk": "Убий боса в рані: перша перемога над босом.",
-   "target": 1,
-   "reward": 25
+   "nameUk": "Мисливець на босів",
+   "descriptionUk": "Убий кожного з 16 босів хоча б раз: 11 мінібосів і 5 великих босів. Рахуються лише вбивства з цього оновлення (див. вкладку «Боси»).",
+   "target": 16,
+   "reward": 100
   },
   {
    "id": "kills",
@@ -3031,16 +2843,8 @@
    "reward": 40
   },
   {
-   "id": "room_bosses",
-   "order": 5,
-   "nameUk": "Боси кімнат",
-   "descriptionUk": "Убий 5 босів кімнат (необов'язкові боси в кімнатах 2-3). Фінальний бос рану не рахується. Рахується кожному живому учаснику паті в кімнаті в мить смерті боса кімнати (не чекальня й не вибулі).",
-   "target": 5,
-   "reward": 60
-  },
-  {
    "id": "earn",
-   "order": 6,
+   "order": 5,
    "nameUk": "Скарбник",
    "descriptionUk": "Зароби 1000 монет острова нагородами за кімнати й боса. Квести й ринок не рахуються.",
    "target": 1000,
@@ -3048,7 +2852,7 @@
   },
   {
    "id": "flawless",
-   "order": 7,
+   "order": 6,
    "nameUk": "Без подряпин",
    "descriptionUk": "Переможи боса в рані, не розбивши жодного серця за весь ран. Порятунок тотемом не вважається розбитим серцем.",
    "target": 1,
@@ -3056,7 +2860,7 @@
   },
   {
    "id": "nether",
-   "order": 8,
+   "order": 7,
    "nameUk": "Незер",
    "descriptionUk": "Уперше потрап у Незер (вхід у світ Незеру).",
    "target": 1,
@@ -3064,7 +2868,7 @@
   },
   {
    "id": "miner10",
-   "order": 9,
+   "order": 8,
    "nameUk": "Майстер-шахтар",
    "descriptionUk": "Прокачай шахтаря звичайного світу до 10 рівня.",
    "target": 10,
@@ -3072,11 +2876,139 @@
   },
   {
    "id": "veteran",
-   "order": 10,
+   "order": 9,
    "nameUk": "Ветеран",
    "descriptionUk": "Дійди до арени боса в 100 ранах (бос може лишитися непереможеним). Ран, що закінчився до арени, не рахується.",
    "target": 100,
    "reward": 200
+  },
+  {
+   "id": "kill_pyro",
+   "order": 10,
+   "nameUk": "Палій-Вартовий",
+   "descriptionUk": "Убий мінібоса «Палій-Вартовий» у рані. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 10
+  },
+  {
+   "id": "kill_weeper",
+   "order": 11,
+   "nameUk": "Плакальниця",
+   "descriptionUk": "Убий мінібоса «Плакальниця» у рані. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 10
+  },
+  {
+   "id": "kill_sand_burrower",
+   "order": 12,
+   "nameUk": "Землерий",
+   "descriptionUk": "Убий мінібоса «Землерий» у рані. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 10
+  },
+  {
+   "id": "kill_web_weaver",
+   "order": 13,
+   "nameUk": "Ткаля",
+   "descriptionUk": "Убий мінібоса «Ткаля» у рані. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 10
+  },
+  {
+   "id": "kill_bomber",
+   "order": 14,
+   "nameUk": "Підривник",
+   "descriptionUk": "Убий мінібоса «Підривник» у рані. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 10
+  },
+  {
+   "id": "kill_hive_queen",
+   "order": 15,
+   "nameUk": "Рій-Матка",
+   "descriptionUk": "Убий мінібоса «Рій-Матка» у рані. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 10
+  },
+  {
+   "id": "kill_stormcaller",
+   "order": 16,
+   "nameUk": "Громовик",
+   "descriptionUk": "Убий мінібоса «Громовик» у рані. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 10
+  },
+  {
+   "id": "kill_shade_stalker",
+   "order": 17,
+   "nameUk": "Тінь-Мисливець",
+   "descriptionUk": "Убий мінібоса «Тінь-Мисливець» у рані. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 10
+  },
+  {
+   "id": "kill_prism_eye",
+   "order": 18,
+   "nameUk": "Око-Призма",
+   "descriptionUk": "Убий мінібоса «Око-Призма» у рані. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 10
+  },
+  {
+   "id": "kill_puppeteer",
+   "order": 19,
+   "nameUk": "Лялькар",
+   "descriptionUk": "Убий мінібоса «Лялькар» у рані. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 10
+  },
+  {
+   "id": "kill_night_hyena",
+   "order": 20,
+   "nameUk": "Нічна Гієна",
+   "descriptionUk": "Убий мінібоса «Нічна Гієна» у рані. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 10
+  },
+  {
+   "id": "kill_warden",
+   "order": 21,
+   "nameUk": "Варден",
+   "descriptionUk": "Убий великого боса «Варден» на арені рейду. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 20
+  },
+  {
+   "id": "kill_golem",
+   "order": 22,
+   "nameUk": "Кам'яний Голем",
+   "descriptionUk": "Убий великого боса «Кам'яний Голем-Вартовий» на арені рейду. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 20
+  },
+  {
+   "id": "kill_thicket_mother",
+   "order": 23,
+   "nameUk": "Матір Хащі",
+   "descriptionUk": "Убий великого боса «Матір Хащі» на арені рейду. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 20
+  },
+  {
+   "id": "kill_dune_reaper",
+   "order": 24,
+   "nameUk": "Піщаний Жнець",
+   "descriptionUk": "Убий великого боса «Піщаний Жнець» на арені рейду. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 20
+  },
+  {
+   "id": "kill_frost_sovereign",
+   "order": 25,
+   "nameUk": "Крижана Владичиця",
+   "descriptionUk": "Убий великого боса «Крижана Владичиця» на арені рейду. Рахується кожному, хто ще в рані, коли бос упав. Раніше вбиті боси не рахуються.",
+   "target": 1,
+   "reward": 20
   }
  ],
  "loot": [
@@ -3085,7 +3017,7 @@
    "type": "resource",
    "item": "ISLAND_COINS",
    "min": 4,
-   "max": 6,
+   "max": 5,
    "chance": 1
   },
   {
@@ -3117,7 +3049,7 @@
    "type": "resource",
    "item": "ISLAND_COINS",
    "min": 5,
-   "max": 7,
+   "max": 6,
    "chance": 1
   },
   {
@@ -3149,7 +3081,7 @@
    "type": "resource",
    "item": "ISLAND_COINS",
    "min": 6,
-   "max": 8,
+   "max": 7,
    "chance": 1
   },
   {
@@ -3313,99 +3245,27 @@
    "chance": 1
   },
   {
-   "source": "raid_boss4",
+   "source": "raid_boss1",
    "type": "resource",
-   "item": "IRON_INGOT",
-   "min": 16,
-   "max": 20,
-   "chance": 1
-  },
-  {
-   "source": "raid_boss4",
-   "type": "resource",
-   "item": "RANDOM_ENCHANTED_BOOK",
-   "min": 2,
-   "max": 2,
-   "chance": 1
-  },
-  {
-   "source": "raid_boss4",
-   "type": "resource",
-   "item": "DIAMOND",
-   "min": 6,
-   "max": 7,
-   "chance": 1
-  },
-  {
-   "source": "raid_boss4",
-   "type": "resource",
-   "item": "OBSIDIAN",
-   "min": 2,
-   "max": 2,
-   "chance": 1
-  },
-  {
-   "source": "raid_boss4",
-   "type": "resource",
-   "item": "COAL",
-   "min": 8,
-   "max": 12,
-   "chance": 1
-  },
-  {
-   "source": "raid_boss4",
-   "type": "resource",
-   "item": "RANDOM_ORE",
-   "min": 7,
-   "max": 9,
-   "chance": 1
-  },
-  {
-   "source": "raid_boss5",
-   "type": "resource",
-   "item": "IRON_INGOT",
-   "min": 22,
-   "max": 28,
-   "chance": 1
-  },
-  {
-   "source": "raid_boss5",
-   "type": "resource",
-   "item": "RANDOM_ENCHANTED_BOOK",
-   "min": 2,
-   "max": 2,
-   "chance": 1
-  },
-  {
-   "source": "raid_boss5",
-   "type": "resource",
-   "item": "DIAMOND",
+   "item": "ISLAND_COINS",
    "min": 8,
    "max": 9,
    "chance": 1
   },
   {
-   "source": "raid_boss5",
+   "source": "raid_boss2",
    "type": "resource",
-   "item": "OBSIDIAN",
-   "min": 3,
-   "max": 3,
+   "item": "ISLAND_COINS",
+   "min": 8,
+   "max": 9,
    "chance": 1
   },
   {
-   "source": "raid_boss5",
+   "source": "raid_boss3",
    "type": "resource",
-   "item": "COAL",
-   "min": 12,
-   "max": 16,
-   "chance": 1
-  },
-  {
-   "source": "raid_boss5",
-   "type": "resource",
-   "item": "RANDOM_ORE",
-   "min": 10,
-   "max": 12,
+   "item": "ISLAND_COINS",
+   "min": 8,
+   "max": 9,
    "chance": 1
   }
  ],

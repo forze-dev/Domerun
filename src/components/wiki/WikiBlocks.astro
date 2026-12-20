@@ -5,7 +5,7 @@ import {
   data, BLOCK_TITLES, blockSlug, CATEGORY, CATEGORY_PLURAL, FIRE_MODE, fmt, pct, mmss, dps, sustainedDps, gunImg, weaponUrl, bossHp,
 } from '../../lib/wiki';
 import Bestiary from './Bestiary.astro';
-import { bigRows, miniRows, bigPhases, bigHp, miniHp, escortHp, LEVELS as BL, fmtInt, BIG } from '../../lib/bosses';
+import { bigRows, miniRows, bigPhases, bigHp, miniHp, escortHp, LEVELS as BL, MINI_PLACES, fmtInt, BIG } from '../../lib/bosses';
 
 interface Props {
   ids: string[];
@@ -45,7 +45,7 @@ const lootItems = ['ISLAND_COINS', 'IRON_INGOT', 'DIAMOND', 'RANDOM_FOOD', 'COAL
 const shopName: Record<string, string> = { '1': 'Перед кімнатою 1', '2': 'Перед кімнатою 2', '3': 'Перед кімнатою 3', boss: 'Перед босом' };
 const up = data.upgrades;
 const cfgNum = cfg as Record<string, number>;
-const LVL = [1, 2, 3, 4, 5];
+const LVL = [1, 2, 3];
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
 const slash = (a: number[]) => a.join(' / ');
 const UP_NAME: Record<string, string> = { dmg: 'Шкода', rate: 'Темп', ammo: 'Патронташ', acc: 'Точність' };
@@ -70,9 +70,11 @@ const raid = LVL.map((L) => ({
   bossHp: cfgNum[`raidBossHp${L}`],
   coin: 1 + cfg.raidCoinStep * (L - 1),
   clear: 1 + cfg.raidClearStep * (L - 1),
-  drop: L < 5 ? cfgNum[`raidBossCoins${L}`] : 0,
-  island: cfgNum[`raidIslandCoins${L}`],
+  drop: cfgNum[`raidBossCoins${L}`],
 }));
+const roomCoins = lootSources.map((s) => loot(s, 'ISLAND_COINS'));
+const roomCoinsMin = sum(roomCoins.map((e) => e?.min ?? 0));
+const roomCoinsMax = sum(roomCoins.map((e) => e?.max ?? 0));
 const raidLoot = (L: number, item: string) => data.loot.find((l) => l.source === `raid_boss${L}` && l.item === item);
 const mines = data.mines;
 const levels = Array.from({ length: mines.maxLevel }, (_, i) => i + 1);
@@ -257,7 +259,7 @@ const phaseRow = (b: typeof gol) =>
           <div class="hud-scroll" tabindex="0" role="region" aria-label="Нагороди за кімнати, таблиця">
             <table>
               <thead>
-                <tr><th scope="col">Нагорода</th><th scope="col" class="n">Кімната 1-1</th><th scope="col" class="n">Кімната 1-2</th><th scope="col" class="n">Кімната 1-3</th></tr>
+                <tr><th scope="col">Нагорода</th><th scope="col" class="n">Кімната X-1</th><th scope="col" class="n">Кімната X-2</th><th scope="col" class="n">Кімната X-3</th></tr>
               </thead>
               <tbody>
                 {lootItems.map((it) => (
@@ -276,7 +278,7 @@ const phaseRow = (b: typeof gol) =>
               </tbody>
             </table>
           </div>
-          <p class="hud-note">Нагорода йде кожному, хто дійшов. Діапазон: кидок випадковий; правило смерті бере нижню або верхню межу (див. статтю про нагороди). Це кімнати першого рівня рейду, до першого боса; за боса рівня див. таблицю «Нагорода за боса рівня».</p>
+          <p class="hud-note">Нагорода йде кожному, хто дійшов. Діапазон: кидок випадковий, окремий для кожного гравця. Ресурси цієї таблиці падають лише на першому рівні рейду (1-1, 1-2, 1-3); монети острова за кімнату платяться на кожному рівні. За боса рівня див. таблицю «Нагорода за боса рівня».</p>
         </div>
       )}
 
@@ -301,7 +303,7 @@ const phaseRow = (b: typeof gol) =>
               </tbody>
             </table>
           </div>
-          <p class="hud-note">Рядок «Перед кімнатою 1» діє лише на старті першого рівня (1-1). На стартах рівнів 2-1 … 5-1 торговець продає те саме, що й у рядку «Перед кімнатою 2». Реролл змінює зброю в межах слота: {cfg.rerollBase} монет, кожен наступний дорожчий у {fmt(cfg.rerollGrowth, 1)} раза. Продаж зброї: {pct(cfg.sellRatio)} вкладеного (сам ствол плюс його покращення). Характеристики й покращення зброї доступні у вкладках «Характеристики» й «Арсенал» магазину.</p>
+          <p class="hud-note">Рядок «Перед кімнатою 1» діє лише на старті першого рівня (1-1). На стартах рівнів 2-1 і 3-1 торговець продає те саме, що й у рядку «Перед кімнатою 2». Реролл змінює зброю в межах слота: {cfg.rerollBase} монет, кожен наступний дорожчий у {fmt(cfg.rerollGrowth, 1)} раза. Продаж зброї: {pct(cfg.sellRatio)} вкладеного (сам ствол плюс його покращення). Характеристики й покращення зброї доступні у вкладках «Характеристики» й «Арсенал» магазину.</p>
         </div>
       )}
 
@@ -312,7 +314,7 @@ const phaseRow = (b: typeof gol) =>
               <thead>
                 <tr>
                   <th scope="col">Ствол</th>
-                  {Object.values(UP_NAME).map((n) => <th scope="col">{n}, ціна рівнів 1-5</th>)}
+                  {Object.values(UP_NAME).map((n) => <th scope="col">{n}, ціна рівнів 1-3</th>)}
                   <th scope="col" class="n">Усе разом</th>
                 </tr>
               </thead>
@@ -348,7 +350,7 @@ const phaseRow = (b: typeof gol) =>
                   {chars.map((c) => (
                     <tr><th scope="row">{c.nameUk}</th>{c.prices.map((v) => <td class="n gold">{v}</td>)}<td class="n gold">{sum(c.prices)}</td></tr>
                   ))}
-                  <tr><th scope="row">Усі чотири</th><td class="n muted" colspan="5"></td><td class="n gold">{charAll}</td></tr>
+                  <tr><th scope="row">Усі чотири</th><td class="n muted" colspan="3"></td><td class="n gold">{charAll}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -401,7 +403,7 @@ const phaseRow = (b: typeof gol) =>
           </div>
           <p class="hud-note">
             Множники рівня стоять зверху від зростання між кімнатами всередині рівня (таблиця «Кімнати в цифрах»). Мобів одночасно в паті: 120 / 150 / 180 на всіх рівнях.
-            HP босів у паті більше: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого. На кожній арені один великий бос (на 5-4 теж). Мінібоси мають HP за місцем: ескорт на 3-4 (Плакальниця) соло {fmtInt(cfg.rbArenaHp3)}, на 4-4 (Палій) соло {fmtInt(cfg.rbArenaHp4)}; еліт у кімнаті стільки, який номер рівня.
+            HP босів у паті більше: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого. На кожній арені один великий бос. Мінібоси мають HP за місцем: ескорт на 3-4 (будь-який мінібос із пулу) соло {fmtInt(cfg.rbArenaHp3)}; еліт у кімнаті стільки, який номер рівня.
             Монета за звичайного моба скрізь одна.
           </p>
         </div>
@@ -416,8 +418,16 @@ const phaseRow = (b: typeof gol) =>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Монети острова разом за рейд</th>
-                  {raid.map((r) => <td class="n gold">{r.island}</td>)}
+                  <th scope="row">Монети острова за кімнати рівня (три кімнати)</th>
+                  {LVL.map(() => <td class="n gold">{range(roomCoinsMin, roomCoinsMax)}</td>)}
+                </tr>
+                <tr>
+                  <th scope="row">Монети острова за боса</th>
+                  {LVL.map((l) => { const e = raidLoot(l, 'ISLAND_COINS'); return <td class="n gold">{e ? range(e.min, e.max) : '—'}</td>; })}
+                </tr>
+                <tr>
+                  <th scope="row">Монети острова разом за рівень</th>
+                  {LVL.map((l) => { const e = raidLoot(l, 'ISLAND_COINS'); return <td class="n gold">{e ? range(roomCoinsMin + e.min, roomCoinsMax + e.max) : '—'}</td>; })}
                 </tr>
                 {lootItems.filter((it) => it !== 'ISLAND_COINS' && it !== 'RANDOM_FOOD').map((it) => (
                   <tr>
@@ -431,7 +441,7 @@ const phaseRow = (b: typeof gol) =>
               </tbody>
             </table>
           </div>
-          <p class="hud-note">Монети острова накопичуються: кожен бос доплачує різницю до суми в таблиці. Ресурси виплачуються за кожного боса окремо. Усе виплачується один раз, після повернення на острів. За весь рейд не більше 32 алмазів. Дроп боса в монетах рану, життя, гранату, Молотов і аптечку дивись у таблиці «Рівні рейду» й статті про рейд.</p>
+          <p class="hud-note">Монети острова за кімнати платяться на кожному рівні, ресурси кімнат (залізо, алмази, їжа, руда) лише на першому. Ресурси боса виплачуються за кожного боса окремо. Усе виплачується один раз, після повернення на острів. Вихід після «Далі» без вбитого боса рівня забирає 30 % накопичених монет (ресурси не зменшуються). За весь рейд не більше 16 алмазів. Дроп боса в монетах рану, життя, гранату, Молотов і аптечку дивись у таблиці «Рівні рейду» й статті про рейд.</p>
         </div>
       )}
 
@@ -605,7 +615,7 @@ const phaseRow = (b: typeof gol) =>
               </tbody>
             </table>
           </div>
-          <p class="hud-note">Монети: пул ділиться порівну між усіма, хто ще в рані, остача не виплачується. Множник HP великого боса: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого; мінібоса +{pct(cfg.rbPartyK1)}…+{pct(cfg.rbPartyK5)} залежно від рівня рейду (колонка для рівня 1).</p>
+          <p class="hud-note">Монети: пул ділиться порівну між усіма, хто ще в рані, остача не виплачується. Множник HP великого боса: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого; мінібоса +{pct(cfg.rbPartyK1)}…+{pct(cfg.rbPartyK3)} залежно від рівня рейду (колонка для рівня 1).</p>
         </div>
       )}
 
@@ -697,7 +707,7 @@ const phaseRow = (b: typeof gol) =>
           )}
           <p class="hud-note">
             Шкода в одиницях HP гравця (у гравця {cfg.playerBaseHp} HP; смертельний удар розбиває серце).
-            {bigRows(bossRef).length > 0 ? ` У великого боса шкода росте з рівнем рейду: x${fmt(cfg.raidDmgMult1, 1)} … x${fmt(cfg.raidDmgMult5, 1)}.` : ''}
+            {bigRows(bossRef).length > 0 ? ` У великого боса шкода росте з рівнем рейду: x${fmt(cfg.raidDmgMult1, 1)} … x${fmt(cfg.raidDmgMult3, 1)}.` : ''}
           </p>
         </div>
       )}
@@ -724,17 +734,16 @@ const phaseRow = (b: typeof gol) =>
             <table>
               <thead><tr><th scope="col">Місце</th><th scope="col" class="n">1 гравець</th><th scope="col" class="n">2</th><th scope="col" class="n">3</th><th scope="col" class="n">4</th></tr></thead>
               <tbody>
-                {BL.flatMap((l) => ([2, 3] as const).map((r) => (
+                {MINI_PLACES.map(([l, r]) => (
                   <tr><th scope="row">{l}-{r}</th>{[1, 2, 3, 4].map((n) => <td class="n">{fmtInt(miniHp(l, r, n))}</td>)}</tr>
-                )))}
-                <tr><th scope="row">3-4 (ескорт: Плакальниця)</th>{[1, 2, 3, 4].map((n) => <td class="n">{fmtInt(escortHp(3, n))}</td>)}</tr>
-                <tr><th scope="row">4-4 (ескорт: Палій)</th>{[1, 2, 3, 4].map((n) => <td class="n">{fmtInt(escortHp(4, n))}</td>)}</tr>
+                ))}
+                <tr><th scope="row">3-4 (ескорт, будь-який мінібос)</th>{[1, 2, 3, 4].map((n) => <td class="n">{fmtInt(escortHp(n))}</td>)}</tr>
               </tbody>
             </table>
           </div>
           <p class="hud-note">
-            Формула: база слота (X-2: {fmtInt(cfg.rbSlotHpR2)}, X-3: {fmtInt(cfg.rbSlotHpR3)}) x множник рівня ({BL.map((l) => fmt(cfgNum[`rbLevelMult${l}`], 1)).join(' / ')}) x (1 + k x (гравців - 1)),
-            де k = {BL.map((l) => pct(cfgNum[`rbPartyK${l}`])).join(' / ')} за рівнями 1-5. Ескорт арени: {fmtInt(cfg.rbArenaHp3)} (3-4) і {fmtInt(cfg.rbArenaHp4)} (4-4) соло без множника рівня.
+            Формула для X-2 і X-3: база слота (X-2: {fmtInt(cfg.rbSlotHpR2)}, X-3: {fmtInt(cfg.rbSlotHpR3)}) x множник рівня ({BL.map((l) => fmt(cfgNum[`rbLevelMult${l}`], 1)).join(' / ')}) x (1 + k x (гравців - 1)),
+            де k = {BL.map((l) => pct(cfgNum[`rbPartyK${l}`])).join(' / ')} за рівнями 1-3. У 1-1 мінібоса немає, а в 2-1 і 3-1 соло-HP фіксоване: {fmtInt(cfg.rbSlotHpL2R1)} і {fmtInt(cfg.rbSlotHpL3R1)}, паті росте з тим самим k. Ескорт арени 3-4: {fmtInt(cfg.rbArenaHp3)} соло без множника рівня, для будь-якого мінібоса.
           </p>
         </div>
       )}

@@ -102,7 +102,7 @@ function statsOf(e: Entry): Card['stats'] {
     return [
       { label: 'HP соло', value: hp.solo, wide: true },
       { label: 'Швидкість', value: `${fmt(speed, 1)} бл/с` },
-      { label: 'Де', value: e.group === 'final-boss' ? 'арена X-4' : 'кімнати X-2, X-3' },
+      { label: 'Де', value: e.group === 'final-boss' ? 'арена X-4' : 'кімнати рівнів 1-3' },
       ...(e.group === 'room-boss' ? [{ label: 'Монети рану, соло', value: String(data.config.rbCoinsSolo), gold: true }] : []),
     ];
   }
