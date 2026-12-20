@@ -33,6 +33,8 @@ const finalBoss = (id) => {
   return pick(b, ['id', 'hpBase', 'dmgBase', 'speedBps', 'phases', 'params', 'arenaPool']);
 };
 
+// 0.12.0: усі ключі боса кімнати (rb*) беруться цілком, щоб таблиці 11 мінібосів не залежали від ручного списку.
+const rbKeys = Object.keys(config).filter((k) => /^rb[A-Z]/.test(k));
 const data = {
   version,
   mobDamageScale: Number(density[1]) ** -Number(density[2]),
@@ -70,13 +72,14 @@ const data = {
     'raidCoinStep', 'raidClearStep', 'raidBossCoins1', 'raidBossCoins2', 'raidBossCoins3', 'raidBossCoins4',
     'raidIslandCoins1', 'raidIslandCoins2', 'raidIslandCoins3', 'raidIslandCoins4', 'raidIslandCoins5',
     'raidPortalTimeoutS', 'raidPortalHoldS',
+    ...rbKeys,
   ]),
   upgrades: (({ levels, weapons, characteristics }) => ({ levels, weapons, characteristics }))(balance('upgrades')),
   rooms: rooms.rooms.map((r) => pick(r, ['room', 'timerS', 'baseSpawnRate', 'hpMult', 'dmgMult', 'coinMult', 'clearBonus', 'eliteCount', 'eliteAt'])),
   bossArena: pick(rooms.bossArena, ['hpMult', 'dmgMult', 'baseSpawnRate']),
   mobs: mobs.mobs.map((m) => pick(m, mobFields)),
   elites: balance('elites'),
-  finalBosses: { golem: finalBoss('golem'), warden: finalBoss('warden') },
+  finalBosses: Object.fromEntries(boss.apex.map((a) => [a.id, finalBoss(a.id)])),
   boosters: balance('boosters').boosters,
   shop: balance('shop').shops,
   quests: balance('quests').quests.sort((a, b) => a.order - b.order).map((q) => pick(q, ['id', 'order', 'nameUk', 'descriptionUk', 'target', 'reward'])),

@@ -5,11 +5,14 @@ import {
   data, BLOCK_TITLES, blockSlug, CATEGORY, CATEGORY_PLURAL, FIRE_MODE, fmt, pct, mmss, dps, sustainedDps, gunImg, weaponUrl, bossHp,
 } from '../../lib/wiki';
 import Bestiary from './Bestiary.astro';
+import { bigRows, miniRows, bigPhases, bigHp, miniHp, escortHp, LEVELS as BL, fmtInt, BIG } from '../../lib/bosses';
 
 interface Props {
   ids: string[];
+  /** id боса зі статті (frontmatter `ref`), для блоку boss-skills */
+  bossRef?: string;
 }
-const { ids } = Astro.props;
+const { ids, bossRef } = Astro.props;
 const cfg = data.config;
 const CAT_ORDER = Object.keys(CATEGORY);
 // Порядок у weapons.json не збігається з порядком класів (ПП додані в кінець), тому сортуємо за класом; усередині класу порядок файлу.
@@ -387,7 +390,7 @@ const phaseRow = (b: typeof gol) =>
                     <td class="n">x{fmt(r.dmg)}</td>
                     <td class="n">{r.cap}</td>
                     <td class="n">{r.elites}</td>
-                    <td class="n">{r.L === 5 ? `2 x ${r.bossHp.toLocaleString('uk-UA')}` : r.bossHp.toLocaleString('uk-UA')}</td>
+                    <td class="n">{r.bossHp.toLocaleString('uk-UA')}</td>
                     <td class="n gold">x{fmt(r.coin, 1)}</td>
                     <td class="n gold">x{fmt(r.clear, 1)}</td>
                     <td class="n gold">{r.drop || '—'}</td>
@@ -398,7 +401,7 @@ const phaseRow = (b: typeof gol) =>
           </div>
           <p class="hud-note">
             Множники рівня стоять зверху від зростання між кімнатами всередині рівня (таблиця «Кімнати в цифрах»). Мобів одночасно в паті: 120 / 150 / 180 на всіх рівнях.
-            HP босів у паті більше: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого. Мінібоси на аренах мають HP за місцем: Плакальниця на 3-4 соло 8 610, Палій на 4-4 соло 9 760; еліт у кімнаті стільки, який номер рівня.
+            HP босів у паті більше: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого. На кожній арені один великий бос (на 5-4 теж). Мінібоси мають HP за місцем: ескорт на 3-4 (Плакальниця) соло {fmtInt(cfg.rbArenaHp3)}, на 4-4 (Палій) соло {fmtInt(cfg.rbArenaHp4)}; еліт у кімнаті стільки, який номер рівня.
             Монета за звичайного моба скрізь одна.
           </p>
         </div>
@@ -583,7 +586,7 @@ const phaseRow = (b: typeof gol) =>
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Гравців</th><th scope="col" class="n">HP звичайних мобів</th><th scope="col" class="n">HP боса кімнати</th><th scope="col" class="n">HP фінального боса</th>
+                  <th scope="col">Гравців</th><th scope="col" class="n">HP звичайних мобів</th><th scope="col" class="n">HP мінібоса, рівень 1</th><th scope="col" class="n">HP великого боса</th>
                   <th scope="col" class="n">Уламків Голема</th><th scope="col" class="n">Монети за еліту</th><th scope="col" class="n">Монети за боса кімнати</th>
                 </tr>
               </thead>
@@ -592,7 +595,7 @@ const phaseRow = (b: typeof gol) =>
                   <tr>
                     <th scope="row" class="n">{n}</th>
                     <td class="n">x{fmt(1 + cfg.partyHpK * (n - 1))}</td>
-                    <td class="n">x{fmt(1 + cfg.rbPartyHpK * (n - 1))}</td>
+                    <td class="n">x{fmt(1 + cfg.rbPartyK1 * (n - 1))}</td>
                     <td class="n">{bossHp(n).toLocaleString('uk-UA')}</td>
                     <td class="n">{n === 1 ? gp.shardCountSolo : n >= gp.bigPartyFrom ? gp.shardCountBigParty : gp.shardCount}</td>
                     <td class="n gold">{n === 1 ? cfg.eliteCoinsSolo : Math.floor(cfg.eliteCoinsParty / n)}</td>
@@ -602,7 +605,7 @@ const phaseRow = (b: typeof gol) =>
               </tbody>
             </table>
           </div>
-          <p class="hud-note">Монети: пул ділиться порівну між усіма, хто ще в рані, остача не виплачується. Множник HP фінального боса: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого.</p>
+          <p class="hud-note">Монети: пул ділиться порівну між усіма, хто ще в рані, остача не виплачується. Множник HP великого боса: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого; мінібоса +{pct(cfg.rbPartyK1)}…+{pct(cfg.rbPartyK5)} залежно від рівня рейду (колонка для рівня 1).</p>
         </div>
       )}
 
@@ -647,6 +650,8 @@ const phaseRow = (b: typeof gol) =>
               <tbody>
                 <tr><th scope="row">Ривок</th><td class="n">{wp.dashDamage}</td><td class="wrap">цілиться {wp.dashAimS} с, мчить {wp.dashSpeedBps} бл/с до точки, де стояв гравець, до {wp.dashMaxDist} бл.; слід радіус {fmt(wp.trailRadius, 1)} бл. тримається {wp.trailLifeS} с</td><td class="n">{wp.dashCooldownS}</td></tr>
                 <tr><th scope="row">Звукова хвиля</th><td class="n">розбите серце</td><td class="wrap">заряджається {wp.sonicChargeS} с, кільце розходиться {fmt(wp.sonicSpeedBps, 1)} бл/с до {wp.sonicMaxRadius} бл.; за стіною можна сховатися</td><td class="n">{wp.sonicCooldownS}</td></tr>
+                <tr><th scope="row">Небесна лава</th><td class="n">{wp.skyDamage} + лава</td><td class="wrap">у кінці ривка в кожного гравця падає снаряд із квадратом {wp.skySize}×{wp.skySize} бл., політ {fmt(wp.skyMinFlightS, 1)}–{fmt(wp.skyMaxFlightS, 1)} с, швидкість {wp.skySpeedBps} бл/с; лава горить {wp.skyLavaS} с</td><td class="n">разом із ривком</td></tr>
+                <tr><th scope="row">Хвиля після ривка</th><td class="n">розбите серце</td><td class="wrap">без заряду ({fmt(wp.burstChargeS, 1)} с), швидкість {fmt(wp.burstSpeedBps, 1)} бл/с, радіус до {wp.burstMaxRadius} бл.</td><td class="n">разом із ривком</td></tr>
                 <tr><th scope="row">Снаряд</th><td class="n">{wp.projBlastDamage}</td><td class="wrap">з 2 фази; швидкість {wp.projSpeedBps} бл/с, вибух радіусом {wp.projBlastRadius} бл. (на краю шкода менша)</td><td class="n">{wp.projCooldownS}</td></tr>
                 <tr><th scope="row">Телепорт</th><td class="n">{wp.tpDamage}</td><td class="wrap">мітка {wp.tpMarkS} с, радіус удару {fmt(wp.tpHitRadius, 1)} бл.</td><td class="n">{wp.tpCooldownS}</td></tr>
               </tbody>
@@ -666,41 +671,71 @@ const phaseRow = (b: typeof gol) =>
         </div>
       )}
 
-      {id === 'boss-pyro' && (
+      {id === 'boss-skills' && bossRef && (
         <div class="hud">
-          <div class="hud-scroll" tabindex="0" role="region" aria-label="Палій-Вартовий, таблиця">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Вміння боса, таблиця">
             <table>
-              <thead><tr><th scope="col">Параметр</th><th scope="col" class="n">Значення</th></tr></thead>
+              <thead><tr><th scope="col">Вміння</th><th scope="col" class="n">Шкода</th><th scope="col">Параметри</th><th scope="col" class="n">Перезарядка, с</th></tr></thead>
               <tbody>
-                <tr><th scope="row">HP, рівень 1, один гравець (далі за місцем)</th><td class="n">{cfg.rbSlotHpR2}</td></tr>
-                <tr><th scope="row">Швидкість, бл/с</th><td class="n">{fmt(data.mobs.find((m) => m.id === 'rb_pyro')!.speedBps, 1)}</td></tr>
-                <tr><th scope="row">Залп</th><td class="n">{cfg.rbPyroVolleyCount} кулі раз на {cfg.rbPyroVolleyCdS} с</td></tr>
-                <tr><th scope="row">Шкода кулі</th><td class="n">{cfg.rbPyroBallDamage} + підпал {cfg.rbPyroBallBurnS} с</td></tr>
-                <tr><th scope="row">Швидкість кулі, бл/с</th><td class="n">{cfg.rbPyroBallSpeedBps}</td></tr>
-                <tr><th scope="row">Дальність, бл.</th><td class="n">{cfg.rbPyroRange}</td></tr>
-                <tr><th scope="row">Тримає дистанцію, бл.</th><td class="n">{cfg.rbPyroStopDist}</td></tr>
-                <tr><th scope="row">Телепорт до гравця</th><td class="n">раз на {cfg.rbTeleportCdS} с, мітка {fmt(cfg.rbTpMarkS, 0)} с, шкода {cfg.rbTpDamage}</td></tr>
+                {(bigRows(bossRef).length ? bigRows(bossRef) : miniRows(bossRef)).map((r) => (
+                  <tr><th scope="row">{r.name}</th><td class="n">{r.dmg}</td><td class="wrap">{r.text}</td><td class="n">{r.cd}</td></tr>
+                ))}
               </tbody>
             </table>
           </div>
+          {bigPhases(bossRef).length > 0 && (
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Фази боса, таблиця">
+              <table>
+                <thead><tr><th scope="col">Фаза</th><th scope="col" class="n">HP боса</th><th scope="col">Вміння</th><th scope="col" class="n">Швидкість</th><th scope="col" class="n">Перезарядки</th></tr></thead>
+                <tbody>
+                  {bigPhases(bossRef).map((p) => (
+                    <tr><th scope="row">{p.phase}</th><td class="n">{p.range}</td><td class="wrap">{p.attacks}</td><td class="n">x{p.speed}</td><td class="n">x{p.cd}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <p class="hud-note">
+            Шкода в одиницях HP гравця (у гравця {cfg.playerBaseHp} HP; смертельний удар розбиває серце).
+            {bigRows(bossRef).length > 0 ? ` У великого боса шкода росте з рівнем рейду: x${fmt(cfg.raidDmgMult1, 1)} … x${fmt(cfg.raidDmgMult5, 1)}.` : ''}
+          </p>
         </div>
       )}
 
-      {id === 'boss-weeper' && (
+      {id === 'big-hp' && (
         <div class="hud">
-          <div class="hud-scroll" tabindex="0" role="region" aria-label="Плакальниця, таблиця">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="HP великих босів за рівнем і паті, таблиця">
             <table>
-              <thead><tr><th scope="col">Параметр</th><th scope="col" class="n">Значення</th></tr></thead>
+              <thead><tr><th scope="col">Арена</th><th scope="col" class="n">1 гравець</th><th scope="col" class="n">2</th><th scope="col" class="n">3</th><th scope="col" class="n">4</th></tr></thead>
               <tbody>
-                <tr><th scope="row">HP, рівень 1, один гравець (далі за місцем)</th><td class="n">{cfg.rbSlotHpR3}</td></tr>
-                <tr><th scope="row">Сльоза-бомба</th><td class="n">раз на {cfg.rbWeeperBombCdS} с, кільце за {fmt(cfg.rbWeeperBombMarkS, 0)} с, радіус {fmt(cfg.rbWeeperBombRadius, 0)} бл., шкода {cfg.rbWeeperBombDamage}</td></tr>
-                <tr><th scope="row">Вогняна куля</th><td class="n">раз на {cfg.rbWeeperFireCdS} с, радіус {fmt(cfg.rbWeeperFireRadius, 0)} бл., шкода {cfg.rbWeeperFireDamage}</td></tr>
-                <tr><th scope="row">Відбита куля</th><td class="n">знімає {fmt(cfg.rbWeeperReflectPct, 0)} % максимального HP боса</td></tr>
-                <tr><th scope="row">Нижче {pct(cfg.rbWeeperRageHp)} HP</th><td class="n">перезарядки x{fmt(cfg.rbWeeperRageCdMult)}, піднімається ближче до склепіння</td></tr>
-                <tr><th scope="row">Телепорт до гравця</th><td class="n">раз на {cfg.rbTeleportCdS} с, мітка {fmt(cfg.rbTpMarkS, 0)} с, шкода {cfg.rbTpDamage}</td></tr>
+                {BL.map((l) => (
+                  <tr><th scope="row">{l}-4</th>{[1, 2, 3, 4].map((n) => <td class="n">{fmtInt(bigHp(l, n))}</td>)}</tr>
+                ))}
               </tbody>
             </table>
           </div>
+          <p class="hud-note">HP залежить від арени, а не від боса: хто б не стояв на 3-4, там {fmtInt(bigHp(3, 1))} соло. За кожного гравця понад першого +{pct(cfg.partyBossHpK)}.</p>
+        </div>
+      )}
+
+      {id === 'mini-hp' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="HP мінібосів за місцем і паті, таблиця">
+            <table>
+              <thead><tr><th scope="col">Місце</th><th scope="col" class="n">1 гравець</th><th scope="col" class="n">2</th><th scope="col" class="n">3</th><th scope="col" class="n">4</th></tr></thead>
+              <tbody>
+                {BL.flatMap((l) => ([2, 3] as const).map((r) => (
+                  <tr><th scope="row">{l}-{r}</th>{[1, 2, 3, 4].map((n) => <td class="n">{fmtInt(miniHp(l, r, n))}</td>)}</tr>
+                )))}
+                <tr><th scope="row">3-4 (ескорт: Плакальниця)</th>{[1, 2, 3, 4].map((n) => <td class="n">{fmtInt(escortHp(3, n))}</td>)}</tr>
+                <tr><th scope="row">4-4 (ескорт: Палій)</th>{[1, 2, 3, 4].map((n) => <td class="n">{fmtInt(escortHp(4, n))}</td>)}</tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">
+            Формула: база слота (X-2: {fmtInt(cfg.rbSlotHpR2)}, X-3: {fmtInt(cfg.rbSlotHpR3)}) x множник рівня ({BL.map((l) => fmt(cfgNum[`rbLevelMult${l}`], 1)).join(' / ')}) x (1 + k x (гравців - 1)),
+            де k = {BL.map((l) => pct(cfgNum[`rbPartyK${l}`])).join(' / ')} за рівнями 1-5. Ескорт арени: {fmtInt(cfg.rbArenaHp3)} (3-4) і {fmtInt(cfg.rbArenaHp4)} (4-4) соло без множника рівня.
+          </p>
         </div>
       )}
     </section>

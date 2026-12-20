@@ -7,7 +7,7 @@ import {
   data, SECTIONS, sectionById, getWikiEntries, urlOf, slugOf, sectionUrl, BLOCK_TITLES, blockSlug, weaponById, mobById, gunImg,
   CATEGORY, FIRE_MODE, AMMO, fmt, pct, dps, totalDamage, weaponTraits, spawnShare, bossHp, titleOf, descOf, type WikiEntry,
 } from '../../../lib/wiki';
-import golemArt from '../../../assets/boss-golem.png';
+import { bossByRef, bossArt, hpSummary, bigHp, LEVELS, fmtInt } from '../../../lib/bosses';
 import MobArt from '../../../components/wiki/MobArt.astro';
 import { cardById, cards } from '../../../lib/bestiary';
 import { rankScale } from '../../../lib/bars';
@@ -146,18 +146,20 @@ if (d.kind === 'weapon' && d.ref) {
     ],
   };
 } else if (d.kind === 'boss' && d.ref) {
-  if (d.ref === 'golem' || d.ref === 'warden') {
-    const b = data.finalBosses[d.ref];
+  const boss = bossByRef(d.ref)!;
+  const hp = hpSummary(boss);
+  if (boss.kind === 'big') {
+    const b = (data.finalBosses as Record<string, { speedBps: number; dmgBase: number }>)[d.ref];
     spec = {
       corner: d.ref,
-      tags: [{ text: 'Бос рівня' }, { text: '3 фази', hot: true }],
+      tags: [{ text: 'Великий бос' }, { text: 'арена X-4', hot: true }, { text: '3 фази' }],
       view: true,
       tall: true,
-      img: d.ref === 'golem' ? golemArt : cardById('warden')?.art.img,
-      imgAlt: d.ref === 'golem' ? 'Арт боса: Кам’яний Голем-Вартовий із мохом на плечах, помаранчевими очима та руною на грудях' : 'Арт боса: Варден, Сліпий Вартовий Глибин, зі сланцю, з кістяними рогами й бірюзовим серцем у грудній клітці',
-      accent: d.ref === 'golem' ? 'var(--ember)' : 'var(--forest)',
+      img: bossArt(boss),
+      imgAlt: boss.alt,
+      accent: boss.tone,
       rows: [
-        ...[1, 2, 3, 4].map((n) => ({ label: `HP на 1-4, гравців: ${n}`, value: bossHp(n).toLocaleString('uk-UA') })),
+        ...LEVELS.map((l) => ({ label: `HP на ${l}-4, 1 / 4 гравці`, value: `${fmtInt(bigHp(l, 1))} / ${fmtInt(bigHp(l, 4))}` })),
         { label: 'Швидкість', value: `${fmt(b.speedBps, 1)} бл/с` },
         { label: 'Основа шкоди', value: String(b.dmgBase) },
         { label: 'Монети острова разом: після 1-4 / після 5-4', value: `${data.config.raidIslandCoins1} / ${data.config.raidIslandCoins5}`, gold: true },
@@ -165,18 +167,17 @@ if (d.kind === 'weapon' && d.ref) {
     };
   } else {
     const m = mobById(d.ref);
-    const k = data.config.rbPartyHpK;
-    const art = cardById(m.id)?.art.img;
     spec = {
-      view: Boolean(art),
+      view: true,
       tall: true,
-      img: art,
-      imgAlt: d.ref === 'rb_pyro' ? 'Арт боса: Палій-Вартовий, кубічний залізний шолом зі світною щілиною, під ним магмове ядро й три яруси залізних та обсидіанових пластин' : 'Арт боса: Плакальниця, кубічна кам’яна маска з мохом, квадратними чорними очима, світними блакитними слізьми та дев’ятьма щупальцями',
+      img: bossArt(boss),
+      imgAlt: boss.alt,
       corner: m.id,
-      tags: [{ text: 'Бос кімнати' }, { text: `кімната ${m.firstRoom}`, hot: true }, { text: 'необов’язковий' }],
-      accent: d.ref === 'rb_pyro' ? 'var(--ember)' : 'var(--winter)',
+      tags: [{ text: 'Мінібос' }, { text: 'кімнати X-2 і X-3', hot: true }, { text: 'необов’язковий' }],
+      accent: boss.tone,
       rows: [
-        ...[1, 2, 3, 4].map((n) => ({ label: `HP, гравців: ${n}`, value: Math.round(m.hpBase * (1 + k * (n - 1))).toLocaleString('uk-UA') })),
+        { label: 'HP соло (за місцем: від найлегшого до найважчого)', value: hp.solo },
+        { label: 'HP на 4 гравців', value: hp.party },
         { label: 'Швидкість', value: `${fmt(m.speedBps, 1)} бл/с` },
         { label: 'Монети рану: соло / пул паті', value: `${data.config.rbCoinsSolo} / ${data.config.rbCoinsParty}`, gold: true },
       ],
@@ -209,7 +210,7 @@ if (d.kind === 'weapon' && d.ref) {
     <Content />
   </article>
 
-  {d.blocks.length > 0 && <WikiBlocks ids={d.blocks} />}
+  {d.blocks.length > 0 && <WikiBlocks ids={d.blocks} bossRef={d.ref} />}
 
   <p class="wk-src">Числа взяті з балансу гри (версія {data.version}) і оновлюються разом із грою.</p>
 

@@ -25,7 +25,7 @@ export const SECTIONS: Section[] = [
   { id: 'island', title: 'Острів', blurb: 'Купол, храм, день і ніч, гості, шахти, ринок, квести й енергія.', img: iconIsland, accent: 'var(--gold)' },
   { id: 'weapons', title: 'Зброя', blurb: '17 стволів із цифрами з гри, прокачка кожного, гранати й коктейль Молотова.', img: ak47, accent: 'var(--emerald)' },
   { id: 'mobs', title: 'Моби', blurb: 'Бестіарій, еліти й те, як моби з’являються в кімнаті.', img: iconRoom, accent: 'var(--danger)' },
-  { id: 'bosses', title: 'Боси', blurb: 'Кам’яний Голем-Вартовий, Варден, Палій-Вартовий і Плакальниця.', img: iconBoss, accent: 'var(--ember)' },
+  { id: 'bosses', title: 'Боси', blurb: '5 великих босів арен і 11 мінібосів кімнат: вміння, фази, HP за місцем і поради.', img: iconBoss, accent: 'var(--ember)' },
   { id: 'party', title: 'Паті', blurb: 'Гра вчотирьох: паті, запрошення на острів і що міняється з розміром групи.', accent: 'var(--winter)' },
 ];
 
@@ -153,8 +153,9 @@ export const BLOCK_TITLES: Record<string, string> = {
   'party-scaling': 'Паті в цифрах',
   'boss-golem': 'Атаки Голема в цифрах',
   'boss-warden': 'Атаки Вардена в цифрах',
-  'boss-pyro': 'Палій-Вартовий у цифрах',
-  'boss-weeper': 'Плакальниця в цифрах',
+  'boss-skills': 'Вміння й фази в цифрах',
+  'big-hp': 'HP великих босів за ареною й паті',
+  'mini-hp': 'HP мінібосів за місцем і паті',
 };
 export const blockSlug = (id: string) => `b-${id}`;
 

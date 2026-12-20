@@ -2,7 +2,8 @@
 // Новий моб чи портал: додати запис у ENTRIES з `portal` і покласти PNG у src/assets/mobs/
 // (`<art>.png`, а для мобів зі стилями під локацію `<art>-jungle.png`, `-desert`, `-winter`, `-forest`).
 import type { ImageMetadata } from 'astro';
-import { data, fmt, mmss, mobById, mobUrl, bossHp } from './wiki';
+import { data, fmt, mmss, mobById, mobUrl } from './wiki';
+import { BOSSES, bossArt, bossUrl, hpSummary } from './bosses';
 
 export const PORTALS: Record<number, string> = { 1: 'Корені Світу', 2: 'Попелисті Кузні', 3: 'Зоряна Безодня' };
 
@@ -27,9 +28,11 @@ interface Entry {
   name?: string;
   variant?: string;
   href?: string;
+  /** готовий арт (боси з lib/bosses.ts) */
+  img?: ImageMetadata;
 }
 
-// Портал 1, версія 0.8.3: моби з вагою > 0 у кімнатах, еліти, боси кімнат 2 і 3, два фінальні боси.
+// Портал 1, версія 0.12.0: моби з вагою > 0 у кімнатах, еліти, 11 мінібосів кімнат і 5 великих босів арен.
 const ENTRIES: Entry[] = [
   { id: 'rotwalker', group: 'mob', portal: 1, art: 'rotwalker', themed: true, desc: 'Основна маса орди й найшвидший моб кімнат. Біжить прямо на тебе та б’є зблизька.' },
   { id: 'bonebow', group: 'mob', portal: 1, art: 'bonebow', themed: true, desc: 'Тендітний скелет-лучник. Тримає дистанцію й стріляє, поки ти зайнятий кимось іншим.' },
@@ -41,10 +44,10 @@ const ENTRIES: Entry[] = [
   { id: 'brute', group: 'mob', portal: 1, art: 'brute', themed: true, desc: 'Важкий бугай у броні: твої постріли б’ють його слабше. Повільний, але удар найсильніший серед мобів ближнього бою.' },
   { id: 'elite-stone', group: 'elite', portal: 1, art: 'elite-stone', themed: true, name: 'Еліта', variant: 'кам’яне тіло', href: '/wiki/mobs/elites', desc: 'Міні-бос кімнати: жовте світіння, нік і смуга HP, великий запас HP і випадковий афікс.' },
   { id: 'elite-bone', group: 'elite', portal: 1, art: 'elite-bone', themed: true, name: 'Еліта', variant: 'кістяне тіло', href: '/wiki/mobs/elites', desc: 'Еліта може бути й на кістяному тілі. У кімнаті стільки еліт, який номер рівня рейду; монети за еліту отримує вся паті.' },
-  { id: 'rb_pyro', group: 'room-boss', portal: 1, art: 'rb-pyro', href: '/wiki/bosses/pyro', desc: 'Магмове ядро в ковальському шоломі. Тримає дистанцію, б’є залпами вогняних куль і телепортується.' },
-  { id: 'rb_weeper', group: 'room-boss', portal: 1, art: 'rb-weeper', href: '/wiki/bosses/weeper', desc: 'Кам’яна маска під склепінням. Скидає сльози-бомби, а її вогняну кулю можна відбити назад.' },
-  { id: 'golem', group: 'final-boss', portal: 1, art: 'golem', href: '/wiki/bosses/golem', desc: 'Топче по колу, кидає брили, телепортується, а під кінець бою розсипається на менших големів.' },
-  { id: 'warden', group: 'final-boss', portal: 1, art: 'warden', href: '/wiki/bosses/warden', desc: 'Сліпий Вартовий Глибин. Мчить по прямій, б’є звуковою хвилею, стріляє вибуховим снарядом і телепортується.' },
+  // 0.12.0: усі боси з lib/bosses.ts (5 великих + 11 мінібосів), арт src/assets/bosses
+  ...BOSSES.map((b): Entry => ({
+    id: b.id, group: b.kind === 'big' ? 'final-boss' : 'room-boss', portal: 1, art: b.art, img: bossArt(b), name: b.name, href: bossUrl(b), desc: b.blurb,
+  })),
 ];
 
 const files = import.meta.glob<{ default: ImageMetadata }>(['../assets/mobs/*.png', '../assets/boss-golem.png'], { eager: true });
@@ -76,6 +79,7 @@ export interface Card {
 }
 
 function artOf(e: Entry): Art {
+  if (e.img) return { img: e.img, themes: [] };
   if (!e.themed) return { img: file(e.art), themes: [] };
   const themes = THEMES.flatMap((t) => {
     const img = file(`${e.art}-${t.id}`);
@@ -91,23 +95,18 @@ function statsOf(e: Entry): Card['stats'] {
       { label: 'Афіксів', value: String(data.elites.affixes.length) },
       { label: 'Монети рану, соло', value: String(data.config.eliteCoinsSolo), gold: true },
     ];
-  if (e.group === 'final-boss') {
-    const b = data.finalBosses[e.id as keyof typeof data.finalBosses];
+  if (e.group === 'final-boss' || e.group === 'room-boss') {
+    const boss = BOSSES.find((x) => x.id === e.id)!;
+    const hp = hpSummary(boss);
+    const speed = e.group === 'final-boss' ? data.finalBosses[e.id as keyof typeof data.finalBosses].speedBps : mobById(e.id).speedBps;
     return [
-      { label: 'HP, соло', value: bossHp(1).toLocaleString('uk-UA') },
-      { label: 'Швидкість', value: `${fmt(b.speedBps, 1)} бл/с` },
-      { label: 'Фаз', value: String(b.phases.length) },
-      { label: 'Де', value: 'арена' },
+      { label: 'HP соло', value: hp.solo, wide: true },
+      { label: 'Швидкість', value: `${fmt(speed, 1)} бл/с` },
+      { label: 'Де', value: e.group === 'final-boss' ? 'арена X-4' : 'кімнати X-2, X-3' },
+      ...(e.group === 'room-boss' ? [{ label: 'Монети рану, соло', value: String(data.config.rbCoinsSolo), gold: true }] : []),
     ];
   }
   const m = mobById(e.id);
-  if (e.group === 'room-boss')
-    return [
-      { label: 'HP, рівень 1, соло (далі за місцем)', value: m.hpBase.toLocaleString('uk-UA') },
-      { label: 'Швидкість', value: `${fmt(m.speedBps, 1)} бл/с` },
-      { label: 'Де', value: `кімната ${m.firstRoom}` },
-      { label: 'Монети рану, соло', value: String(data.config.rbCoinsSolo), gold: true },
-    ];
   const hp = data.rooms.map((r, i) => fmt(m.hpRoom ? m.hpRoom[i] : m.hpBase * r.hpMult, 1));
   return [
     { label: 'HP у кімнатах 1 / 2 / 3', value: hp.join(' / '), wide: true },

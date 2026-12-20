@@ -5,6 +5,7 @@ import Kicker from '../components/Kicker.astro';
 import Wordmark from '../components/Wordmark.astro';
 import game from '../data/game.json';
 import island from '../assets/island.png';
+import { BOSSES } from '../lib/bosses';
 
 // Зірки та хмари генеруються на збірці (детерміновано), у браузер їде звичайний SVG.
 let seed = 7;
@@ -82,7 +83,7 @@ const facts = [
     '....bbBB....',
     '.GggggggggG.',
   ])],
-  ['2', 'фінальні боси', icon([
+  [String(BOSSES.length), 'босів', icon([
     '.y...yy...y.',
     '.yy.yyyy.yy.',
     '.yyyyrryyyy.',

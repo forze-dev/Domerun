@@ -1,88 +1,174 @@
 ---
+// Слайдер босів: 1 бос = 1 слайд, на екрані завжди рівно один. 5 великих босів, потім 11 мінібосів.
+// Без JS це горизонтальна стрічка зі scroll-snap (свайп і краї-якорі працюють); JS додає стрілки, клавіші й крапки.
 import { Image } from 'astro:assets';
 import Kicker from '../components/Kicker.astro';
-import BossHp from '../components/BossHp.astro';
-import BossAbilities from '../components/BossAbilities.astro';
-import golem from '../assets/boss-golem.png';
-import warden from '../assets/mobs/warden.png';
+import { BOSSES, BIG, MINI, bossArt, bossUrl, hpSummary, type Boss } from '../lib/bosses';
 
-const golemAbilities = [
-  { icon: 'stomp', title: 'Топче.', text: 'Ударна хвиля розходиться по колу: перестрибни її.' },
-  { icon: 'boulder', title: 'Кидає брили.', text: 'Дивись угору й не стій там, куди вона летить.' },
-  { icon: 'teleport', title: 'Телепортується.', text: 'Спершу з’являється мітка, у тебе є мить відбігти.' },
-  { icon: 'crumble', title: 'Розсипається.', text: 'Під кінець бою з нього виходять менші големи.' },
-] as const;
-const wardenAbilities = [
-  { icon: 'dash', title: 'Ривок.', text: 'Прицілюється, а тоді пролітає арену й лишає за собою слід.' },
-  { icon: 'sonic', title: 'Звукова хвиля.', text: 'Заряджається і б’є кільцем, що росте від нього.' },
-  { icon: 'projectile', title: 'Снаряд.', text: 'З другої фази стріляє зарядом із широким вибухом.' },
-  { icon: 'teleport', title: 'Телепорт.', text: 'Мітка на підлозі означає, що за мить він буде там.' },
-] as const;
+const total = BOSSES.length;
+const where = (b: Boss) =>
+  b.kind === 'big' ? 'Арена X-4: випадковий із п’яти, у рейді кожен раз по одному' : 'Кімнати X-2 і X-3: випадковий із одинадцяти, без повторів';
+const anchor = (i: number) => `boss-slide-${i + 1}`;
+const prevOf = (i: number) => anchor((i + total - 1) % total);
+const nextOf = (i: number) => anchor((i + 1) % total);
 ---
 
-<section class="section bosses" id="bosses" aria-labelledby="bosses-title" data-torch>
-  <div class="torch" aria-hidden="true"></div>
+<section class="section bosses" id="bosses" aria-labelledby="bosses-title">
   <div class="container">
     <div class="section-head reveal">
       <Kicker>Боси</Kicker>
       <h2 id="bosses-title">Хто чекає на аренах</h2>
+      <p class="lead">
+        {BIG.length} великих босів і {MINI.length} мінібосів. Кожен рейд тасує їх наново: на арені рівня стоїть один великий бос, у кімнатах — мінібоси.
+      </p>
     </div>
 
-    <article class="boss golem" aria-labelledby="boss-golem">
-      <div class="text reveal">
-        <p class="num mono">бос 01</p>
-        <h3 id="boss-golem">Кам’яний Голем-Вартовий</h3>
-        <p class="intro">Гора каменю й моху з руною на грудях. Повільний, доки не вирішить, що ти стоїш заблизько.</p>
-        <BossHp boss="golem" />
-        <BossAbilities items={[...golemAbilities]} />
+    <div class="slider" data-slider role="region" aria-roledescription="carousel" aria-label="Боси Domerun">
+      <div class="viewport" data-viewport tabindex="0" aria-label="Слайди босів: гортай вбік або стрілками клавіатури">
+        {
+          BOSSES.map((b, i) => {
+            const hp = hpSummary(b);
+            return (
+              <article
+                class="slide"
+                id={anchor(i)}
+                data-slide
+                data-name={b.name}
+                role="group"
+                aria-roledescription="слайд"
+                aria-label={`${i + 1} з ${total}: ${b.name}`}
+                style={`--tone:${b.tone}`}
+              >
+                <div class="art">
+                  <div class="glow" aria-hidden="true" />
+                  <Image src={bossArt(b)} alt={b.alt} widths={[360, 540, 720]} sizes="(max-width: 899px) 70vw, 460px" quality={72} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                </div>
+                <div class="text">
+                  <p class="meta">
+                    <span class:list={['tag', b.kind]}>{b.kind === 'big' ? 'Великий бос' : 'Мінібос'}</span>
+                    <span class="num mono">{String(i + 1).padStart(2, '0')} / {total}</span>
+                  </p>
+                  <h3>{b.name}</h3>
+                  <p class="epithet">{b.epithet}</p>
+                  <p class="blurb">{b.blurb}</p>
+                  <ul class="skills">
+                    {b.skills.map((s) => (
+                      <li>
+                        <b>{s.title}</b>
+                        <span>{s.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <dl class="hp">
+                    <div>
+                      <dt>HP соло</dt>
+                      <dd>{hp.solo}</dd>
+                    </div>
+                    <div>
+                      <dt>HP на 4 гравців</dt>
+                      <dd>{hp.party}</dd>
+                    </div>
+                  </dl>
+                  <p class="where">{where(b)}. HP {hp.note}.</p>
+                  <a class="more" href={bossUrl(b)}>
+                    Усе про боса у вікі <span aria-hidden="true">→</span>
+                    <span class="sr-only"> ({b.name})</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
       </div>
-      <div class="art">
-        <div class="ember" aria-hidden="true"></div>
-        <Image class="golem-img" src={golem} alt="Арт боса: Кам’яний Голем-Вартовий із мохом на плечах, помаранчевими очима та руною на грудях" widths={[420, 640, 895]} sizes="(max-width: 899px) 84vw, 500px" quality={70} />
-      </div>
-    </article>
 
-    <article class="boss warden" aria-labelledby="boss-warden">
-      <div class="art">
-        <div class="deep" aria-hidden="true"></div>
-        <div class="rings" aria-hidden="true">
-          <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i>
-        </div>
-        <Image class="warden-img" src={warden} alt="Арт боса: Варден, Сліпий Вартовий Глибин, зі сланцю, з кістяними рогами та бірюзовим серцем у грудній клітці" widths={[420, 640, 895]} sizes="(max-width: 899px) 84vw, 500px" quality={70} />
-      </div>
-      <div class="text reveal">
-        <p class="num mono">бос 02</p>
-        <h3 id="boss-warden">Варден</h3>
-        <p class="intro">Сліпий Вартовий Глибин. Очей у нього немає, зате під ребрами світиться серце, а кулаки важать як брили.</p>
-        <BossHp boss="warden" />
-        <BossAbilities items={[...wardenAbilities]} />
-      </div>
-    </article>
+      <nav class="controls" aria-label="Перемикач босів">
+        <a class="arrow prev" href={`#${prevOf(0)}`} data-prev aria-label="Попередній бос">
+          <svg viewBox="0 0 8 12" width="16" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 0h2v2H5zM3 2h2v2H3zM1 4h2v2H1zM0 5h2v2H0zM1 7h2v2H1zM3 9h2v2H3zM5 10h2v2H5z" /></svg>
+        </a>
+        <ol class="dots">
+          {
+            BOSSES.map((b, i) => (
+              <li class:list={[b.kind, { gap: i === BIG.length }]}>
+                <a href={`#${anchor(i)}`} data-dot aria-label={`${i + 1}. ${b.name}`} aria-current={i === 0 ? 'true' : undefined}>
+                  <i />
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+        <a class="arrow next" href={`#${nextOf(0)}`} data-next aria-label="Наступний бос">
+          <svg viewBox="0 0 8 12" width="16" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h2v2H1zM3 2h2v2H3zM5 4h2v2H5zM6 5h2v2H6zM5 7h2v2H5zM3 9h2v2H3zM1 10h2v2H1z" /></svg>
+        </a>
+      </nav>
+      <p class="legend mono" aria-hidden="true">
+        <span>1–{BIG.length} великі боси</span>
+        <span>{BIG.length + 1}–{total} мінібоси</span>
+      </p>
+      <p class="sr-only" aria-live="polite" data-live></p>
+    </div>
   </div>
 </section>
 
 <script>
-  // «Смолоскип» за курсором: лише там, де є миша і дозволений рух.
-  const section = document.querySelector<HTMLElement>('[data-torch]');
-  if (section && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-    let raf = 0, x = 0, y = 0;
-    section.addEventListener(
-      'pointermove',
-      (e) => {
-        const r = section.getBoundingClientRect();
-        x = e.clientX - r.left;
-        y = e.clientY - r.top;
+  const root = document.querySelector<HTMLElement>('[data-slider]');
+  if (root) {
+    const vp = root.querySelector<HTMLElement>('[data-viewport]')!;
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLAnchorElement>('[data-dot]')];
+    const prev = root.querySelector<HTMLAnchorElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLAnchorElement>('[data-next]')!;
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const n = slides.length;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0;
+    let announce = false;
+
+    const render = (i: number) => {
+      cur = i;
+      slides.forEach((s, k) => (s.inert = k !== i));
+      dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      prev.href = `#${slides[(i + n - 1) % n].id}`;
+      next.href = `#${slides[(i + 1) % n].id}`;
+      if (announce) live.textContent = `Бос ${i + 1} з ${n}: ${slides[i].dataset.name}`;
+    };
+    const go = (i: number, smooth = true) => {
+      const t = (i + n) % n;
+      announce = true;
+      vp.scrollTo({ left: t * vp.clientWidth, behavior: smooth && !reduce && Math.abs(t - cur) <= 1 ? 'smooth' : 'auto' });
+      render(t);
+    };
+
+    let raf = 0;
+    vp.addEventListener(
+      'scroll',
+      () => {
         if (raf) return;
         raf = requestAnimationFrame(() => {
           raf = 0;
-          section.style.setProperty('--x', `${x}px`);
-          section.style.setProperty('--y', `${y}px`);
-          section.classList.add('lit');
+          const i = Math.max(0, Math.min(n - 1, Math.round(vp.scrollLeft / vp.clientWidth)));
+          if (i !== cur) {
+            announce = true;
+            render(i);
+          }
         });
       },
       { passive: true },
     );
-    section.addEventListener('pointerleave', () => section.classList.remove('lit'));
+
+    prev.addEventListener('click', (e) => (e.preventDefault(), go(cur - 1)));
+    next.addEventListener('click', (e) => (e.preventDefault(), go(cur + 1)));
+    dots.forEach((d, k) => d.addEventListener('click', (e) => (e.preventDefault(), go(k))));
+    vp.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') (e.preventDefault(), go(cur - 1));
+      else if (e.key === 'ArrowRight') (e.preventDefault(), go(cur + 1));
+      else if (e.key === 'Home') (e.preventDefault(), go(0));
+      else if (e.key === 'End') (e.preventDefault(), go(n - 1));
+    });
+    // зміна ширини вікна: лишаємось на тому самому слайді
+    new ResizeObserver(() => vp.scrollTo({ left: cur * vp.clientWidth, behavior: 'auto' })).observe(vp);
+
+    root.classList.add('js');
+    render(0);
   }
 </script>
 
@@ -92,157 +178,323 @@ const wardenAbilities = [
     isolation: isolate;
     overflow: clip;
   }
-  .torch {
-    position: absolute;
-    z-index: -1;
-    left: 0;
-    top: 0;
-    width: 900px;
-    height: 900px;
-    translate: calc(var(--x, 0px) - 450px) calc(var(--y, 0px) - 450px);
-    background: radial-gradient(closest-side, rgb(255 154 46 / 0.17), rgb(116 87 163 / 0.1) 55%, transparent);
-    opacity: 0;
-    transition: opacity var(--t-slow) var(--ease);
-    pointer-events: none;
+  .section-head .lead {
+    margin-top: var(--s3);
+    max-width: 62ch;
+    color: var(--text-2);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
   }
-  .bosses.lit .torch {
-    opacity: 1;
+
+  /* ---- стрічка: рівно один слайд на екрані */
+  .slider {
+    margin-top: var(--s7);
   }
-  .boss {
+  .viewport {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    background: rgb(20 15 32 / 0.7);
+    clip-path: var(--cut);
+    box-shadow: inset 0 0 0 2px rgb(183 148 246 / 0.16);
+  }
+  .viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .viewport:focus-visible {
+    outline: 3px solid var(--emerald);
+    outline-offset: 4px;
+  }
+  .slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s8);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s7);
     align-items: center;
+    padding: var(--s7);
   }
-  .warden {
-    margin-top: var(--s9);
+
+  .art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: clamp(300px, 56vh, 520px);
   }
+  .art :global(img) {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .glow {
+    position: absolute;
+    inset: 4% 0;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--tone) 32%, transparent), rgb(116 87 163 / 0.14) 62%, transparent);
+  }
+
   .text {
     display: grid;
-    gap: var(--s4);
+    gap: var(--s3);
+    align-content: center;
+    min-width: 0;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+  .tag {
+    padding: 4px var(--s3);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--tone);
+  }
+  .tag.mini {
+    color: var(--tone);
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--tone);
   }
   .num {
     font-size: 0.75rem;
     letter-spacing: 0.16em;
-    text-transform: uppercase;
     color: var(--text-3);
   }
   h3 {
     font-family: var(--font-display), sans-serif;
     font-weight: 700;
-    font-size: var(--fs-px-m);
+    font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
     line-height: var(--lh-display);
     text-transform: uppercase;
+    color: var(--tone);
+    overflow-wrap: anywhere;
   }
-  @media (min-width: 1200px) {
-    h3 {
-      font-size: 2.5rem;
-    }
+  .epithet {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
   }
-  .golem {
-    --tone: var(--ember);
-    --tone-hi: #ffd08a;
-    --tone-lo: #a8500f;
-  }
-  .warden {
-    --tone: var(--emerald);
-    --tone-hi: #b6ffe9;
-    --tone-lo: #0f8a66;
-  }
-  .golem h3 {
-    color: var(--ember);
-  }
-  .warden h3 {
-    color: var(--emerald);
-  }
-  .intro {
+  .blurb {
     color: var(--text-2);
     font-size: var(--fs-lead);
     line-height: 1.5;
   }
-  .art {
-    position: relative;
+  .skills {
     display: grid;
-    place-items: center;
+    gap: var(--s2);
+    margin: var(--s2) 0 0;
+    padding: 0;
+    list-style: none;
   }
-  .art :global(.golem-img),
-  .art :global(.warden-img) {
-    position: relative;
-    width: min(100%, 500px);
-    height: auto;
-  }
-  .deep {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(closest-side, rgb(45 244 182 / 0.2), rgb(116 87 163 / 0.14) 60%, transparent);
-  }
-  .ember {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(closest-side, rgb(255 154 46 / 0.22), rgb(116 87 163 / 0.14) 60%, transparent);
-  }
-  .rings {
-    position: absolute;
-    inset: 0;
+  .skills li {
     display: grid;
-    place-items: center;
-    overflow: clip;
+    gap: 2px;
+    padding-left: var(--s4);
+    border-left: var(--px) solid var(--tone);
+    line-height: 1.4;
   }
-  .rings i {
-    grid-area: 1 / 1;
-    width: 34%;
-    aspect-ratio: 1;
-    border: var(--px) solid var(--emerald);
-    opacity: 0.18;
-    scale: calc(1 + var(--i) * 0.6);
+  .skills b {
+    color: var(--text);
   }
-  @media (max-width: 899px) {
-    .boss {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--s6);
-    }
-    .golem .art {
-      order: -1;
-    }
-    .art :global(.golem-img),
-    .art :global(.warden-img) {
-      width: min(84%, 420px);
-    }
-    .warden {
-      margin-top: var(--s8);
-    }
+  .skills span {
+    color: var(--text-2);
+    font-size: var(--fs-small);
+  }
+  .hp {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s3);
+    margin: var(--s2) 0 0;
+  }
+  .hp div {
+    display: grid;
+    gap: 2px;
+    padding: var(--s3) var(--s4);
+    background: rgb(34 28 56 / 0.85);
+    box-shadow: inset 0 0 0 2px rgb(183 148 246 / 0.16);
+  }
+  .hp dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .hp dd {
+    margin: 0;
+    font-family: var(--font-mono), monospace;
+    font-weight: 600;
+    font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.125rem);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .where {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+    line-height: 1.45;
+  }
+  .more {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 44px;
+    font-weight: 650;
+    color: var(--tone);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .more:hover,
+  .more:focus-visible {
+    border-bottom-color: currentColor;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .rings i {
-      animation: sonic 3.6s linear infinite;
-      animation-delay: calc(var(--i) * -1.2s);
+  /* ---- керування */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s4);
+    margin-top: var(--s5);
+  }
+  .arrow {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 52px;
+    height: 52px;
+    color: var(--text);
+    background: rgb(34 28 56 / 0.9);
+    clip-path: var(--cut);
+    box-shadow: var(--bevel);
+    text-decoration: none;
+    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .arrow:hover {
+    background: var(--panel-2);
+    color: var(--emerald);
+  }
+  .arrow:focus-visible,
+  .dots a:focus-visible {
+    outline: 3px solid var(--emerald);
+    outline-offset: 2px;
+  }
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dots .gap {
+    margin-left: var(--s4);
+  }
+  .dots a {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 32px;
+  }
+  .dots i {
+    display: block;
+    width: 10px;
+    height: 10px;
+    background: rgb(183 148 246 / 0.4);
+    transition: scale var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+  }
+  .dots .big i {
+    width: 12px;
+    height: 12px;
+    background: rgb(250 195 36 / 0.45);
+  }
+  .dots a:hover i {
+    scale: 1.25;
+  }
+  .dots a[aria-current='true'] i {
+    background: var(--emerald);
+    scale: 1.35;
+  }
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: var(--s6);
+    margin-top: var(--s1);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  /* ---- телефон: слайд в одну колонку, арт зверху; керування над слайдом, щоб не шукати їх унизу */
+  @media (max-width: 899px) {
+    .slider {
+      display: flex;
+      flex-direction: column;
+      margin-top: var(--s6);
     }
-    @supports (animation-timeline: view()) {
-      .art :global(.golem-img),
-      .art :global(.warden-img) {
-        animation-name: golem-rise;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 40%;
-      }
+    .controls {
+      order: -2;
+      flex-wrap: wrap;
+      gap: var(--s2) var(--s4);
+      margin: 0 0 var(--s2);
+    }
+    .legend {
+      order: -1;
+      gap: var(--s4);
+      margin: 0 0 var(--s4);
+    }
+    .prev {
+      order: 1;
+    }
+    .next {
+      order: 2;
+    }
+    .dots {
+      order: 3;
+      flex-basis: 100%;
+    }
+    .arrow {
+      width: 44px;
+      height: 44px;
+    }
+    .dots a {
+      width: 18px;
+    }
+    .dots .gap {
+      margin-left: var(--s2);
+    }
+    .slide {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s3);
+      padding: var(--s4) var(--s4) var(--s5);
+      align-items: start;
+    }
+    .art {
+      height: clamp(190px, 30vh, 260px);
+    }
+    .blurb {
+      font-size: 1rem;
+    }
+    .hp div {
+      padding: var(--s2) var(--s3);
     }
   }
-  @keyframes golem-rise {
-    from {
-      opacity: 0;
-      translate: 0 90px;
-    }
-  }
-  @keyframes sonic {
-    from {
-      scale: 0.6;
-      opacity: 0.55;
-    }
-    to {
-      scale: 2.6;
-      opacity: 0;
+  @media (max-width: 420px) {
+    .dots a {
+      width: 17px;
     }
   }
 </style>
