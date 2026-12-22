@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import CopyField from './CopyField.astro';
-import { NAV, SERVER_ADDRESS, SITE } from '../config';
+import { NAV, SERVER_ADDRESS, SITE, TG_BOT } from '../config';
 const year = new Date().getFullYear();
 ---
 
@@ -10,6 +10,7 @@ const year = new Date().getFullYear();
     <div class="brand">
       <Logo />
       <p>Кооперативний рогалик-шутер на сервері Minecraft Java.</p>
+      <a class="tg" href={`https://t.me/${TG_BOT}`} rel="noopener">Telegram-бот @{TG_BOT}</a>
     </div>
     <nav aria-label="Меню у футері">
       {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
@@ -53,6 +54,18 @@ const year = new Date().getFullYear();
     color: var(--text-2);
     font-size: var(--fs-small);
     max-width: 32ch;
+  }
+  .tg {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: calc(var(--s3) * -1);
+    font-size: var(--fs-small);
+    color: var(--text-2);
+    text-underline-offset: 4px;
+  }
+  .tg:hover {
+    color: var(--emerald);
   }
   nav {
     display: grid;

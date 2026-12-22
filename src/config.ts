@@ -2,6 +2,9 @@
 // src/content/wiki/start/how-to-join.md: при зміні правити обидва місця.
 export const SERVER_ADDRESS = '149.50.101.237:25949';
 
+// Бот сервера в Telegram (посилання у футері).
+export const TG_BOT = 'domerun_bot';
+
 export const SITE = {
   name: 'Domerun',
   title: 'Domerun: український Minecraft-сервер, рогалик-шутер',

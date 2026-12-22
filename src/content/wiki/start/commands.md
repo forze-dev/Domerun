@@ -1,6 +1,6 @@
 ---
 title: "Команди гравця"
-description: "Усі команди, доступні звичайному гравцеві Domerun: /register, /login, /dr menu, /dr home, /dr storage, /dr party та /dr keys."
+description: "Усі команди, доступні звичайному гравцеві Domerun: /register, /login, /dr menu, /dr home, /dr storage, /dr party, /dr keys, /dr link, /dr tiktok і /dr live."
 section: start
 order: 4
 keywords: [команди, dr, sd, party, home, storage, menu, register, login, changepassword]
@@ -26,6 +26,15 @@ keywords: [команди, dr, sd, party, home, storage, menu, register, login, 
 | `/dr storage [сторінка]` | відкриває сховище з нагородами. Працює лише на острові |
 | `/dr top [1-4]` | топ-10 рекордів сервера: найглибший рівень і найшвидший повний рейд; число 1-4 вибирає соло чи розмір паті, без числа всі разом |
 | `/dr records` | відкриває у планшеті таб «Рекорди» вікна «Активність»: твої найкращі результати |
+
+## Telegram і TikTok
+
+| Команда | Що робить |
+|---|---|
+| `/dr link КОД` | прив’язує [Telegram-бота](/wiki/start/telegram-bot); код показує бот. `/dr link off` відв’язує |
+| `/dr tiktok нік` | вказує твій TikTok; без ніка показує поточний, `/dr tiktok off` прибирає |
+| `/dr live` | підключає ефір, і [подарунки глядачів](/wiki/start/tiktok-live) діють на тебе |
+| `/dr live stop` | відключає ефір |
 
 ## Паті
 
