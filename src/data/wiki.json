@@ -1,5 +1,5 @@
 {
- "version": "0.13.0",
+ "version": "0.13.1",
  "mobDamageScale": 0.5,
  "weapons": [
   {
@@ -218,7 +218,7 @@
    "ammoType": "shell",
    "reserve": 136,
    "price": 170,
-   "firstRoom": 1,
+   "firstRoom": 3,
    "fireMode": "hold",
    "behavior": "NONE"
   },
@@ -328,7 +328,7 @@
    "ammoType": "heavy",
    "reserve": 7,
    "price": 250,
-   "firstRoom": 3,
+   "firstRoom": 4,
    "fireMode": "click",
    "behavior": "NONE"
   },
@@ -350,7 +350,7 @@
    "ammoType": "heavy",
    "reserve": 38,
    "price": 220,
-   "firstRoom": 3,
+   "firstRoom": 4,
    "fireMode": "hold",
    "behavior": "NONE"
   },
@@ -372,7 +372,7 @@
    "ammoType": "light",
    "reserve": 900,
    "price": 300,
-   "firstRoom": 3,
+   "firstRoom": 4,
    "fireMode": "hold",
    "behavior": "SPIN_UP:1.0:0.3"
   }
@@ -705,7 +705,9 @@
   "rbQueenSweepSpeedBps": 8,
   "rbQueenSweepGap": 5,
   "rbQueenSweepDamage": 10,
-  "rbQueenRageHp": 0.5
+  "rbQueenRageHp": 0.5,
+  "rbQueenChaseBps": 3.5,
+  "rbQueenSweepMaxRunS": 10
  },
  "upgrades": {
   "levels": 3,
@@ -2456,10 +2458,11 @@
     "stormLifeS": 10,
     "stormDps": 6,
     "stormCooldownS": 22,
-    "leapTelegraphS": 1.4,
-    "leapWindupS": 0.5,
-    "leapRadius": 5,
-    "leapRingRadius": 8,
+    "leapTelegraphS": 2,
+    "leapWindupS": 1,
+    "leapLockS": 0.9,
+    "leapRadius": 3.5,
+    "leapRingRadius": 6,
     "leapRingS": 0.4,
     "leapDamage": 16,
     "leapRingDamage": 10,

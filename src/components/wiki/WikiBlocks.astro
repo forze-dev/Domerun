@@ -42,7 +42,16 @@ const rooms = data.rooms;
 const loot = (source: string, item: string) => data.loot.find((l) => l.source === source && l.item === item);
 const lootSources = ['room1_clear', 'room2_clear', 'room3_clear'];
 const lootItems = ['ISLAND_COINS', 'IRON_INGOT', 'DIAMOND', 'RANDOM_FOOD', 'COAL', 'RANDOM_ORE', 'RANDOM_ENCHANTED_BOOK', 'OBSIDIAN'];
-const shopName: Record<string, string> = { '1': 'Перед кімнатою 1', '2': 'Перед кімнатою 2', '3': 'Перед кімнатою 3', boss: 'Перед босом' };
+// Склад магазину зброї за кімнатами (0.13.1, M113): що доступне, береться з weapons.json `firstRoom` (ствол є в магазині з цієї кімнати).
+const SHOP_STAGES: { name: string; room: number; slots: string[] }[] = [
+  { name: 'Перед 1-1', room: 1, slots: ['pistol', 'pistol', 'pistol'] },
+  { name: 'Перед 1-2', room: 2, slots: ['pistol', 'smg', 'shotgun', 'rifle'] },
+  { name: 'Перед 1-3', room: 3, slots: ['pistol', 'smg', 'shotgun', 'rifle'] },
+  { name: 'Перед ареною 1-4', room: 4, slots: ['pistol', 'smg', 'shotgun', 'rifle', 'extra'] },
+  { name: 'Від 2-1 до 3-4', room: 99, slots: ['pistol', 'smg', 'shotgun', 'rifle', 'extra'] },
+];
+const shopPool = (room: number, slots: string[]) =>
+  W.filter((w) => w.firstRoom <= room && slots.includes(w.category)).map((w) => w.nameUk).join(', ');
 const up = data.upgrades;
 const cfgNum = cfg as Record<string, number>;
 const LVL = [1, 2, 3];
@@ -289,21 +298,22 @@ const phaseRow = (b: typeof gol) =>
               <thead>
                 <tr>
                   <th scope="col">Магазин</th><th scope="col" class="n">Стволів</th>
-                  <th scope="col">Слоти зброї</th>
+                  <th scope="col">Слоти зброї</th><th scope="col">Що може випасти</th>
                 </tr>
               </thead>
               <tbody>
-                {data.shop.map((s) => (
+                {SHOP_STAGES.map((s) => (
                   <tr>
-                    <th scope="row">{shopName[s.shopId]}</th>
-                    <td class="n">{s.weaponOffers}</td>
-                    <td class="wrap">{s.weaponSlots.map((x) => SLOT[x]).join(', ')}</td>
+                    <th scope="row">{s.name}</th>
+                    <td class="n">{s.slots.length}</td>
+                    <td class="wrap">{s.slots.map((x) => SLOT[x]).join(', ')}</td>
+                    <td class="wrap">{shopPool(s.room, s.slots)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p class="hud-note">Рядок «Перед кімнатою 1» діє лише на старті першого рівня (1-1). На стартах рівнів 2-1 і 3-1 торговець продає те саме, що й у рядку «Перед кімнатою 2». Реролл змінює зброю в межах слота: {cfg.rerollBase} монет, кожен наступний дорожчий у {fmt(cfg.rerollGrowth, 1)} раза. Продаж зброї: {pct(cfg.sellRatio)} вкладеного (сам ствол плюс його покращення). Характеристики й покращення зброї доступні у вкладках «Характеристики» й «Арсенал» магазину.</p>
+          <p class="hud-note">З 0.13.1 склад залежить від кімнати рейду, а не від номера кімнати на рівні: від 2-1 до 3-4 у кожного торговця повний магазин з п’яти слотів. Реролл завжди дає іншу зброю того ж класу, а зброя, яка в тебе вже є, теж може випасти (дублікати можна купувати, кожну копію прокачуєш окремо). Реролл змінює зброю в межах слота: {cfg.rerollBase} монет, кожен наступний дорожчий у {fmt(cfg.rerollGrowth, 1)} раза. Продаж зброї: {pct(cfg.sellRatio)} вкладеного (сам ствол плюс його покращення). Характеристики й покращення зброї доступні у вкладках «Характеристики» й «Арсенал» магазину.</p>
         </div>
       )}
 
