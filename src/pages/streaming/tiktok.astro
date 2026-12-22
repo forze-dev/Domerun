@@ -175,7 +175,7 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
           </p>
         </li>
         <li>
-          <div class="mini s2" aria-hidden="true"><p class="mono chatline">/dr link КОД<i class="caret"></i></p></div>
+          <div class="mini s2" aria-hidden="true"><p class="mono chatline">/dr link КОД<i class="caret" data-blink></i></p></div>
           <h3>Вкажи нік TikTok</h3>
           <p>
             У <a href={bot} rel="noopener">боті</a> натисни «Увійти», напиши в чаті гри <code>/dr link КОД</code> і відкрий «Мій TikTok».
@@ -191,7 +191,7 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
           </p>
         </li>
         <li>
-          <div class="mini s4" aria-hidden="true"><p class="mono onair"><i></i>Ефір підключено</p></div>
+          <div class="mini s4" aria-hidden="true"><p class="mono onair" data-blink><i></i>Ефір підключено</p></div>
           <h3>Почни LIVE</h3>
           <p>
             Увімкни ефір у TikTok, зайди на сервер і натисни «Почати стрім» у боті або напиши <code>/dr live</code>. Дочекайся «Ефір
@@ -255,7 +255,7 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
         </div>
 
         <div class="panel box luck" id="roulette" data-roulette>
-          <h3>Рулетка за 99–100 монет</h3>
+          <h3>Рулетка за <span style="white-space:nowrap">99–100</span> монет</h3>
           <p class="luck-note">Little Crown або Tsar крутять «Колесо долі». Сектори тут за справжніми шансами з гри.</p>
           <div class="luck-wheel"><Wheel /></div>
           <button class="luck-btn" type="button"><span>Крутнути для проби</span></button>
@@ -415,7 +415,7 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
       <div class="risk-grid">
         <div class="wipe">
           <div class="wipe-head">
-            <GiftArt id="kill" />
+            <GiftArt id="kill" sizes="96px" />
             <h3>Подарунок від {STREAM.wipeFrom} монет стирає твій прогрес</h3>
           </div>
           <p>Galaxy, Lion чи будь-який інший такий подарунок означає миттєву смерть і повне обнулення. Тотем не рятує.</p>
@@ -492,7 +492,7 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
         <Kicker>Вперше тут?</Kicker>
         <h2 id="new-title">Гра для стріму в TikTok: рейди, орди й боси</h2>
         <p class="lead">
-          Domerun — кооперативний рогалик-шутер: ти живеш на острові під куполом, стаєш у портал і проходиш три рівні орд із великим босом у
+          Domerun — майнкрафт-сервер із кооперативним рогаликом-шутером: ти живеш на острові під куполом, стаєш у портал і проходиш три рівні орд із великим босом у
           кінці кожного.
         </p>
         <ul class="stats" role="list">
@@ -1905,6 +1905,10 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
     .caret,
     .onair i {
       animation: blink 1.1s steps(2, jump-none) infinite alternate;
+    }
+    .caret:global(.off),
+    .onair:global(.off) i {
+      animation-play-state: paused;
     }
   }
   @keyframes blink {

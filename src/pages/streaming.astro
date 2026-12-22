@@ -110,7 +110,7 @@ const start = [
       </div>
       <div class="art">
         <canvas data-particles="sparks" aria-hidden="true"></canvas>
-        <Image src={mob} alt="Воксельний моб у грибному капелюсі думає, сидячи на скрині зі знаком питання" widths={[260, 420, 640]} sizes="(max-width: 899px) 200px, 360px" quality={74} loading="eager" />
+        <Image src={mob} alt="Воксельний моб у грибному капелюсі думає, сидячи на скрині зі знаком питання" widths={[260, 420, 640]} sizes="(max-width: 899px) 200px, 360px" quality={74} loading="eager" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -139,13 +139,13 @@ const start = [
               <div class="stage" aria-hidden="true">
                 {f.party ? (
                   <div class="party">
-                    <Image src={husk} alt="" widths={[120, 220]} sizes="90px" quality={70} loading="lazy" />
-                    <Image src={brute} alt="" widths={[200, 360]} sizes="160px" quality={70} loading="lazy" />
-                    <Image src={bonebow} alt="" widths={[120, 220]} sizes="90px" quality={70} loading="lazy" />
+                    <Image src={husk} alt="" widths={[60, 100, 180]} sizes="(max-width: 599px) 42px, 85px" quality={70} loading="lazy" />
+                    <Image src={brute} alt="" widths={[110, 200, 360]} sizes="(max-width: 599px) 98px, 180px" quality={70} loading="lazy" />
+                    <Image src={bonebow} alt="" widths={[60, 100, 180]} sizes="(max-width: 599px) 42px, 85px" quality={70} loading="lazy" />
                     <span class="seats"><i></i><i></i><i></i><i></i></span>
                   </div>
                 ) : (
-                  <Image src={f.img!} alt="" widths={[260, 480]} sizes="(max-width: 599px) 130px, 260px" quality={70} loading="lazy" />
+                  <Image src={f.img!} alt="" widths={[260, 480]} sizes="(max-width: 599px) 108px, 250px" quality={70} loading="lazy" />
                 )}
               </div>
               <div class="body">
@@ -430,6 +430,7 @@ const start = [
   .gate {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s4);
     align-content: center;
     isolation: isolate;
@@ -464,6 +465,7 @@ const start = [
   }
   .gate-copy {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s3);
     justify-items: start;
   }
@@ -493,7 +495,7 @@ const start = [
   .icons {
     display: flex;
     gap: var(--s2);
-    --art: 56px;
+    --art: min(56px, 14vw);
   }
   .gate :global(.lock) {
     width: 160px;
@@ -635,11 +637,11 @@ const start = [
       height: 130px;
     }
     .party :global(img) {
-      height: 74px;
-      margin-inline: -10px;
+      height: 62px;
+      margin-inline: -9px;
     }
     .party :global(img:nth-child(2)) {
-      height: 96px;
+      height: 74px;
     }
     .body {
       padding: var(--s3) var(--s3) var(--s2) var(--s1);
@@ -651,6 +653,8 @@ const start = [
     .ctas > :global(*),
     .gate :global(.btn) {
       width: 100%;
+      padding-inline: var(--s2);
+      text-align: center;
     }
     .gate {
       padding: var(--s4);

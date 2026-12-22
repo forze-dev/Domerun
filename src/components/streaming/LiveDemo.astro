@@ -54,7 +54,7 @@ const priceOf = (p: string | null) => (p ? `${p} мон.` : 'безкоштов�
       <span>приклад</span>
     </div>
     <div class="scene" data-scene aria-hidden="true">
-      <Image class="bg" src={hero === 'golem' ? jungle : desert} alt="" widths={[480, 720]} sizes="(max-width: 899px) 92vw, 560px" quality={50} loading={loading} />
+      <Image class="bg" src={hero === 'golem' ? jungle : desert} alt="" widths={[400, 600, 800]} sizes="(max-width: 599px) 70vw, 560px" quality={46} loading={loading} />
       <canvas data-particles={hero === 'golem' ? 'sparks' : 'desert'}></canvas>
       <p class="title" data-title>
         <b>БОС іде!</b>
@@ -67,7 +67,7 @@ const priceOf = (p: string | null) => (p ? `${p} мон.` : 'безкоштов�
         </div>
         <div class="unit big" data-slot="big">
           <span class="nick red mono">Глядач_1</span>
-          <Image src={bossArt(first)} alt="" widths={[240, 420]} sizes="(max-width: 899px) 200px, 270px" quality={70} loading={loading} />
+          <Image src={bossArt(first)} alt="" widths={[240, 320, 420]} sizes="(max-width: 599px) 170px, 270px" quality={70} loading={loading} />
         </div>
       </div>
       {gifts.includes('crown') && <div class="spin" data-spin hidden><Wheel cells={34} /></div>}
@@ -482,7 +482,7 @@ const priceOf = (p: string | null) => (p ? `${p} мон.` : 'безкоштов�
     }
     /* поза екраном пауза: клас ставить scripts/stream.ts */
     .live:global(.off) :global(*) {
-      animation-play-state: paused;
+      animation-play-state: paused !important;
     }
   }
   @keyframes air {

@@ -15,8 +15,10 @@ import skull from '../../assets/stream/fx-skull.png';
 
 interface Props {
   id: GiftId;
+  /** ширина на екрані */
+  sizes?: string;
 }
-const { id } = Astro.props;
+const { id, sizes = '60px' } = Astro.props;
 const images: Record<GiftId, ImageMetadata> = {
   follow: mob,
   rose: mob,
@@ -32,7 +34,7 @@ const images: Record<GiftId, ImageMetadata> = {
 ---
 
 <span class="art" aria-hidden="true">
-  <Image src={images[id]} alt="" widths={[72, 144, 240]} sizes="(max-width: 599px) 88px, 120px" quality={76} loading="lazy" />
+  <Image src={images[id]} alt="" widths={[72, 120, 200]} sizes={sizes} quality={76} loading="lazy" />
 </span>
 
 <style>

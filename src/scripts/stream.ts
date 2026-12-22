@@ -196,6 +196,11 @@ $$(document, '[data-demo]').forEach((root) => {
   new IntersectionObserver(([e]) => root.classList.toggle('off', !e.isIntersecting)).observe(root);
 });
 
+// курсор і вогник ефіру в кроках блимають лише на екрані
+$$(document, '[data-blink]').forEach((el) => {
+  new IntersectionObserver(([e]) => el.classList.toggle('off', !e.isIntersecting)).observe(el);
+});
+
 // ---------------------------------------------------------------- рулетка
 $$(document, '[data-roulette]').forEach((root) => {
   const btn = $<HTMLButtonElement>(root, 'button')!;
