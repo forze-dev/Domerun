@@ -1,0 +1,30 @@
+---
+// Піксельна іконка 12x12: літера = колір палітри, як плитки на першому екрані головної. Декоративна.
+const palette: Record<string, string> = {
+  l: '#d9d1ee', m: '#9384bd', d: '#57447f', k: '#1b1330', g: '#7bd65a', G: '#3f8f38',
+  y: '#fac324', Y: '#c98f0b', r: '#ff6b7a', e: '#2df4b6', E: '#13a87c', p: '#b794f6', P: '#7457a3',
+};
+const sprites = {
+  cube: ['............', '.....gg.....', '...gggggg...', '.gggggggggg.', '.PPggggggdd.', '.PPPPggdddd.', '.PPPPPddddd.', '.PPPPPddddd.', '.PPPPPddddd.', '...PPPddd...', '.....Pd.....', '............'],
+  screen: ['............', 'llllllllllll', 'lkkkkkkkkkkm', 'lkekkkkkkkkm', 'lkkekkkkkkkm', 'lkekkeeekkkm', 'lkkkkkkkkkkm', 'mmmmmmmmmmmm', '....dddd....', '....dddd....', '..dddddddd..', '............'],
+  lock: ['............', '....llll....', '...ll..mm...', '...l....m...', '...l....m...', '.yyyyyyyyyy.', '.yyyyyyyyyY.', '.yyyykkyyyY.', '.yyyykkyyyY.', '.yyyyykyyyY.', '.YYYYYYYYYY.', '............'],
+  coin: ['............', '...yyyyyy...', '..yyyyyyyy..', '.yyyYYYYyyY.', '.yyYyyyyyyY.', '.yyYyyyyyyY.', '.yyYyyyyyyY.', '.yyYyyyyyyY.', '.yyyYYYYyyY.', '..yyyyyyYY..', '...YYYYYY...', '............'],
+  dome: ['............', '....pppp....', '..pp....pp..', '.p..eeee..p.', '.p.ee..ee.p.', 'p..e.EE.e..p', 'p..e.EE.e..p', 'pggggggggggp', '.GggggggggG.', '..PPPPPPPP..', '...PPPPPP...', '.....PP.....'],
+  minus: ['............', '............', '............', '............', '............', '.rrrrrrrrrr.', '.rrrrrrrrrr.', '............', '............', '............', '............', '............'],
+  check: ['............', '..........e.', '.........eee', '........eee.', '.......eee..', '.e....eee...', 'eee..eee....', '.eeeeee.....', '..eeee......', '...ee.......', '............', '............'],
+} satisfies Record<string, string[]>;
+export type IconName = keyof typeof sprites;
+interface Props {
+  name: IconName;
+  size?: number;
+}
+const { name, size = 36 } = Astro.props;
+const d: Record<string, string> = {};
+sprites[name].forEach((row, y) => {
+  for (const run of row.matchAll(/([a-zA-Z])\1*/g)) (d[palette[run[1]]] ??= '', (d[palette[run[1]]] += `M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`));
+});
+---
+
+<svg viewBox="0 0 12 12" width={size} height={size} shape-rendering="crispEdges" aria-hidden="true">
+  {Object.entries(d).map(([fill, path]) => <path fill={fill} d={path} />)}
+</svg>

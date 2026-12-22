@@ -1,0 +1,58 @@
+---
+// Піксельне колесо рулетки: сектори за реальними шансами з data/streaming. Крутить його scripts/stream.ts (data-disc).
+import { WHEEL } from '../../data/streaming';
+interface Props {
+  /** клітинок на діаметр */
+  cells?: number;
+}
+const { cells: N = 46 } = Astro.props;
+const R = N / 2;
+const ends = WHEEL.reduce<number[]>((a, s) => [...a, (a.at(-1) ?? 0) + s.chance], []);
+const paths: Record<string, string> = {};
+for (let y = 0; y < N; y++) {
+  let run = 0;
+  let last = '';
+  for (let x = 0; x <= N; x++) {
+    const dx = x + 0.5 - R, dy = y + 0.5 - R;
+    const r = Math.hypot(dx, dy);
+    // 0 % угорі, далі за годинниковою стрілкою
+    const at = ((Math.atan2(dx, -dy) / (Math.PI * 2) + 1) % 1) * 100;
+    const i = ends.findIndex((e) => at < e);
+    const from = i ? ends[i - 1] : 0;
+    const edge = (Math.min(at - from, ends[i] - at) / 100) * Math.PI * 2 * r;
+    const c = x === N || r > R ? '' : r > R - 1.6 ? '#8a5a06' : r > R - 3 ? 'var(--gold)' : r < 3 ? 'var(--gold)' : r < 4.4 ? '#8a5a06' : edge < 0.5 ? '#14111f' : WHEEL[i].tone;
+    if (c === last) run++;
+    else {
+      if (last) paths[last] = (paths[last] ?? '') + `M${x - run} ${y}h${run}v1h-${run}z`;
+      last = c;
+      run = 1;
+    }
+  }
+}
+---
+
+<div class="wheel" aria-hidden="true">
+  <svg class="disc" data-disc viewBox={`0 0 ${N} ${N}`} shape-rendering="crispEdges">
+    {Object.entries(paths).map(([fill, d]) => <path style={`fill:${fill}`} d={d} />)}
+  </svg>
+  <svg class="pin" viewBox="0 0 7 6" shape-rendering="crispEdges"><path fill="#07050c" d="M0 0h7v3H6v1H5v1H4v1H3V5H2V4H1V3H0z" /><path fill="#ff6b7a" d="M1 1h5v1H5v1H4v1H3V3H2V2H1z" /></svg>
+</div>
+
+<style>
+  .wheel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+  .disc {
+    width: 100%;
+    height: 100%;
+  }
+  .pin {
+    position: absolute;
+    top: -3%;
+    left: 50%;
+    width: 14%;
+    translate: -50% 0;
+  }
+</style>

@@ -1,15 +1,31 @@
 ---
-// Хаб для стрімерів: загальне про стріми на сервері. Деталі TikTok LIVE живуть на окремій сторінці, тут їх не повторюємо.
+// Хаб для стрімерів: загальне про стріми на сервері, платформи, що стрімити, з чого почати.
+// Деталі TikTok LIVE (таблиця подарунків, ризики, FAQ) живуть на /streaming/tiktok, тут їх не повторюємо.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Kicker from '../components/Kicker.astro';
+import FlowMap from '../components/streaming/FlowMap.astro';
+import GiftArt from '../components/streaming/GiftArt.astro';
 import { DEV_TG, HUB_PATH, STREAM_PATH, TG_BOT } from '../config';
+import { STREAM, type GiftId } from '../data/streaming';
+import { BIG, MINI } from '../lib/bosses';
+import game from '../data/game.json';
 import mob from '../assets/faq-mob-chest.png';
+import portal from '../assets/cta-portal.png';
+import locked from '../assets/portal-end-locked.png';
+import rooms from '../assets/what-rooms.png';
+import bossArt from '../assets/what-boss.png';
+import islandArt from '../assets/icon-island.png';
+import husk from '../assets/mobs/husk-jungle.png';
+import bonebow from '../assets/mobs/bonebow-winter.png';
+import brute from '../assets/mobs/brute-forest.png';
+import overlay from '../assets/stream/overlay-grid.png';
 
-const title = 'Стрімінг на Domerun: Minecraft-сервер для стрімерів';
+const title = 'Minecraft-сервер для стрімерів: що й де стрімити | Domerun';
 const description =
-  'Як стрімити український Minecraft-сервер Domerun: що вміє сервер під час ефіру, Telegram-бот для стрімера та які платформи вже підтримуються.';
+  'Український майнкрафт-сервер для стрімерів: що стрімити на Domerun, на яких платформах глядачі впливають на гру, Telegram-бот для ефіру й перші кроки.';
+const image = '/og/streaming.jpg';
 
 const home = new URL('/', Astro.site).href;
 const url = new URL(HUB_PATH, Astro.site).href;
@@ -17,7 +33,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'WebPage',
+      '@type': 'CollectionPage',
       '@id': `${url}#webpage`,
       url,
       name: title,
@@ -25,7 +41,9 @@ const jsonLd = {
       inLanguage: 'uk',
       isPartOf: { '@id': `${home}#website` },
       about: { '@id': `${home}#game` },
+      hasPart: { '@id': `${new URL(STREAM_PATH, Astro.site).href}#webpage` },
       breadcrumb: { '@id': `${url}#breadcrumb` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: new URL(image, Astro.site).href, width: 1200, height: 630 },
     },
     {
       '@type': 'BreadcrumbList',
@@ -37,84 +55,216 @@ const jsonLd = {
     },
   ],
 };
+
+const formats = [
+  {
+    img: rooms, tone: '183 148 246', title: 'Рейд на три рівні',
+    text: `На кожному рівні три кімнати з ордами, магазин між ними й бос. У тебе ${game.hearts} серця, тож помилки видно одразу.`,
+    href: '/wiki/run/raid', link: 'Як проходить рейд',
+  },
+  {
+    img: bossArt, tone: '255 154 46', title: 'Полювання на босів',
+    text: `${BIG.length} великих босів і ${MINI.length} мінібосів. Кожен рейд тасує їх наново, тож ніхто не знає, хто вийде.`,
+    href: '/wiki/bosses', link: 'Боси й їхні вміння',
+  },
+  {
+    party: true, tone: '143 216 255', title: 'Паті з друзями',
+    text: 'До 4 гравців в одному рейді. Складність росте разом із групою, а хто впав, чекає в безпечній зоні.',
+    href: '/wiki/party/basics', link: 'Як зібрати паті',
+  },
+  {
+    img: islandArt, tone: '45 244 182', title: 'Острів між рейдами',
+    text: 'Спокійна частина ефіру: шахтарі, ринок, квести й гості на твоєму острові під куполом.',
+    href: '/wiki/island', link: 'Що є на острові',
+  },
+];
+const gifts: GiftId[] = ['rose', 'rosa', 'doughnut', 'crown', 'boss'];
+const start = [
+  ['/wiki/start/how-to-join', 'Зайди на сервер', 'адреса, ресурс-пак, реєстрація'],
+  ['/wiki/start/first-run', 'Пройди перший ран', 'що робити від острова до боса'],
+  ['/wiki/start/controls', 'Перевір керування', 'стрільба, перезарядка, планшет'],
+  [STREAM_PATH, 'Підключи ефір', 'TikTok LIVE: кроки, подарунки, ризики'],
+];
 ---
 
-<Base title={title} description={description} jsonLd={jsonLd}>
-  <section class="hub">
-    <div class="container">
-      <nav class="crumbs mono" aria-label="Хлібні крихти">
-        <ol role="list">
-          <li><a href="/">Головна</a></li>
-          <li aria-current="page">Стрімінг</li>
-        </ol>
-      </nav>
-
-      <div class="head">
-        <div class="head-copy">
-          <Kicker>Стрімерам</Kicker>
-          <h1>Стрімінг на Domerun</h1>
-          <p class="lead">
-            Domerun — Minecraft-сервер, який можна стримити як звичайну гру, а там, де є інтеграція, ще й давати глядачам впливати на неї. Сервер
-            сам приймає події з ефіру, тож на твоєму комп’ютері нічого додаткового не треба. Зараз така інтеграція є з однією платформою.
-          </p>
+<Base title={title} description={description} image={image} imageAlt="Domerun, Minecraft-сервер для стрімерів: воксельний моб у грибному капелюсі сидить на скрині" jsonLd={jsonLd}>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="container head">
+      <div class="head-copy">
+        <nav class="crumbs mono" aria-label="Хлібні крихти">
+          <ol role="list">
+            <li><a href="/">Головна</a></li>
+            <li aria-current="page">Стрімінг</li>
+          </ol>
+        </nav>
+        <Kicker>Стрімінг на Domerun</Kicker>
+        <h1 id="page-title">Minecraft-сервер для стрімерів</h1>
+        <p class="lead">
+          Domerun — український майнкрафт-сервер, який можна стримити як звичайну гру, а там, де є інтеграція, ще й давати глядачам впливати на неї. Події з ефіру приймає сам
+          сервер. Зараз це працює з TikTok LIVE.
+        </p>
+        <div class="ctas">
+          <Button href={STREAM_PATH}>TikTok LIVE на сервері</Button>
+          <Button href={`https://t.me/${TG_BOT}`} variant="ghost">Бот @{TG_BOT}</Button>
         </div>
-        <Image class="art" src={mob} alt="" widths={[220, 440]} sizes="220px" quality={74} />
       </div>
-
-      <div class="cards">
-        <section class="panel card main" aria-labelledby="tt-title">
-          <p class="state mono">Працює</p>
-          <h2 id="tt-title">TikTok LIVE</h2>
-          <p>Подарунки й підписки глядачів стають подіями в твоїй грі. Підключення, повна таблиця ефектів і ризики описані на окремій сторінці.</p>
-          <Button href={STREAM_PATH}>Інтеграція з TikTok LIVE: як працює</Button>
-        </section>
-
-        <section class="panel card" aria-labelledby="bot-title">
-          <p class="state mono">Інструмент</p>
-          <h2 id="bot-title">Telegram-бот для стрімера</h2>
-          <p>
-            @{TG_BOT} вмикає й зупиняє інтеграцію ефіру, надсилає картинки для трансляції та показує онлайн, рекорди й твою статистику.
-          </p>
-          <ul>
-            <li><a href={`https://t.me/${TG_BOT}`} rel="noopener">Відкрити @{TG_BOT}</a></li>
-            <li><a href="/wiki/start/telegram-bot">Що вміє бот: гайд у вікі</a></li>
-          </ul>
-        </section>
-
-        <section class="panel card wide" aria-labelledby="other-title">
-          <h2 id="other-title">Twitch, YouTube, Kick</h2>
-          <p>
-            Стримити гру там можна: це звичайний Minecraft Java з ресурс-паком сервера. Але подарунки, донати й підписки з цих платформ у грі поки
-            не діють.
-          </p>
-          <p>
-            Хочеш іншу платформу? Напиши розробнику: <a href={`https://t.me/${DEV_TG}`} rel="noopener">@{DEV_TG} у Telegram</a>.
-          </p>
-        </section>
+      <div class="art">
+        <canvas data-particles="sparks" aria-hidden="true"></canvas>
+        <Image src={mob} alt="Воксельний моб у грибному капелюсі думає, сидячи на скрині зі знаком питання" widths={[260, 420, 640]} sizes="(max-width: 899px) 200px, 360px" quality={74} loading="eager" />
       </div>
+    </div>
+  </section>
 
-      <section class="start" aria-labelledby="start-h">
-        <h2 id="start-h">З чого почати стрімеру</h2>
-        <ul>
-          <li><a href="/wiki/start/how-to-join">Зайти на сервер і зареєструватися</a></li>
-          <li><a href="/wiki/start/first-run">Пройти перший ран</a></li>
-          <li><a href="/wiki/start/controls">Перевірити керування</a></li>
-          <li><a href="/wiki/party/basics">Зібрати паті з друзями</a></li>
+  <section class="section deep" aria-labelledby="flow-title">
+    <div class="container">
+      <div class="section-head">
+        <Kicker>Як це працює</Kicker>
+        <h2 id="flow-title">Від ефіру до гри без програм на ПК</h2>
+      </div>
+      <FlowMap />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-title">
+    <div class="container">
+      <div class="section-head">
+        <Kicker>Контент для ефіру</Kicker>
+        <h2 id="what-title">Що стрімити на Domerun</h2>
+        <p class="lead">Це рогалик-шутер у Minecraft: {game.weapons.length} стволів, орди мобів і боси. Готові сюжети для ефіру такі.</p>
+      </div>
+      <ul class="formats" role="list">
+        {
+          formats.map((f) => (
+            <li style={`--rgb:${f.tone}`}>
+              <div class="stage" aria-hidden="true">
+                {f.party ? (
+                  <div class="party">
+                    <Image src={husk} alt="" widths={[120, 220]} sizes="90px" quality={70} loading="lazy" />
+                    <Image src={brute} alt="" widths={[200, 360]} sizes="160px" quality={70} loading="lazy" />
+                    <Image src={bonebow} alt="" widths={[120, 220]} sizes="90px" quality={70} loading="lazy" />
+                    <span class="seats"><i></i><i></i><i></i><i></i></span>
+                  </div>
+                ) : (
+                  <Image src={f.img!} alt="" widths={[260, 480]} sizes="(max-width: 599px) 130px, 260px" quality={70} loading="lazy" />
+                )}
+              </div>
+              <div class="body">
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+                <a href={f.href}>{f.link}</a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section deep" aria-labelledby="platforms-title">
+    <div class="container">
+      <div class="section-head">
+        <Kicker>Платформи</Kicker>
+        <h2 id="platforms-title">Де глядачі впливають на гру</h2>
+      </div>
+      <div class="gates">
+        <article class="gate open">
+          <Image class="back" src={portal} alt="" widths={[640, 1024]} sizes="(max-width: 899px) 92vw, 700px" quality={60} loading="lazy" />
+          <div class="gate-copy">
+            <p class="state mono">Працює</p>
+            <h3>TikTok LIVE</h3>
+            <p>Подарунки й підписки глядачів стають мобами, босами або припасами в твоїй грі.</p>
+            <div class="icons" aria-hidden="true">{gifts.map((id) => <GiftArt id={id} />)}</div>
+            <Button href={STREAM_PATH}>Подарунки й підключення</Button>
+          </div>
+        </article>
+        <article class="gate">
+          <Image class="lock" src={locked} alt="" widths={[180, 340]} sizes="170px" quality={72} loading="lazy" />
+          <div class="gate-copy">
+            <p class="state off mono">Без інтеграції</p>
+            <h3>Twitch, YouTube, Kick</h3>
+            <p>Стримити гру там можна, але подарунки, донати й підписки з цих платформ у грі не діють.</p>
+            <p>Хочеш іншу платформу? Напиши розробнику: <a href={`https://t.me/${DEV_TG}`} rel="noopener">@{DEV_TG}</a>.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="bot-title">
+    <div class="container bot">
+      <div class="bot-copy">
+        <Kicker>Інструмент</Kicker>
+        <h2 id="bot-title">Бот для ефіру в Telegram</h2>
+        <ul class="can" role="list">
+          <li>вмикає й зупиняє інтеграцію ефіру</li>
+          <li>надсилає {STREAM.overlays} прозорих картинок для трансляції</li>
+          <li>показує стан заявки на TikTok</li>
+          <li>показує онлайн, рекорди й твою статистику</li>
         </ul>
-      </section>
+        <p class="links">
+          <a href={`https://t.me/${TG_BOT}`} rel="noopener">Відкрити @{TG_BOT}</a>
+          <a href="/wiki/start/telegram-bot">Що вміє бот: гайд у вікі</a>
+        </p>
+      </div>
+      <figure>
+        <Image src={overlay} alt="Сітка з дев’яти подарунків TikTok і їхніх ефектів у грі: прозора картинка для ефіру" widths={[360, 560, 800]} sizes="(max-width: 899px) 92vw, 540px" quality={74} loading="lazy" />
+        <figcaption>Одна з картинок від бота: глядач бачить, що зробить подарунок.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section deep last" aria-labelledby="start-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="start-h">З чого почати стрімеру</h2>
+      </div>
+      <ol class="start" role="list">
+        {
+          start.map(([href, name, why], i) => (
+            <li>
+              <a href={href}>
+                <span class="n" aria-hidden="true">{i + 1}</span>
+                <b>{name}</b>
+                <span>{why}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 </Base>
 
+<script>
+  import '../scripts/particles.ts';
+</script>
+
 <style>
-  .hub {
-    padding: calc(var(--header-h) + var(--s5)) 0 var(--s9);
-    background: radial-gradient(60% 40% at 78% 0%, rgb(116 87 163 / 0.32), transparent 70%), var(--bg);
+  .section {
+    --section: clamp(40px, 6vw, 84px);
+  }
+  .section-head {
+    margin-bottom: var(--s6);
+  }
+  .deep {
+    background: var(--bg-deep);
+  }
+  .hero {
+    padding: calc(var(--header-h) + var(--s5)) 0 var(--s7);
+    overflow: clip;
+    background:
+      radial-gradient(46% 80% at 78% 50%, rgb(116 87 163 / 0.5), transparent 72%),
+      radial-gradient(40% 50% at 4% 100%, rgb(45 244 182 / 0.12), transparent 70%),
+      linear-gradient(#100c1d, #1b1330);
   }
   .crumbs ol {
     display: flex;
     font-size: 0.8125rem;
     color: var(--text-3);
+  }
+  .crumbs li {
+    display: flex;
+    align-items: center;
   }
   .crumbs li + li::before {
     content: '/';
@@ -125,105 +275,394 @@ const jsonLd = {
     align-items: center;
     min-height: 44px;
   }
-  .crumbs li {
-    display: flex;
-    align-items: center;
-  }
   .head {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: var(--s7);
     align-items: center;
-    justify-content: space-between;
-    gap: var(--s6);
-    margin-block: var(--s5) var(--s7);
   }
   .head-copy {
     display: grid;
     gap: var(--s4);
-    max-width: 700px;
-  }
-  .head :global(.art) {
-    width: 220px;
-    height: auto;
-    flex: none;
-  }
-  .cards {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: var(--s4);
-  }
-  .card {
-    display: grid;
-    gap: var(--s3);
-    align-content: start;
     justify-items: start;
-    padding: var(--s5);
     min-width: 0;
   }
-  .card h2,
-  .start h2 {
-    font-size: var(--fs-px-m);
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin-top: var(--s2);
   }
-  .main::before {
-    background: radial-gradient(70% 90% at 90% 10%, rgb(45 244 182 / 0.16), transparent 75%), var(--panel);
+  .art {
+    position: relative;
+    display: grid;
+    justify-items: center;
   }
-  .wide {
-    grid-column: 1 / -1;
+  .art canvas {
+    position: absolute;
+    inset: -20px;
+    width: calc(100% + 40px);
+    height: calc(100% + 40px);
   }
-  .state {
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--emerald);
+  .art :global(img) {
+    position: relative;
+    width: min(100%, 350px);
+    height: auto;
+    filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.5));
   }
-  p {
+
+  a {
     text-underline-offset: 4px;
   }
-  .card p:not(.state) {
+  /* ---------- що стрімити ---------- */
+  .formats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s4);
+  }
+  .formats li {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: linear-gradient(rgb(var(--rgb) / 0.12), transparent 60%), var(--panel);
+    box-shadow:
+      inset 0 0 0 2px rgb(var(--rgb) / 0.25),
+      inset 0 -4px 0 rgb(var(--rgb));
+  }
+  .stage {
+    display: grid;
+    place-items: center;
+    height: 230px;
+    padding: var(--s3);
+    overflow: hidden;
+    background:
+      radial-gradient(closest-side, rgb(var(--rgb) / 0.3), transparent),
+      linear-gradient(rgb(var(--rgb) / 0.07) 2px, transparent 2px) center / 32px 32px,
+      linear-gradient(90deg, rgb(var(--rgb) / 0.07) 2px, transparent 2px) center / 32px 32px;
+    border-bottom: 2px solid rgb(var(--rgb) / 0.25);
+  }
+  .stage > :global(img) {
+    width: auto;
+    height: 206px;
+    object-fit: contain;
+    transition: scale 400ms var(--ease);
+  }
+  .party {
+    position: relative;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+  }
+  .party :global(img) {
+    width: auto;
+    height: 150px;
+    object-fit: contain;
+    margin-inline: -8px;
+    filter: brightness(0.75);
+    transition: scale 400ms var(--ease);
+  }
+  .party :global(img:nth-child(2)) {
+    height: 176px;
+    filter: none;
+    z-index: 1;
+  }
+  .seats {
+    position: absolute;
+    top: 0;
+    display: flex;
+    gap: 6px;
+  }
+  .seats i {
+    width: 18px;
+    height: 18px;
+    background: var(--danger);
+    box-shadow: var(--bevel);
+  }
+  .seats i:nth-child(2) {
+    background: var(--winter);
+  }
+  .seats i:nth-child(3) {
+    background: var(--gold);
+  }
+  .seats i:nth-child(4) {
+    background: var(--jungle);
+  }
+  .body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--s2);
+    padding: var(--s4) var(--s4) var(--s3);
+  }
+  .body p {
     color: var(--text-2);
-    max-width: 66ch;
+    line-height: 1.5;
   }
-  ul {
-    padding: 0;
-    list-style: none;
-  }
-  li a {
+  .body a,
+  .links a,
+  .gate p a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-  }
-  .card a:not(:global(.btn)),
-  .start a {
+    font-weight: 600;
     color: var(--portal-text);
-    text-underline-offset: 4px;
   }
-  .card a:not(:global(.btn)):hover,
-  .start a:hover {
+  .gate p a {
+    display: inline;
+  }
+  .body a:hover,
+  .links a:hover,
+  .gate p a:hover {
     color: var(--emerald);
   }
-  .start {
+  @media (hover: hover) {
+    .formats li:hover .stage :global(img) {
+      scale: 1.06;
+    }
+  }
+
+  /* ---------- платформи: відкритий і зачинений портали ---------- */
+  .gates {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--s4);
+  }
+  .gate {
+    position: relative;
+    display: grid;
+    gap: var(--s4);
+    align-content: center;
+    isolation: isolate;
+    overflow: hidden;
+    padding: var(--s5);
+    background: var(--panel);
+    box-shadow: inset 0 0 0 2px var(--line);
+  }
+  .gate.open {
+    min-height: 380px;
+    box-shadow: inset 0 0 0 3px var(--emerald);
+  }
+  .gate :global(.back) {
+    position: absolute;
+    inset: 3px;
+    z-index: -2;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+  .open::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(13 10 22 / 0.93) 38%, rgb(13 10 22 / 0.35));
+  }
+  .open .gate-copy {
+    max-width: 370px;
+  }
+  .gate-copy {
     display: grid;
     gap: var(--s3);
-    margin-top: var(--s7);
+    justify-items: start;
   }
-  .start ul {
+  .gate h3 {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: var(--fs-px-m);
+    line-height: var(--lh-display);
+  }
+  .gate-copy p:not(.state) {
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  .state {
+    padding: 4px var(--s3);
+    background: var(--emerald);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bg);
+  }
+  .state.off {
+    background: #07050c;
+    color: var(--gold);
+  }
+  .icons {
+    display: flex;
+    gap: var(--s2);
+    --art: 56px;
+  }
+  .gate :global(.lock) {
+    width: 160px;
+    height: auto;
+  }
+
+  /* ---------- бот ---------- */
+  .bot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s7);
+    align-items: center;
+  }
+  .bot-copy {
+    display: grid;
+    gap: var(--s4);
+    justify-items: start;
+  }
+  .can {
+    display: grid;
+    gap: var(--s3);
+    line-height: 1.45;
+  }
+  .can li {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: var(--s3);
+    align-items: baseline;
+  }
+  .can li::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: var(--emerald);
+    box-shadow: var(--bevel);
+  }
+  .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 var(--s6);
+    gap: 0 var(--s5);
+  }
+  figure {
+    display: grid;
+    gap: var(--s3);
+    min-width: 0;
+  }
+  figcaption {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+  }
+
+  /* ---------- старт ---------- */
+  .start {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s4);
+  }
+  .start li {
+    display: grid;
+  }
+  .start a {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: var(--s3);
+    align-content: center;
+    padding: var(--s3);
+    background: var(--panel-2);
+    border: 2px solid #000;
+    box-shadow:
+      inset 3px 3px 0 rgb(255 255 255 / 0.1),
+      inset -3px -3px 0 rgb(0 0 0 / 0.42);
+    text-decoration: none;
+    line-height: 1.35;
+    transition: translate var(--t-fast) var(--ease);
+  }
+  .start a:hover {
+    background: rgb(116 87 163 / 0.6);
+    translate: 0 -3px;
+  }
+  .start a > span:last-child {
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  .n {
+    grid-row: span 2;
+    align-self: center;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    background: var(--emerald);
+    color: var(--bg);
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: 1.375rem;
+    box-shadow: var(--bevel);
+  }
+  .start li:last-child .n {
+    background: var(--gold);
+  }
+
+  @media (max-width: 1099px) {
+    .formats,
+    .start {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   @media (max-width: 899px) {
-    .cards {
+    .head,
+    .gates,
+    .bot {
       grid-template-columns: minmax(0, 1fr);
+      gap: var(--s5);
     }
-    .head :global(.art) {
-      display: none;
+    .art :global(img) {
+      width: 200px;
     }
   }
   @media (max-width: 599px) {
-    .card {
+    .formats,
+    .start {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s3);
+    }
+    .formats li {
+      grid-template-columns: 124px minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+    .stage {
+      height: auto;
+      padding: var(--s2);
+      border: 0;
+    }
+    .stage > :global(img) {
+      width: 108px;
+      height: auto;
+    }
+    .party {
+      height: 130px;
+    }
+    .party :global(img) {
+      height: 74px;
+      margin-inline: -10px;
+    }
+    .party :global(img:nth-child(2)) {
+      height: 96px;
+    }
+    .body {
+      padding: var(--s3) var(--s3) var(--s2) var(--s1);
+    }
+    .body p {
+      font-size: 0.9375rem;
+    }
+    .ctas,
+    .ctas > :global(*),
+    .gate :global(.btn) {
+      width: 100%;
+    }
+    .gate {
       padding: var(--s4);
     }
-    .card :global(.btn) {
-      width: 100%;
+    .open::before {
+      background: linear-gradient(rgb(13 10 22 / 0.72), rgb(13 10 22 / 0.94) 60%);
+    }
+    .gate:not(.open) {
+      grid-template-columns: 96px minmax(0, 1fr);
+    }
+    .gate :global(.lock) {
+      width: 96px;
     }
   }
 </style>

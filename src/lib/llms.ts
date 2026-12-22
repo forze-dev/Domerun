@@ -1,6 +1,6 @@
 // Текст для /llms.txt і /llms-full.txt. Збирається з реального контенту сайту: FAQ, вікі, оновлення, події, дані гри.
 import { HUB_PATH, SERVER_ADDRESS, SITE, STREAM_PATH } from '../config';
-import { GIFTS, STREAM, STREAM_FAQ } from '../data/streaming';
+import { GIFTS, STREAM, STREAM_FAQ, WHEEL } from '../data/streaming';
 import { FAQ, POSITIONING } from '../data/faq';
 import game from '../data/game.json';
 import { SECTIONS, getWikiEntries, urlOf, sectionUrl, titleOf, descOf, data, CATEGORY, FIRE_MODE, fmt } from './wiki';
@@ -36,7 +36,7 @@ export async function buildLlms(site: URL, full: boolean): Promise<string> {
       '',
       `- [Головна](${abs('/')}): що це за сервер, арсенал, боси, як зайти, FAQ`,
       `- [Minecraft-сервер із TikTok LIVE](${abs(STREAM_PATH)}): подарунки глядачів стають мобами й босами, підключення, таблиця ефектів, ризики, FAQ`,
-      `- [Стрімінг на Domerun](${abs(HUB_PATH)}): що вміє сервер під час ефіру та які платформи підтримуються`,
+      `- [Minecraft-сервер для стрімерів](${abs(HUB_PATH)}): що стрімити на Domerun, які платформи підтримуються, бот для ефіру, з чого почати`,
       `- [Як зайти на сервер](${abs('/wiki/start/how-to-join')}): адреса, версія, ресурс-пак, реєстрація`,
       `- [Вікі](${abs('/wiki')}): довідник по грі`,
       `- [Оновлення](${abs('/updates')}): історія версій сервера ([RSS](${abs('/updates/rss.xml')}))`,
@@ -73,6 +73,8 @@ export async function buildLlms(site: URL, full: boolean): Promise<string> {
     '| Подарунок | Ціна, монет TikTok | У рейді | На острові |',
     '|---|---|---|---|',
     ...GIFTS.map((g) => `| ${g.name} | ${g.price ?? 'безкоштовно'} | ${g.raid} | ${g.island} |`),
+    '',
+    `Рулетка (подарунок 99–100 монет), шанси: ${WHEEL.map((w) => `${w.raid}${w.island ? ` (на острові ${w.island})` : ''} ${w.chance} %`).join('; ')}.`,
     '',
     `Живих мобів від подарунків не більше ${STREAM.maxGiftMobs}, одночасно на сервері до ${STREAM.maxStreams} ефірів.`,
     '',

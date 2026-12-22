@@ -1,16 +1,21 @@
 // @ts-check
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// lastmod для sitemap: дата оновлення з frontmatter, для решти сторінок час зміни їхнього вихідника
-// (на свіжому клоні репозиторію це час клонування).
+// lastmod для sitemap: дата оновлення з frontmatter, для решти сторінок дата останнього коміту їхнього вихідника.
+// Час файлу (на свіжому клоні це час клонування) лише запасний варіант, коли git недоступний.
 /** @param {string} p */
 const src = (p) => fileURLToPath(new URL(`./src/${p}`, import.meta.url));
 /** @param {string} p @returns {number} */
 const mtime = (p) => {
   if (!existsSync(p)) return 0;
+  try {
+    const t = Date.parse(execFileSync('git', ['log', '-1', '--format=%cI', '--', p], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim());
+    if (t) return t;
+  } catch {}
   const s = statSync(p);
   if (!s.isDirectory()) return s.mtimeMs;
   return Math.max(0, ...readdirSync(p).filter((f) => !f.startsWith('_')).map((f) => mtime(`${p}/${f}`)));
@@ -30,7 +35,7 @@ const lastmod = (path) => {
     t = b
       ? updateDate(b)
       : Math.max(...readdirSync(src('content/updates')).filter((f) => /^[^_].*\.md$/.test(f)).map((f) => updateDate(f.slice(0, -3))));
-  else if (a === 'streaming') t = Math.max(mtime(src(b ? `pages/streaming/${b}.astro` : 'pages/streaming.astro')), mtime(src('data/streaming.ts')));
+  else if (a === 'streaming') t = Math.max(mtime(src(b ? `pages/streaming/${b}.astro` : 'pages/streaming.astro')), mtime(src('components/streaming')), mtime(src('data/streaming.ts')));
   else if (a === 'events') t = b ? mtime(src(`content/events/${b}.md`)) : Math.max(mtime(src('pages/events.astro')), mtime(src('content/events')));
   return t ? new Date(t).toISOString() : undefined;
 };

@@ -1,6 +1,6 @@
 ---
 title: "TikTok LIVE: подарунки в грі"
-description: "Гайд стрімера Domerun: як підключити TikTok LIVE через @domerun_bot і /dr live, заявка на схвалення, картинки для стріму, що роблять подарунки й чим небезпечний подарунок від 1000 монет."
+description: "Довідка стрімера Domerun: заявка на TikTok, команди /dr tiktok і /dr live, картинки для ефіру, черга подарунків і що стирає подарунок від 1000 монет."
 section: start
 order: 6
 keywords: [tiktok, live, стрім, стрімер, подарунки, ефір, заявка, схвалення, картинки, оверлей, dr live, dr tiktok, dr link, обнулення]

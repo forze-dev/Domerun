@@ -1,13 +1,10 @@
 ---
-// Секція головної: коротка суть TikTok LIVE і перехід на лендинг. Цифри й тексти з data/streaming.
+// Секція головної: коротка суть TikTok LIVE, маленьке демо (LiveDemo) і перехід на лендинг. Цифри й тексти з data/streaming.
 import Button from '../components/Button.astro';
 import Kicker from '../components/Kicker.astro';
-import GiftArt from '../components/streaming/GiftArt.astro';
-import { GIFTS, STREAM, type GiftId } from '../data/streaming';
-import { STREAM_PATH } from '../config';
-
-const pick: GiftId[] = ['rose', 'rosa', 'doughnut', 'boss'];
-const examples = pick.map((id) => GIFTS.find((g) => g.id === id)!);
+import LiveDemo from '../components/streaming/LiveDemo.astro';
+import { STREAM } from '../data/streaming';
+import { HUB_PATH, STREAM_PATH } from '../config';
 ---
 
 <section class="section stream" id="streamers" aria-labelledby="streamers-title">
@@ -19,36 +16,27 @@ const examples = pick.map((id) => GIFTS.find((g) => g.id === id)!);
         Увімкни ефір, і глядачі впливатимуть на твою гру: подарунок кличе моба чи боса з їхнім ніком або кидає припаси. Підписка теж кличе
         моба.
       </p>
+      <ul class="chips" role="list">
+        <li>Без модів</li>
+        <li>Без програм на ПК</li>
+        <li>Керування з Telegram</li>
+      </ul>
       <p class="note">
-        Без модів і програм. Подарунок від {STREAM.wipeFrom} монет обнуляє прогрес стрімера, тож спершу прочитай правила. Domerun не пов’язаний
-        із TikTok.
+        Подарунок від {STREAM.wipeFrom} монет обнуляє прогрес стрімера, тож спершу прочитай правила. Domerun не пов’язаний із TikTok.
       </p>
       <div class="cta">
         <Button href={STREAM_PATH}>Як працює TikTok LIVE на сервері</Button>
+        <a class="more" href={HUB_PATH}>Усе для стрімерів</a>
       </div>
     </div>
-    <ul class="flows" role="list" aria-label="Приклади: подарунок і що стається в грі">
-      {
-        examples.map((g) => (
-          <li class="flow reveal" style={`--tone:${g.tone}`}>
-            <p class="gift mono">
-              <b>{g.id === 'boss' ? 'Swan' : g.name}</b>
-              <span>{g.price}</span>
-            </p>
-            <span class="arrow" aria-hidden="true" />
-            <GiftArt id={g.id} />
-            <p class="effect">{g.id === 'rose' ? 'моб з ніком глядача' : g.id === 'rosa' ? 'скриня з припасами' : g.id === 'boss' ? 'великий бос' : g.raid}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <LiveDemo gifts={['rose', 'rosa', 'doughnut', 'boss']} wide hero="dune_reaper" />
   </div>
 </section>
 
 <style>
   .stream {
     background:
-      radial-gradient(55% 70% at 78% 50%, rgb(116 87 163 / 0.3), transparent 72%),
+      radial-gradient(55% 70% at 78% 50%, rgb(116 87 163 / 0.34), transparent 72%),
       #1a142e;
     border-block: 2px solid var(--line);
   }
@@ -63,71 +51,50 @@ const examples = pick.map((id) => GIFTS.find((g) => g.id === id)!);
     gap: var(--s4);
     justify-items: start;
   }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+    font-weight: 600;
+  }
+  .chips li::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: var(--s2);
+    background: var(--emerald);
+  }
   .note {
     font-size: var(--fs-small);
     color: var(--text-3);
     max-width: 52ch;
   }
   .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2) var(--s5);
     margin-top: var(--s2);
   }
-  .flows {
-    display: grid;
-    gap: var(--s3);
-  }
-  .flow {
-    display: grid;
-    grid-template-columns: 92px 28px 72px minmax(0, 1fr);
-    gap: var(--s3);
+  .more {
+    display: inline-flex;
     align-items: center;
-    padding: var(--s2) var(--s4) var(--s2) var(--s3);
-    background: var(--panel);
-    border-left: var(--px) solid var(--tone);
-  }
-  .gift {
-    display: grid;
-    line-height: 1.3;
-    font-size: 0.875rem;
-  }
-  .gift b {
-    color: var(--tone);
-  }
-  .gift span {
-    color: var(--gold);
-  }
-  .gift span::after {
-    content: ' мон.';
-    color: var(--text-3);
-    font-size: 0.75rem;
-  }
-  .arrow {
-    width: 24px;
-    height: 16px;
-    background: var(--tone);
-    clip-path: polygon(0 35%, 55% 35%, 55% 0, 100% 50%, 55% 100%, 55% 65%, 0 65%);
-  }
-  .effect {
+    min-height: 44px;
     font-weight: 600;
-    line-height: 1.3;
+    color: var(--portal-text);
+    text-underline-offset: 4px;
+  }
+  .more:hover {
+    color: var(--emerald);
   }
   @media (max-width: 899px) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
+      gap: var(--s6);
     }
   }
   @media (max-width: 479px) {
-    .flow {
-      grid-template-columns: 76px 20px 56px minmax(0, 1fr);
-      gap: var(--s2);
-      --art: 56px;
-      padding-inline: var(--s2);
-    }
-    .arrow {
-      width: 18px;
-    }
-    .effect {
-      font-size: 0.9375rem;
-    }
     .cta,
     .cta :global(.btn) {
       width: 100%;
