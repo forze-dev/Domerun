@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 import Seo, { type Props as SeoProps } from '../components/Seo.astro';
 import Header from '../components/Header.astro';
@@ -36,5 +37,16 @@ type Props = SeoProps;
     </main>
     <Footer />
     <StartDialog />
+    {/* Vercel Web Analytics. Не в head: кастомний елемент компонента закрив би head завчасно.
+         Черга нижче прибирає .html зі шляхів, які компонент бере з Astro.url (build.format: file). */}
+    <script is:inline>
+      window.va = function (type, data) {
+        if (type === "pageview" && data) {
+          for (const k of ["path", "route"]) if (data[k]) data[k] = data[k].replace(/(\/index)?\.html$/, "") || "/";
+        }
+        (window.vaq = window.vaq || []).push([type, data]);
+      };
+    </script>
+    <Analytics />
   </body>
 </html>
