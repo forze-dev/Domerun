@@ -5,6 +5,13 @@ export const SERVER_ADDRESS = '149.50.101.237:25949';
 // Бот сервера в Telegram (посилання у футері).
 export const TG_BOT = 'domerun_bot';
 
+// Telegram розробника сервера (футер і сторінки для стрімерів).
+export const DEV_TG = 'forzeoldgg';
+
+// Сторінки для стрімерів: хаб і лендинг TikTok LIVE.
+export const HUB_PATH = '/streaming';
+export const STREAM_PATH = '/streaming/tiktok';
+
 export const SITE = {
   name: 'Domerun',
   title: 'Domerun: український Minecraft-сервер, рогалик-шутер',
@@ -22,4 +29,5 @@ export const NAV = [
   { label: 'Вікі', href: '/wiki' },
   { label: 'Оновлення', href: '/updates' },
   { label: 'Події', href: '/events' },
+  { label: 'Стрімерам', href: HUB_PATH },
 ] as const;

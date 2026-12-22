@@ -1,5 +1,6 @@
 // Текст для /llms.txt і /llms-full.txt. Збирається з реального контенту сайту: FAQ, вікі, оновлення, події, дані гри.
-import { SERVER_ADDRESS, SITE } from '../config';
+import { HUB_PATH, SERVER_ADDRESS, SITE, STREAM_PATH } from '../config';
+import { GIFTS, STREAM, STREAM_FAQ } from '../data/streaming';
 import { FAQ, POSITIONING } from '../data/faq';
 import game from '../data/game.json';
 import { SECTIONS, getWikiEntries, urlOf, sectionUrl, titleOf, descOf, data, CATEGORY, FIRE_MODE, fmt } from './wiki';
@@ -34,6 +35,8 @@ export async function buildLlms(site: URL, full: boolean): Promise<string> {
       '## Сторінки',
       '',
       `- [Головна](${abs('/')}): що це за сервер, арсенал, боси, як зайти, FAQ`,
+      `- [Minecraft-сервер із TikTok LIVE](${abs(STREAM_PATH)}): подарунки глядачів стають мобами й босами, підключення, таблиця ефектів, ризики, FAQ`,
+      `- [Стрімінг на Domerun](${abs(HUB_PATH)}): що вміє сервер під час ефіру та які платформи підтримуються`,
       `- [Як зайти на сервер](${abs('/wiki/start/how-to-join')}): адреса, версія, ресурс-пак, реєстрація`,
       `- [Вікі](${abs('/wiki')}): довідник по грі`,
       `- [Оновлення](${abs('/updates')}): історія версій сервера ([RSS](${abs('/updates/rss.xml')}))`,
@@ -59,6 +62,22 @@ export async function buildLlms(site: URL, full: boolean): Promise<string> {
 
   out.push('## FAQ', '');
   for (const g of FAQ) for (const it of g.items) out.push(`### ${it.q}`, '', it.a, '', ...(it.link ? [`[${it.link.label}](${abs(it.link.href)})`, ''] : []));
+
+  out.push(
+    '## TikTok LIVE на сервері',
+    '',
+    `URL: ${abs(STREAM_PATH)}`,
+    '',
+    `Подарунки й підписки глядачів TikTok LIVE стають подіями в грі стрімера. Без модів і програми-моста, пароль TikTok не потрібен, нік один раз схвалює адмін. Інші платформи (Twitch, YouTube, Kick) не інтегровані. Domerun не пов’язаний із TikTok.`,
+    '',
+    '| Подарунок | Ціна, монет TikTok | У рейді | На острові |',
+    '|---|---|---|---|',
+    ...GIFTS.map((g) => `| ${g.name} | ${g.price ?? 'безкоштовно'} | ${g.raid} | ${g.island} |`),
+    '',
+    `Живих мобів від подарунків не більше ${STREAM.maxGiftMobs}, одночасно на сервері до ${STREAM.maxStreams} ефірів.`,
+    '',
+  );
+  for (const f of STREAM_FAQ) out.push(`### ${f.q}`, '', f.a, '', ...(f.link ? [`[${f.link.label}](${abs(f.link.href)})`, ''] : []));
 
   out.push('## Зброя в цифрах', '', `Дані балансу гри, версія ${data.version}.`, '');
   out.push('| Ствол | Клас | Шкода | Шротин | Пострілів/с | Магазин | Перезарядка, с | Стрільба | Ціна, монет рану |', '|---|---|---|---|---|---|---|---|---|');

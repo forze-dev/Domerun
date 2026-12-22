@@ -1,0 +1,229 @@
+---
+// Хаб для стрімерів: загальне про стріми на сервері. Деталі TikTok LIVE живуть на окремій сторінці, тут їх не повторюємо.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Kicker from '../components/Kicker.astro';
+import { DEV_TG, HUB_PATH, STREAM_PATH, TG_BOT } from '../config';
+import mob from '../assets/faq-mob-chest.png';
+
+const title = 'Стрімінг на Domerun: Minecraft-сервер для стрімерів';
+const description =
+  'Як стрімити український Minecraft-сервер Domerun: що вміє сервер під час ефіру, Telegram-бот для стрімера та які платформи вже підтримуються.';
+
+const home = new URL('/', Astro.site).href;
+const url = new URL(HUB_PATH, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: 'uk',
+      isPartOf: { '@id': `${home}#website` },
+      about: { '@id': `${home}#game` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Головна', item: home },
+        { '@type': 'ListItem', position: 2, name: 'Стрімінг', item: url },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <section class="hub">
+    <div class="container">
+      <nav class="crumbs mono" aria-label="Хлібні крихти">
+        <ol role="list">
+          <li><a href="/">Головна</a></li>
+          <li aria-current="page">Стрімінг</li>
+        </ol>
+      </nav>
+
+      <div class="head">
+        <div class="head-copy">
+          <Kicker>Стрімерам</Kicker>
+          <h1>Стрімінг на Domerun</h1>
+          <p class="lead">
+            Domerun — Minecraft-сервер, який можна стримити як звичайну гру, а там, де є інтеграція, ще й давати глядачам впливати на неї. Сервер
+            сам приймає події з ефіру, тож на твоєму комп’ютері нічого додаткового не треба. Зараз така інтеграція є з однією платформою.
+          </p>
+        </div>
+        <Image class="art" src={mob} alt="" widths={[220, 440]} sizes="220px" quality={74} />
+      </div>
+
+      <div class="cards">
+        <section class="panel card main" aria-labelledby="tt-title">
+          <p class="state mono">Працює</p>
+          <h2 id="tt-title">TikTok LIVE</h2>
+          <p>Подарунки й підписки глядачів стають подіями в твоїй грі. Підключення, повна таблиця ефектів і ризики описані на окремій сторінці.</p>
+          <Button href={STREAM_PATH}>Інтеграція з TikTok LIVE: як працює</Button>
+        </section>
+
+        <section class="panel card" aria-labelledby="bot-title">
+          <p class="state mono">Інструмент</p>
+          <h2 id="bot-title">Telegram-бот для стрімера</h2>
+          <p>
+            @{TG_BOT} вмикає й зупиняє інтеграцію ефіру, надсилає картинки для трансляції та показує онлайн, рекорди й твою статистику.
+          </p>
+          <ul>
+            <li><a href={`https://t.me/${TG_BOT}`} rel="noopener">Відкрити @{TG_BOT}</a></li>
+            <li><a href="/wiki/start/telegram-bot">Що вміє бот: гайд у вікі</a></li>
+          </ul>
+        </section>
+
+        <section class="panel card wide" aria-labelledby="other-title">
+          <h2 id="other-title">Twitch, YouTube, Kick</h2>
+          <p>
+            Стримити гру там можна: це звичайний Minecraft Java з ресурс-паком сервера. Але подарунки, донати й підписки з цих платформ у грі поки
+            не діють.
+          </p>
+          <p>
+            Хочеш іншу платформу? Напиши розробнику: <a href={`https://t.me/${DEV_TG}`} rel="noopener">@{DEV_TG} у Telegram</a>.
+          </p>
+        </section>
+      </div>
+
+      <section class="start" aria-labelledby="start-h">
+        <h2 id="start-h">З чого почати стрімеру</h2>
+        <ul>
+          <li><a href="/wiki/start/how-to-join">Зайти на сервер і зареєструватися</a></li>
+          <li><a href="/wiki/start/first-run">Пройти перший ран</a></li>
+          <li><a href="/wiki/start/controls">Перевірити керування</a></li>
+          <li><a href="/wiki/party/basics">Зібрати паті з друзями</a></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hub {
+    padding: calc(var(--header-h) + var(--s5)) 0 var(--s9);
+    background: radial-gradient(60% 40% at 78% 0%, rgb(116 87 163 / 0.32), transparent 70%), var(--bg);
+  }
+  .crumbs ol {
+    display: flex;
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    padding-inline: var(--s2);
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .crumbs li {
+    display: flex;
+    align-items: center;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s6);
+    margin-block: var(--s5) var(--s7);
+  }
+  .head-copy {
+    display: grid;
+    gap: var(--s4);
+    max-width: 700px;
+  }
+  .head :global(.art) {
+    width: 220px;
+    height: auto;
+    flex: none;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--s4);
+  }
+  .card {
+    display: grid;
+    gap: var(--s3);
+    align-content: start;
+    justify-items: start;
+    padding: var(--s5);
+    min-width: 0;
+  }
+  .card h2,
+  .start h2 {
+    font-size: var(--fs-px-m);
+  }
+  .main::before {
+    background: radial-gradient(70% 90% at 90% 10%, rgb(45 244 182 / 0.16), transparent 75%), var(--panel);
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+  .state {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--emerald);
+  }
+  p {
+    text-underline-offset: 4px;
+  }
+  .card p:not(.state) {
+    color: var(--text-2);
+    max-width: 66ch;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .card a:not(:global(.btn)),
+  .start a {
+    color: var(--portal-text);
+    text-underline-offset: 4px;
+  }
+  .card a:not(:global(.btn)):hover,
+  .start a:hover {
+    color: var(--emerald);
+  }
+  .start {
+    display: grid;
+    gap: var(--s3);
+    margin-top: var(--s7);
+  }
+  .start ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s6);
+  }
+  @media (max-width: 899px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .head :global(.art) {
+      display: none;
+    }
+  }
+  @media (max-width: 599px) {
+    .card {
+      padding: var(--s4);
+    }
+    .card :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

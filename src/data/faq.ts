@@ -1,6 +1,7 @@
 // Питання й відповіді FAQ. Одне джерело для секції на головній, FAQPage JSON-LD і /llms.txt, /llms-full.txt:
 // текст у розмітці завжди збігається з видимим. Факти беруться з вікі (src/content/wiki), нічого не вигадувати.
-import { SERVER_ADDRESS, SITE } from '../config';
+import { SERVER_ADDRESS, SITE, STREAM_PATH } from '../config';
+import { STREAM } from './streaming';
 
 export type FaqIcon =
   | 'target' | 'heart' | 'party' | 'globe' | 'cube' | 'pack' | 'mouse' | 'skull' | 'chest' | 'crown';
@@ -52,6 +53,12 @@ export const FAQ: FaqGroup[] = [
         q: 'Чи є прокачка?',
         a: 'Так. У магазині рану кожен ствол качається окремо: Шкода, Темп, Патронташ і Точність по три рівні. Є й чотири характеристики: Міцне тіло, Панцир, Спритність і Удача. Усе за монети рану, а рівень N відкривається з рівня рейду N.',
         link: { href: '/wiki/weapons/upgrades', label: 'Прокачка зброї' },
+      },
+      {
+        icon: 'party',
+        q: 'Чи підтримує сервер стріми в TikTok LIVE?',
+        a: `Так. Сервер читає твій ефір: подарунки глядачів стають мобами, босами або припасами в грі, а підписка кличе одного моба. Модів і окремих програм не треба, нік TikTok один раз схвалює адмін. Подарунок від ${STREAM.wipeFrom} монет стирає прогрес стрімера, тож прочитай умови перед першим ефіром.`,
+        link: { href: STREAM_PATH, label: 'TikTok LIVE на сервері: підключення й подарунки' },
       },
     ],
   },

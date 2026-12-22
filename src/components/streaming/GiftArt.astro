@@ -1,0 +1,50 @@
+---
+// Значок ефекту подарунка: той самий арт, що на картинках для стріму (telegram/overlay), тож значок завжди
+// відповідає ефекту. Декоративний: поруч є текст.
+import { Image } from 'astro:assets';
+import type { GiftId } from '../../data/streaming';
+import mob from '../../assets/stream/fx-mob.png';
+import chest from '../../assets/stream/fx-chest.png';
+import cage from '../../assets/stream/fx-cage.png';
+import elite from '../../assets/stream/fx-elite.png';
+import wheel from '../../assets/stream/fx-wheel.png';
+import ammo from '../../assets/stream/fx-ammo.png';
+import miniboss from '../../assets/stream/fx-miniboss.png';
+import boss from '../../assets/stream/fx-boss.png';
+import skull from '../../assets/stream/fx-skull.png';
+
+interface Props {
+  id: GiftId;
+}
+const { id } = Astro.props;
+const images: Record<GiftId, ImageMetadata> = {
+  follow: mob,
+  rose: mob,
+  rosa: chest,
+  perfume: cage,
+  doughnut: elite,
+  crown: wheel,
+  sunglasses: ammo,
+  corgi: miniboss,
+  boss,
+  kill: skull,
+};
+---
+
+<span class="art" aria-hidden="true">
+  <Image src={images[id]} alt="" widths={[72, 144, 240]} sizes="(max-width: 599px) 88px, 120px" quality={76} loading="lazy" />
+</span>
+
+<style>
+  .art {
+    flex: none;
+    display: block;
+    width: var(--art, 72px);
+    height: var(--art, 72px);
+  }
+  .art :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+</style>

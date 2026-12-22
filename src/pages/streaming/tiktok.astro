@@ -1,0 +1,1171 @@
+---
+// Лендинг для стрімерів: TikTok LIVE на сервері. Цифри й FAQ з data/streaming, факти з вікі start/tiktok-live.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import CopyField from '../../components/CopyField.astro';
+import Kicker from '../../components/Kicker.astro';
+import GiftArt from '../../components/streaming/GiftArt.astro';
+import LiveMock from '../../components/streaming/LiveMock.astro';
+import { DEV_TG, HUB_PATH, SERVER_ADDRESS, SITE, STREAM_PATH, TG_BOT } from '../../config';
+import { GIFTS, ROULETTE, STREAM, STREAM_FAQ } from '../../data/streaming';
+import game from '../../data/game.json';
+import { BOSSES } from '../../lib/bosses';
+import overlay from '../../assets/stream/overlay-grid.png';
+import island from '../../assets/island.png';
+
+const bot = `https://t.me/${TG_BOT}`;
+const big = BOSSES.filter((b) => b.kind === 'big').length;
+const mini = BOSSES.filter((b) => b.kind === 'mini').length;
+
+const title = 'Майнкрафт і TikTok LIVE: подарунки стають мобами | Domerun';
+const description =
+  'Український Minecraft-сервер із TikTok LIVE: подарунки глядачів спавнять мобів і босів з їхнім ніком. Без модів і програм, підключення через Telegram.';
+const image = '/og/streaming-tiktok.jpg';
+
+const home = new URL('/', Astro.site).href;
+const url = new URL(STREAM_PATH, Astro.site).href;
+const hub = new URL(HUB_PATH, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: 'uk',
+      isPartOf: { '@id': `${home}#website` },
+      about: { '@id': `${home}#game` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: new URL(image, Astro.site).href, width: 1200, height: 630 },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Головна', item: home },
+        { '@type': 'ListItem', position: 2, name: 'Стрімінг', item: hub },
+        { '@type': 'ListItem', position: 3, name: 'TikTok LIVE', item: url },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      url: `${url}#faq`,
+      inLanguage: 'uk',
+      isPartOf: { '@id': `${url}#webpage` },
+      mainEntity: STREAM_FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+
+const promises = ['Без модів', 'Без програми-моста', 'Пароль TikTok не питаємо', 'Грошей за підключення не беремо'];
+const bots: [button: string, command: string, what: string][] = [
+  ['Увійти', '/dr link КОД', `прив’язує ігровий акаунт: код діє ${STREAM.codeMin} хвилин і лише один раз`],
+  ['Мій TikTok', '/tiktok', 'приймає нік і показує стан заявки; бот напише, коли адмін відповість'],
+  ['Почати стрім', '/live', 'підключає подарунки з твого ефіру; кнопка «Зупинити стрім» вимикає'],
+  ['Картинки для стріму', '/overlay', `надсилає ${STREAM.overlays} прозорих PNG з подарунками для ефіру`],
+  ['Моя статистика', '/stats', 'монети острова, рейди, вбивства, рекорди'],
+  ['Онлайн і рекорди', '/online · /records', 'хто зараз грає і найкращі результати сервера, навіть без входу'],
+];
+// Порівняння за типами рішень, без назв конкретних продуктів.
+const ways = ['Мод або плагін у свій світ', 'Програма-міст на ПК', 'Сервер Domerun'];
+const diff: [what: string, mod: string, bridge: string, us: string][] = [
+  ['Що ставити тобі', 'мод чи плагін, часто з додатковим завантажувачем', 'програму, яка читає ефір, і зазвичай мод чи плагін до неї', 'нічого, крім Minecraft Java'],
+  ['Де ти граєш', 'у своєму світі або на своєму сервері', 'у своєму світі або на своєму сервері', 'на нашому сервері, поруч з іншими гравцями'],
+  ['Ефекти подарунків', 'зазвичай налаштовуєш сам', 'зазвичай налаштовуєш сам', 'готова таблиця, однакова для всіх'],
+  ['Кому підійде', 'хочеш свій світ і свої правила', 'хочеш гнучко керувати ефіром', 'хочеш почати без налаштувань'],
+];
+---
+
+<Base title={title} description={description} image={image} imageAlt="TikTok LIVE на сервері Domerun: подарунок глядача стає мобом у грі" jsonLd={jsonLd}>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <nav class="crumbs mono" aria-label="Хлібні крихти">
+          <ol role="list">
+            <li><a href="/">Головна</a></li>
+            <li><a href={HUB_PATH}>Стрімінг</a></li>
+            <li aria-current="page">TikTok LIVE</li>
+          </ol>
+        </nav>
+        <Kicker>Для стрімерів</Kicker>
+        <h1 id="page-title">Minecraft-сервер із TikTok LIVE <span>Подарунки глядачів стають мобами й босами</span></h1>
+        <p class="lead">
+          Ти граєш, глядачі дарують подарунки, і в грі одразу щось стається: приходить моб із ніком глядача, падає скриня з припасами або
+          виходить бос.
+        </p>
+        <div class="ctas">
+          <Button href={bot}>Відкрити бота @{TG_BOT}</Button>
+          <Button href="/#start" variant="ghost">Як зайти на сервер</Button>
+        </div>
+        <p class="fine">Функція нова й ще обкатується. Domerun не пов’язаний із TikTok.</p>
+      </div>
+      <LiveMock />
+    </div>
+  </section>
+
+  <section class="section what" aria-labelledby="what-title">
+    <div class="container what-grid">
+      <h2 id="what-title">Інтерактивний стрім у Minecraft без модів</h2>
+      <div class="answer">
+        <p class="lead">
+          Domerun — український Minecraft-сервер із підтримкою TikTok LIVE. Сервер сам читає твій ефір і перетворює подарунки та підписки
+          глядачів на мобів, босів і припаси в твоїй грі. Потрібні лише Minecraft Java, нік TikTok і одне схвалення адміна.
+        </p>
+        <ul class="promises" role="list">
+          {promises.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-deep" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <Kicker>Як це працює</Kicker>
+        <h2 id="how-title">Як підключити TikTok LIVE до Minecraft</h2>
+        <p class="lead">Перші три кроки роблять один раз. Далі на кожному стрімі вистачає однієї кнопки.</p>
+      </div>
+      <ol class="quest" role="list">
+        <li>
+          <h3>Зайди на сервер</h3>
+          <p>
+            Додай адресу в Minecraft Java, прийми ресурс-пак і зареєструйся командою <code>/register</code>.{' '}
+            <a href="/wiki/start/how-to-join">Як зайти на сервер Domerun</a>.
+          </p>
+        </li>
+        <li>
+          <h3>Вкажи нік TikTok</h3>
+          <p>
+            У <a href={bot} rel="noopener">боті</a> натисни «Увійти», напиши в чаті гри <code>/dr link КОД</code> і відкрий «Мій TikTok».
+            Без бота: <code>/dr tiktok нік</code>.
+          </p>
+        </li>
+        <li>
+          <h3>Дочекайся схвалення</h3>
+          <p>
+            Заявку один раз переглядає адмін. Про рішення напише бот, а якщо ти на сервері, то й чат гри. Наступні стріми запускаються
+            одразу.
+          </p>
+        </li>
+        <li>
+          <h3>Почни LIVE</h3>
+          <p>
+            Увімкни ефір у TikTok, зайди на сервер і натисни «Почати стрім» у боті або напиши <code>/dr live</code>. Дочекайся «Ефір
+            підключено».
+          </p>
+        </li>
+      </ol>
+      <p class="fine after">
+        Ефір вимикається сам, коли LIVE закінчився або тебе немає на сервері довше {STREAM.offlineMin} хвилин. Одночасно на сервері може
+        бути до {STREAM.maxStreams} ефірів. Правила доступу до LIVE визначає TikTok, вони залежать від регіону, дивись у застосунку.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" aria-labelledby="gifts-title">
+    <div class="container">
+      <div class="section-head">
+        <Kicker>Подарунок → моб</Kicker>
+        <h2 id="gifts-title">Подарунки TikTok у Minecraft: що робить кожен</h2>
+        <p class="lead">
+          Ціна вказана за одну штуку в монетах TikTok, а не в монетах гри. Незнайомий подарунок діє як найближчий дешевший із таблиці.
+        </p>
+      </div>
+
+      <table class="gifts" role="table">
+        <caption class="sr-only">Подарунки й підписка в TikTok LIVE та їхній ефект у рейді й на острові</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Подарунок (монети TikTok)</th>
+            <th scope="col" role="columnheader">Що станеться в рейді</th>
+            <th scope="col" role="columnheader">Що станеться на острові</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {
+            GIFTS.map((g) => (
+              <tr role="row" style={`--tone:${g.tone}`}>
+                <th scope="row" role="rowheader">
+                  <div class="who">
+                    <GiftArt id={g.id} />
+                    <span>
+                      <b>{g.name}</b>
+                      <span class="price mono">{g.price ? `${g.price} мон.` : 'безкоштовно'}</span>
+                    </span>
+                  </div>
+                </th>
+                <td role="cell">
+                  <span class="where mono" aria-hidden="true">У рейді</span>
+                  {g.raid}
+                </td>
+                <td role="cell">
+                  <span class="where mono" aria-hidden="true">На острові</span>
+                  {g.island}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <div class="extra">
+        <div class="panel box">
+          <h3>Рулетка за 99–100 монет</h3>
+          <table class="roulette">
+            <caption class="sr-only">Що може випасти в рулетці та з яким шансом</caption>
+            <thead>
+              <tr><th scope="col">Що випаде</th><th scope="col">Шанс, %</th></tr>
+            </thead>
+            <tbody>
+              {ROULETTE.map(([what, chance]) => <tr><td>{what}</td><td class="mono">{chance}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <div class="panel box">
+          <h3>Правила мобів із подарунків</h3>
+          <ul class="list">
+            <li>Моби з подарунків не дають монет, дропу, квестів і статистики.</li>
+            <li>Живих мобів від подарунків не більше {STREAM.maxGiftMobs}: зайві дешеві подарунки пропадають.</li>
+            <li>На острові моби зникають через {STREAM.islandMobS} с, у рейді — коли ви переходите далі.</li>
+            <li>Блоків подарунки не ламають. ТНТ і рулетка самі тебе не добивають.</li>
+            <li>Повторні парфуми подовжують клітку до {STREAM.cageMaxS} с.</li>
+            <li>Скриню відкривай правою кнопкою. На острові вона стоїть {STREAM.chestIslandS} с.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="follow" aria-labelledby="follow-title">
+    <div class="container follow-grid">
+      <div class="pair" aria-hidden="true">
+        <span class="plus mono">+1 підписник</span>
+        <span class="arrow"></span>
+        <GiftArt id="follow" />
+      </div>
+      <div class="follow-copy">
+        <h2 id="follow-title">Підписка теж кличе моба</h2>
+        <p>
+          Глядач підписався на тебе під час ефіру, і в грі приходить один моб з його ніком. Один глядач дає такого моба раз за стрім. Лайки,
+          поширення, коментарі та вхід в ефір на гру не впливають.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-deep" id="viewers" aria-labelledby="viewers-title">
+    <div class="container viewers">
+      <div class="viewers-copy">
+        <Kicker>Інтерактив для глядачів</Kicker>
+        <h2 id="viewers-title">Що бачить глядач в ефірі</h2>
+        <dl class="seen">
+          <div>
+            <dt>Свій нік над мобом</dt>
+            <dd>Моб або бос із подарунка носить нік того, хто його покликав.</dd>
+          </div>
+          <div>
+            <dt>Білу обводку</dt>
+            <dd>Звичайні моби від подарунків світяться білим контуром, тож їх видно в натовпі й на маленькому екрані.</dd>
+          </div>
+          <div>
+            <dt>Напис на екрані й рядок у чаті гри</dt>
+            <dd>«Фанат прийшов!», «БОС іде!», «Колесо долі» з ніком глядача.</dd>
+          </div>
+        </dl>
+      </div>
+      <figure class="overlay">
+        <Image
+          src={overlay}
+          alt="Картинка для стріму: сітка з дев’яти подарунків TikTok і їхніх ефектів у грі від моба за 1 монету до смерті за 1000+"
+          widths={[360, 560, 800, 1044]}
+          sizes="(max-width: 899px) 92vw, 560px"
+          quality={76}
+          loading="lazy"
+        />
+        <figcaption>
+          Один із {STREAM.overlays} прозорих PNG, які надсилає бот (кнопка «Картинки для стріму»). У TikTok LIVE Studio чи OBS додай його як
+          джерело «Зображення».
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="bot" aria-labelledby="bot-title">
+    <div class="container">
+      <div class="section-head">
+        <Kicker>@{TG_BOT}</Kicker>
+        <h2 id="bot-title">Telegram-бот для стрімера</h2>
+        <p class="lead">Бот керує ефіром і показує, що діється на сервері, коли ти не в грі. Працює лише в особистому чаті.</p>
+      </div>
+      <ul class="keys" role="list">
+        {
+          bots.map(([button, command, what]) => (
+            <li>
+              <p class="key">{button}</p>
+              <p><code>{command}</code> {what}.</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="links">
+        <a href={bot} rel="noopener">Відкрити @{TG_BOT} у Telegram</a>
+        <a href="/wiki/start/telegram-bot">Усі можливості Telegram-бота у вікі</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section band-deep" id="risks" aria-labelledby="risks-title">
+    <div class="container">
+      <div class="section-head">
+        <Kicker>Чесно про ризики</Kicker>
+        <h2 id="risks-title">Чи може глядач зіпсувати гру стрімеру</h2>
+        <p class="lead">Може, і це частина гри. Прочитай до першого ефіру.</p>
+      </div>
+      <div class="risk-grid">
+        <div class="wipe">
+          <GiftArt id="kill" />
+          <h3>Подарунок від {STREAM.wipeFrom} монет стирає твій прогрес</h3>
+          <p>Galaxy, Lion чи будь-який інший такий подарунок означає миттєву смерть і повне обнулення. Тотем не рятує.</p>
+          <p><b>Зникає:</b> монети острова й рану, сховище, шахтарі з їхніми скринями, рівень стенда спорядження, інвентар разом із бронею.</p>
+          <p><b>Лишається:</b> речі на стендах, звичайні скрині й блоки, енергія та досвід, квести, рекорди, статистика, лоти на ринку.</p>
+          <p>Повернути стерте може лише адмін, і це не гарантія. Вимкнути поріг тільки для себе не можна.</p>
+          <p><a href="/wiki/start/tiktok-live#подарунок-від-1000-монет-стирає-прогрес">Що саме стирає подарунок від 1000 монет</a></p>
+        </div>
+        <div class="guard">
+          <h3>Що тебе береже</h3>
+          <ul class="list">
+            <li>У сейв-зоні, чекальні, меню чи в гостях небезпечні подарунки чекають, а на екрані видно, хто в черзі.</li>
+            <li>Після виходу є {STREAM.exitGraceS} секунд спокою, далі подарунки приходять по одному, раз на {STREAM.applyGapS} с.</li>
+            <li>Ліміт живих мобів від подарунків: {STREAM.maxGiftMobs}.</li>
+            <li>Обнуляється лише той, хто увімкнув ефір: прогрес інших гравців не стирається.</li>
+          </ul>
+          <h3>Що варто знати про паті</h3>
+          <p>Моби з подарунків можуть напасти й на друзів поруч, а рейд, у якому спрацював хоч один подарунок, не йде в <a href="/wiki/run/records">рекорди рейдів</a>.</p>
+          <p>Зупинка ефіру не скасовує того, що вже чекає в черзі.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="diff-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="diff-title">Чим це відрізняється від модів і програм для стріму</h2>
+        <p class="lead">
+          Є моди, плагіни й програми-мости, які пов’язують TikTok із твоїм власним світом. Вони зазвичай дають більше налаштувань. Тут інший
+          підхід: готовий сервер, де все вже зроблено.
+        </p>
+      </div>
+      <table class="diff" role="table">
+        <caption class="sr-only">Порівняння: мод або плагін, програма-міст і сервер Domerun</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <td role="cell"></td>
+            {ways.map((w, i) => <th scope="col" role="columnheader" class={i === 2 ? 'us' : undefined}>{w}</th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {
+            diff.map(([name, ...cells]) => (
+              <tr role="row">
+                <th scope="row" role="rowheader">{name}</th>
+                {cells.map((text, i) => (
+                  <td role="cell" class={i === 2 ? 'us' : undefined}>
+                    <span class="where mono" aria-hidden="true">{ways[i]}</span>
+                    {text}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section band-deep" id="start-here" aria-labelledby="new-title">
+    <div class="container newcomer">
+      <div class="new-copy">
+        <Kicker>Вперше тут?</Kicker>
+        <h2 id="new-title">Гра для стріму в TikTok: рейди, орди й боси</h2>
+        <p class="lead">
+          Domerun — кооперативний рогалик-шутер: ти живеш на острові під куполом, стаєш у портал і проходиш три рівні орд із великим босом у
+          кінці кожного.
+        </p>
+        <ul class="stats" role="list">
+          <li><b>{game.weapons.length}</b> стволів</li>
+          <li><b>{big}</b> великих босів</li>
+          <li><b>{mini}</b> мінібосів</li>
+          <li><b>до 4</b> гравців у паті</li>
+        </ul>
+        <p>
+          Для старту потрібні Minecraft <b>Java Edition</b> (сервер на версії {SITE.mcVersion}, рекомендований клієнт від {SITE.minClient}),
+          акаунт TikTok з доступом до LIVE і, за бажання, Telegram. Зараз на сервері версія {game.version}.
+        </p>
+        <CopyField value={SERVER_ADDRESS} label="IP" />
+        <ul class="links" role="list">
+          <li><a href="/wiki/run/raid">Як проходить рейд на 3 рівні</a></li>
+          <li><a href="/wiki/bosses">Боси сервера та їхні вміння</a></li>
+          <li><a href="/wiki/weapons/table">Таблиця зброї</a></li>
+          <li><a href="/wiki/run/records">Рекорди соло й паті</a></li>
+        </ul>
+      </div>
+      <Image class="island" src={island} alt="Воксельний острів гравця під скляним куполом із храмом і порталами" widths={[360, 560, 840]} sizes="(max-width: 899px) 80vw, 460px" quality={72} loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div class="faq-head">
+        <Kicker>FAQ</Kicker>
+        <h2 id="faq-title">Питання стрімерів про TikTok LIVE у Minecraft</h2>
+      </div>
+      <div class="qa">
+        {
+          STREAM_FAQ.map((f, i) => (
+            <details open={i === 0}>
+              <summary><h3>{f.q}</h3><span class="chev" aria-hidden="true" /></summary>
+              <p>{f.a}</p>
+              {f.link && <p><a href={f.link.href}>{f.link.label}</a></p>}
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section final" aria-labelledby="final-title">
+    <div class="container final-in">
+      <h2 id="final-title">Готовий до першого ефіру?</h2>
+      <p class="lead">Зайди на сервер, вкажи нік TikTok у боті й прочитай, що робить подарунок від {STREAM.wipeFrom} монет.</p>
+      <div class="ctas">
+        <Button href={bot}>Підключити стрім у боті</Button>
+        <Button href="/#start" variant="ghost">Як зайти</Button>
+      </div>
+      <p class="links">
+        <a href="/wiki/start/tiktok-live">Повний гайд стрімера у вікі</a>
+        <a href={`https://t.me/${DEV_TG}`} rel="noopener">Питання розробнику: @{DEV_TG}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: calc(var(--header-h) + var(--s6)) 0 var(--s8);
+    background:
+      radial-gradient(60% 70% at 76% 40%, rgb(116 87 163 / 0.4), transparent 70%),
+      radial-gradient(40% 40% at 8% 90%, rgb(45 244 182 / 0.1), transparent 70%),
+      linear-gradient(#100c1d, #1b1330 75%, var(--bg));
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--s7);
+    align-items: center;
+  }
+  .hero-copy {
+    display: grid;
+    gap: var(--s4);
+    justify-items: start;
+    min-width: 0;
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    padding-inline: var(--s2);
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  h1 span {
+    display: block;
+    margin-top: var(--s3);
+    font-size: var(--fs-px-m);
+    color: var(--emerald);
+    text-wrap: balance;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+  }
+  .fine {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+    max-width: 68ch;
+  }
+  .after {
+    margin-top: var(--s5);
+  }
+  .band-deep {
+    background: var(--bg-deep);
+  }
+  a {
+    text-underline-offset: 4px;
+  }
+  p a,
+  li a {
+    color: var(--portal-text);
+  }
+  p a:hover,
+  li a:hover {
+    color: var(--emerald);
+  }
+  code {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.875em;
+    color: var(--gold);
+    background: #07050c;
+    padding: 2px 6px;
+    white-space: nowrap;
+  }
+
+  /* ---------- пряма відповідь ---------- */
+  .what-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--s6) var(--s8);
+    align-items: start;
+  }
+  .answer {
+    display: grid;
+    gap: var(--s5);
+    padding-left: var(--s5);
+    border-left: var(--px) solid var(--emerald);
+  }
+  .answer .lead {
+    color: var(--text);
+  }
+  .promises {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+  }
+  .promises li {
+    padding: var(--s2) var(--s3);
+    background: var(--panel-2);
+    box-shadow: var(--bevel);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  /* ---------- кроки: ланцюжок квесту ---------- */
+  .quest {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s5);
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+  }
+  .quest li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--s3);
+    counter-increment: step;
+    min-width: 0;
+  }
+  .quest li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    background: var(--emerald);
+    color: var(--bg);
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    box-shadow: var(--bevel);
+  }
+  .quest li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 60px;
+    right: calc(var(--s5) * -1 + 12px);
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--portal) 0 8px, transparent 8px 16px);
+  }
+  .quest p {
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  /* ---------- таблиця подарунків ---------- */
+  .gifts {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 var(--s2);
+    text-align: left;
+    --art: 64px;
+  }
+  .gifts thead th {
+    padding: 0 var(--s4) var(--s1);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .gifts tbody th,
+  .gifts td {
+    padding: var(--s2) var(--s4);
+    background: var(--panel);
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+  .gifts tbody th {
+    width: 34%;
+    border-left: var(--px) solid var(--tone);
+    font-weight: 400;
+  }
+  .gifts td {
+    width: 33%;
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+  }
+  .who > span:last-child {
+    display: grid;
+    min-width: 0;
+  }
+  .who b {
+    color: var(--tone);
+    font-weight: 700;
+  }
+  .price {
+    font-size: 0.875rem;
+    color: var(--gold);
+  }
+  .where {
+    display: none;
+  }
+  .extra {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s4);
+    margin-top: var(--s6);
+  }
+  .box {
+    display: grid;
+    align-content: start;
+    gap: var(--s4);
+    padding: var(--s5);
+    min-width: 0;
+  }
+  .roulette {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9375rem;
+  }
+  .roulette th {
+    color: var(--text-3);
+    font-weight: 500;
+    font-size: var(--fs-small);
+  }
+  .roulette th,
+  .roulette td {
+    padding: var(--s2) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .roulette th + th,
+  .roulette td + td {
+    padding-left: var(--s3);
+    text-align: right;
+    white-space: nowrap;
+    color: var(--gold);
+  }
+  .list {
+    display: grid;
+    gap: var(--s2);
+    padding-left: 1.1em;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  .list li {
+    list-style: square;
+  }
+  .list li::marker {
+    color: var(--emerald);
+  }
+
+  /* ---------- підписка ---------- */
+  .follow {
+    padding-block: var(--s7);
+    background: rgb(45 244 182 / 0.08);
+    border-block: 2px solid rgb(45 244 182 / 0.3);
+  }
+  .follow-grid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s7);
+    align-items: center;
+  }
+  .pair {
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+    --art: 120px;
+  }
+  .plus {
+    padding: var(--s2) var(--s3);
+    background: var(--panel-2);
+    box-shadow: var(--bevel);
+    color: var(--emerald);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .arrow {
+    width: 32px;
+    height: 20px;
+    background: var(--emerald);
+    clip-path: polygon(0 35%, 55% 35%, 55% 0, 100% 50%, 55% 100%, 55% 65%, 0 65%);
+  }
+  .follow-copy {
+    display: grid;
+    gap: var(--s3);
+  }
+  .follow-copy p {
+    color: var(--text-2);
+    max-width: 62ch;
+  }
+
+  /* ---------- глядач ---------- */
+  .viewers {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--s7);
+    align-items: center;
+  }
+  .viewers-copy {
+    display: grid;
+    gap: var(--s4);
+  }
+  .seen {
+    display: grid;
+    gap: var(--s4);
+    margin: var(--s2) 0 0;
+  }
+  .seen div {
+    padding-left: var(--s4);
+    border-left: var(--px) solid var(--portal);
+  }
+  .seen dt {
+    font-weight: 650;
+  }
+  .seen dd {
+    margin: 0;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+  .overlay {
+    display: grid;
+    gap: var(--s3);
+    min-width: 0;
+  }
+  .overlay :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .overlay figcaption {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+  }
+
+  /* ---------- бот: клавіатура ---------- */
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s4) var(--s6);
+    margin: 0;
+    padding: 0;
+  }
+  .keys li {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: var(--s4);
+    align-items: center;
+  }
+  .key {
+    display: grid;
+    place-items: center;
+    min-height: 52px;
+    padding: var(--s2);
+    background: var(--panel-2);
+    border: 2px solid #000;
+    box-shadow:
+      inset 3px 3px 0 rgb(255 255 255 / 0.14),
+      inset -3px -3px 0 rgb(0 0 0 / 0.42);
+    text-align: center;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .keys li > p + p {
+    color: var(--text-2);
+    line-height: 1.5;
+    min-width: 0;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s5);
+    margin: var(--s5) 0 0;
+    padding: 0;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--portal-text);
+  }
+
+  /* ---------- ризики ---------- */
+  .risk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s5);
+    align-items: start;
+  }
+  .wipe,
+  .guard {
+    display: grid;
+    gap: var(--s3);
+    padding: var(--s5);
+    min-width: 0;
+  }
+  .wipe {
+    background: rgb(255 107 122 / 0.08);
+    box-shadow: inset 0 0 0 3px var(--danger);
+  }
+  .wipe h3 {
+    color: var(--danger);
+  }
+  .guard {
+    background: var(--panel);
+    box-shadow: inset 0 0 0 2px var(--line);
+  }
+  .wipe p,
+  .guard p {
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+  .wipe b {
+    color: var(--text);
+  }
+
+  /* ---------- порівняння ---------- */
+  .diff {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    line-height: 1.4;
+    font-size: 0.9375rem;
+  }
+  .diff th,
+  .diff td {
+    padding: var(--s3) var(--s4);
+    border-bottom: 2px solid var(--line);
+    vertical-align: top;
+  }
+  .diff td {
+    color: var(--text-2);
+  }
+  .diff thead th {
+    font-weight: 650;
+  }
+  .diff .us {
+    background: rgb(45 244 182 / 0.08);
+    color: var(--text);
+  }
+  .diff thead .us {
+    color: var(--emerald);
+  }
+
+  /* ---------- новачкам ---------- */
+  .newcomer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--s7);
+    align-items: center;
+  }
+  .new-copy {
+    display: grid;
+    gap: var(--s4);
+    justify-items: start;
+    min-width: 0;
+  }
+  .new-copy > p:not(.lead) {
+    color: var(--text-2);
+    max-width: 62ch;
+  }
+  .new-copy b {
+    color: var(--text);
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+  }
+  .stats li {
+    padding: var(--s2) var(--s3);
+    background: var(--panel);
+    box-shadow: var(--bevel);
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  .stats b {
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.25rem;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .new-copy .links {
+    margin: 0;
+  }
+  .new-copy :global(.copy) {
+    flex-wrap: wrap;
+  }
+  .new-copy :global(.addr) {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    font-size: 0.875rem;
+  }
+  .newcomer :global(.island) {
+    width: min(100%, 460px);
+    height: auto;
+    justify-self: center;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: var(--s7);
+    align-items: start;
+  }
+  .faq-head {
+    display: grid;
+    gap: var(--s4);
+    position: sticky;
+    top: calc(var(--header-h) + var(--s5));
+  }
+  .qa {
+    display: grid;
+    gap: var(--s2);
+    min-width: 0;
+  }
+  details {
+    background: var(--panel);
+    box-shadow: inset 0 0 0 2px var(--line);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    min-height: 60px;
+    padding: var(--s3) var(--s4);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--emerald);
+    outline-offset: -4px;
+  }
+  summary h3 {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+  .chev {
+    flex: none;
+    width: 16px;
+    height: 8px;
+    background: var(--emerald);
+    clip-path: polygon(0 0, 25% 0, 50% 50%, 75% 0, 100% 0, 50% 100%);
+  }
+  details[open] summary h3 {
+    color: var(--emerald);
+  }
+  details[open] .chev {
+    rotate: 180deg;
+  }
+  details p {
+    padding: 0 var(--s4) var(--s4);
+    color: var(--text-2);
+    max-width: 70ch;
+    overflow-wrap: anywhere;
+  }
+  details p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: calc(var(--s3) * -1);
+  }
+
+  /* ---------- фінал ---------- */
+  .final {
+    text-align: center;
+    background: radial-gradient(60% 80% at 50% 100%, rgb(45 244 182 / 0.16), transparent 70%), var(--bg-deep);
+    border-top: 2px solid var(--line);
+  }
+  .final-in {
+    display: grid;
+    gap: var(--s4);
+    justify-items: center;
+  }
+  .final .ctas,
+  .final .links {
+    justify-content: center;
+    margin: 0;
+  }
+
+  @media (max-width: 1023px) {
+    .quest {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .quest li:nth-child(2)::after {
+      display: none;
+    }
+    .keys {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 899px) {
+    .hero-grid,
+    .what-grid,
+    .viewers,
+    .newcomer,
+    .faq-grid,
+    .risk-grid,
+    .extra,
+    .follow-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .follow-grid {
+      gap: var(--s5);
+    }
+    .faq-head {
+      position: static;
+    }
+  }
+  @media (max-width: 719px) {
+    /* таблиця подарунків стає списком карток; ролі в розмітці зберігають семантику таблиці */
+    .gifts,
+    .gifts tbody,
+    .gifts tr,
+    .gifts tbody th,
+    .gifts td {
+      display: block;
+      width: auto;
+    }
+    .diff,
+    .diff tbody,
+    .diff tr,
+    .diff tbody th,
+    .diff td {
+      display: block;
+    }
+    .diff tr {
+      margin-bottom: var(--s4);
+      background: var(--panel);
+    }
+    .diff tbody th {
+      background: var(--panel-2);
+    }
+    .diff th,
+    .diff td {
+      padding: var(--s2) var(--s3);
+    }
+    .gifts thead,
+    .diff thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .gifts tr {
+      margin-bottom: var(--s3);
+      background: var(--panel);
+      border-left: var(--px) solid var(--tone);
+    }
+    .gifts tbody th {
+      border-left: 0;
+      border-bottom: 1px solid var(--line);
+      padding-inline: var(--s3);
+    }
+    .gifts td {
+      padding: var(--s2) var(--s3);
+    }
+    .where {
+      display: block;
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+  }
+  @media (max-width: 599px) {
+    .quest {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .quest li {
+      grid-template-columns: 48px minmax(0, 1fr);
+      column-gap: var(--s4);
+      row-gap: var(--s1);
+    }
+    .quest li::before {
+      grid-row: span 2;
+    }
+    .quest li:not(:last-child)::after {
+      display: none;
+    }
+    .keys li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s2);
+    }
+    .answer {
+      padding-left: var(--s4);
+    }
+    .pair {
+      --art: 88px;
+      gap: var(--s3);
+    }
+    .box,
+    .wipe,
+    .guard {
+      padding: var(--s4);
+    }
+    .ctas,
+    .ctas > :global(*) {
+      width: 100%;
+    }
+  }
+</style>

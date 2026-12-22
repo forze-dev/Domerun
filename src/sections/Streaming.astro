@@ -1,0 +1,136 @@
+---
+// Секція головної: коротка суть TikTok LIVE і перехід на лендинг. Цифри й тексти з data/streaming.
+import Button from '../components/Button.astro';
+import Kicker from '../components/Kicker.astro';
+import GiftArt from '../components/streaming/GiftArt.astro';
+import { GIFTS, STREAM, type GiftId } from '../data/streaming';
+import { STREAM_PATH } from '../config';
+
+const pick: GiftId[] = ['rose', 'rosa', 'doughnut', 'boss'];
+const examples = pick.map((id) => GIFTS.find((g) => g.id === id)!);
+---
+
+<section class="section stream" id="streamers" aria-labelledby="streamers-title">
+  <div class="container grid">
+    <div class="copy reveal">
+      <Kicker>Стрімерам</Kicker>
+      <h2 id="streamers-title">Подарунки з TikTok LIVE стають мобами в грі</h2>
+      <p class="lead">
+        Увімкни ефір, і глядачі впливатимуть на твою гру: подарунок кличе моба чи боса з їхнім ніком або кидає припаси. Підписка теж кличе
+        моба.
+      </p>
+      <p class="note">
+        Без модів і програм. Подарунок від {STREAM.wipeFrom} монет обнуляє прогрес стрімера, тож спершу прочитай правила. Domerun не пов’язаний
+        із TikTok.
+      </p>
+      <div class="cta">
+        <Button href={STREAM_PATH}>Як працює TikTok LIVE на сервері</Button>
+      </div>
+    </div>
+    <ul class="flows" role="list" aria-label="Приклади: подарунок і що стається в грі">
+      {
+        examples.map((g) => (
+          <li class="flow reveal" style={`--tone:${g.tone}`}>
+            <p class="gift mono">
+              <b>{g.id === 'boss' ? 'Swan' : g.name}</b>
+              <span>{g.price}</span>
+            </p>
+            <span class="arrow" aria-hidden="true" />
+            <GiftArt id={g.id} />
+            <p class="effect">{g.id === 'rose' ? 'моб з ніком глядача' : g.id === 'rosa' ? 'скриня з припасами' : g.id === 'boss' ? 'великий бос' : g.raid}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stream {
+    background:
+      radial-gradient(55% 70% at 78% 50%, rgb(116 87 163 / 0.3), transparent 72%),
+      #1a142e;
+    border-block: 2px solid var(--line);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--s7);
+    align-items: center;
+  }
+  .copy {
+    display: grid;
+    gap: var(--s4);
+    justify-items: start;
+  }
+  .note {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+    max-width: 52ch;
+  }
+  .cta {
+    margin-top: var(--s2);
+  }
+  .flows {
+    display: grid;
+    gap: var(--s3);
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: 92px 28px 72px minmax(0, 1fr);
+    gap: var(--s3);
+    align-items: center;
+    padding: var(--s2) var(--s4) var(--s2) var(--s3);
+    background: var(--panel);
+    border-left: var(--px) solid var(--tone);
+  }
+  .gift {
+    display: grid;
+    line-height: 1.3;
+    font-size: 0.875rem;
+  }
+  .gift b {
+    color: var(--tone);
+  }
+  .gift span {
+    color: var(--gold);
+  }
+  .gift span::after {
+    content: ' мон.';
+    color: var(--text-3);
+    font-size: 0.75rem;
+  }
+  .arrow {
+    width: 24px;
+    height: 16px;
+    background: var(--tone);
+    clip-path: polygon(0 35%, 55% 35%, 55% 0, 100% 50%, 55% 100%, 55% 65%, 0 65%);
+  }
+  .effect {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  @media (max-width: 899px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 479px) {
+    .flow {
+      grid-template-columns: 76px 20px 56px minmax(0, 1fr);
+      gap: var(--s2);
+      --art: 56px;
+      padding-inline: var(--s2);
+    }
+    .arrow {
+      width: 18px;
+    }
+    .effect {
+      font-size: 0.9375rem;
+    }
+    .cta,
+    .cta :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>
