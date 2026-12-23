@@ -67,6 +67,10 @@
   ],
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml"
+    },
+    {
       "source": "/api/tg/(.*)",
       "destination": "/api/tg?path=$1"
     }
