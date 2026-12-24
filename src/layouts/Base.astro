@@ -6,21 +6,42 @@ import Seo, { type Props as SeoProps } from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StartDialog from '../components/StartDialog.astro';
-import { SITE } from '../config';
+import { SEASON, SITE, WINTER } from '../config';
+const ico = WINTER ? '-winter' : '';
 
 type Props = SeoProps;
 ---
 
 <!doctype html>
-<html lang="uk">
+<html lang="uk" class={WINTER ? 'winter' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="google-site-verification" content="I7jENAHtAEnxSPwUVG_psomrMj8WNaowu0WiTdT5MYc" />
     <meta name="theme-color" content={SITE.themeColor} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href={`/favicon${ico}.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`/apple-touch-icon${ico}.png`} />
+    <link rel="icon" href={`/favicon${ico}.ico`} sizes="48x48" />
+    {/* Сезон вирішується до першого малювання. ?season=on|off працює лише на localhost, для перегляду. */}
+    <script is:inline define:vars={{ from: SEASON.from, until: SEASON.until, built: WINTER }}>
+      (function () {
+        var now = Date.now(), on = now >= from && now < until, q = location.hostname === 'localhost' && /[?&]season=(on|off)/.exec(location.search);
+        if (q) on = q[1] === 'on';
+        document.documentElement.classList.toggle('winter', on);
+        if (on !== built)
+          document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function (l) {
+            l.href = on ? l.href.replace(/(\.\w+)$/, '-winter$1') : l.href.replace('-winter', '');
+          });
+        if (!on) return;
+        // сніжинка в назві вкладки з'являється з першим рухом людини, у HTML і для пошуку назва лишається звичайною
+        var ev = ['pointermove', 'pointerdown', 'scroll', 'keydown', 'visibilitychange'];
+        var flake = function () {
+          ev.forEach(function (e) { removeEventListener(e, flake, true); });
+          if (document.title.indexOf('\u2744') < 0) document.title = '\u2744 ' + document.title;
+        };
+        ev.forEach(function (e) { addEventListener(e, flake, { capture: true, passive: true }); });
+      })();
+    </script>
     <link rel="manifest" href="/site.webmanifest" />
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" preload={[{ subset: 'cyrillic' }]} />

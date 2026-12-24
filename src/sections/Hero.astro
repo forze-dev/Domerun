@@ -5,6 +5,7 @@ import Kicker from '../components/Kicker.astro';
 import Wordmark from '../components/Wordmark.astro';
 import game from '../data/game.json';
 import island from '../assets/island.png';
+import EventBadge from '../components/event/EventBadge.astro';
 import { BOSSES } from '../lib/bosses';
 
 // Зірки та хмари генеруються на збірці (детерміновано), у браузер їде звичайний SVG.
@@ -124,6 +125,8 @@ const facts = [
     <svg viewBox="0 0 1600 240" preserveAspectRatio="none" shape-rendering="crispEdges"><path d={cloudBack} fill="#241940" /></svg>
   </div>
 
+  <canvas class="snowfall winter-only" data-snow="back" aria-hidden="true"></canvas>
+
   <div class="stage">
     <div class="island-drift">
       <div class="island-float">
@@ -164,6 +167,7 @@ const facts = [
   </div>
 
   <div class="container copy">
+    <EventBadge />
     <Kicker>Кооп до 4 гравців</Kicker>
     <h1 id="hero-title"><span class="sr-only">Domerun: український Minecraft-сервер</span><Wordmark /></h1>
     <p class="lead">
@@ -284,6 +288,29 @@ const facts = [
     mix-blend-mode: screen;
     opacity: 0.55;
     pointer-events: none;
+  }
+  .snowfall {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  /* сніг на плитках, лише в сезон */
+  :global(.winter) .tile {
+    position: relative;
+  }
+  :global(.winter) .tile::before {
+    content: '';
+    position: absolute;
+    inset: -7px -3px auto;
+    height: 14px;
+    background: linear-gradient(#fff 0 6px, #cfe3fb 6px);
+    clip-path: polygon(0 4px, 8% 4px, 8% 0, 62% 0, 62% 3px, 92% 3px, 92% 5px, 100% 5px, 100% 11px, 90% 11px, 90% 8px, 74% 8px, 74% 14px, 64% 14px, 64% 8px, 38% 8px, 38% 11px, 26% 11px, 26% 8px, 12% 8px, 12% 13px, 0 13px);
+  }
+  :global(.winter) li:nth-child(even) .tile::before {
+    scale: -1 1;
   }
   .cubes {
     position: absolute;

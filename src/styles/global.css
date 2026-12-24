@@ -249,3 +249,8 @@ a {
 [data-vote='done'] [data-when]:not([data-when~='done']) {
   display: none !important;
 }
+
+/* новорічні дрібниці: видно лише в сезон (клас winter ставить Base.astro) */
+html:not(.winter) .winter-only {
+  display: none !important;
+}

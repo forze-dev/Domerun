@@ -22,6 +22,15 @@ export const SITE = {
   minClient: '1.21.6',
 } as const;
 
+// Новорічний вигляд сайту: значок у вкладці, смужка події та трохи снігу на головній. Час київський (взимку +02:00).
+// Браузер сам звіряє дату до першого малювання, тож після until сайт стане звичайним без нової публікації.
+export const SEASON = {
+  from: Date.parse('2026-12-01T00:00:00+02:00'),
+  until: Date.parse('2027-01-15T00:00:00+02:00'),
+} as const;
+/** Сезон на мить збірки: який вигляд лежить у HTML без скриптів. */
+export const WINTER = Date.now() >= SEASON.from && Date.now() < SEASON.until;
+
 export const NAV = [
   { label: 'Гра', href: '/#run' },
   { label: 'Зброя', href: '/#arsenal' },

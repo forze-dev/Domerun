@@ -1,0 +1,78 @@
+---
+// Значок події у hero головної. Стан той самий, що на сторінці події.
+import { getEvents, voteAttrs } from '../../lib/events';
+const e = (await getEvents()).find((x) => x.id === 'new-year-2027');
+---
+
+{
+  e && (
+    <a class="badge winter-only" href={`/events/${e.id}`} {...voteAttrs(e)}>
+      <svg viewBox="0 0 7 7" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M3 0h1v7H3zM0 3h7v1H0zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5zM2 2h3v3H2z" />
+      </svg>
+      <span>
+        <b>{e.data.title}</b>
+        <span data-when="live">Голосування триває: обери 17 скінів</span>
+        <span data-when="done">34 скіни, сніг і святковий бар</span>
+      </span>
+      <i aria-hidden="true" />
+    </a>
+  )
+}
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s3);
+    min-height: 52px;
+    padding: 6px var(--s4) 6px var(--s3);
+    background: linear-gradient(100deg, #f4f9ff, #cfe3fb);
+    color: #1b2350;
+    text-decoration: none;
+    box-shadow:
+      inset 0 -4px 0 #94b4e4,
+      0 10px 28px rgb(143 200 255 / 0.18);
+  }
+  svg {
+    flex: none;
+    color: #3f6fd0;
+  }
+  span > span {
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+  b {
+    display: block;
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+  }
+  i {
+    flex: none;
+    width: 8px;
+    height: 14px;
+    margin-left: var(--s1);
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transition: translate var(--t-mid) steps(3);
+  }
+  @media (hover: hover) {
+    .badge:hover {
+      background: #fff;
+    }
+    .badge:hover i {
+      translate: 5px 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    svg {
+      animation: turn 12s steps(24) infinite;
+    }
+  }
+  @keyframes turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+</style>
