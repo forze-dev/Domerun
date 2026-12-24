@@ -1,5 +1,5 @@
 {
- "version": "0.14.0",
+ "version": "0.14.1",
  "mobDamageScale": 0.5,
  "weapons": [
   {
@@ -3289,9 +3289,9 @@
    "nameUk": "Скарбничка",
    "goalUk": "Відкрий {n} {скриню|скрині|скринь} паті",
    "sizes": [
-    4,
-    6,
-    8
+    1,
+    2,
+    3
    ],
    "simple": true
   },
@@ -3354,7 +3354,7 @@
   "tempoS": 60,
   "arsenalKills": 200,
   "roomMobsMax": 400,
-  "chestsPerRoomMax": 3
+  "chestsPerRoomMax": 1
  },
  "loot": [
   {
