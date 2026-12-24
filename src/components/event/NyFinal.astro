@@ -13,15 +13,14 @@ const bot = `https://t.me/${TG_BOT}`;
   <div class="ridge" aria-hidden="true"><Image src={ridge} alt="" widths={[900, 1400, 1920]} sizes="(max-width: 720px) 900px, 100vw" quality={70} loading="lazy" /></div>
   <div class="container in">
     <div class="copy">
-      <h2 id="final-title"><span data-when="soon">Зустрінь зиму на сервері</span><span data-when="live">Доба минає швидко</span><span data-when="done">Зима ще триває</span></h2>
-      <p class="lead" data-when="soon">Зайди, прив’яжи акаунт до бота, і в день голосування лишиться тільки обрати.</p>
-      <p class="lead" data-when="live">17 пар чекають на твій голос. Це кілька хвилин.</p>
-      <p class="lead" data-when="done">Острови в снігу до 14 січня. Заходь грати, поки сніговик не розтанув.</p>
+      <h2 id="final-title"><span data-when="live">Твій голос ще рахується</span><span data-when="done">Зустрінь зиму на сервері</span></h2>
+      <p class="lead" data-when="live">17 пар, по одному вибору на кожну. Передумав? До кінця голосування вибір можна змінити.</p>
+      <p class="lead" data-when="done">Сніг на островах і святковий бар входять в оновлення 0.14.0, а згодом біля храму стане Санта.</p>
       <VoteClock />
       <div class="ctas">
         <span data-when="live"><Button href={bot}>Голосувати в Telegram</Button></span>
-        <span data-when="soon done"><Button href="/#start">Як зайти на сервер</Button></span>
-        <span data-when="soon"><Button href={bot} variant="ghost">Відкрити бота</Button></span>
+        <span data-when="done"><Button href="/#start">Як зайти на сервер</Button></span>
+        <span data-when="live"><Button href="/#start" variant="ghost">Як зайти на сервер</Button></span>
       </div>
       <p class="links">
         <a href="/wiki/weapons">Зброя у вікі</a>

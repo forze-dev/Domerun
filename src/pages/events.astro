@@ -6,7 +6,7 @@ import Button from '../components/Button.astro';
 import Countdown from '../components/Countdown.astro';
 import VoteClock from '../components/event/VoteClock.astro';
 import Garland from '../components/event/Garland.astro';
-import { getEventGroups, formatDay, formatDayYear, voteAttrs, type EventEntry } from '../lib/events';
+import { getEventGroups, formatDay, formatDayYear, voteAttrs, voteEnd, formatDateTime, type EventEntry } from '../lib/events';
 import { HUB_PATH, TG_BOT } from '../config';
 import island from '../assets/events/island-winter.png';
 import ridge from '../assets/events/ridge.png';
@@ -17,6 +17,7 @@ const { all, active, upcoming, past } = await getEventGroups();
 const base = new URL('/', Astro.site).href.replace(/\/$/, '');
 // велика подія з власною сторінкою стоїть зверху, решта списками
 const feature = [...active, ...upcoming].find((e) => e.data.landing);
+const until = feature && formatDateTime(voteEnd(feature)!);
 const plain = (l: EventEntry[]) => l.flatMap((e) => (e !== feature && e.data.start ? [{ ...e, data: { ...e.data, start: e.data.start } }] : []));
 const live = [
   { id: 'active', title: 'Зараз іде', items: plain(active) },
@@ -27,7 +28,7 @@ const title = 'Події Domerun на українському майнкраф
 const description =
   all.length === 0
     ? 'Події майнкрафт-сервера Domerun, кооперативного рогалика-шутера: дати, таймери, правила й нагороди. Зараз подій немає, слідкуй за оновленнями.'
-    : 'Події майнкрафт-сервера Domerun: що триває зараз, що скоро почнеться і що вже минуло. Новорічне голосування за скіни зброї, сніг і святковий бар.';
+    : 'Події майнкрафт-сервера Domerun: що триває зараз, що скоро почнеться і що вже минуло. Новий рік 2027: гравці обирають новорічні скіни для 17 стволів.';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -77,18 +78,16 @@ const jsonLd = {
             </div>
             <div class="txt">
               <p class="state mono">
-                <span data-when="soon">Скоро</span>
                 <span data-when="live">Триває голосування</span>
-                <span data-when="done">Триває до 14 січня</span>
+                <span data-when="done">Голосування завершено</span>
               </p>
               <h2 id="ny-title">
                 <a href={`/events/${feature.id}`}>{feature.data.title}</a>
               </h2>
               <p class="sum">{feature.data.summary}</p>
               <p class="when">
-                <span data-when="soon">Голосування відкриється в день виходу оновлення 0.14.0 і триватиме 24 години. Точну дату ще не названо.</span>
-                <span data-when="live">На вибір є 24 години.</span>
-                <span data-when="done">Голосування завершене. Попереду Санта, який виміняє цукерки на скіни.</span>
+                <span data-when="live">Голосування в Telegram-боті відкрите до {until}. До кінця вибір можна змінити.</span>
+                <span data-when="done">Попереду сніг, бар і Санта, який виміняє цукерки на скіни-переможці.</span>
               </p>
               <VoteClock />
               <div class="acts">

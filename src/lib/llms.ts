@@ -116,7 +116,7 @@ export async function buildLlms(site: URL, full: boolean): Promise<string> {
       // новорічна сторінка тримає текст у даних, а не в markdown
       if (e.id === 'new-year-2027') {
         out.push('#### Новорічні скіни зброї: 17 пар на голосуванні', '', ...PAIRS.map((p) => `- ${p.name}: «${p.a.name}» (${p.a.look}) чи «${p.b.name}» (${p.b.look})`), '');
-        for (const f of nyFaq(e.data.start, voteEnd(e))) out.push(`#### ${f.q}`, '', f.a, '');
+        for (const f of nyFaq(e.data.start!, voteEnd(e)!)) out.push(`#### ${f.q}`, '', f.a, '');
       }
     }
   }

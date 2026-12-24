@@ -10,15 +10,12 @@ import { SERVER_ADDRESS, TG_BOT } from '../../config';
 const bot = `https://t.me/${TG_BOT}`;
 ---
 
-<section class="section how" id="vote" aria-labelledby="how-title">
+<section class="section how" data-when="live" id="vote" aria-labelledby="how-title">
   <div class="container">
     <div class="head">
       <Kicker>Голосування в Telegram</Kicker>
       <h2 id="how-title">Як проголосувати за скін</h2>
-      <p class="lead">
-        <span data-when="soon">Перші два кроки можна зробити вже зараз, тоді в день голосування лишиться тільки обрати.</span>
-        <span data-when="live">Якщо акаунт уже прив’язаний до бота, одразу переходь до третього кроку.</span>
-      </p>
+      <p class="lead">Чотири кроки. Якщо акаунт уже прив’язаний до бота, одразу переходь до третього.</p>
     </div>
     <ol class="phones" role="list">
       <li>
@@ -61,7 +58,7 @@ const bot = `https://t.me/${TG_BOT}`;
         </div>
         <div class="txt">
           <h3>Відкрий вкладку «Подія»</h3>
-          <p>Кнопка «Відкрити Domerun» у боті запускає застосунок. На час голосування в ньому є вкладка «Подія» з кнопкою «Пройти опитування».</p>
+          <p>Кнопка «Відкрити Domerun» у боті запускає застосунок. У ньому є вкладка «Подія» з кнопкою «Пройти опитування».</p>
         </div>
       </li>
       <li>
@@ -74,7 +71,7 @@ const bot = `https://t.me/${TG_BOT}`;
         </div>
         <div class="txt">
           <h3>Обери 17 разів</h3>
-          <p>Дві картки, дві кнопки. Один голос на ствол від одного ігрового акаунта. Переможець кожної пари піде в гру.</p>
+          <p>Дві картки, дві кнопки. Один голос на ствол від одного ігрового акаунта, і до кінця голосування вибір можна змінити. Переможець кожної пари піде в гру.</p>
         </div>
       </li>
     </ol>

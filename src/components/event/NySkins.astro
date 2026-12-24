@@ -17,7 +17,7 @@ const start = PAIRS.find((p) => p.gun === 'p90')!;
     <div class="head">
       <Kicker>17 пар, 34 скіни</Kicker>
       <h2 id="skins-title">{Object.keys(winners).length ? 'Новорічні скіни зброї: переможці голосування' : 'Новорічні скіни зброї: усі пари'}</h2>
-      <p class="lead">Це справжні 3D-моделі з гри в новому розмальованні. Торкнися скіна, і він з’явиться на вітрині: його можна покрутити.</p>
+      <p class="lead">Це справжні 3D-моделі з гри в новому розмальованні. Торкнися скіна, і він з’явиться на вітрині: його можна покрутити.{!Object.keys(winners).length && <span data-when="done"> Переможців кожної пари додамо сюди.</span>}</p>
     </div>
     <div class="cols">
       <div class="show" data-stage data-gun={start.gun} data-skin={start.a.id}>

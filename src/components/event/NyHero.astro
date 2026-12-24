@@ -7,6 +7,11 @@ import ridge from '../../assets/events/ridge.png';
 import candy from '../../assets/events/skins/hero_candy.png';
 import elf from '../../assets/events/skins/hero_elf.png';
 import { TG_BOT } from '../../config';
+interface Props {
+  /** «25 грудня, 15:59» */
+  until: string;
+}
+const { until } = Astro.props;
 const bot = `https://t.me/${TG_BOT}`;
 const stars = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137.5) % 100, y: ((i * 61.8) % 100) * 0.62, s: i % 7 === 0 ? 4 : 2, o: 0.25 + ((i * 29) % 60) / 100 }));
 ---
@@ -33,26 +38,24 @@ const stars = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137.5) % 100, y: (
     </h1>
     <p class="status mono">
       <i></i>
-      <span data-when="soon">Скоро: голосування відкриється в день виходу 0.14.0</span>
-      <span data-when="live">Голосування триває, на вибір 24 години</span>
+      <span data-when="live">Голосування триває до {until}</span>
       <span data-when="done">Голосування завершено</span>
     </p>
-    <p class="lead" data-when="soon">Обери, які скіни для 17 стволів потраплять у гру. А ще сніг на островах і святковий бар посеред рейду.</p>
-    <p class="lead" data-when="live">Голосування відкрите. 17 стволів, по два скіни, і лише 24 години, щоб вирішити, що потрапить у гру.</p>
-    <p class="lead" data-when="done">Голоси зібрано. Зима на островах триває до 14 січня, а попереду Санта, який виміняє цукерки на скіни.</p>
+    <p class="lead" data-when="live">Обери, які скіни для 17 стволів потраплять у гру. Два варіанти на кожен ствол, а вирішують гравці.</p>
+    <p class="lead" data-when="done">Голоси зібрано. Скіни-переможці прийдуть пізнішим оновленням, разом із Сантою, який виміняє на них цукерки.</p>
     <VoteClock />
     <div class="ctas">
-      <span data-when="soon live"><Button href={bot}><span data-when="soon">Відкрити бота в Telegram</span><span data-when="live">Голосувати в Telegram</span></Button></span>
+      <span data-when="live"><Button href={bot}>Голосувати в Telegram</Button></span>
       <span data-when="done"><Button href="/#start">Як зайти на сервер</Button></span>
-      <span data-when="soon live"><Button href="/#start" variant="ghost">Як зайти на сервер</Button></span>
+      <span data-when="live"><Button href="/#start" variant="ghost">Як зайти на сервер</Button></span>
       <span data-when="done"><Button href="#skins" variant="ghost">Переглянути скіни</Button></span>
     </div>
   </div>
 
   <div class="stage" aria-hidden="true">
     <div class="isle"><div class="float"><Image src={island} alt="" widths={[360, 560, 760, 1000]} sizes="(max-width: 720px) 300px, 560px" quality={74} loading="eager" fetchpriority="high" /></div></div>
-    <a class="gun left" href="#duel" tabindex="-1"><span class="bob"><Image src={candy} alt="" widths={[260, 460, 720]} sizes="(max-width: 720px) 170px, 400px" quality={82} loading="eager" /><em>Льодяник</em></span></a>
-    <a class="gun right" href="#duel" tabindex="-1"><span class="bob"><Image src={elf} alt="" widths={[260, 460, 720]} sizes="(max-width: 720px) 170px, 400px" quality={82} loading="eager" /><em>Ельф</em></span></a>
+    <a class="gun left" href="#skins" tabindex="-1"><span class="bob"><Image src={candy} alt="" widths={[260, 460, 720]} sizes="(max-width: 720px) 170px, 400px" quality={82} loading="eager" /><em>Льодяник</em></span></a>
+    <a class="gun right" href="#skins" tabindex="-1"><span class="bob"><Image src={elf} alt="" widths={[260, 460, 720]} sizes="(max-width: 720px) 170px, 400px" quality={82} loading="eager" /><em>Ельф</em></span></a>
   </div>
   <div class="ridge" aria-hidden="true"><Image src={ridge} alt="" widths={[900, 1400, 1920]} sizes="(max-width: 720px) 900px, 100vw" quality={72} loading="eager" /></div>
   <canvas class="snow front" data-snow="front" aria-hidden="true"></canvas>

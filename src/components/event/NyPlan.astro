@@ -1,7 +1,11 @@
 ---
-// Коротка відповідь «що це», календар сезону й три зупинки: зараз, з 0.14.0, пізніше.
+// Коротка відповідь «що це», календар сезону й три зупинки: голосування, 0.14.0, пізніше.
 import Garland from './Garland.astro';
 import game from '../../data/game.json';
+interface Props {
+  until: string;
+}
+const { until } = Astro.props;
 // 1 грудня 2026 це вівторок, 1 січня 2027 це п'ятниця
 const months = [
   { name: 'Грудень 2026', lead: 1, days: 31, m: '2026-12' },
@@ -20,18 +24,16 @@ const mark: Record<string, string> = { '2026-12-01': 'start', '2027-01-01': 'ny'
       <div class="answer">
         <h2 id="plan-title">Що буде на новорічній події</h2>
         <p class="lead">
-          Domerun — український Minecraft-сервер із рогаликом-шутером. На Новий рік 2027 гравці самі обирають новорічні скіни зброї, острови
-          вкриває сніг, а між кімнатами рейду чекає прикрашений бар.
+          Domerun — український Minecraft-сервер із рогаликом-шутером. На Новий рік 2027 гравці самі вирішують голосуванням, які новорічні скіни зброї потраплять у гру. Далі на острови прийде сніг, а в рейд прикрашений бар.
         </p>
         <p>
           Зимовий сезон у грі розрахований <b>з 1 грудня до 14 січня</b> за київським часом.{' '}
-          <span data-when="soon">Цього року він увімкнеться разом з оновленням 0.14.0.</span>{' '}
-          Після 14 січня сніг і гірлянди зникнуть самі.
+          Сніг, бар і музику додає оновлення 0.14.0. Після 14 січня сніг і гірлянди зникнуть самі.
         </p>
         <dl class="facts">
           <div><dt>{game.weapons.length}</dt><dd>стволів</dd></div>
           <div><dt>34</dt><dd>новорічні скіни</dd></div>
-          <div><dt>24</dt><dd>години голосування</dd></div>
+          <div><dt>1</dt><dd>голос на ствол</dd></div>
         </dl>
       </div>
       <div class="cal" data-calendar>
@@ -64,22 +66,20 @@ const mark: Record<string, string> = { '2026-12-01': 'start', '2027-01-01': 'ny'
     <ol class="stops" role="list">
       <li class="now">
         <span class="ball" aria-hidden="true"></span>
-        <p class="tag mono">Уже працює</p>
-        <h3>Сервер, на якому можна грати сьогодні</h3>
+        <p class="tag mono"><span data-when="live">Уже працює</span><span data-when="done">Завершено</span></p>
+        <h3>Голосування за новорічні скіни</h3>
         <p>
-          <a href="/wiki/run/raid">Рейди на три рівні</a>, 17 стволів із прокачкою, власний острів під куполом, <a href="/wiki/start/telegram-bot">Telegram-бот</a> зі
-          статистикою й рекордами.
+          <span data-when="live">Опитування в <a href="/wiki/start/telegram-bot">Telegram-боті</a> відкрите до {until}. <a href="#vote">Ось як проголосувати</a>.</span>
+          <span data-when="done">Опитування в <a href="/wiki/start/telegram-bot">Telegram-боті</a> закрилося {until}. <a href="#skins">Ось усі пари</a>.</span>
+          {' '}А грати можна будь-коли: <a href="/wiki/run/raid">рейди на три рівні</a>, острів під куполом, кооператив до 4.
         </p>
       </li>
       <li class="next">
         <span class="ball" aria-hidden="true"></span>
-        <p class="tag mono"><span data-when="soon">З оновленням 0.14.0</span><span data-when="live done">Голосування й оновлення 0.14.0</span></p>
-        <h3>Голосування, сніг і новорічний бар</h3>
+        <p class="tag mono">З оновленням 0.14.0</p>
+        <h3>Сніг, новорічний бар і музика</h3>
         <p>
-          <span data-when="soon">Опитування в боті відкриється в день випуску й триватиме добу. Точної дати ще немає.</span>
-          <span data-when="live">Опитування в боті вже відкрите й триває одну добу.</span>
-          <span data-when="done">Опитування в боті завершене.</span>
-          {' '}Разом з оновленням приходять <a href="#winter">зима на островах</a>, <a href="#bar">бар із квестами</a> і <a href="#music">тиха музика</a>.
+          Разом з оновленням приходять <a href="#winter">зима на островах</a>, <a href="#bar">бар із квестами</a> посеред рейду і <a href="#music">тиха музика</a>.
         </p>
       </li>
       <li class="later">

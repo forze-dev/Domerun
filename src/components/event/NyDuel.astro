@@ -13,7 +13,7 @@ const data = await Promise.all(
 const first = PAIRS[0];
 ---
 
-<section class="section duel" id="duel" aria-labelledby="duel-title" data-duel data-pairs={JSON.stringify(data)}>
+<section class="section duel" data-when="live" id="duel" aria-labelledby="duel-title" data-duel data-pairs={JSON.stringify(data)}>
   <div class="container">
     <div class="head">
       <div>
@@ -21,7 +21,7 @@ const first = PAIRS[0];
         <h2 id="duel-title">Який скін лишиш собі?</h2>
       </div>
       <p>
-        Так виглядатиме опитування: дві картки й дві кнопки, 17 разів. Тут можна потренуватися, <b>цей вибір нікуди не надсилається</b>.
+        Так виглядає опитування в боті: дві картки й дві кнопки, 17 разів. Тут можна потренуватися, <b>цей вибір нікуди не надсилається</b>.
         Справжній голос рахується лише в Telegram.
       </p>
     </div>
@@ -53,10 +53,8 @@ const first = PAIRS[0];
 
     <div class="end" data-end-panel hidden tabindex="-1">
       <h3>Твій новорічний набір зібрано</h3>
-      <p data-when="soon">Запам’ятай його: у день виходу 0.14.0 на справжнє голосування буде 24 години.</p>
-      <p data-when="live">Тепер по-справжньому: повтори свій вибір у боті, поки голосування триває.</p>
-      <p data-when="done">Голосування вже минуло, але порівняти свій набір із переможцями можна нижче.</p>
-      <div class="ctas"><Button href={bot}><span data-when="live">Голосувати в Telegram</span><span data-when="soon done">Відкрити бота</span></Button></div>
+      <p>Тепер по-справжньому: повтори свій вибір у боті, поки голосування триває.</p>
+      <div class="ctas"><Button href={bot}>Голосувати в Telegram</Button></div>
     </div>
 
     <div class="bag">

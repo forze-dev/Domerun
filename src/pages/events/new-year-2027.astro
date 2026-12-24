@@ -12,24 +12,29 @@ import NyMusic from '../../components/event/NyMusic.astro';
 import NySanta from '../../components/event/NySanta.astro';
 import NyFaq from '../../components/event/NyFaq.astro';
 import NyFinal from '../../components/event/NyFinal.astro';
-import { getEvents, voteAttrs, voteEnd, voteState } from '../../lib/events';
+import { formatDateTime, getEvents, voteAttrs, voteEnd, voteState } from '../../lib/events';
 import { nyFaq, PAIRS } from '../../data/event-ny';
 import { SITE } from '../../config';
 
 const event = (await getEvents()).find((e) => e.id === 'new-year-2027')!;
 const { start, winners } = event.data;
+const end = voteEnd(event);
+if (!start || !end) throw new Error('events/new-year-2027.md: потрібні start і voteHours або voteEnd');
+const until = formatDateTime(end);
 // помилка в id переможця не має тихо зникнути зі сторінки
 for (const [gun, skin] of Object.entries(winners)) {
   const p = PAIRS.find((x) => x.gun === gun);
   if (!p || (p.a.id !== skin && p.b.id !== skin)) throw new Error(`events/new-year-2027.md, winners: немає пари ${gun}: ${skin}`);
 }
 const state = voteState(event);
-const faq = nyFaq(start, voteEnd(event));
+const faq = nyFaq(start, end);
 const won = state === 'done' && Object.keys(winners).length > 0;
 
 const title = 'Новорічна подія на Minecraft-сервері 2027 | Domerun';
 const description =
-  'Новий рік на українському майнкрафт-сервері Domerun: голосування за новорічні скіни для 17 стволів, сніг на островах і святковий бар у рейді.';
+  state === 'done'
+    ? 'Новий рік на українському майнкрафт-сервері Domerun: 34 новорічні скіни для 17 стволів, за які голосували гравці, сніг і святковий бар з оновленням 0.14.0.'
+    : 'Голосуй за новорічні скіни для 17 стволів на українському майнкрафт-сервері Domerun. З оновленням 0.14.0 прийдуть сніг на острови і святковий бар у рейд.';
 const image = '/og/new-year-2027.jpg';
 const home = new URL('/', Astro.site).href;
 const url = new URL('/events/new-year-2027', Astro.site).href;
@@ -57,27 +62,22 @@ const jsonLd = {
         { '@type': 'ListItem', position: 3, name: 'Новий рік 2027', item: url },
       ],
     },
-    // Event лише з відомою датою голосування
-    ...(start
-      ? [
-          {
-            '@type': 'Event',
-            '@id': `${url}#vote`,
-            name: 'Голосування за новорічні скіни зброї Domerun',
-            description: event.data.summary,
-            startDate: start.toISOString(),
-            endDate: voteEnd(event)!.toISOString(),
-            eventStatus: 'https://schema.org/EventScheduled',
-            eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
-            location: { '@type': 'VirtualLocation', url },
-            image: [new URL(image, Astro.site).href],
-            inLanguage: 'uk',
-            isAccessibleForFree: true,
-            url,
-            organizer: { '@type': 'Organization', name: SITE.name, url: home },
-          },
-        ]
-      : []),
+    {
+      '@type': 'Event',
+      '@id': `${url}#vote-event`,
+      name: 'Голосування за новорічні скіни зброї Domerun',
+      description: 'Гравці обирають, який із двох новорічних скінів кожного з 17 стволів потрапить у гру. Один голос на ствол від одного ігрового акаунта.',
+      startDate: start.toISOString(),
+      endDate: end.toISOString(),
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+      location: { '@type': 'VirtualLocation', url },
+      image: [new URL(image, Astro.site).href],
+      inLanguage: 'uk',
+      isAccessibleForFree: true,
+      url,
+      organizer: { '@type': 'Organization', '@id': `${home}#organization`, name: SITE.name, url: home },
+    },
     {
       '@type': 'FAQPage',
       '@id': `${url}#faq`,
@@ -92,8 +92,8 @@ const jsonLd = {
 
 <Base title={title} description={description} image={image} imageAlt="Новий рік 2027 на Domerun: засніжений острів під куполом і два новорічні скіни" jsonLd={jsonLd}>
   <div class="ny" {...voteAttrs(event)}>
-    <NyHero />
-    <NyPlan />
+    <NyHero until={until} />
+    <NyPlan until={until} />
     {state === 'done' ? (
       <>
         <NySanta />

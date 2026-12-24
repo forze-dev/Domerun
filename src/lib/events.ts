@@ -9,7 +9,7 @@ export const stateOf = (e: EventEntry, now = Date.now()): EventState =>
 /** Стан голосування: скоро, триває, завершено. Рахується від одного поля start. */
 export type VoteState = 'soon' | 'live' | 'done';
 export const voteEnd = (e: EventEntry) =>
-  e.data.start && e.data.voteHours ? new Date(e.data.start.getTime() + e.data.voteHours * 3600e3) : undefined;
+  e.data.voteEnd ?? (e.data.start && e.data.voteHours ? new Date(e.data.start.getTime() + e.data.voteHours * 3600e3) : undefined);
 export const voteState = (e: EventEntry, now = Date.now()): VoteState => {
   const end = voteEnd(e);
   return !e.data.start || !end || now < e.data.start.getTime() ? (now >= e.data.end.getTime() ? 'done' : 'soon') : now < end.getTime() ? 'live' : 'done';

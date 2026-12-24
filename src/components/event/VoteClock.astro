@@ -7,7 +7,7 @@ const { label = true } = Astro.props;
 ---
 
 <div class="clock" data-clock hidden role="timer" aria-live="off">
-  {label && <p class="mono"><span data-when="soon">До старту голосування</span><span data-when="live">До кінця голосування</span></p>}
+  {label && <p class="mono"><span data-when="live">До кінця голосування</span></p>}
   <div><span><b class="mono">00</b><i>год</i></span><span><b class="mono">00</b><i>хв</i></span><span><b class="mono">00</b><i>с</i></span></div>
 </div>
 
