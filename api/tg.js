@@ -9,6 +9,9 @@ const METHODS = new Set([
   'tiktok/set', 'tiktok/clear', 'tiktok/claim', 'live/start', 'live/stop',
   // Лише для адміна (перевіряє сервер гри при кожному виклику).
   'admin/requests', 'admin/approve', 'admin/reject', 'admin/revoke',
+  'admin/events', 'admin/event', 'admin/event-votes', 'admin/players', 'admin/accounts',
+  // Голосування (v1.3).
+  'event/current', 'event/vote',
 ]);
 const MAX_BODY = 4096;
 const MAX_INIT_DATA = 8192;
