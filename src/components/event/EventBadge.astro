@@ -22,6 +22,9 @@ const e = (await getEvents()).find((x) => x.id === 'new-year-2027');
 
 <style>
   .badge {
+    /* .copy у Hero вимикає кліки, а її правило для дітей не бачить кореня цього компонента */
+    pointer-events: auto;
+    max-width: min(100%, 540px);
     display: inline-flex;
     align-items: center;
     gap: var(--s3);
@@ -56,6 +59,13 @@ const e = (await getEvents()).find((x) => x.id === 'new-year-2027');
     background: currentColor;
     clip-path: polygon(0 0, 100% 50%, 0 100%);
     transition: translate var(--t-mid) steps(3);
+  }
+  .badge:focus-visible {
+    outline: 3px solid #fac324;
+    outline-offset: 3px;
+  }
+  .badge:active {
+    background: #fff;
   }
   @media (hover: hover) {
     .badge:hover {

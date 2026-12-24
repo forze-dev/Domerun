@@ -96,9 +96,14 @@ const stars = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137.5) % 100, y: (
     scale: -1 0.8;
     opacity: 0.35;
   }
+  /* порожні краї колонки не мають перекривати пістолети-посилання */
+  .copy > :global(*) {
+    pointer-events: auto;
+  }
   .copy {
     position: relative;
     z-index: 4;
+    pointer-events: none;
     display: grid;
     justify-items: center;
     align-content: start;
