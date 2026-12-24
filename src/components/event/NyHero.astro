@@ -34,7 +34,7 @@ const stars = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137.5) % 100, y: (
     <p class="status mono">
       <i></i>
       <span data-when="soon">Скоро: голосування відкриється в день виходу 0.14.0</span>
-      <span data-when="live">Триває: 24 години від виходу 0.14.0</span>
+      <span data-when="live">Голосування триває, на вибір 24 години</span>
       <span data-when="done">Голосування завершено</span>
     </p>
     <p class="lead" data-when="soon">Обери, які скіни для 17 стволів потраплять у гру. А ще сніг на островах і святковий бар посеред рейду.</p>
@@ -333,6 +333,12 @@ const stars = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137.5) % 100, y: (
     to {
       translate: -10px -12px;
       rotate: 3deg;
+    }
+  }
+  /* з годинником тексту більше, острів поступається місцем */
+  @media (min-width: 721px) {
+    :global([data-vote='live']) .isle {
+      width: clamp(290px, 36svh, 480px);
     }
   }
   @media (max-width: 1023px) {
