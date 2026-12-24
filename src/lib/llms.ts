@@ -110,7 +110,7 @@ export async function buildLlms(site: URL, full: boolean): Promise<string> {
   if (events.all.length) {
     out.push('## Події', '');
     for (const e of events.all) {
-      out.push(`### ${e.data.title}`, '', `URL: ${abs(`/events/${e.id}`)}`, '', `${e.data.start ? e.data.start.toISOString() : 'дату старту ще не названо'} — ${e.data.end.toISOString()}`, '', e.data.summary, '');
+      out.push(`### ${e.data.title}`, '', `URL: ${abs(`/events/${e.id}`)}`, '', voteEnd(e) && e.data.start ? `Голосування: ${e.data.start.toISOString()} — ${voteEnd(e)!.toISOString()}` : `${e.data.start?.toISOString() ?? 'дату старту ще не названо'} — ${e.data.end.toISOString()}`, '', e.data.summary, '');
       const body = e.body?.trim();
       if (body) out.push(demote(links(body), 2), '');
       // новорічна сторінка тримає текст у даних, а не в markdown
