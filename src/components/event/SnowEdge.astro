@@ -1,0 +1,45 @@
+---
+// Піксельний сніг на межі секцій: «шапка» звисає згори (cap) або замет лежить знизу (drift).
+interface Props {
+  kind?: 'cap' | 'drift';
+  seed?: number;
+  color?: string;
+}
+const { kind = 'cap', seed = 1, color = '#eaf4ff' } = Astro.props;
+let s = seed * 9301 + 49297;
+const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+const N = 144;
+const col: number[] = [];
+let h = 3;
+for (let i = 0; i < N; i++) {
+  if (rnd() > 0.45) h = Math.max(1, Math.min(kind === 'cap' ? 6 : 7, h + Math.round((rnd() - 0.5) * 4)));
+  col.push(h);
+}
+const path = (k: number) =>
+  kind === 'cap'
+    ? `M0 0H${N}V${Math.max(0, col[N - 1] - k)}${[...col].reverse().map((c, i) => `V${Math.max(0, c - k)}H${N - i - 1}`).join('')}Z`
+    : `M0 8${col.map((c, i) => `V${Math.min(8, 8 - c + k)}H${i + 1}`).join('')}V8Z`;
+---
+
+<svg class:list={['snow-edge', kind]} viewBox={`0 0 ${N} 8`} preserveAspectRatio={kind === 'cap' ? 'xMidYMin slice' : 'xMidYMax slice'} aria-hidden="true" shape-rendering="crispEdges">
+  <path fill="#9fbdea" d={path(0)} />
+  <path fill={color} d={path(kind === 'cap' ? 1 : 1)} />
+</svg>
+
+<style>
+  .snow-edge {
+    position: absolute;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    max-width: none;
+    height: max(38px, 5.56vw);
+    pointer-events: none;
+  }
+  .cap {
+    top: 0;
+  }
+  .drift {
+    bottom: -1px;
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+// Гірлянда на дроті. Лампочки загоряються одна за одною, коли секція в'їжджає на екран (CSS scroll-driven).
+interface Props {
+  swags?: number;
+  per?: number;
+}
+const { swags = 5, per = 6 } = Astro.props;
+const COLORS = ['#ff6b7a', '#fac324', '#2df4b6', '#5aa8ff', '#ff8ae0'];
+const W = 1200;
+const sw = W / swags;
+const wire = Array.from({ length: swags }, (_, i) => `M${i * sw} 6Q${(i + 0.5) * sw} 74 ${(i + 1) * sw} 6`).join('');
+const bulbs = Array.from({ length: swags * per }, (_, i) => {
+  const t = ((i % per) + 0.5) / per;
+  return { x: (Math.floor(i / per) + t) * sw, y: 6 * (1 - t) ** 2 + 2 * 74 * t * (1 - t) + 6 * t * t, c: COLORS[i % COLORS.length], i };
+});
+---
+
+<svg class="garland" viewBox={`0 0 ${W} 64`} aria-hidden="true">
+  <path d={wire} fill="none" stroke="#1f5b43" stroke-width="5" />
+  <path d={wire} fill="none" stroke="#3d9a6f" stroke-width="5" stroke-dasharray="3 6" />
+  {
+    bulbs.map((b) => (
+      <g class="bulb" style={`--i:${b.i};--c:${b.c}`} transform={`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})`}>
+        <rect x="-3" y="0" width="6" height="5" fill="#2a2340" />
+        <rect class="off" x="-6" y="5" width="12" height="13" />
+        <g class="on">
+          <rect x="-13" y="-1" width="26" height="26" opacity="0.2" />
+          <rect x="-6" y="5" width="12" height="13" />
+          <rect x="-3" y="7" width="4" height="5" fill="#fff" opacity="0.75" />
+        </g>
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  .garland {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .off {
+    fill: color-mix(in srgb, var(--c) 32%, #171126);
+  }
+  .on {
+    fill: var(--c);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .on {
+      animation: twinkle 3.2s steps(4) calc(var(--i) * -0.37s) infinite alternate;
+    }
+    @supports (animation-timeline: view()) {
+      .bulb .on {
+        animation-name: ignite, twinkle;
+        animation-duration: auto, 3.2s;
+        animation-timing-function: steps(2, jump-end), steps(4);
+        animation-fill-mode: both, none;
+        animation-iteration-count: 1, infinite;
+        animation-direction: normal, alternate;
+        animation-delay: 0s, calc(var(--i) * -0.37s);
+        animation-timeline: view(), auto;
+        animation-range-start: calc(5% + var(--i) * 0.9%), normal;
+        animation-range-end: calc(8% + var(--i) * 0.9%), normal;
+        animation-composition: replace, replace;
+      }
+    }
+  }
+  @keyframes twinkle {
+    to {
+      fill-opacity: 0.55;
+    }
+  }
+  @keyframes ignite {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 720px) {
+    .garland {
+      width: 200%;
+      max-width: none;
+    }
+  }
+</style>

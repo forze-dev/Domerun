@@ -3,10 +3,10 @@ import { getEvents } from '../lib/events';
 import Kicker from '../components/Kicker.astro';
 import Button from '../components/Button.astro';
 
-// Секція рендериться лише коли є активна або майбутня подія в src/content/events.
+// Секція рендериться лише коли є активна або майбутня подія в src/content/events. Події з landing: true сюди не входять.
 const now = Date.now();
 const events = (await getEvents())
-  .filter((e) => e.data.end.getTime() > now)
+  .flatMap((e) => (e.data.start && !e.data.landing && e.data.end.getTime() > now ? [{ ...e, data: { ...e.data, start: e.data.start } }] : []))
   .sort((a, b) => a.data.start.getTime() - b.data.start.getTime())
   .slice(0, 3);
 ---

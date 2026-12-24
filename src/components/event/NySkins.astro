@@ -1,0 +1,363 @@
+---
+// Вітрина: 17 пар, фільтр за класом і 3D-модель, яку можна крутити. Без JS лишаються всі картинки й описи.
+import { Image } from 'astro:assets';
+import Kicker from '../Kicker.astro';
+import SnowEdge from './SnowEdge.astro';
+import { CLASSES, PAIRS, skinImage } from '../../data/event-ny';
+interface Props {
+  winners?: Record<string, string>;
+}
+const { winners = {} } = Astro.props;
+const start = PAIRS.find((p) => p.gun === 'p90')!;
+---
+
+<section class="section skins" id="skins" aria-labelledby="skins-title" data-skins>
+  <SnowEdge seed={4} />
+  <div class="container">
+    <div class="head">
+      <Kicker>17 пар, 34 скіни</Kicker>
+      <h2 id="skins-title">{Object.keys(winners).length ? 'Новорічні скіни зброї: переможці голосування' : 'Новорічні скіни зброї: усі пари'}</h2>
+      <p class="lead">Це справжні 3D-моделі з гри в новому розмальованні. Торкнися скіна, і він з’явиться на вітрині: його можна покрутити.</p>
+    </div>
+    <div class="cols">
+      <div class="show" data-stage data-gun={start.gun} data-skin={start.a.id}>
+        <div class="glass">
+          <Image src={skinImage(start.gun, start.a.id)} alt={`${start.name}, скін «${start.a.name}»`} widths={[420, 800]} sizes="(max-width: 1023px) 90vw, 480px" quality={82} loading="lazy" data-still />
+          <canvas data-gl hidden tabindex="0" role="img" aria-label="3D-модель, крути стрілками вліво й вправо"></canvas>
+          <span class="podium" aria-hidden="true"></span>
+        </div>
+        <div class="plate">
+          <p class="mono" data-t-gun>{start.name}</p>
+          <p class="big" data-t-skin aria-live="polite">{start.a.name}</p>
+          <div class="seg" role="group" aria-label="Вигляд ствола" data-seg>
+            <button type="button" data-v="std" aria-pressed="false">Стандарт</button>
+            <button type="button" data-v="a" aria-pressed="true">{start.a.name}</button>
+            <button type="button" data-v="b" aria-pressed="false">{start.b.name}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wall">
+        <div class="filter" role="group" aria-label="Клас зброї" data-filter>
+          <button type="button" data-c="all" aria-pressed="true">Усі <b>{PAIRS.length}</b></button>
+          {CLASSES.map(([id, name]) => <button type="button" data-c={id} aria-pressed="false">{name} <b>{PAIRS.filter((p) => p.cls === id).length}</b></button>)}
+        </div>
+        <ul class="pairs" role="list">
+          {
+            PAIRS.map((p) => (
+              <li data-cls={p.cls} data-pair={p.gun} data-name={p.name}>
+                <h3><a href={p.wiki}>{p.name}</a></h3>
+                <div class="two">
+                  {[p.a, p.b].map((s, i) => (
+                    <div class:list={['skin', `s${i}`, winners[p.gun] && (winners[p.gun] === s.id ? 'won' : 'lost')]}>
+                      <button type="button" data-show={s.id} data-skin-name={s.name} aria-label={`Показати на вітрині: ${p.name}, ${s.name}`}>
+                        <Image src={skinImage(p.gun, s.id)} alt={`Новорічний скін «${s.name}» для ${p.name}`} widths={[200, 360]} sizes="(max-width: 720px) 42vw, 190px" quality={76} loading="lazy" />
+                      </button>
+                      <p><b>{s.name}</b>{winners[p.gun] === s.id && <em>Переможець</em>} <span>{s.look}</span></p>
+                    </div>
+                  ))}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skins {
+    background: linear-gradient(#1b2450, #171334 30%, var(--bg) 70%);
+  }
+  .head {
+    display: grid;
+    gap: var(--s3);
+    max-width: 780px;
+    margin-bottom: var(--s6);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    gap: var(--s6);
+    align-items: start;
+  }
+  .show {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s4));
+    background: linear-gradient(#34489a, #1f1a45);
+    box-shadow:
+      inset 0 0 0 4px #3f2c1e,
+      inset 0 0 0 6px #8a5a34,
+      0 24px 60px rgb(5 3 16 / 0.5);
+  }
+  .glass {
+    position: relative;
+    height: clamp(300px, 46svh, 440px);
+    margin: 6px 6px 0;
+    overflow: clip;
+    background:
+      radial-gradient(60% 55% at 50% 44%, rgb(190 220 255 / 0.4), transparent),
+      linear-gradient(rgb(255 255 255 / 0.05) 2px, transparent 2px) 0 0 / 28px 28px,
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 2px, transparent 2px) 0 0 / 28px 28px;
+  }
+  .glass :global(img),
+  .glass canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: var(--s5) var(--s5) var(--s7);
+    object-fit: contain;
+  }
+  .glass canvas {
+    padding: 0;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .glass canvas:active {
+    cursor: grabbing;
+  }
+  .glass [hidden] {
+    display: none;
+  }
+  .podium {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 0;
+    height: 44px;
+    background: linear-gradient(#f4f9ff 0 14px, #c7dcf6 14px 24px, #8fb0e2 24px);
+    clip-path: polygon(0 40%, 8% 40%, 8% 18%, 22% 18%, 22% 0, 76% 0, 76% 22%, 90% 22%, 90% 46%, 100% 46%, 100% 100%, 0 100%);
+  }
+  .plate {
+    display: grid;
+    gap: var(--s1);
+    padding: var(--s4) var(--s5) var(--s5);
+    background: #f4f9ff;
+    margin: 0 6px 6px;
+    color: #1b2350;
+    text-align: center;
+  }
+  .plate .mono {
+    font-size: 0.875rem;
+    color: #46538c;
+  }
+  .plate .big {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: var(--fs-px-m);
+    line-height: 1.15;
+  }
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    margin-top: var(--s3);
+    padding: 4px;
+    background: #1b1636;
+  }
+  button {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+  .seg button {
+    min-height: 44px;
+    padding: 2px 6px;
+    background: transparent;
+    color: #cfc7e6;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.15;
+  }
+  .seg button[aria-pressed='true'] {
+    background: var(--emerald);
+    color: var(--bg);
+  }
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-bottom: var(--s5);
+  }
+  .filter button {
+    min-height: 44px;
+    padding: 0 var(--s4);
+    background: var(--panel-2);
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    box-shadow: var(--bevel);
+  }
+  .filter b {
+    margin-left: 4px;
+    font-weight: 500;
+    color: var(--text-2);
+  }
+  .filter button[aria-pressed='true'] {
+    background: #eaf4ff;
+    color: #1b2350;
+  }
+  .filter button[aria-pressed='true'] b {
+    color: #46538c;
+  }
+  .pairs li {
+    padding-block: var(--s4) var(--s5);
+    border-top: 2px solid rgb(143 216 255 / 0.18);
+  }
+  .pairs li[hidden] {
+    display: none;
+  }
+  h3 {
+    margin-bottom: var(--s3);
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+  h3 a {
+    text-decoration: none;
+    border-bottom: 2px solid rgb(143 216 255 / 0.4);
+  }
+  h3 a:hover {
+    color: var(--emerald);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4);
+  }
+  .skin {
+    min-width: 0;
+  }
+  .skin button {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 132px;
+    padding: var(--s3);
+    background: radial-gradient(closest-side, rgb(143 170 255 / 0.3), transparent), #221b40;
+    box-shadow:
+      inset 3px 3px 0 rgb(0 0 0 / 0.35),
+      inset -3px -3px 0 rgb(255 255 255 / 0.07);
+  }
+  .skin button :global(img) {
+    width: 100%;
+    height: 108px;
+    object-fit: contain;
+    transition: rotate var(--t-slow) var(--ease), scale var(--t-slow) var(--ease);
+  }
+  .skin button:global(.shown) {
+    box-shadow: inset 0 0 0 3px var(--emerald);
+  }
+  .skin p {
+    margin-top: var(--s2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--text-2);
+  }
+  .skin p b {
+    color: var(--text);
+  }
+  .skin p span {
+    display: block;
+    font-size: 0.875rem;
+  }
+  .skin em {
+    margin-left: var(--s2);
+    padding: 2px 8px;
+    background: var(--gold);
+    color: var(--bg);
+    font-style: normal;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .won button {
+    box-shadow: inset 0 0 0 3px var(--gold);
+  }
+  .lost {
+    opacity: 0.62;
+  }
+  @media (hover: hover) {
+    .skin button:hover :global(img) {
+      scale: 1.09;
+      rotate: -4deg;
+    }
+    .s1 button:hover :global(img) {
+      rotate: 4deg;
+    }
+  }
+  @media (max-width: 1023px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .show {
+      z-index: 5;
+      top: var(--header-h);
+      margin-inline: calc(-1 * var(--gutter));
+      box-shadow: 0 14px 24px rgb(5 3 16 / 0.55);
+    }
+    .glass {
+      height: 210px;
+      margin: 0;
+    }
+    .glass :global(img) {
+      padding: var(--s3) var(--s4) var(--s6);
+    }
+    .podium {
+      height: 30px;
+    }
+    .plate {
+      display: grid;
+      grid-template-columns: 1fr;
+      margin: 0;
+      padding: var(--s2) var(--gutter) var(--s2);
+      gap: 0;
+    }
+    .plate .mono,
+    .plate .big {
+      font-size: 1rem;
+    }
+    .plate .mono {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .plate .big {
+      display: none;
+    }
+    .seg {
+      margin-top: 0;
+    }
+    .filter {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .filter button {
+      flex: none;
+    }
+  }
+  @media (max-width: 1023px) and (max-height: 700px) {
+    .show {
+      position: static;
+    }
+  }
+  @media (max-width: 720px) {
+    .two {
+      gap: var(--s3);
+    }
+    .skin button {
+      height: 108px;
+      padding: var(--s2);
+    }
+    .skin button :global(img) {
+      height: 90px;
+    }
+  }
+</style>

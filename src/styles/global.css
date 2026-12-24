@@ -242,3 +242,10 @@ a {
     translate: 0 28px;
   }
 }
+
+/* Події з голосуванням: показуємо лише текст поточного стану (його ставить lib/events.ts, далі scripts/vote.ts) */
+[data-vote='soon'] [data-when]:not([data-when~='soon']),
+[data-vote='live'] [data-when]:not([data-when~='live']),
+[data-vote='done'] [data-when]:not([data-when~='done']) {
+  display: none !important;
+}

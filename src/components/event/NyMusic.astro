@@ -1,0 +1,236 @@
+---
+// Програвач: три справжні уривки з гри (24 с) і дослід «поклади свою платівку, і наша музика стихне».
+import { Image } from 'astro:assets';
+import Kicker from '../Kicker.astro';
+import jukebox from '../../assets/events/jukebox.png';
+// обриси гучності порахувано з самих файлів
+const tracks = [
+  { id: 'jingle', name: 'Jingle Bells', note: 'класика, але спокійна, без слів', p: [2, 4, 3, 4, 3, 4, 4, 3, 3, 3, 4, 5, 6, 5, 6, 5, 5, 6, 8, 6, 6, 5, 6, 5, 4, 5, 6, 5, 4, 3, 4, 4, 4, 4, 4, 4, 4, 4, 6, 8, 7, 10, 9, 5, 3, 2, 1, 1] },
+  { id: 'shchedryk', name: 'Щедрик', note: 'мотив Миколи Леонтовича, решту дописали ми', p: [2, 4, 5, 5, 4, 6, 4, 4, 7, 6, 4, 6, 8, 7, 7, 6, 6, 8, 7, 7, 6, 6, 6, 7, 7, 7, 7, 9, 9, 8, 9, 9, 9, 9, 8, 9, 9, 10, 8, 9, 10, 9, 7, 8, 6, 3, 2, 1] },
+  { id: 'zavirukha', name: 'Тиха завірюха', note: 'наша власна мелодія', p: [4, 5, 3, 6, 8, 8, 8, 8, 7, 6, 6, 5, 7, 6, 5, 6, 7, 8, 7, 7, 6, 7, 5, 9, 8, 7, 7, 6, 4, 7, 6, 7, 8, 6, 5, 7, 6, 7, 9, 7, 8, 10, 7, 6, 4, 2, 2, 1] },
+];
+const wave = (p: number[]) => p.map((h, i) => `M${i * 4} ${(20 - h * 1.8).toFixed(1)}h3v${(h * 3.6).toFixed(1)}h-3z`).join('');
+---
+
+<section class="section music" id="music" aria-labelledby="music-title" data-music>
+  <div class="container grid">
+    <div class="box" data-box>
+      <span class="disc" aria-hidden="true"><svg viewBox="0 0 16 16" width="150" height="150" shape-rendering="crispEdges"><path fill="#17151f" d="M5 0h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1v-2H0V5h1V3h1V2h1V1h2z" /><path fill="#35304a" d="M5 2h6v1H5zM3 5h1v5H3zM12 6h1v5h-1zM5 13h6v1H5z" /><path fill="#8fd8ff" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1z" /><path fill="#17151f" d="M7 7h2v2H7z" /></svg></span>
+      <Image class="juke" src={jukebox} alt="Дерев’яний програвач зі снігом на кришці й бурульками" widths={[280, 480]} sizes="(max-width: 720px) 240px, 380px" quality={80} loading="lazy" />
+      <span class="slot" aria-hidden="true"></span>
+      <button type="button" class="put" data-put aria-pressed="false">Покласти свою платівку</button>
+      <p class="state mono" data-state aria-live="polite">На острові тихо грає новорічна музика</p>
+    </div>
+    <div class="copy">
+      <Kicker>Музика</Kicker>
+      <h2 id="music-title">«Щедрик» у снігу, тихо й без слів</h2>
+      <p class="lead">Три новорічні мелодії ми синтезували самі. Вони грають фоном на острові та в барі. Послухай уривки, звук увімкнеться лише з кнопки.</p>
+      <ul class="tracks" role="list">
+        {
+          tracks.map((t) => (
+            <li data-track={t.id}>
+              <button type="button" data-play aria-label={`Слухати уривок: ${t.name}`} aria-pressed="false">
+                <svg viewBox="0 0 10 10" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><path class="i-play" fill="currentColor" d="M2 0h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1h-2z" /><path class="i-pause" fill="currentColor" d="M1 0h3v10h-3zM6 0h3v10h-3z" /></svg>
+              </button>
+              <div>
+                <h3>{t.name}</h3>
+                <p>{t.note}</p>
+              </div>
+              <svg class="wave" viewBox="0 0 191 40" preserveAspectRatio="none" aria-hidden="true"><path class="w0" d={wave(t.p)} /><path class="w1" data-fill d={wave(t.p)} /></svg>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="rule"><b>Твоя платівка головніша.</b> Коли поруч працює твій програвач, новорічна музика стихає, а щойно платівка дограє, повертається. Вимкнути музику зовсім можна в планшеті: «Опції» → «Музика».</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .music {
+    background:
+      radial-gradient(44% 60% at 24% 50%, rgb(45 244 182 / 0.16), transparent 70%),
+      var(--bg-deep);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: var(--s7);
+    align-items: center;
+  }
+  .box {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--s4);
+    padding-top: 90px;
+  }
+  .box :global(.juke) {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 360px);
+  }
+  .disc {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 50%;
+    translate: 60% -10px;
+    rotate: 14deg;
+    transition: translate 0.5s steps(8), rotate 0.5s steps(8);
+  }
+  .box:global(.own) .disc {
+    translate: -46% 14px;
+    rotate: 0deg;
+  }
+  .slot {
+    display: none;
+  }
+  button {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+  .put {
+    min-height: 52px;
+    padding: 0 var(--s5);
+    background: var(--panel-2);
+    box-shadow:
+      inset 0 0 0 2px rgb(143 216 255 / 0.4),
+      var(--bevel);
+    color: var(--text);
+    font-weight: 650;
+  }
+  .put[aria-pressed='true'] {
+    background: var(--winter);
+    color: var(--bg);
+  }
+  .state {
+    min-height: 2.8em;
+    max-width: 34ch;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--emerald);
+  }
+  .box:global(.own) .state {
+    color: var(--winter);
+  }
+  .copy {
+    display: grid;
+    gap: var(--s4);
+  }
+  .tracks {
+    display: grid;
+  }
+  .tracks li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s4);
+    align-items: center;
+    padding-block: var(--s4);
+    border-top: 2px solid var(--line);
+  }
+  .tracks button {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    background: var(--emerald);
+    color: var(--bg);
+    box-shadow: var(--bevel);
+  }
+  .i-pause,
+  .tracks button[aria-pressed='true'] .i-play {
+    display: none;
+  }
+  .tracks button[aria-pressed='true'] .i-pause {
+    display: inline;
+  }
+  .tracks p {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--text-2);
+  }
+  .wave {
+    width: 100%;
+    height: 44px;
+  }
+  .w0 {
+    fill: #4b3a70;
+  }
+  .w1 {
+    fill: var(--emerald);
+    clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0);
+  }
+  .rule {
+    padding-left: var(--s4);
+    border-left: var(--px) solid var(--winter);
+    color: var(--text-2);
+  }
+  .rule b {
+    color: var(--text);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .box:global(.own) .disc svg {
+      animation: spin 3.4s steps(16) infinite;
+    }
+    @supports (animation-timeline: view()) {
+      .w0 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation-name: grow;
+        animation-timing-function: steps(8, jump-end);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 160%;
+      }
+    }
+  }
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleY(0.05);
+    }
+  }
+  @media (hover: hover) {
+    .tracks button:hover {
+      background: #6dffd3;
+    }
+    .put:hover {
+      background: rgb(143 216 255 / 0.3);
+    }
+    .put[aria-pressed='true']:hover {
+      background: #c4ebff;
+    }
+  }
+  @media (max-width: 1023px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .copy {
+      order: -1;
+    }
+  }
+  @media (max-width: 720px) {
+    .tracks li {
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: var(--s2) var(--s4);
+    }
+    .wave {
+      grid-column: 1 / -1;
+      height: 32px;
+    }
+    .box :global(.juke) {
+      width: 250px;
+    }
+    .disc svg {
+      width: 110px;
+      height: 110px;
+    }
+  }
+</style>

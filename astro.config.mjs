@@ -36,6 +36,7 @@ const lastmod = (path) => {
       ? updateDate(b)
       : Math.max(...readdirSync(src('content/updates')).filter((f) => /^[^_].*\.md$/.test(f)).map((f) => updateDate(f.slice(0, -3))));
   else if (a === 'streaming') t = Math.max(mtime(src(b ? `pages/streaming/${b}.astro` : 'pages/streaming.astro')), mtime(src('components/streaming')), mtime(src('data/streaming.ts')));
+  else if (b === 'new-year-2027') t = Math.max(mtime(src(`content/events/${b}.md`)), mtime(src(`pages/events/${b}.astro`)), mtime(src('components/event')), mtime(src('data/event-ny.ts')));
   else if (a === 'events') t = b ? mtime(src(`content/events/${b}.md`)) : Math.max(mtime(src('pages/events.astro')), mtime(src('content/events')));
   return t ? new Date(t).toISOString() : undefined;
 };

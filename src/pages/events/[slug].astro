@@ -10,12 +10,12 @@ import { SITE } from '../../config';
 
 export async function getStaticPaths() {
   const { all } = await getEventGroups();
-  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return all.filter((e) => !e.data.landing).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const d = entry.data;
+const d = { ...entry.data, start: entry.data.start! };
 const state = stateOf(entry);
 const hasBody = Boolean(entry.body?.trim());
 const badge = { active: 'Триває', upcoming: 'Скоро', past: 'Завершена' }[state];

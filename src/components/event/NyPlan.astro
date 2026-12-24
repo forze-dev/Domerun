@@ -1,0 +1,379 @@
+---
+// Коротка відповідь «що це», календар сезону й три зупинки: зараз, з 0.14.0, пізніше.
+import Garland from './Garland.astro';
+import game from '../../data/game.json';
+// 1 грудня 2026 це вівторок, 1 січня 2027 це п'ятниця
+const months = [
+  { name: 'Грудень 2026', lead: 1, days: 31, m: '2026-12' },
+  { name: 'Січень 2027', lead: 4, days: 31, m: '2027-01' },
+];
+const week = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+const iso = (m: string, d: number) => `${m}-${String(d).padStart(2, '0')}`;
+const inSeason = (k: string) => k >= '2026-12-01' && k <= '2027-01-14';
+const mark: Record<string, string> = { '2026-12-01': 'start', '2027-01-01': 'ny', '2027-01-14': 'last' };
+---
+
+<section class="section plan" id="plan" aria-labelledby="plan-title">
+  <div class="lights"><Garland swags={6} per={6} /></div>
+  <div class="container">
+    <div class="top">
+      <div class="answer">
+        <h2 id="plan-title">Що буде на новорічній події</h2>
+        <p class="lead">
+          Domerun — український Minecraft-сервер із рогаликом-шутером. На Новий рік 2027 гравці самі обирають новорічні скіни зброї, острови
+          вкриває сніг, а між кімнатами рейду чекає прикрашений бар.
+        </p>
+        <p>
+          Зимовий сезон у грі розрахований <b>з 1 грудня до 14 січня</b> за київським часом.{' '}
+          <span data-when="soon">Цього року він увімкнеться разом з оновленням 0.14.0.</span>{' '}
+          Після 14 січня сніг і гірлянди зникнуть самі.
+        </p>
+        <dl class="facts">
+          <div><dt>{game.weapons.length}</dt><dd>стволів</dd></div>
+          <div><dt>34</dt><dd>новорічні скіни</dd></div>
+          <div><dt>24</dt><dd>години голосування</dd></div>
+        </dl>
+      </div>
+      <div class="cal" data-calendar>
+        {
+          months.map((m) => (
+            <table>
+              <caption>{m.name}</caption>
+              <thead>
+                <tr>{week.map((d) => <th scope="col">{d}</th>)}</tr>
+              </thead>
+              <tbody>
+                {Array.from({ length: Math.ceil((m.lead + m.days) / 7) }, (_, w) => (
+                  <tr>
+                    {Array.from({ length: 7 }, (_, d) => {
+                      const n = w * 7 + d - m.lead + 1;
+                      if (n < 1 || n > m.days) return <td class="none" />;
+                      const k = iso(m.m, n);
+                      return <td class:list={[inSeason(k) ? 'on' : 'off', mark[k]]} data-day={k} style={`--n:${n}`}>{n}</td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))
+        }
+        <p class="legend"><span class="l-on">зимовий сезон</span><span class="l-ny">Новий рік</span><span class="l-last">останній день</span></p>
+      </div>
+    </div>
+
+    <ol class="stops" role="list">
+      <li class="now">
+        <span class="ball" aria-hidden="true"></span>
+        <p class="tag mono">Уже працює</p>
+        <h3>Сервер, на якому можна грати сьогодні</h3>
+        <p>
+          <a href="/wiki/run/raid">Рейди на три рівні</a>, 17 стволів із прокачкою, власний острів під куполом, <a href="/wiki/start/telegram-bot">Telegram-бот</a> зі
+          статистикою й рекордами.
+        </p>
+      </li>
+      <li class="next">
+        <span class="ball" aria-hidden="true"></span>
+        <p class="tag mono"><span data-when="soon">З оновленням 0.14.0</span><span data-when="live done">Оновлення 0.14.0</span></p>
+        <h3>Голосування, сніг і новорічний бар</h3>
+        <p>
+          <span data-when="soon">Опитування в боті відкриється в день випуску й триватиме добу. Точної дати ще немає.</span>
+          <span data-when="live">Опитування в боті вже відкрите й триває одну добу.</span>
+          <span data-when="done">Опитування в боті завершене.</span>
+          {' '}Разом з оновленням приходять <a href="#winter">зима на островах</a>, <a href="#bar">бар із квестами</a> і <a href="#music">тиха музика</a>.
+        </p>
+      </li>
+      <li class="later">
+        <span class="ball" aria-hidden="true"></span>
+        <p class="tag mono">Пізніше</p>
+        <h3>Санта, цукерки і скіни-переможці</h3>
+        <p>Біля храму стане Санта, який міняє цукерки з рейдів на скіни. Подробиці ще змінюються, <a href="#santa">ось що вже відомо</a>.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .plan {
+    padding-top: calc(var(--section) + 24px);
+  }
+  .lights {
+    position: absolute;
+    inset: 0 0 auto;
+    overflow-x: clip;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: var(--s7);
+    align-items: center;
+  }
+  .answer {
+    display: grid;
+    gap: var(--s4);
+  }
+  .answer p:not(.lead) {
+    color: var(--text-2);
+  }
+  .answer b {
+    color: var(--text);
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3) var(--s6);
+    margin: var(--s3) 0 0;
+  }
+  .facts div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .facts dt {
+    order: 2;
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--fs-px-l);
+    line-height: 1;
+    color: var(--winter);
+  }
+  .facts div:nth-child(2) dt {
+    color: #ff8a95;
+  }
+  .facts div:nth-child(3) dt {
+    color: var(--gold);
+  }
+  .facts dd {
+    order: 1;
+    margin: var(--s1) 0 0;
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  /* ---------- календар ---------- */
+  .cal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4);
+    padding: var(--s5);
+    background: linear-gradient(160deg, #2a3872, #221c48 60%);
+    box-shadow:
+      inset 0 6px 0 #eaf4ff,
+      inset 0 10px 0 #9fbdea,
+      var(--bevel);
+    padding-top: var(--s6);
+  }
+  table {
+    border-collapse: separate;
+    border-spacing: 3px;
+    width: 100%;
+    table-layout: fixed;
+  }
+  caption {
+    padding-bottom: var(--s2);
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.125rem;
+    text-align: left;
+  }
+  th {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #b9c6ee;
+  }
+  td {
+    height: 34px;
+    padding: 0;
+    text-align: center;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.8125rem;
+  }
+  .on {
+    background: #dcebfb;
+    color: #1b2350;
+    font-weight: 600;
+    box-shadow: inset 0 -3px 0 #a9c4ec;
+  }
+  .off {
+    color: #8f9acb;
+  }
+  .ny {
+    background: var(--gold);
+    box-shadow: inset 0 -3px 0 #c98f0b;
+  }
+  .last {
+    background: #ff8a95;
+    box-shadow: inset 0 -3px 0 #c74a59;
+  }
+  td:global(.today) {
+    outline: 3px solid var(--emerald);
+    outline-offset: 0;
+  }
+  .legend {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s4);
+    font-size: 0.8125rem;
+    color: #d7dffa;
+  }
+  .legend span::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    background: #dcebfb;
+  }
+  .legend .l-ny::before {
+    background: var(--gold);
+  }
+  .legend .l-last::before {
+    background: #ff8a95;
+  }
+  /* ---------- три кулі на нитці ---------- */
+  .stops {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s6);
+    margin-top: var(--s8);
+    padding-top: var(--s2);
+  }
+  .stops::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, #3d9a6f 0 8px, #1f5b43 8px 14px);
+  }
+  .stops li {
+    --tone: var(--emerald);
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--s2);
+    padding-top: 108px;
+  }
+  .next {
+    --tone: var(--gold) !important;
+  }
+  .later {
+    --tone: var(--winter) !important;
+  }
+  .ball {
+    position: absolute;
+    top: -8px;
+    left: 0;
+    width: 64px;
+    height: 104px;
+    transform-origin: 50% 0;
+    background:
+      linear-gradient(#cbb6f5, #cbb6f5) 50% 0 / 2px 34px no-repeat,
+      linear-gradient(#e9c05a, #e9c05a) 50% 34px / 16px 8px no-repeat;
+  }
+  .ball::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    bottom: 6px;
+    width: 56px;
+    height: 56px;
+    background:
+      linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.75)) 14px 12px / 10px 10px no-repeat,
+      linear-gradient(transparent 60%, rgb(0 0 0 / 0.25) 60%),
+      var(--tone);
+    clip-path: polygon(28% 0, 72% 0, 72% 8%, 86% 8%, 86% 16%, 94% 16%, 94% 28%, 100% 28%, 100% 72%, 94% 72%, 94% 84%, 86% 84%, 86% 92%, 72% 92%, 72% 100%, 28% 100%, 28% 92%, 14% 92%, 14% 84%, 6% 84%, 6% 72%, 0 72%, 0 28%, 6% 28%, 6% 16%, 14% 16%, 14% 8%, 28% 8%);
+  }
+  .tag {
+    font-size: 0.8125rem;
+    color: var(--tone);
+  }
+  .stops li > p:last-child {
+    color: var(--text-2);
+  }
+  .plan a {
+    color: var(--portal-text);
+    text-underline-offset: 4px;
+  }
+  .plan a:hover {
+    color: var(--emerald);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ball {
+      animation: sway 4.5s ease-in-out infinite alternate;
+    }
+    .next .ball {
+      animation-delay: -1.6s;
+    }
+    .later .ball {
+      animation-delay: -3s;
+    }
+    @supports (animation-timeline: view()) {
+      .on {
+        animation-name: fall;
+        animation-timing-function: steps(5, jump-end);
+        animation-fill-mode: both;
+        animation-timeline: --cal;
+      }
+      .cal {
+        view-timeline-name: --cal;
+      }
+      .cal td {
+        animation-range-start: calc(16% + var(--n) * 0.5%);
+        animation-range-end: calc(22% + var(--n) * 0.5%);
+      }
+    }
+  }
+  @keyframes sway {
+    from {
+      rotate: -5deg;
+    }
+    to {
+      rotate: 5deg;
+    }
+  }
+  @keyframes fall {
+    from {
+      translate: 0 -34px;
+      opacity: 0;
+    }
+  }
+  @media (max-width: 1023px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 720px) {
+    .stops {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s5);
+      margin-top: var(--s7);
+      padding-left: 0;
+    }
+    .stops::before {
+      top: 0;
+      bottom: 0;
+      left: 26px;
+      right: auto;
+      width: 4px;
+      height: auto;
+      background: repeating-linear-gradient(#3d9a6f 0 8px, #1f5b43 8px 14px);
+    }
+    .stops li {
+      padding: 0 0 0 76px;
+    }
+    .ball {
+      top: -34px;
+      left: -4px;
+    }
+  }
+  @media (max-width: 560px) {
+    .cal {
+      gap: var(--s3);
+      padding-inline: var(--s3);
+      grid-template-columns: 1fr;
+    }
+    td {
+      height: 30px;
+    }
+  }
+</style>

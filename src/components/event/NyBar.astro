@@ -1,0 +1,359 @@
+---
+// Бар рейду: малюнок із п'ятьма людьми, кнопка пересаджує їх (три різні вечори). Тексти всіх людей завжди під сценою.
+import { getImage, Image } from 'astro:assets';
+import Kicker from '../Kicker.astro';
+import b1 from '../../assets/events/bar-1.png';
+import b2 from '../../assets/events/bar-2.png';
+import b3 from '../../assets/events/bar-3.png';
+import barman from '../../assets/events/npc-barman.png';
+import hunter from '../../assets/events/npc-hunter.png';
+import medic from '../../assets/events/npc-medic.png';
+import demolition from '../../assets/events/npc-demolition.png';
+import scout from '../../assets/events/npc-scout.png';
+import spots from '../../data/event-bar.json';
+import { PEOPLE } from '../../data/event-ny';
+const art = { barman, hunter, medic, demolition, scout };
+const widths = [840, 1240, 1680];
+const sizes = '(max-width: 1023px) 860px, 1240px';
+const rest = await Promise.all([b2, b3].map((src) => getImage({ src, widths, sizes, format: 'webp', quality: 74 })));
+const nights = rest.map((r) => ({ src: r.src, srcset: r.srcSet.attribute }));
+---
+
+<section class="section bar" id="bar" aria-labelledby="bar-title" data-bar data-spots={JSON.stringify(spots)} data-nights={JSON.stringify(nights)}>
+  <div class="container head">
+    <div>
+      <Kicker>Перепочинок між кімнатами</Kicker>
+      <h2 id="bar-title">Новорічний бар посеред рейду</h2>
+    </div>
+    <p class="lead">
+      Відбився від орди, зайшов у тепло. <span data-when="soon">В оновленні 0.14.0 безпечна зона рейду стає баром</span><span data-when="live done">Безпечна зона рейду стала баром</span>: ялинка, гірлянди й
+      люди, яким щоразу подобається інше місце.
+    </p>
+  </div>
+
+  <div class="view" tabindex="0" role="group" aria-label="Малюнок бару, на вузькому екрані гортається вбік" data-view>
+    <div class="room" data-room>
+      <Image src={b1} alt="Дерев’яний бар із новорічними гірляндами: бармен Грім за стійкою, гості за столиками, ялинка з подарунками й камін" widths={widths} sizes={sizes} quality={74} loading="lazy" data-img />
+      {
+        PEOPLE.map((p) => {
+          const [x, y, b] = spots[0][p.id];
+          return (
+            <button type="button" class="pin" data-who={p.id} style={`left:${x}%;top:${y}%;height:${b - y}%`} aria-label={`${p.name}, ${p.role}`}>
+              <span class="tag">{p.name}</span>
+            </button>
+          );
+        })
+      }
+      <p class="say" data-say hidden></p>
+    </div>
+  </div>
+  <div class="container under">
+    <button type="button" class="next" data-next><svg viewBox="0 0 12 12" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 2h9v9h-9zM3 4v1h1v-1zM7 4v1h1v-1zM5 6v1h1v-1zM3 8v1h1v-1zM7 8v1h1v-1z" fill-rule="evenodd" /></svg>Інший вечір</button>
+    <p class="fine">Малюнок, а не знімок із гри: меблі в грі можуть стояти інакше. Натисни на гостя, щоб почути його.</p>
+  </div>
+
+  <div class="container">
+    <ul class="crew" role="list">
+      {
+        PEOPLE.map((p) => (
+          <li data-person={p.id} data-line={p.line}>
+            <div class="bust"><Image src={art[p.id]} alt={`${p.name}, ${p.role}, у червоному ковпаку`} widths={[150, 300]} sizes="150px" quality={82} loading="lazy" /></div>
+            <div class="bio">
+              <h3>{p.name} <small>{p.role}</small></h3>
+              <p class="line">«{p.line}»</p>
+              <p>{p.does}</p>
+              <p class="q">{p.quests.map((q) => <span>{q}</span>)}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="notes">
+      <div>
+        <h3>Квести без черги</h3>
+        <p>Гості пропонують випадкові завдання на решту рейду. За виконані платять монетами рану, а наприкінці ще й монетами острова, навіть якщо рейд скінчився смертю.</p>
+      </div>
+      <div>
+        <h3>Тайник у кутку</h3>
+        <p>Скриня, у якій можна лишити ствол чи припаси й забрати в наступному барі того ж рейду. У паті кожен бачить лише своє. Коли рейд завершено, Тайник порожніє.</p>
+      </div>
+      <p class="more"><a href="/wiki/run/safe-zones">Безпечні зони рейду у вікі</a> <a href="/wiki/run/shop">Що продають у магазині рейду</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bar {
+    background: linear-gradient(var(--bg), #2a1610 18%, #24130f 70%, var(--bg-deep));
+    overflow-x: clip;
+  }
+  .head {
+    --accent: #ffb765;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s4) var(--s7);
+    align-items: end;
+    margin-bottom: var(--s6);
+  }
+  .head > div {
+    display: grid;
+    gap: var(--s3);
+  }
+  .head .lead {
+    color: #e6d5c8;
+  }
+  .view {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #8a5a34 transparent;
+  }
+  .room {
+    position: relative;
+    width: min(100% - 2 * var(--gutter), 1240px);
+    margin-inline: auto;
+    box-shadow:
+      0 0 0 6px #3a2216,
+      0 0 0 8px #8a5a34,
+      0 30px 90px rgb(255 150 60 / 0.16);
+  }
+  .view {
+    padding-block: 12px;
+  }
+  .room :global(img) {
+    width: 100%;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+  }
+  .pin {
+    position: absolute;
+    width: 9%;
+    min-width: 44px;
+    padding: 0;
+    translate: -50% 0;
+    background: none;
+  }
+  .tag {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    translate: -50% 0;
+    padding: 2px 8px;
+    background: rgb(13 10 22 / 0.82);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    color: #ffe2b8;
+  }
+  .pin:global(.on) .tag {
+    visibility: hidden;
+  }
+  .say {
+    position: absolute;
+    z-index: 2;
+    max-width: 250px;
+    padding: var(--s2) var(--s3);
+    translate: -50% calc(-100% - 10px);
+    background: #fdf4e6;
+    color: #2a1610;
+    font-weight: 650;
+    line-height: 1.35;
+    box-shadow: 0 5px 0 #c9a06a;
+  }
+  .say[hidden] {
+    display: none;
+  }
+  .under {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3) var(--s5);
+    margin-top: var(--s4);
+  }
+  .next {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 48px;
+    padding: 0 var(--s5);
+    background: #e9a13b;
+    color: #24130f;
+    font-weight: 700;
+    box-shadow: var(--bevel);
+  }
+  .next:active {
+    translate: 0 3px;
+    box-shadow: none;
+  }
+  .fine {
+    flex: 1 1 300px;
+    font-size: var(--fs-small);
+    color: #c9b3a4;
+  }
+  /* ---------- люди ---------- */
+  .crew {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--s5);
+    margin-top: var(--s7);
+  }
+  .crew li {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--s3);
+    min-width: 0;
+  }
+  .bust {
+    height: 190px;
+    overflow: clip;
+    border-bottom: 10px solid #8a5a34;
+    box-shadow: 0 6px 0 #4d3020;
+    background: radial-gradient(closest-side, rgb(255 183 101 / 0.32), transparent);
+  }
+  .bust :global(img) {
+    width: 148px;
+    margin: 14px auto 0;
+  }
+  .crew h3 {
+    margin-top: var(--s2);
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.375rem;
+  }
+  .crew small {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: #ffb765;
+  }
+  .bio {
+    display: grid;
+    align-content: start;
+    gap: var(--s2);
+  }
+  .bio p {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: #d8c6ba;
+  }
+  .bio .line {
+    font-weight: 600;
+    color: #fff3e2;
+  }
+  .q {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .q span {
+    padding: 2px 8px;
+    background: rgb(255 183 101 / 0.14);
+    font-size: 0.8125rem;
+    color: #ffd9a6;
+  }
+  .crew li:global(.on) .bust {
+    border-color: var(--gold);
+  }
+  .notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4) var(--s7);
+    margin-top: var(--s7);
+  }
+  .notes h3 {
+    margin-bottom: var(--s2);
+    color: #ffcf8f;
+  }
+  .notes p {
+    color: #d8c6ba;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+    grid-column: 1 / -1;
+  }
+  .more a {
+    color: #ffcf8f;
+    text-underline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .room > :global(img) {
+        animation-name: lit;
+        animation-timing-function: steps(6, jump-end);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 20% entry 85%;
+      }
+      .bust :global(img) {
+        animation-name: stand;
+        animation-timing-function: steps(8, jump-end);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 20% entry 110%;
+      }
+    }
+  }
+  @keyframes lit {
+    from {
+      opacity: 0.22;
+    }
+  }
+  @keyframes stand {
+    from {
+      translate: 0 170px;
+    }
+  }
+  @media (hover: hover) {
+    .next:hover {
+      background: #ffbd5c;
+    }
+    .pin:hover .tag {
+      background: #fdf4e6;
+      color: #2a1610;
+    }
+  }
+  @media (max-width: 1023px) {
+    .head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .room {
+      width: 860px;
+      margin-inline: var(--gutter);
+    }
+    .view {
+      display: flex;
+    }
+    .room {
+      flex: none;
+    }
+    .crew {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 720px) {
+    .crew {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
+    }
+    .crew li {
+      grid-template-columns: 104px minmax(0, 1fr);
+      grid-template-rows: auto;
+      gap: var(--s4);
+    }
+    .bust {
+      height: 150px;
+    }
+    .bust :global(img) {
+      width: 100px;
+    }
+    .crew h3 {
+      margin-top: 0;
+    }
+    .notes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

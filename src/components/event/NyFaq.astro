@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import bauble from '../../assets/events/candy-bauble.png';
+import Kicker from '../Kicker.astro';
+import type { Faq } from '../../data/event-ny';
+interface Props {
+  items: Faq[];
+}
+const { items } = Astro.props;
+---
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container grid">
+    <div class="head">
+      <Kicker>Питання</Kicker>
+      <h2 id="faq-title">Чесно про подію</h2>
+      <p>Те, що вже вирішено. Чого ще не знаємо, так і кажемо.</p>
+      <div class="hang" aria-hidden="true"><Image src={bauble} alt="" width={280} quality={82} loading="lazy" /></div>
+    </div>
+    <div class="qa">
+      {
+        items.map((f, i) => (
+          <details open={i === 0}>
+            <summary>
+              <h3>{f.q}</h3>
+              <i aria-hidden="true" />
+            </summary>
+            <p>{f.a}</p>
+            {f.link && (
+              <p>
+                <a href={f.link.href}>{f.link.label}</a>
+              </p>
+            )}
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+    gap: var(--s6) var(--s7);
+    align-items: start;
+  }
+  .head {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s6));
+    display: grid;
+    gap: var(--s3);
+  }
+  .head p {
+    color: var(--text-2);
+  }
+  .hang {
+    justify-self: center;
+    width: 190px;
+    margin-top: var(--s4);
+    padding-top: 110px;
+    transform-origin: 50% 0;
+    background: linear-gradient(#cbb6f5, #cbb6f5) 50% 0 / 2px 116px no-repeat;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hang {
+      animation: sway 4.6s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes sway {
+    from {
+      rotate: -5deg;
+    }
+    to {
+      rotate: 5deg;
+    }
+  }
+  details {
+    border-bottom: 2px solid var(--line);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s4);
+    min-height: 64px;
+    padding-block: var(--s3);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  h3 {
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+  summary i {
+    position: relative;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    background:
+      linear-gradient(var(--winter), var(--winter)) 50% 50% / 16px 4px no-repeat,
+      linear-gradient(var(--winter), var(--winter)) 50% 50% / 4px 16px no-repeat,
+      var(--panel);
+    transition: rotate var(--t-mid) steps(4);
+  }
+  details[open] summary i {
+    rotate: 45deg;
+  }
+  details[open] h3,
+  summary:hover h3 {
+    color: var(--winter);
+  }
+  details p {
+    max-width: 68ch;
+    padding-bottom: var(--s4);
+    color: var(--text-2);
+  }
+  a {
+    color: var(--portal-text);
+    text-underline-offset: 4px;
+  }
+  a:hover {
+    color: var(--emerald);
+  }
+  @media (max-width: 1023px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .head {
+      position: static;
+    }
+    .hang {
+      display: none;
+    }
+  }
+</style>

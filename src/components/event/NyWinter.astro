@@ -1,0 +1,191 @@
+---
+// Острів до і після снігу: одна картинка поверх іншої, межу тягне повзунок. Без JS видно половину на половину.
+import { Image } from 'astro:assets';
+import Kicker from '../Kicker.astro';
+import SnowEdge from './SnowEdge.astro';
+import green from '../../assets/island.png';
+import white from '../../assets/events/island-winter.png';
+---
+
+<section class="section winter" id="winter" aria-labelledby="winter-title">
+  <canvas class="flakes" data-snow="day" aria-hidden="true"></canvas>
+  <SnowEdge seed={11} />
+  <div class="container grid">
+    <div class="copy">
+      <Kicker>Зима на островах</Kicker>
+      <h2 id="winter-title">Твій острів у снігу, а будівлі цілі</h2>
+      <p class="lead">
+        <span data-when="soon">З оновленням 0.14.0 під</span><span data-when="live done">Під</span> куполом іде сніг. Біліють трава й листя, а біля храму стає сніговик у капелюсі, з двома ліхтарями.
+      </p>
+      <dl>
+        <div><dt>Лише вигляд</dt><dd>Блоки на острові не змінюються: сніг не лягає кучугурами, вода й казани не замерзають.</dd></div>
+        <div><dt>Чужого не чіпає</dt><dd>Скрині, ферми, тварини й будівлі лишаються як були. Сніговик шукає вільне місце, а не розчищає його.</dd></div>
+        <div><dt>Прибере за собою</dt><dd>Після 14 січня трава знову зелена. Робити нічого не треба.</dd></div>
+      </dl>
+      <p class="more"><a href="/wiki/island/overview">Як влаштований острів</a> <a href="/wiki/island/life">Що можна робити на острові</a></p>
+    </div>
+    <div class="cmp" data-compare style="--cut:50%">
+      <div class="float">
+        <Image src={green} alt="Острів гравця під скляним куполом улітку: зелена трава, храм і портал" widths={[360, 620, 900]} sizes="(max-width: 1023px) 92vw, 620px" quality={74} loading="lazy" />
+        <div class="over"><Image src={white} alt="Той самий острів узимку: біла трава й дерева, сніговик біля храму" widths={[360, 620, 900]} sizes="(max-width: 1023px) 92vw, 620px" quality={74} loading="lazy" /></div>
+        <span class="line" aria-hidden="true"><i><svg viewBox="0 0 11 11" width="30" height="30" shape-rendering="crispEdges"><path fill="#1b2350" d="M5 0h1v11h-1zM0 5h11v1h-11zM2 2h1v1h-1zM3 3h1v1h-1zM7 7h1v1h-1zM8 8h1v1h-1zM8 2h1v1h-1zM7 3h1v1h-1zM3 7h1v1h-1zM2 8h1v1h-1zM4 1h3v1h-3zM4 9h3v1h-3zM1 4h1v3h-1zM9 4h1v3h-1z" /></svg></i></span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Межа між літнім і зимовим островом" />
+      </div>
+      <p class="cap"><span>Зима</span><span>Звичайний острів</span></p>
+    </div>
+  </div>
+  <SnowEdge kind="drift" seed={7} color="#14111f" />
+</section>
+
+<style>
+  .winter {
+    background: linear-gradient(#14111f, #2b3678 22%, #4c66b4 58%, #86a7de);
+    padding-bottom: calc(var(--section) + 48px);
+    overflow: clip;
+  }
+  .flakes {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    gap: var(--s7);
+    align-items: center;
+  }
+  .copy {
+    --accent: #cfe6ff;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--s4);
+  }
+  .lead {
+    color: #eef4ff;
+  }
+  dl {
+    display: grid;
+    gap: var(--s3);
+    margin: var(--s2) 0 0;
+  }
+  dl div {
+    padding: var(--s3) var(--s4);
+    background: rgb(20 19 58 / 0.62);
+    box-shadow: inset 0 4px 0 #eaf4ff;
+  }
+  dt {
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.125rem;
+  }
+  dd {
+    margin: 2px 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #dfe7fb;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+  }
+  .more a {
+    padding: 2px 6px;
+    background: rgb(20 19 58 / 0.62);
+    color: #fff;
+    text-underline-offset: 4px;
+  }
+  .cmp {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+  }
+  .float {
+    position: relative;
+  }
+  .float :global(img) {
+    width: 100%;
+  }
+  .over {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+  }
+  /* літній шар видно лише праворуч від межі, бо купол прозорий */
+  .float > :global(img) {
+    clip-path: inset(0 0 0 var(--cut));
+  }
+  .line {
+    position: absolute;
+    top: 2%;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* зсув через translate, щоб рух межі не рахувався стрибком макета */
+    translate: var(--cut);
+    pointer-events: none;
+  }
+  .line::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 -2px;
+    width: 4px;
+    background: #fff;
+    box-shadow: 0 0 18px rgb(255 255 255 / 0.7);
+  }
+  .line i {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    background: #f4f9ff;
+    box-shadow:
+      inset 0 -5px 0 #a9c4ec,
+      0 8px 20px rgb(20 19 58 / 0.45);
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  input:focus-visible {
+    opacity: 0;
+  }
+  .float:has(input:focus-visible) .line i {
+    outline: 3px solid var(--emerald);
+    outline-offset: 3px;
+  }
+  .cap {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-top: var(--s3);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.8125rem;
+  }
+  .cap span {
+    padding: 4px 10px;
+    background: rgb(20 19 58 / 0.7);
+  }
+  @media (max-width: 1023px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cmp {
+      width: min(100%, 560px);
+      justify-self: center;
+    }
+  }
+</style>

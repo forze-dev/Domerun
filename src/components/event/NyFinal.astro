@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import VoteClock from './VoteClock.astro';
+import snowman from '../../assets/events/snowman.png';
+import ridge from '../../assets/events/ridge.png';
+import { HUB_PATH, TG_BOT } from '../../config';
+const bot = `https://t.me/${TG_BOT}`;
+---
+
+<section class="final" aria-labelledby="final-title">
+  <canvas class="snow" data-snow="front" aria-hidden="true"></canvas>
+  <div class="ridge" aria-hidden="true"><Image src={ridge} alt="" widths={[900, 1400, 1920]} sizes="(max-width: 720px) 900px, 100vw" quality={70} loading="lazy" /></div>
+  <div class="container in">
+    <div class="copy">
+      <h2 id="final-title"><span data-when="soon">Зустрінь зиму на сервері</span><span data-when="live">Доба минає швидко</span><span data-when="done">Зима ще триває</span></h2>
+      <p class="lead" data-when="soon">Зайди, прив’яжи акаунт до бота, і в день голосування лишиться тільки обрати.</p>
+      <p class="lead" data-when="live">17 пар чекають на твій голос. Це кілька хвилин.</p>
+      <p class="lead" data-when="done">Острови в снігу до 14 січня. Заходь грати, поки сніговик не розтанув.</p>
+      <VoteClock />
+      <div class="ctas">
+        <span data-when="live"><Button href={bot}>Голосувати в Telegram</Button></span>
+        <span data-when="soon done"><Button href="/#start">Як зайти на сервер</Button></span>
+        <span data-when="soon"><Button href={bot} variant="ghost">Відкрити бота</Button></span>
+      </div>
+      <p class="links">
+        <a href="/wiki/weapons">Зброя у вікі</a>
+        <a href={`${HUB_PATH}/tiktok`}>Minecraft-сервер із TikTok LIVE</a>
+        <a href="/updates">Оновлення</a>
+        <a href="/events">Усі події</a>
+      </p>
+    </div>
+    <div class="man"><Image src={snowman} alt="Сніговик у капелюсі й червоному шарфі між двома ліхтарями, поруч подарунки" widths={[320, 560, 840]} sizes="(max-width: 1023px) 300px, 460px" quality={80} loading="lazy" /></div>
+  </div>
+</section>
+
+<style>
+  .final {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-top: var(--section);
+    background: linear-gradient(var(--bg), #1f1a52 50%, #3d3f8c);
+  }
+  .ridge {
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    z-index: -1;
+    width: max(100%, 900px);
+    translate: -50% 0;
+  }
+  .ridge :global(img) {
+    width: 100%;
+  }
+  .snow {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    gap: var(--s6);
+    align-items: end;
+  }
+  .copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--s4);
+    padding-bottom: clamp(230px, 25vw, 330px);
+  }
+  h2 {
+    font-size: var(--fs-px-xl);
+  }
+  .lead {
+    color: #dcd6f0;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding-inline: 8px;
+    background: rgb(20 19 58 / 0.72);
+    color: #e3edff;
+    text-underline-offset: 4px;
+  }
+  .man {
+    margin-bottom: 70px;
+  }
+  .man :global(img) {
+    width: 100%;
+    filter: drop-shadow(0 20px 30px rgb(10 6 40 / 0.5));
+  }
+  @media (max-width: 1023px) {
+    .in {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .copy {
+      padding-bottom: 0;
+    }
+    .man {
+      justify-self: center;
+      width: 300px;
+      margin: var(--s5) 0 40px;
+    }
+  }
+</style>

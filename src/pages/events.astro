@@ -1,22 +1,33 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Kicker from '../components/Kicker.astro';
 import Button from '../components/Button.astro';
 import Countdown from '../components/Countdown.astro';
-import { getEventGroups, formatDay, formatDayYear } from '../lib/events';
+import VoteClock from '../components/event/VoteClock.astro';
+import Garland from '../components/event/Garland.astro';
+import { getEventGroups, formatDay, formatDayYear, voteAttrs, type EventEntry } from '../lib/events';
+import { HUB_PATH, TG_BOT } from '../config';
+import island from '../assets/events/island-winter.png';
+import ridge from '../assets/events/ridge.png';
+import candy from '../assets/events/skins/hero_candy.png';
+import elf from '../assets/events/skins/hero_elf.png';
 
 const { all, active, upcoming, past } = await getEventGroups();
 const base = new URL('/', Astro.site).href.replace(/\/$/, '');
+// велика подія з власною сторінкою стоїть зверху, решта списками
+const feature = [...active, ...upcoming].find((e) => e.data.landing);
+const plain = (l: EventEntry[]) => l.flatMap((e) => (e !== feature && e.data.start ? [{ ...e, data: { ...e.data, start: e.data.start } }] : []));
 const live = [
-  { id: 'active', title: 'Зараз іде', items: active },
-  { id: 'upcoming', title: 'Скоро', items: upcoming },
+  { id: 'active', title: 'Зараз іде', items: plain(active) },
+  { id: 'upcoming', title: 'Скоро', items: plain(upcoming) },
 ].filter((g) => g.items.length > 0);
 
 const title = 'Події Domerun на українському майнкрафт-сервері';
 const description =
   all.length === 0
     ? 'Події майнкрафт-сервера Domerun, кооперативного рогалика-шутера: дати, таймери, правила й нагороди. Зараз подій немає, слідкуй за оновленнями.'
-    : 'Події майнкрафт-сервера Domerun: що триває зараз, що скоро почнеться і що вже минуло. Дати, таймери, правила й нагороди.';
+    : 'Події майнкрафт-сервера Domerun: що триває зараз, що скоро почнеться і що вже минуло. Новорічне голосування за скіни зброї, сніг і святковий бар.';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -32,6 +43,7 @@ const jsonLd = {
       name: 'Події Domerun',
       url: `${base}/events`,
       inLanguage: 'uk',
+      mainEntity: { '@type': 'ItemList', itemListElement: all.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.data.title, url: `${base}/events/${e.id}` })) },
     },
   ],
 };
@@ -42,14 +54,58 @@ const jsonLd = {
     <div class="container">
       <div class="head-in">
         <Kicker>Події</Kicker>
-        <h1>Події</h1>
-        <p class="lead">Тут з’являтимуться події сервера: коли починаються, коли закінчуються і що за них дають.</p>
+        <h1>Події сервера</h1>
+        <p class="lead">Що відбувається на Domerun зараз, що готуємо і що вже минуло.</p>
       </div>
     </div>
   </section>
 
   {
-    all.length === 0 && (
+    feature && (
+      <section class="feature" aria-labelledby="ny-title" {...voteAttrs(feature)}>
+        <div class="container">
+          <article class="big">
+            <canvas data-snow="back" aria-hidden="true" />
+            <div class="wire"><Garland swags={5} per={6} /></div>
+            <div class="art" aria-hidden="true">
+              <Image class="isle" src={island} alt="" widths={[300, 480, 760]} sizes="(max-width: 860px) 260px, 440px" quality={74} loading="eager" fetchpriority="high" />
+              <Image class="g1" src={candy} alt="" widths={[260, 460]} sizes="(max-width: 860px) 150px, 270px" quality={80} loading="eager" />
+              <Image class="g2" src={elf} alt="" widths={[260, 460]} sizes="(max-width: 860px) 150px, 270px" quality={80} loading="eager" />
+            </div>
+            <div class="ridge" aria-hidden="true">
+              <Image src={ridge} alt="" widths={[900, 1400]} sizes="1240px" quality={70} loading="eager" />
+            </div>
+            <div class="txt">
+              <p class="state mono">
+                <span data-when="soon">Скоро</span>
+                <span data-when="live">Триває голосування</span>
+                <span data-when="done">Триває до 14 січня</span>
+              </p>
+              <h2 id="ny-title">
+                <a href={`/events/${feature.id}`}>{feature.data.title}</a>
+              </h2>
+              <p class="sum">{feature.data.summary}</p>
+              <p class="when">
+                <span data-when="soon">Голосування відкриється в день виходу оновлення 0.14.0 і триватиме 24 години. Точну дату ще не названо.</span>
+                <span data-when="live">На вибір є 24 години від виходу 0.14.0.</span>
+                <span data-when="done">Голосування завершене. Попереду Санта, який виміняє цукерки на скіни.</span>
+              </p>
+              <VoteClock />
+              <div class="acts">
+                <Button href={`/events/${feature.id}`}>Що буде на події</Button>
+                <Button href={`/events/${feature.id}#skins`} variant="ghost">
+                  34 скіни
+                </Button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    !feature && live.length === 0 && (
       <section class="container empty-wrap" aria-labelledby="empty-title">
         <div class="empty panel">
           <svg class="cal" viewBox="0 0 16 16" width="128" height="128" aria-hidden="true" shape-rendering="crispEdges">
@@ -59,21 +115,13 @@ const jsonLd = {
             <path fill="#221c38" d="M3 9h2v2H3zM7 9h2v2H7zM11 9h2v2h-2zM3 12h2v2H3zM7 12h2v2H7z" />
             <path fill="#2df4b6" d="M11 12h2v2h-2z" />
           </svg>
-          <h2 id="empty-title">Подій поки нема</h2>
+          <h2 id="empty-title">Зараз подій нема</h2>
           <p class="lead">Слідкуй за оновленнями: коли подія з’явиться, тут будуть її дати, таймер і нагороди.</p>
           <div class="acts">
             <Button href="/updates">Історія оновлень</Button>
             <Button href="/" variant="ghost">На головну</Button>
           </div>
         </div>
-      </section>
-    )
-  }
-
-  {
-    all.length > 0 && live.length === 0 && (
-      <section class="container note" aria-label="Стан подій">
-        <p class="lead">Активних і запланованих подій зараз нема. Слідкуй за <a href="/updates">оновленнями</a>.</p>
       </section>
     )
   }
@@ -105,6 +153,26 @@ const jsonLd = {
     ))
   }
 
+  <section class="section always" aria-labelledby="always-title">
+    <div class="container">
+      <h2 id="always-title">А між подіями</h2>
+      <ul role="list">
+        <li>
+          <h3><a href={`${HUB_PATH}/tiktok`}>Ефіри, де грають глядачі</a></h3>
+          <p>У рейді стрімера подарунки TikTok LIVE стають мобами й босами, а лайки дають припаси.</p>
+        </li>
+        <li>
+          <h3><a href="/wiki/start/telegram-bot">Рекорди в Telegram-боті</a></h3>
+          <p>Статистика твоїх рейдів і таблиця найкращих гравців у @{TG_BOT}.</p>
+        </li>
+        <li>
+          <h3><a href="/updates">Оновлення сервера</a></h3>
+          <p>Кожна версія з переліком змін: нова зброя, боси, баланс.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   {
     past.length > 0 && (
       <section class="section group" aria-labelledby="g-past">
@@ -116,7 +184,8 @@ const jsonLd = {
                 <a href={`/events/${e.id}`}>
                   <span class="p-title">{e.data.title}</span>
                   <span class="p-date mono">
-                    {formatDay(e.data.start)} — {formatDayYear(e.data.end)}
+                    {e.data.start && `${formatDay(e.data.start)} — `}
+                    {formatDayYear(e.data.end)}
                   </span>
                 </a>
               </li>
@@ -128,9 +197,14 @@ const jsonLd = {
   }
 </Base>
 
+<script>
+  import '../scripts/vote.ts';
+  import '../scripts/snow.ts';
+</script>
+
 <style>
   .head {
-    padding: calc(var(--header-h) + var(--s8)) 0 var(--s7);
+    padding: calc(var(--header-h) + var(--s7)) 0 var(--s6);
     background: radial-gradient(60% 80% at 20% 0%, rgb(116 87 163 / 0.28), transparent 70%);
   }
   .head-in {
@@ -141,8 +215,200 @@ const jsonLd = {
   .head h1 {
     font-size: var(--fs-px-xl);
   }
+  /* ---------- велика подія ---------- */
+  .big {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: 580px;
+    padding: 84px var(--s7) var(--s7);
+    overflow: clip;
+    background:
+      radial-gradient(50% 60% at 74% 40%, rgb(95 190 255 / 0.32), transparent 70%),
+      linear-gradient(#15123a, #2a2a6c 60%, #5564ae);
+    box-shadow: inset 0 0 0 3px rgb(143 216 255 / 0.3);
+  }
+  .big canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .wire {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    right: 0;
+    z-index: 2;
+  }
+  .txt {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: start;
+    gap: var(--s4);
+    max-width: 540px;
+  }
+  .state {
+    padding: 4px 12px;
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  [data-vote='live'] .state {
+    background: var(--emerald);
+  }
+  [data-vote='done'] .state {
+    background: var(--winter);
+  }
+  .big h2 {
+    font-size: var(--fs-px-xl);
+    line-height: 1;
+  }
+  .big h2 a {
+    text-decoration: none;
+  }
+  .big h2 a:hover {
+    color: var(--winter);
+  }
+  .big .sum {
+    font-size: var(--fs-lead, 1.25rem);
+    line-height: 1.5;
+    color: #fff;
+  }
+  .when {
+    color: #dfe2ff;
+  }
+  .art {
+    position: absolute;
+    z-index: -1;
+    right: 40px;
+    bottom: 50px;
+    width: 440px;
+  }
+  .art :global(.isle) {
+    width: 100%;
+  }
+  .art :global(.g1),
+  .art :global(.g2) {
+    position: absolute;
+    width: 260px;
+    top: 26%;
+    filter: drop-shadow(0 14px 18px rgb(8 5 26 / 0.55));
+  }
+  .art :global(.g1) {
+    left: -86px;
+  }
+  .art :global(.g2) {
+    right: -48px;
+    top: 52%;
+  }
+  .ridge {
+    position: absolute;
+    z-index: -2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    mask-image: linear-gradient(90deg, transparent 22%, #000 78%);
+  }
+  .ridge :global(img) {
+    width: 100%;
+    min-width: 900px;
+    height: 250px;
+    object-fit: cover;
+    object-position: top;
+  }
+  /* ---------- між подіями ---------- */
+  .always h2 {
+    margin-bottom: var(--s6);
+  }
+  .always ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s5) var(--s6);
+  }
+  .always li {
+    padding-top: var(--s4);
+    border-top: 4px solid var(--winter);
+  }
+  .always li:nth-child(1) {
+    border-color: #ff8a95;
+  }
+  .always li:nth-child(2) {
+    border-color: var(--emerald);
+  }
+  .always h3 {
+    margin-bottom: var(--s2);
+  }
+  .always h3 a {
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+  }
+  .always h3 a:hover {
+    color: var(--emerald);
+  }
+  .always p {
+    color: var(--text-2);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .art :global(.g1),
+    .art :global(.g2) {
+      animation: bob 5s ease-in-out infinite alternate;
+    }
+    .art :global(.g2) {
+      animation-delay: -2.5s;
+    }
+  }
+  @media (max-width: 1100px) {
+    .art {
+      right: -30px;
+      width: 360px;
+    }
+    .art :global(.g1),
+    .art :global(.g2) {
+      width: 200px;
+    }
+  }
+  @media (max-width: 860px) {
+    .big {
+      margin-inline: calc(-1 * var(--gutter));
+      padding: 72px var(--gutter) 330px;
+      min-height: 0;
+    }
+    .txt {
+      max-width: none;
+    }
+    .art {
+      right: auto;
+      left: 50%;
+      bottom: 24px;
+      width: 260px;
+      translate: -50% 0;
+    }
+    .art :global(.g1),
+    .art :global(.g2) {
+      width: 150px;
+    }
+    .art :global(.g1) {
+      left: -44px;
+    }
+    .art :global(.g2) {
+      right: -40px;
+    }
+    .ridge {
+      mask-image: none;
+    }
+    .always ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* ---------- решта подій ---------- */
   .empty-wrap {
-    padding-bottom: var(--s9);
+    padding-bottom: var(--s7);
   }
   .empty {
     display: grid;
@@ -161,8 +427,10 @@ const jsonLd = {
   .acts {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: var(--s3);
+  }
+  .empty .acts {
+    justify-content: center;
     margin-top: var(--s3);
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -175,12 +443,6 @@ const jsonLd = {
       translate: 0 -12px;
     }
   }
-  .note {
-    padding-bottom: var(--s8);
-  }
-  .note a {
-    color: var(--portal-text);
-  }
   .group {
     padding-block: var(--s7);
   }
@@ -192,9 +454,6 @@ const jsonLd = {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: var(--s4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
   .card {
     display: grid;
@@ -226,14 +485,11 @@ const jsonLd = {
   .card h3 a:hover {
     color: var(--emerald);
   }
-  .sum {
+  .card .sum {
     color: var(--text-2);
   }
   .past {
     display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
     border-top: 2px solid var(--line);
   }
   .past a {

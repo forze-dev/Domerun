@@ -1,0 +1,127 @@
+---
+// Новорічна подія 2027. Дата старту, кінець і переможці: src/content/events/new-year-2027.md.
+import Base from '../../layouts/Base.astro';
+import NyHero from '../../components/event/NyHero.astro';
+import NyPlan from '../../components/event/NyPlan.astro';
+import NyDuel from '../../components/event/NyDuel.astro';
+import NySkins from '../../components/event/NySkins.astro';
+import NyHow from '../../components/event/NyHow.astro';
+import NyWinter from '../../components/event/NyWinter.astro';
+import NyBar from '../../components/event/NyBar.astro';
+import NyMusic from '../../components/event/NyMusic.astro';
+import NySanta from '../../components/event/NySanta.astro';
+import NyFaq from '../../components/event/NyFaq.astro';
+import NyFinal from '../../components/event/NyFinal.astro';
+import { getEvents, voteAttrs, voteEnd, voteState } from '../../lib/events';
+import { nyFaq, PAIRS } from '../../data/event-ny';
+import { SITE } from '../../config';
+
+const event = (await getEvents()).find((e) => e.id === 'new-year-2027')!;
+const { start, winners } = event.data;
+// помилка в id переможця не має тихо зникнути зі сторінки
+for (const [gun, skin] of Object.entries(winners)) {
+  const p = PAIRS.find((x) => x.gun === gun);
+  if (!p || (p.a.id !== skin && p.b.id !== skin)) throw new Error(`events/new-year-2027.md, winners: немає пари ${gun}: ${skin}`);
+}
+const state = voteState(event);
+const faq = nyFaq(start, voteEnd(event));
+const won = state === 'done' && Object.keys(winners).length > 0;
+
+const title = 'Новорічна подія на Minecraft-сервері 2027 | Domerun';
+const description =
+  'Новий рік на українському майнкрафт-сервері Domerun: голосування за новорічні скіни для 17 стволів, сніг на островах і святковий бар у рейді.';
+const image = '/og/new-year-2027.jpg';
+const home = new URL('/', Astro.site).href;
+const url = new URL('/events/new-year-2027', Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: 'uk',
+      isPartOf: { '@id': `${home}#website` },
+      about: { '@id': `${home}#game` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: new URL(image, Astro.site).href, width: 1200, height: 630 },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Головна', item: home },
+        { '@type': 'ListItem', position: 2, name: 'Події', item: new URL('/events', Astro.site).href },
+        { '@type': 'ListItem', position: 3, name: 'Новий рік 2027', item: url },
+      ],
+    },
+    // Event лише з відомою датою голосування
+    ...(start
+      ? [
+          {
+            '@type': 'Event',
+            '@id': `${url}#vote`,
+            name: 'Голосування за новорічні скіни зброї Domerun',
+            description: event.data.summary,
+            startDate: start.toISOString(),
+            endDate: voteEnd(event)!.toISOString(),
+            eventStatus: 'https://schema.org/EventScheduled',
+            eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+            location: { '@type': 'VirtualLocation', url },
+            image: [new URL(image, Astro.site).href],
+            inLanguage: 'uk',
+            isAccessibleForFree: true,
+            url,
+            organizer: { '@type': 'Organization', name: SITE.name, url: home },
+          },
+        ]
+      : []),
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      url: `${url}#faq`,
+      inLanguage: 'uk',
+      isPartOf: { '@id': `${url}#webpage` },
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} image={image} imageAlt="Новий рік 2027 на Domerun: засніжений острів під куполом і два новорічні скіни" jsonLd={jsonLd}>
+  <div class="ny" {...voteAttrs(event)}>
+    <NyHero />
+    <NyPlan />
+    {state === 'done' ? (
+      <>
+        <NySanta />
+        <NySkins winners={won ? winners : {}} />
+      </>
+    ) : (
+      <>
+        <NyDuel />
+        <NySkins />
+        <NyHow />
+      </>
+    )}
+    <NyWinter />
+    <NyBar />
+    <NyMusic />
+    {state !== 'done' && <NySanta />}
+    <NyFaq items={faq} />
+    <NyFinal />
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/vote.ts';
+  import '../../scripts/event-ny.ts';
+</script>
+
+<style>
+  .ny :global(.section) {
+    --section: clamp(64px, 7.4vw, 108px);
+  }
+</style>
