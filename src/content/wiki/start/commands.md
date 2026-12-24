@@ -63,7 +63,7 @@ keywords: [команди, dr, sd, party, home, storage, menu, register, login, 
 
 | Команда | Що робить |
 |---|---|
-| `/dr link КОД` | прив’язує [Telegram-бота](/wiki/start/telegram-bot); код показує бот. `/dr link off` відв’язує |
+| `/dr link КОД` | прив’язує твій нік до [міні-апу в Telegram](/wiki/start/telegram-bot); код дає міні-ап. `/dr link off` відв’язує |
 | `/dr tiktok нік` | вказує твій TikTok і подає [заявку](/wiki/start/tiktok-live#заявка-на-tiktok); без ніка показує нік і її стан, `/dr tiktok off` прибирає |
 | `/dr live` | після схвалення заявки підключає ефір, і [подарунки глядачів](/wiki/start/tiktok-live) діють на тебе |
 | `/dr live stop` | відключає ефір |

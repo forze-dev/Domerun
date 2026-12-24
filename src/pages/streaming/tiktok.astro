@@ -85,12 +85,12 @@ const rules: [string, string][] = [
   [`${STREAM.chestIslandS} с`, 'Стільки скриня стоїть на острові. Відкривай її правою кнопкою.'],
 ];
 const bots: [button: string, command: string, what: string][] = [
-  ['Увійти', '/dr link КОД', `прив’язує ігровий акаунт: код діє ${STREAM.codeMin} хвилин і лише один раз`],
-  ['Мій TikTok', '/tiktok', 'приймає нік і показує стан заявки; бот напише, коли адмін відповість'],
-  ['Почати стрім', '/live', 'підключає подарунки з твого ефіру; кнопка «Зупинити стрім» вимикає'],
-  ['Картинки для стріму', '/overlay', `надсилає ${STREAM.overlays} прозорих PNG з подарунками для ефіру`],
-  ['Моя статистика', '/stats', 'монети острова, рейди, вбивства, рекорди'],
-  ['Онлайн і рекорди', '/online · /records', 'хто зараз грає і найкращі результати сервера, навіть без входу'],
+  ['Прив’язати нік', '/dr link КОД', `ця команда в чаті гри прив’язує акаунт: код діє ${STREAM.codeMin} хвилин і лише один раз`],
+  ['Нік TikTok', 'вкладка «Стрім»', 'приймає нік і показує стан заявки; бот напише, коли адмін відповість'],
+  ['Почати стрім', 'вкладка «Стрім»', 'підключає подарунки з твого ефіру, тут же його можна зупинити'],
+  ['Картинки для стріму', '/overlay', `ця команда боту надсилає ${STREAM.overlays} прозорих PNG з подарунками для ефіру`],
+  ['Твоя статистика', 'вкладка «Гра»', 'монети острова, рейди, вбивства, рекорди'],
+  ['Онлайн і рекорди', 'вкладки «Гра» й «Рекорди»', 'хто зараз грає і найкращі результати сервера, навіть без прив’язки'],
 ];
 const wiped = ['монети острова й рану', 'сховище', 'шахтарі з їхніми скринями', 'рівень стенда спорядження', 'інвентар разом із бронею'];
 const kept = ['речі на стендах', 'звичайні скрині й блоки', 'енергія та досвід', 'квести, рекорди, статистика', 'лоти на ринку'];
@@ -178,7 +178,7 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
           <div class="mini s2" aria-hidden="true"><p class="mono chatline">/dr link КОД<i class="caret" data-blink></i></p></div>
           <h3>Вкажи нік TikTok</h3>
           <p>
-            У <a href={bot} rel="noopener">боті</a> натисни «Увійти», напиши в чаті гри <code>/dr link КОД</code> і відкрий «Мій TikTok».
+            У міні-апі <a href={bot} rel="noopener">бота</a> натисни «Прив’язати нік», надішли код у чаті гри: <code>/dr link КОД</code>. Потім впиши TikTok на вкладці «Стрім».
             Без бота: <code>/dr tiktok нік</code>.
           </p>
         </li>
@@ -194,7 +194,7 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
           <div class="mini s4" aria-hidden="true"><p class="mono onair" data-blink><i></i>Ефір підключено</p></div>
           <h3>Почни LIVE</h3>
           <p>
-            Увімкни ефір у TikTok, зайди на сервер і натисни «Почати стрім» у боті або напиши <code>/dr live</code>. Дочекайся «Ефір
+            Увімкни ефір у TikTok, зайди на сервер і натисни «Почати стрім» у міні-апі або напиши <code>/dr live</code>. Дочекайся «Ефір
             підключено», це може тривати до пів хвилини.
           </p>
         </li>
@@ -343,7 +343,7 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
           loading="lazy"
         />
         <figcaption>
-          Один із {STREAM.overlays} прозорих PNG, які надсилає бот (кнопка «Картинки для стріму»). У TikTok LIVE Studio чи OBS додай його як
+          Один із {STREAM.overlays} прозорих PNG, які надсилає бот на команду <code>/overlay</code>. У TikTok LIVE Studio чи OBS додай його як
           джерело «Зображення».
         </figcaption>
       </figure>
@@ -354,8 +354,8 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
     <div class="container">
       <div class="section-head">
         <Kicker>@{TG_BOT}</Kicker>
-        <h2 id="bot-title">Telegram-бот для стрімера</h2>
-        <p class="lead">Бот керує ефіром і показує, що діється на сервері, коли ти не в грі. Працює лише в особистому чаті.</p>
+        <h2 id="bot-title">Міні-ап у Telegram для стрімера</h2>
+        <p class="lead">Напиши боту будь-що й натисни «🚀 Запустити міні-ап». Там керування ефіром і все, що діється на сервері, коли ти не в грі.</p>
       </div>
       <div class="bot-grid">
         <ul class="cmds" role="list">
@@ -363,7 +363,7 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
             bots.map(([button, command, what]) => (
               <li>
                 <h3>{button}</h3>
-                <p><code>{command}</code> {what}.</p>
+                <p><code>{command}</code>{' '}{what}.</p>
               </li>
             ))
           }
@@ -371,14 +371,14 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
         <div class="tg" data-bot>
           <p class="tg-top mono"><span>@{TG_BOT}</span><span>приклад</span></p>
           <div class="tg-chat" aria-live="polite">
-            <p class="me" data-ask>Мій TikTok</p>
+            <p class="me" data-ask>Вкладка «Стрім»</p>
             <div class="it" data-answer="tt">
               <p>TikTok: <b>@твій_нік</b></p>
               <p>Заявка: схвалено.</p>
               <p>Ефір: не підключено</p>
             </div>
             <div class="it" data-answer="login" hidden>
-              <p>Зайдіть на сервер і напишіть у чаті гри:</p>
+              <p>Напиши це в чаті гри:</p>
               <p><code>/dr link КОД</code></p>
               <p>Код діє {STREAM.codeMin} хвилин і лише один раз.</p>
             </div>
@@ -391,15 +391,15 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
               <p>PNG файлами, прозорість зберігається</p>
             </div>
             <div class="it" data-answer="online" hidden>
-              <p>Тут бот покаже, хто зараз грає і де: на острові чи в рейді.</p>
+              <p>Тут видно, скільки гравців у грі. «Детальніше» покаже, хто де: на острові чи в рейді.</p>
             </div>
           </div>
-          <div class="tg-keys" role="group" aria-label="Приклад кнопок бота">
-            <button type="button" data-key="login" aria-pressed="false">Увійти</button>
-            <button type="button" data-key="tt" aria-pressed="true">Мій TikTok</button>
+          <div class="tg-keys" role="group" aria-label="Приклад дій у міні-апі">
+            <button type="button" data-key="login" aria-pressed="false">Прив’язати нік</button>
+            <button type="button" data-key="tt" aria-pressed="true">Вкладка «Стрім»</button>
             <button type="button" data-key="live" aria-pressed="false">Почати стрім</button>
-            <button type="button" data-key="online" aria-pressed="false">Онлайн</button>
-            <button type="button" data-key="pics" aria-pressed="false">Картинки для стріму</button>
+            <button type="button" data-key="online" aria-pressed="false">Вкладка «Гра»</button>
+            <button type="button" data-key="pics" aria-pressed="false">/overlay</button>
           </div>
         </div>
       </div>

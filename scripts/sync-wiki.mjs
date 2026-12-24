@@ -83,6 +83,9 @@ const data = {
   boosters: balance('boosters').boosters,
   shop: balance('shop').shops,
   quests: balance('quests').quests.sort((a, b) => a.order - b.order).map((q) => pick(q, ['id', 'order', 'nameUk', 'descriptionUk', 'target', 'reward'])),
+  // 0.14.0: квести бару й правила роздачі
+  barQuests: balance('bar_quests').quests.map((q) => pick(q, ['id', 'npc', 'type', 'mob', 'nameUk', 'goalUk', 'sizes', 'simple'])),
+  barRules: balance('bar_quests').rules,
   loot: balance('loot').entries,
   mines: {
     ...pick(mines, ['maxLevel', 'buyOverworld', 'buySpecial', 'priceNetherMult', 'priceEndMult', 'upgradePrices', 'overworldIntervalMin', 'overworldIntervalFactor', 'groups', 'special', 'food']),

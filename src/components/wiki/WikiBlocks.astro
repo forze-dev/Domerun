@@ -89,6 +89,26 @@ const mines = data.mines;
 const levels = Array.from({ length: mines.maxLevel }, (_, i) => i + 1);
 const interval = (min: number, level: number) => min * mines.overworldIntervalFactor ** (level - 1);
 const RARITY: [string, string][] = [['common', 'Звичайне'], ['uncommon', 'Непоширене'], ['rare', 'Рідкісне'], ['epic', 'Епічне'], ['legendary', 'Легендарне']];
+// Квести бару: числа з wiki.json (barQuests), формулювання умови без числа тут.
+const BAR_WHO: Record<string, string> = { hunter: 'Сірко', medic: 'Ліда', demolition: 'Кремінь', scout: 'Лиса' };
+const BAR_GOAL: Record<string, string> = {
+  clear: 'убий стільки мобів',
+  hunt: 'убий стільки мобів цього виду',
+  elites: 'убий стільки еліт',
+  minibosses: 'здолай стільки мінібосів',
+  no_hearts: 'пройди стільки кімнат, не втративши серця (не обов’язково поспіль)',
+  no_medkits: 'пройди стільки кімнат без аптечок (не обов’язково поспіль)',
+  well: 'скористайся колодязем стільки разів',
+  adrenaline: `убий стільки мобів за ${data.barRules.adrenalineWindowS} секунд`,
+  grenade: 'убий стільки мобів гранатами',
+  molotov: 'убий стільки мобів коктейлем Молотова',
+  rocket: 'влуч стільки разів із RPG-7 у боса чи мінібоса',
+  m32: 'убий стільки мобів із M32',
+  chests: 'відкрий стільки скринь (рахується вся паті)',
+  tempo: `стільки разів дійди до бару за ${data.barRules.tempoS} с після відкриття виходу`,
+  glock: 'убий стільки мобів із Glock 17',
+  arsenal: `убий по ${data.barRules.arsenalKills} мобів зі стількох різних стволів`,
+};
 const SPECIAL: Record<string, string> = { medkit: 'Аптечка', grenade: 'Граната', molotov: 'Коктейль Молотова', totem: 'Тотем безсмертя' };
 const ARMOR: [string, number][] = [
   ['Шкіра', cfg.armorLeather], ['Золото', cfg.armorGold], ['Мідь', cfg.armorCopper], ['Кольчуга', cfg.armorChain],
@@ -313,7 +333,7 @@ const phaseRow = (b: typeof gol) =>
               </tbody>
             </table>
           </div>
-          <p class="hud-note">З 0.13.1 склад залежить від кімнати рейду, а не від номера кімнати на рівні: від 2-1 до 3-4 у кожного торговця повний магазин з п’яти слотів. Реролл завжди дає іншу зброю того ж класу, а зброя, яка в тебе вже є, теж може випасти (дублікати можна купувати, кожну копію прокачуєш окремо). Реролл змінює зброю в межах слота: {cfg.rerollBase} монет, кожен наступний дорожчий у {fmt(cfg.rerollGrowth, 1)} раза. Продаж зброї: {pct(cfg.sellRatio)} вкладеного (сам ствол плюс його покращення). Характеристики й покращення зброї доступні у вкладках «Характеристики» й «Арсенал» магазину.</p>
+          <p class="hud-note">З 0.13.1 склад залежить від кімнати рейду, а не від номера кімнати на рівні: від 2-1 до 3-4 у бармена повний магазин з п’яти слотів. Реролл завжди дає іншу зброю того ж класу, а зброя, яка в тебе вже є, теж може випасти (дублікати можна купувати, кожну копію прокачуєш окремо). Реролл змінює зброю в межах слота: {cfg.rerollBase} монет, кожен наступний дорожчий у {fmt(cfg.rerollGrowth, 1)} раза. Продаж зброї: {pct(cfg.sellRatio)} вкладеного (сам ствол плюс його покращення). Характеристики й покращення зброї доступні у вкладках «Характеристики» й «Арсенал» магазину.</p>
         </div>
       )}
 
@@ -543,6 +563,30 @@ const phaseRow = (b: typeof gol) =>
                 <tr>
                   <th scope="row" colspan="4">Разом за всі квести</th>
                   <td class="n gold">{data.quests.reduce((s, q) => s + q.reward, 0)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {id === 'bar-quests' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Квести бару, таблиця">
+            <table>
+              <thead><tr><th scope="col">Хто дає</th><th scope="col">Квест</th><th scope="col">Що зробити</th><th scope="col" class="n">Легкий</th><th scope="col" class="n">Середній</th><th scope="col" class="n">Важкий</th></tr></thead>
+              <tbody>
+                {data.barQuests.map((q) => (
+                  <tr>
+                    <td>{BAR_WHO[q.npc]}</td>
+                    <th scope="row">{q.type === 'hunt' ? `Полювання: ${q.nameUk}` : q.nameUk}</th>
+                    <td class="wrap" style="min-width:30ch">{BAR_GOAL[q.type]}</td>
+                    {q.sizes.map((n) => <td class="n">{n}</td>)}
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row" colspan="3">Монет рану за квест</th>
+                  <td class="n gold">{data.barRules.rewardS1}</td><td class="n gold">{data.barRules.rewardS2}</td><td class="n gold">{data.barRules.rewardS3}</td>
                 </tr>
               </tbody>
             </table>

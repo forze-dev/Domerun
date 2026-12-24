@@ -1,5 +1,5 @@
 {
- "version": "0.13.10",
+ "version": "0.14.0",
  "mobDamageScale": 0.5,
  "weapons": [
   {
@@ -3014,6 +3014,348 @@
    "reward": 20
   }
  ],
+ "barQuests": [
+  {
+   "id": "clear",
+   "npc": "hunter",
+   "type": "clear",
+   "mob": "",
+   "nameUk": "Зачистка",
+   "goalUk": "Убий {n} мобів",
+   "sizes": [
+    220,
+    300,
+    400
+   ],
+   "simple": true
+  },
+  {
+   "id": "hunt_rotwalker",
+   "npc": "hunter",
+   "type": "hunt",
+   "mob": "rotwalker",
+   "nameUk": "Гнилоброд",
+   "goalUk": "Убий {n} Гнилобродів",
+   "sizes": [
+    100,
+    150,
+    200
+   ],
+   "simple": true
+  },
+  {
+   "id": "hunt_leaper",
+   "npc": "hunter",
+   "type": "hunt",
+   "mob": "leaper",
+   "nameUk": "Стрибунець",
+   "goalUk": "Убий {n} Стрибунців",
+   "sizes": [
+    40,
+    55,
+    75
+   ],
+   "simple": true
+  },
+  {
+   "id": "hunt_husk",
+   "npc": "hunter",
+   "type": "hunt",
+   "mob": "husk",
+   "nameUk": "Сухотник",
+   "goalUk": "Убий {n} Сухотників",
+   "sizes": [
+    30,
+    40,
+    60
+   ],
+   "simple": false
+  },
+  {
+   "id": "hunt_bonebow",
+   "npc": "hunter",
+   "type": "hunt",
+   "mob": "bonebow",
+   "nameUk": "Кістолук",
+   "goalUk": "Убий {n} Кістолуків",
+   "sizes": [
+    30,
+    40,
+    50
+   ],
+   "simple": false
+  },
+  {
+   "id": "hunt_jelly",
+   "npc": "hunter",
+   "type": "hunt",
+   "mob": "jelly",
+   "nameUk": "Драглик",
+   "goalUk": "Убий {n} Драгликів",
+   "sizes": [
+    30,
+    40,
+    50
+   ],
+   "simple": false
+  },
+  {
+   "id": "hunt_hisser",
+   "npc": "hunter",
+   "type": "hunt",
+   "mob": "hisser",
+   "nameUk": "Шипун",
+   "goalUk": "Убий {n} Шипунів",
+   "sizes": [
+    30,
+    40,
+    50
+   ],
+   "simple": false
+  },
+  {
+   "id": "hunt_brute",
+   "npc": "hunter",
+   "type": "hunt",
+   "mob": "brute",
+   "nameUk": "Броньоскіп",
+   "goalUk": "Убий {n} Броньоскіпів",
+   "sizes": [
+    30,
+    40,
+    50
+   ],
+   "simple": false
+  },
+  {
+   "id": "hunt_brewer",
+   "npc": "hunter",
+   "type": "hunt",
+   "mob": "brewer",
+   "nameUk": "Зіллєварка",
+   "goalUk": "Убий {n} Зіллєварок",
+   "sizes": [
+    30,
+    40,
+    50
+   ],
+   "simple": false
+  },
+  {
+   "id": "elites",
+   "npc": "hunter",
+   "type": "elites",
+   "mob": "",
+   "nameUk": "Еліта",
+   "goalUk": "Убий {n} елітних мобів",
+   "sizes": [
+    2,
+    3,
+    5
+   ],
+   "simple": true
+  },
+  {
+   "id": "minibosses",
+   "npc": "hunter",
+   "type": "minibosses",
+   "mob": "",
+   "nameUk": "Мінібоси",
+   "goalUk": "Здолай {n} мінібосів",
+   "sizes": [
+    2,
+    3,
+    4
+   ],
+   "simple": false
+  },
+  {
+   "id": "no_hearts",
+   "npc": "medic",
+   "type": "no_hearts",
+   "mob": "",
+   "nameUk": "Без втрат",
+   "goalUk": "Пройди {n} {кімнату|кімнати|кімнат}, не втративши серця",
+   "sizes": [
+    1,
+    2,
+    3
+   ],
+   "simple": true
+  },
+  {
+   "id": "no_medkits",
+   "npc": "medic",
+   "type": "no_medkits",
+   "mob": "",
+   "nameUk": "Без аптечок",
+   "goalUk": "Пройди {n} {кімнату|кімнати|кімнат} без аптечок",
+   "sizes": [
+    1,
+    2,
+    3
+   ],
+   "simple": true
+  },
+  {
+   "id": "well",
+   "npc": "medic",
+   "type": "well",
+   "mob": "",
+   "nameUk": "Колодязь",
+   "goalUk": "Скористайся колодязем {n} {раз|рази|разів}",
+   "sizes": [
+    1,
+    2,
+    3
+   ],
+   "simple": true
+  },
+  {
+   "id": "adrenaline",
+   "npc": "medic",
+   "type": "adrenaline",
+   "mob": "",
+   "nameUk": "Адреналін",
+   "goalUk": "Убий {n} мобів за 15 секунд",
+   "sizes": [
+    15,
+    30,
+    45
+   ],
+   "simple": false
+  },
+  {
+   "id": "grenade",
+   "npc": "demolition",
+   "type": "grenade",
+   "mob": "",
+   "nameUk": "Феєрверк",
+   "goalUk": "Убий {n} мобів гранатами",
+   "sizes": [
+    60,
+    100,
+    140
+   ],
+   "simple": false
+  },
+  {
+   "id": "molotov",
+   "npc": "demolition",
+   "type": "molotov",
+   "mob": "",
+   "nameUk": "Пекло",
+   "goalUk": "Убий {n} мобів коктейлем Молотова",
+   "sizes": [
+    60,
+    100,
+    140
+   ],
+   "simple": false
+  },
+  {
+   "id": "rocket",
+   "npc": "demolition",
+   "type": "rocket",
+   "mob": "",
+   "nameUk": "Ракета",
+   "goalUk": "Влуч {n} {раз|рази|разів} з РПГ-7 у боса чи мінібоса",
+   "sizes": [
+    5,
+    10,
+    15
+   ],
+   "simple": false
+  },
+  {
+   "id": "m32",
+   "npc": "demolition",
+   "type": "m32",
+   "mob": "",
+   "nameUk": "Канонада",
+   "goalUk": "Убий {n} мобів із M32",
+   "sizes": [
+    100,
+    200,
+    300
+   ],
+   "simple": false
+  },
+  {
+   "id": "chests",
+   "npc": "scout",
+   "type": "chests",
+   "mob": "",
+   "nameUk": "Скарбничка",
+   "goalUk": "Відкрий {n} {скриню|скрині|скринь} паті",
+   "sizes": [
+    4,
+    6,
+    8
+   ],
+   "simple": true
+  },
+  {
+   "id": "tempo",
+   "npc": "scout",
+   "type": "tempo",
+   "mob": "",
+   "nameUk": "Темп",
+   "goalUk": "Дійди {n} {раз|рази|разів} в бар за 60 с після відкриття виходу",
+   "sizes": [
+    2,
+    3,
+    4
+   ],
+   "simple": false
+  },
+  {
+   "id": "glock",
+   "npc": "scout",
+   "type": "glock",
+   "mob": "",
+   "nameUk": "Стара школа",
+   "goalUk": "Убий {n} мобів із Glock 17",
+   "sizes": [
+    100,
+    150,
+    200
+   ],
+   "simple": true
+  },
+  {
+   "id": "arsenal",
+   "npc": "scout",
+   "type": "arsenal",
+   "mob": "",
+   "nameUk": "Арсенал",
+   "goalUk": "Убий по 200 мобів із {n} різних стволів",
+   "sizes": [
+    2,
+    3,
+    4
+   ],
+   "simple": false
+  }
+ ],
+ "barRules": {
+  "rewardS1": 10,
+  "rewardS2": 20,
+  "rewardS3": 30,
+  "islandPerQuest": 1,
+  "islandMax": 6,
+  "maxActive": 2,
+  "earlyNpcsMin": 1,
+  "earlyNpcsMax": 2,
+  "lateNpcsMin": 2,
+  "lateNpcsMax": 4,
+  "earlyMaxSize": 2,
+  "adrenalineWindowS": 15,
+  "tempoS": 60,
+  "arsenalKills": 200,
+  "roomMobsMax": 400,
+  "chestsPerRoomMax": 3
+ },
  "loot": [
   {
    "source": "room1_clear",
