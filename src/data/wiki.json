@@ -1,5 +1,5 @@
 {
- "version": "0.14.1",
+ "version": "0.14.2",
  "mobDamageScale": 0.5,
  "weapons": [
   {
@@ -3355,6 +3355,120 @@
   "arsenalKills": 200,
   "roomMobsMax": 400,
   "chestsPerRoomMax": 1
+ },
+ "holiday": {
+  "rules": {
+   "candyDropChance": 0.1,
+   "candyBossEach": 5,
+   "candyRoomBossEach": 0,
+   "candyRaidCap": 100,
+   "giftXmasEach": 1,
+   "giftVoteEach": 10
+  },
+  "skins": [
+   {
+    "weapon": "glock17",
+    "cane": 1,
+    "stocking": 1,
+    "ornament": 1
+   },
+   {
+    "weapon": "beretta_m9",
+    "cane": 5,
+    "stocking": 15,
+    "ornament": 20
+   },
+   {
+    "weapon": "revolver",
+    "cane": 15,
+    "stocking": 15,
+    "ornament": 20
+   },
+   {
+    "weapon": "deagle",
+    "cane": 15,
+    "stocking": 15,
+    "ornament": 30
+   },
+   {
+    "weapon": "uzi",
+    "cane": 10,
+    "stocking": 40,
+    "ornament": 20
+   },
+   {
+    "weapon": "mp5",
+    "cane": 15,
+    "stocking": 30,
+    "ornament": 30
+   },
+   {
+    "weapon": "vector",
+    "cane": 15,
+    "stocking": 45,
+    "ornament": 25
+   },
+   {
+    "weapon": "p90",
+    "cane": 20,
+    "stocking": 40,
+    "ornament": 30
+   },
+   {
+    "weapon": "remington870",
+    "cane": 55,
+    "stocking": 25,
+    "ornament": 20
+   },
+   {
+    "weapon": "spas12",
+    "cane": 70,
+    "stocking": 40,
+    "ornament": 20
+   },
+   {
+    "weapon": "ak47",
+    "cane": 30,
+    "stocking": 55,
+    "ornament": 55
+   },
+   {
+    "weapon": "m4a1",
+    "cane": 30,
+    "stocking": 65,
+    "ornament": 65
+   },
+   {
+    "weapon": "aa12",
+    "cane": 85,
+    "stocking": 65,
+    "ornament": 20
+   },
+   {
+    "weapon": "scar_h",
+    "cane": 45,
+    "stocking": 65,
+    "ornament": 70
+   },
+   {
+    "weapon": "m32",
+    "cane": 95,
+    "stocking": 40,
+    "ornament": 85
+   },
+   {
+    "weapon": "rpg7",
+    "cane": 130,
+    "stocking": 20,
+    "ornament": 100
+   },
+   {
+    "weapon": "minigun",
+    "cane": 60,
+    "stocking": 145,
+    "ornament": 95
+   }
+  ]
  },
  "loot": [
   {

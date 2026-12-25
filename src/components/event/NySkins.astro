@@ -9,30 +9,32 @@ interface Props {
 }
 const { winners = {} } = Astro.props;
 const start = PAIRS.find((p) => p.gun === 'p90')!;
+const first = winners[start.gun] === start.b.id ? start.b : start.a;
+const named = Object.keys(winners).length > 0;
 ---
 
 <section class="section skins" id="skins" aria-labelledby="skins-title" data-skins>
   <SnowEdge seed={4} />
   <div class="container">
     <div class="head">
-      <Kicker>17 пар, 34 скіни</Kicker>
+      <Kicker>{named ? '17 переможців' : '17 пар, 34 скіни'}</Kicker>
       <h2 id="skins-title">{Object.keys(winners).length ? 'Новорічні скіни зброї: переможці голосування' : 'Новорічні скіни зброї: усі пари'}</h2>
-      <p class="lead">Це справжні 3D-моделі з гри в новому розмальованні. Торкнися скіна, і він з’явиться на вітрині: його можна покрутити.{!Object.keys(winners).length && <span data-when="done"> Переможців кожної пари додамо сюди.</span>}</p>
+      <p class="lead">Це справжні 3D-моделі з гри в новому розмальованні. Торкнися скіна, і він з’явиться на вітрині: його можна покрутити.{named && ' Рамкою позначено скіни, які обрали гравці: саме їх міняє Дід Мороз.'}{!Object.keys(winners).length && <span data-when="done"> Переможців кожної пари додамо сюди.</span>}</p>
     </div>
     <div class="cols">
-      <div class="show" data-stage data-gun={start.gun} data-skin={start.a.id}>
+      <div class="show" data-stage data-gun={start.gun} data-skin={first.id}>
         <div class="glass">
-          <Image src={skinImage(start.gun, start.a.id)} alt={`${start.name}, скін «${start.a.name}»`} widths={[420, 800]} sizes="(max-width: 1023px) 90vw, 480px" quality={82} loading="lazy" data-still />
+          <Image src={skinImage(start.gun, first.id)} alt={`${start.name}, скін «${first.name}»`} widths={[420, 800]} sizes="(max-width: 1023px) 90vw, 480px" quality={82} loading="lazy" data-still />
           <canvas data-gl hidden tabindex="0" role="img" aria-label="3D-модель, крути стрілками вліво й вправо"></canvas>
           <span class="podium" aria-hidden="true"></span>
         </div>
         <div class="plate">
           <p class="mono" data-t-gun>{start.name}</p>
-          <p class="big" data-t-skin aria-live="polite">{start.a.name}</p>
+          <p class="big" data-t-skin aria-live="polite">{first.name}</p>
           <div class="seg" role="group" aria-label="Вигляд ствола" data-seg>
             <button type="button" data-v="std" aria-pressed="false">Стандарт</button>
-            <button type="button" data-v="a" aria-pressed="true">{start.a.name}</button>
-            <button type="button" data-v="b" aria-pressed="false">{start.b.name}</button>
+            <button type="button" data-v="a" aria-pressed={first === start.a}>{start.a.name}</button>
+            <button type="button" data-v="b" aria-pressed={first === start.b}>{start.b.name}</button>
           </div>
         </div>
       </div>

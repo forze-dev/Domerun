@@ -86,6 +86,8 @@ const data = {
   // 0.14.0: квести бару й правила роздачі
   barQuests: balance('bar_quests').quests.map((q) => pick(q, ['id', 'npc', 'type', 'mob', 'nameUk', 'goalUk', 'sizes', 'simple'])),
   barRules: balance('bar_quests').rules,
+  // 0.14.2: цукерки й ціни новорічних скінів (зима 2026/27)
+  holiday: (({ rules, skins }) => ({ rules, skins }))(balance('holiday')),
   loot: balance('loot').entries,
   mines: {
     ...pick(mines, ['maxLevel', 'buyOverworld', 'buySpecial', 'priceNetherMult', 'priceEndMult', 'upgradePrices', 'overworldIntervalMin', 'overworldIntervalFactor', 'groups', 'special', 'food']),

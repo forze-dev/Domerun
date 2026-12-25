@@ -570,6 +570,27 @@ const phaseRow = (b: typeof gol) =>
         </div>
       )}
 
+      {id === 'holiday-prices' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Ціни новорічних скінів, таблиця">
+            <table>
+              <thead><tr><th scope="col">Скін для</th><th scope="col" class="n">Льодяники</th><th scope="col" class="n">Шкарпетки</th><th scope="col" class="n">Іграшки</th><th scope="col" class="n">Разом</th></tr></thead>
+              <tbody>
+                {data.holiday.skins.map((s) => (
+                  <tr>
+                    <th scope="row"><a href={weaponUrl(s.weapon)}>{data.weapons.find((w) => w.id === s.weapon)!.nameUk}</a></th>
+                    <td class="n">{s.cane}</td><td class="n">{s.stocking}</td><td class="n">{s.ornament}</td><td class="n gold">{s.cane + s.stocking + s.ornament}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row">Усі 17</th>
+                  {[sum(data.holiday.skins.map((s) => s.cane)), sum(data.holiday.skins.map((s) => s.stocking)), sum(data.holiday.skins.map((s) => s.ornament)), sum(data.holiday.skins.map((s) => s.cane + s.stocking + s.ornament))].map((n) => <td class="n gold">{n}</td>)}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
       {id === 'bar-quests' && (
         <div class="hud">
           <div class="hud-scroll" tabindex="0" role="region" aria-label="Квести бару, таблиця">

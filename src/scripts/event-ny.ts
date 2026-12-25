@@ -185,7 +185,7 @@ all(document, '[data-skins]').forEach((root) => {
     timer = window.setTimeout(() => {
       if (li.dataset.pair === gun) return;
       gun = li.dataset.pair!;
-      skin = one(li, '[data-show]').dataset.show!;
+      skin = (li.querySelector<HTMLElement>('.won [data-show]') ?? one(li, '[data-show]')).dataset.show!;
       void set();
     }, 140);
   }, { rootMargin: '-42% 0px -56% 0px' });
@@ -197,7 +197,7 @@ all(document, '[data-skins]').forEach((root) => {
       items.forEach((li) => (li.hidden = b.dataset.c !== 'all' && li.dataset.cls !== b.dataset.c));
       const first = items.find((li) => !li.hidden)!;
       gun = first.dataset.pair!;
-      skin = one(first, '[data-show]').dataset.show!;
+      skin = (first.querySelector<HTMLElement>('.won [data-show]') ?? one(first, '[data-show]')).dataset.show!;
       void set();
     }),
   );
@@ -356,7 +356,7 @@ all(document, '[data-music]').forEach((root) => {
 });
 
 // ---------------------------------------------------------------- цукерки
-all(document, '[data-santa]').forEach((root) => {
+all(document, '[data-moroz]').forEach((root) => {
   const sweets = all(root, '[data-candy]');
   all<HTMLButtonElement>(root, '[data-mob]').forEach((b) =>
     b.addEventListener('click', async () => {

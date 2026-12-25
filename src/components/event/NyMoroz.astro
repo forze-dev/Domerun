@@ -1,0 +1,355 @@
+---
+// Дід Мороз: звідки цукерки, скільки коштує кожен скін, як його вдягти. Числа з src/data/wiki.json (docs/balance/holiday*.csv гри).
+import { Image } from 'astro:assets';
+import Kicker from '../Kicker.astro';
+import moroz from '../../assets/events/did-moroz.png';
+import wiki from '../../data/wiki.json';
+import { PAIRS, skinImage } from '../../data/event-ny';
+import cane from '../../assets/events/candy-cane.png';
+import stocking from '../../assets/events/candy-stocking.png';
+import bauble from '../../assets/events/candy-bauble.png';
+import husk from '../../assets/mobs/husk-winter.png';
+import brute from '../../assets/mobs/brute-winter.png';
+import bonebow from '../../assets/mobs/bonebow-winter.png';
+interface Props {
+  /** переможці пар; порожньо, поки їх не названо */
+  winners?: Record<string, string>;
+}
+const { winners = {} } = Astro.props;
+const { rules, skins } = wiki.holiday;
+const chance = Math.round(rules.candyDropChance * 100);
+const prices = skins.map((s) => {
+  const p = PAIRS.find((x) => x.gun === s.weapon)!;
+  return { ...s, p, won: [p.a, p.b].find((k) => k.id === winners[p.gun]) };
+});
+const candies = [
+  { id: 'cane', img: cane, name: 'Льодяник', many: 'льодяників', alt: 'Смугастий льодяник-палиця' },
+  { id: 'stocking', img: stocking, name: 'Шкарпетка', many: 'шкарпеток', alt: 'Червона новорічна шкарпетка' },
+  { id: 'bauble', img: bauble, name: 'Іграшка', many: 'іграшок', alt: 'Червона куля на ялинку' },
+];
+const mobs = [
+  { img: bonebow, name: 'Кістолук' },
+  { img: brute, name: 'Броньоскіп' },
+  { img: husk, name: 'Сухотник' },
+];
+---
+
+<section class="section moroz" id="did-moroz" aria-labelledby="moroz-title" data-moroz>
+  <div class="container">
+    <div class="head">
+      <Kicker>Уже працює</Kicker>
+      <h2 id="moroz-title">Дід Мороз міняє цукерки на скіни</h2>
+      <p class="lead">Збирай цукерки в рейдах і неси їх Дідові Морозу на свій острів. Він там <b>до 14 січня включно</b>, а скіни лишаться в тебе назавжди.</p>
+    </div>
+
+    <div class="trade">
+      <div class="mobs">
+        <h3>1. Рейд</h3>
+        <p>Кожен убитий тобою моб має {chance} % шансу дати цукерку, до {rules.candyRaidCap} за рейд. Великий бос дає ще по {rules.candyBossEach} кожного виду понад ліміт. Торкнися моба!</p>
+        <div class="row">
+          {
+            mobs.map((m) => (
+              <button type="button" data-mob aria-label={`${m.name}: показати приклад здобичі`}>
+                <Image src={m.img} alt="" widths={[130, 260]} sizes="130px" quality={72} loading="lazy" />
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="sweets">
+        <h3>2. Три види цукерок</h3>
+        <ul role="list">
+          {
+            candies.map((c) => (
+              <li data-candy={c.id}>
+                <span class="hang"><Image src={c.img} alt={c.alt} widths={[110, 220]} sizes="110px" quality={84} loading="lazy" /></span>
+                <b>{c.name}</b>
+                <span class="num mono" data-count aria-label={`${c.name}, приклад лічильника`}>0</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="fine">Лічильник тут для прикладу, у гру він не переноситься.</p>
+      </div>
+      <div class="man">
+        <h3>3. Обмін</h3>
+        <p>Дід Мороз стоїть біля входу до храму, ліворуч. Клікни по ньому й обміняй цукерки на скін.</p>
+        <Image src={moroz} alt="Дід Мороз у червоному вбранні махає рукою" widths={[170, 340]} sizes="170px" quality={82} loading="lazy" />
+      </div>
+    </div>
+
+    <div class="shop">
+      <h3>Скільки коштує кожен скін</h3>
+      <ul role="list">
+        {
+          prices.map(({ p, won, ...s }) => (
+            <li>
+              <span class="pic">{(won ? [won] : [p.a, p.b]).map((k) => <Image src={skinImage(p.gun, k.id)} alt={won ? `Скін «${k.name}» для ${p.name}` : ''} widths={[120, 240]} sizes="120px" quality={76} loading="lazy" />)}</span>
+              <span class="who"><b>{won ? won.name : p.name}</b><span>{won ? p.name : 'переможець пари'}</span></span>
+              <span class="cost mono">
+                {candies.map((c) => {
+                  const n = s[c.id === 'bauble' ? 'ornament' : (c.id as 'cane' | 'stocking')];
+                  return <span><Image src={c.img} alt="" width={44} quality={80} loading="lazy" />{n}<span class="sr-only"> {c.many}</span></span>;
+                })}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <ol class="get" role="list">
+      <li><h3>Вдягни скін</h3><p>На острові відкрий <a href="/wiki/island/tablet">планшет</a> → «Інвентар» → «Скіни» → «Одягнути». Зняти можна будь-коли.</p></li>
+      <li><h3>Забери подарунок</h3><p>Планшет → «Бонус» → «Пошта». Там по {rules.giftXmasEach} цукерці кожного виду, а хто голосував, отримає ще по {rules.giftVoteEach}.</p></li>
+      <li><h3>Не відкладай</h3><p>Після 14 січня цукерки не падають і обміну немає. Куплені скіни лишаються. <a href="/wiki/island/did-moroz">Усе про Діда Мороза у вікі</a>.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .moroz {
+    background:
+      radial-gradient(50% 60% at 84% 60%, rgb(201 54 74 / 0.34), transparent 70%),
+      linear-gradient(var(--bg-deep), #2a1330 50%, var(--bg));
+    overflow-x: clip;
+  }
+  .head {
+    display: grid;
+    gap: var(--s3);
+    max-width: 820px;
+    margin-bottom: var(--s7);
+  }
+  .head b {
+    color: var(--gold);
+  }
+  .trade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.8fr);
+    gap: var(--s6);
+    border-bottom: 14px solid #eaf4ff;
+    box-shadow: 0 10px 0 #9fbdea;
+  }
+  .trade > div {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: var(--s2);
+    min-width: 0;
+  }
+  .trade > .sweets {
+    grid-template-rows: auto 1fr auto;
+  }
+  .sweets ul,
+  .row {
+    align-self: end;
+  }
+  .trade > div > h3 {
+    align-self: start;
+    color: #ffb3bb;
+  }
+  .trade p {
+    color: var(--text-2);
+  }
+  .row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: var(--s4);
+  }
+  button {
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+  }
+  .row button {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-inline: -8px;
+  }
+  .row :global(img) {
+    width: 100%;
+    max-height: 210px;
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .row button:nth-child(2) {
+    flex-grow: 1.35;
+    z-index: 1;
+  }
+  .sweets ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s3);
+  }
+  .sweets li {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+  .hang {
+    display: grid;
+    align-items: end;
+    justify-items: center;
+    height: 170px;
+    padding-top: 46px;
+    transform-origin: 50% 0;
+    background: linear-gradient(#cbb6f5, #cbb6f5) 50% 0 / 2px 48px no-repeat;
+  }
+  .hang :global(img) {
+    max-height: 120px;
+    width: auto;
+    max-width: 100px;
+    align-self: start;
+  }
+  .num {
+    min-width: 64px;
+    padding: 4px 10px;
+    background: #07050c;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  .fine {
+    padding-bottom: var(--s4);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+  .man :global(img) {
+    justify-self: center;
+    align-self: end;
+    width: 176px;
+    margin-top: var(--s3);
+  }
+  .shop {
+    margin-top: calc(var(--s7) + 10px);
+  }
+  .shop > h3,
+  .get h3 {
+    color: #ffb3bb;
+  }
+  .shop ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: 2px var(--s5);
+    margin-top: var(--s4);
+  }
+  .shop li {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s3);
+    min-height: 64px;
+    border-bottom: 2px solid rgb(203 182 245 / 0.16);
+  }
+  .pic {
+    display: flex;
+  }
+  .pic :global(img) {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    height: 48px;
+    object-fit: contain;
+  }
+  .who {
+    display: grid;
+    line-height: 1.25;
+  }
+  .who > span {
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+  .cost {
+    display: flex;
+    gap: var(--s2);
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .cost > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    min-width: 46px;
+  }
+  .cost :global(img) {
+    width: 20px;
+    height: 22px;
+    object-fit: contain;
+  }
+  .get {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s6);
+    margin-top: var(--s7);
+  }
+  .get p {
+    margin-top: var(--s2);
+    color: var(--text-2);
+  }
+  .get a {
+    color: var(--portal-text);
+  }
+  @media (max-width: 860px) {
+    .get {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hang {
+      animation: sway 3.8s ease-in-out infinite alternate;
+    }
+    li:nth-child(2) .hang {
+      animation-delay: -1.4s;
+    }
+    li:nth-child(3) .hang {
+      animation-delay: -2.7s;
+    }
+    @supports (animation-timeline: view()) {
+      .man :global(img) {
+        animation-name: come;
+        animation-timing-function: steps(10, jump-end);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+  @keyframes sway {
+    from {
+      rotate: -6deg;
+    }
+    to {
+      rotate: 6deg;
+    }
+  }
+  @keyframes come {
+    from {
+      translate: 120px 0;
+      opacity: 0;
+    }
+  }
+  @media (hover: hover) {
+    .row button:hover :global(img) {
+      filter: drop-shadow(0 0 0 #fff) brightness(1.15);
+    }
+  }
+  @media (max-width: 1023px) {
+    .trade {
+      gap: var(--s4);
+    }
+  }
+  @media (max-width: 720px) {
+    .trade {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s6);
+    }
+    .row {
+      max-width: 340px;
+      margin-inline: auto;
+    }
+  }
+</style>

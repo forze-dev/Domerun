@@ -145,6 +145,7 @@ export const BLOCK_TITLES: Record<string, string> = {
   'mine-special': 'Особлива шахта та їжа шахтаря',
   quests: 'Усі квести',
   'bar-quests': 'Усі квести бару',
+  'holiday-prices': 'Ціни новорічних скінів',
   armor: 'Броня в цифрах',
   'bestiary-mobs': 'Звичайні моби',
   'bestiary-elites': 'Еліти',
