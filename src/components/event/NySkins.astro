@@ -1,64 +1,67 @@
 ---
-// Вітрина: 17 пар, фільтр за класом і 3D-модель, яку можна крутити. Без JS лишаються всі картинки й описи.
+// Результат: 17 обраних скінів із цінами, фільтр за класом і 3D-модель, яку можна крутити. Без JS лишаються всі картинки й описи.
 import { Image } from 'astro:assets';
 import Kicker from '../Kicker.astro';
 import SnowEdge from './SnowEdge.astro';
-import { CLASSES, PAIRS, skinImage } from '../../data/event-ny';
+import cane from '../../assets/events/candy-cane.png';
+import stocking from '../../assets/events/candy-stocking.png';
+import ornament from '../../assets/events/candy-bauble.png';
+import { CLASSES, skinImage, type Chosen } from '../../data/event-ny';
 interface Props {
-  winners?: Record<string, string>;
+  skins: Chosen[];
 }
-const { winners = {} } = Astro.props;
-const start = PAIRS.find((p) => p.gun === 'p90')!;
-const first = winners[start.gun] === start.b.id ? start.b : start.a;
-const named = Object.keys(winners).length > 0;
+const { skins } = Astro.props;
+const first = skins.find((s) => s.gun === 'p90')!;
+const candies = [
+  { id: 'cane', img: cane, many: 'льодяників' },
+  { id: 'stocking', img: stocking, many: 'шкарпеток' },
+  { id: 'ornament', img: ornament, many: 'іграшок' },
+] as const;
 ---
 
 <section class="section skins" id="skins" aria-labelledby="skins-title" data-skins>
   <SnowEdge seed={4} />
   <div class="container">
     <div class="head">
-      <Kicker>{named ? '17 переможців' : '17 пар, 34 скіни'}</Kicker>
-      <h2 id="skins-title">{Object.keys(winners).length ? 'Новорічні скіни зброї: переможці голосування' : 'Новорічні скіни зброї: усі пари'}</h2>
-      <p class="lead">Це справжні 3D-моделі з гри в новому розмальованні. Торкнися скіна, і він з’явиться на вітрині: його можна покрутити.{named && ' Рамкою позначено скіни, які обрали гравці: саме їх міняє Дід Мороз.'}{!Object.keys(winners).length && <span data-when="done"> Переможців кожної пари додамо сюди.</span>}</p>
+      <Kicker>Голосування завершено</Kicker>
+      <h2 id="skins-title">17 скінів зброї, які обрали гравці</h2>
+      <p class="lead">Усі вони вже в грі. Ціна вказана в цукерках, міняє їх <a href="#did-moroz">Дід Мороз на твоєму острові</a>. Торкнися скіна й покрути його в 3D.</p>
     </div>
     <div class="cols">
-      <div class="show" data-stage data-gun={start.gun} data-skin={first.id}>
+      <div class="show" data-stage data-gun={first.gun} data-skin={first.id}>
         <div class="glass">
-          <Image src={skinImage(start.gun, first.id)} alt={`${start.name}, скін «${first.name}»`} widths={[420, 800]} sizes="(max-width: 1023px) 90vw, 480px" quality={82} loading="lazy" data-still />
+          <Image src={skinImage(first.gun, first.id)} alt={`${first.gunName}, скін «${first.name}»`} widths={[420, 800]} sizes="(max-width: 1023px) 90vw, 480px" quality={82} loading="lazy" data-still />
           <canvas data-gl hidden tabindex="0" role="img" aria-label="3D-модель, крути стрілками вліво й вправо"></canvas>
           <span class="podium" aria-hidden="true"></span>
         </div>
         <div class="plate">
-          <p class="mono" data-t-gun>{start.name}</p>
+          <p class="mono" data-t-gun>{first.gunName}</p>
           <p class="big" data-t-skin aria-live="polite">{first.name}</p>
           <div class="seg" role="group" aria-label="Вигляд ствола" data-seg>
             <button type="button" data-v="std" aria-pressed="false">Стандарт</button>
-            <button type="button" data-v="a" aria-pressed={first === start.a}>{start.a.name}</button>
-            <button type="button" data-v="b" aria-pressed={first === start.b}>{start.b.name}</button>
+            <button type="button" data-v="new" aria-pressed="true">{first.name}</button>
           </div>
         </div>
       </div>
 
       <div class="wall">
         <div class="filter" role="group" aria-label="Клас зброї" data-filter>
-          <button type="button" data-c="all" aria-pressed="true">Усі <b>{PAIRS.length}</b></button>
-          {CLASSES.map(([id, name]) => <button type="button" data-c={id} aria-pressed="false">{name} <b>{PAIRS.filter((p) => p.cls === id).length}</b></button>)}
+          <button type="button" data-c="all" aria-pressed="true">Усі <b>{skins.length}</b></button>
+          {CLASSES.map(([id, name]) => <button type="button" data-c={id} aria-pressed="false">{name} <b>{skins.filter((s) => s.cls === id).length}</b></button>)}
         </div>
-        <ul class="pairs" role="list">
+        <ul class="list" role="list">
           {
-            PAIRS.map((p) => (
-              <li data-cls={p.cls} data-pair={p.gun} data-name={p.name}>
-                <h3><a href={p.wiki}>{p.name}</a></h3>
-                <div class="two">
-                  {[p.a, p.b].map((s, i) => (
-                    <div class:list={['skin', `s${i}`, winners[p.gun] && (winners[p.gun] === s.id ? 'won' : 'lost')]}>
-                      <button type="button" data-show={s.id} data-skin-name={s.name} aria-label={`Показати на вітрині: ${p.name}, ${s.name}`}>
-                        <Image src={skinImage(p.gun, s.id)} alt={`Новорічний скін «${s.name}» для ${p.name}`} widths={[200, 360]} sizes="(max-width: 720px) 42vw, 190px" quality={76} loading="lazy" />
-                      </button>
-                      <p><b>{s.name}</b>{winners[p.gun] === s.id && <em>Переможець</em>} <span>{s.look}</span></p>
-                    </div>
-                  ))}
-                </div>
+            skins.map((s) => (
+              <li class="skin" data-cls={s.cls} data-pair={s.gun} data-name={s.gunName}>
+                <button type="button" data-show={s.id} data-skin-name={s.name} aria-label={`Показати на вітрині: ${s.gunName}, ${s.name}`}>
+                  <Image src={skinImage(s.gun, s.id)} alt={`Новорічний скін «${s.name}» для ${s.gunName}`} widths={[200, 420]} sizes="(max-width: 720px) 44vw, 290px" quality={78} loading="lazy" />
+                </button>
+                <h3>{s.name}</h3>
+                <p class="gun"><a href={s.wiki}>{s.gunName}</a></p>
+                <p class="cost mono">
+                  {candies.map((c) => <span><Image src={c.img} alt="" width={44} quality={80} loading="lazy" />{s.price[c.id]}<span class="sr-only"> {c.many}</span></span>)}
+                </p>
+                <p class="look">{s.look}</p>
               </li>
             ))
           }
@@ -154,7 +157,7 @@ const named = Object.keys(winners).length > 0;
   }
   .seg {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2px;
     margin-top: var(--s3);
     padding: 4px;
@@ -205,39 +208,66 @@ const named = Object.keys(winners).length > 0;
   .filter button[aria-pressed='true'] b {
     color: #46538c;
   }
-  .pairs li {
-    padding-block: var(--s4) var(--s5);
-    border-top: 2px solid rgb(143 216 255 / 0.18);
+  .head a {
+    color: var(--portal-text);
   }
-  .pairs li[hidden] {
-    display: none;
-  }
-  h3 {
-    margin-bottom: var(--s3);
-    font-family: var(--font-display), sans-serif;
-    font-weight: 700;
-    font-size: 1.25rem;
-  }
-  h3 a {
-    text-decoration: none;
-    border-bottom: 2px solid rgb(143 216 255 / 0.4);
-  }
-  h3 a:hover {
-    color: var(--emerald);
-  }
-  .two {
+  .list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s4);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s6) var(--s4);
   }
   .skin {
     min-width: 0;
+  }
+  .skin[hidden] {
+    display: none;
+  }
+  h3 {
+    margin-top: var(--s3);
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  .gun a {
+    display: inline-block;
+    padding-block: 4px;
+    color: var(--text-2);
+    text-decoration: none;
+    border-bottom: 2px solid rgb(143 216 255 / 0.3);
+  }
+  .gun a:hover {
+    color: var(--emerald);
+  }
+  .cost {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px var(--s4);
+    margin-top: var(--s3);
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .cost > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cost :global(img) {
+    width: 22px;
+    height: 24px;
+    object-fit: contain;
+  }
+  .look {
+    margin-top: var(--s2);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--text-2);
   }
   .skin button {
     display: grid;
     place-items: center;
     width: 100%;
-    height: 132px;
+    height: 156px;
     padding: var(--s3);
     background: radial-gradient(closest-side, rgb(143 170 255 / 0.3), transparent), #221b40;
     box-shadow:
@@ -246,48 +276,25 @@ const named = Object.keys(winners).length > 0;
   }
   .skin button :global(img) {
     width: 100%;
-    height: 108px;
+    height: 128px;
     object-fit: contain;
     transition: rotate var(--t-slow) var(--ease), scale var(--t-slow) var(--ease);
   }
   .skin button:global(.shown) {
     box-shadow: inset 0 0 0 3px var(--emerald);
   }
-  .skin p {
-    margin-top: var(--s2);
-    font-size: 0.9375rem;
-    line-height: 1.45;
-    color: var(--text-2);
-  }
-  .skin p b {
-    color: var(--text);
-  }
-  .skin p span {
-    display: block;
-    font-size: 0.875rem;
-  }
-  .skin em {
-    margin-left: var(--s2);
-    padding: 2px 8px;
-    background: var(--gold);
-    color: var(--bg);
-    font-style: normal;
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
-  .won button {
-    box-shadow: inset 0 0 0 3px var(--gold);
-  }
-  .lost {
-    opacity: 0.62;
-  }
   @media (hover: hover) {
     .skin button:hover :global(img) {
       scale: 1.09;
       rotate: -4deg;
     }
-    .s1 button:hover :global(img) {
-      rotate: 4deg;
+  }
+  @media (min-width: 1200px) {
+    .cols {
+      grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+    }
+    .list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   @media (max-width: 1023px) {
@@ -351,8 +358,18 @@ const named = Object.keys(winners).length > 0;
     }
   }
   @media (max-width: 720px) {
-    .two {
-      gap: var(--s3);
+    .list {
+      gap: var(--s5) var(--s3);
+    }
+    h3 {
+      font-size: 1.0625rem;
+    }
+    .cost {
+      gap: 2px var(--s2);
+      font-size: 0.875rem;
+    }
+    .cost :global(img) {
+      width: 17px;
     }
     .skin button {
       height: 108px;

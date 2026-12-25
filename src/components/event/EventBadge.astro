@@ -1,19 +1,18 @@
 ---
-// Значок події у hero головної. Стан той самий, що на сторінці події.
-import { getEvents, voteAttrs } from '../../lib/events';
+// Значок події у hero головної.
+import { getEvents } from '../../lib/events';
 const e = (await getEvents()).find((x) => x.id === 'new-year-2027');
 ---
 
 {
   e && (
-    <a class="badge winter-only" href={`/events/${e.id}`} {...voteAttrs(e)}>
+    <a class="badge winter-only" href={`/events/${e.id}`}>
       <svg viewBox="0 0 7 7" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">
         <path fill="currentColor" d="M3 0h1v7H3zM0 3h7v1H0zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5zM2 2h3v3H2z" />
       </svg>
       <span>
         <b>{e.data.title}</b>
-        <span data-when="live">Голосування триває: обери 17 скінів</span>
-        <span data-when="done">Дід Мороз міняє цукерки на скіни</span>
+        <span>Дід Мороз міняє цукерки на скіни</span>
       </span>
       <i aria-hidden="true" />
     </a>

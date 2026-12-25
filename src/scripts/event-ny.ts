@@ -1,4 +1,4 @@
-// Новорічна сторінка: сніг, проба голосування, вітрина, порівняння островів, бар, музика, цукерки.
+// Новорічна сторінка: сніг, вітрина, порівняння островів, бар, музика, цукерки.
 // Увесь зміст є в HTML, скрипт додає рух і дотик. Без reduced motion все міняється одразу.
 import './snow';
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,114 +12,6 @@ all(document, '[data-calendar]').forEach((cal) => {
   const td = cal.querySelector(`[data-day="${day}"]`);
   td?.classList.add('today');
   td?.setAttribute('aria-current', 'date');
-});
-
-// ---------------------------------------------------------------- проба голосування
-interface S { n: string; l: string; i: string; t: string }
-all(document, '[data-duel]').forEach((root) => {
-  const pairs: { n: string; s: [S, S] }[] = JSON.parse(root.dataset.pairs!);
-  const cards = all(root, '[data-card]'), picks = all<HTMLButtonElement>(root, '[data-pick]'), slots = all(root, '[data-slot]'), pips = all(root, '.pips i');
-  const play = one(root, '[data-play]'), end = one(root, '[data-end-panel]'), gun = one(root, '[data-gun]'), num = one(root, '[data-n]');
-  let at = 0, busy = false;
-  const preload = (i: number) => pairs[i]?.s.forEach((s) => (new Image().src = s.i));
-  const show = () => {
-    const p = pairs[at];
-    gun.textContent = p.n;
-    num.textContent = String(at + 1);
-    pips.forEach((e, i) => (e.className = i < at ? 'ok' : i === at ? 'cur' : ''));
-    cards.forEach((c, i) => {
-      const img = one<HTMLImageElement>(c, 'img');
-      img.removeAttribute('srcset');
-      img.src = p.s[i].i;
-      img.alt = `${p.n}, скін «${p.s[i].n}»`;
-      one(c, '[data-name]').textContent = p.s[i].n;
-      one(c, '[data-look]').textContent = p.s[i].l;
-      one(picks[i], '[data-label]').textContent = p.s[i].n;
-    });
-    preload(at + 1);
-  };
-  const choose = async (side: number, from = 0) => {
-    if (busy || at >= pairs.length) return;
-    busy = true;
-    const dir = side ? 1 : -1, win = cards[side], lose = cards[1 - side];
-    const slot = slots[at], s = pairs[at].s[side];
-    const thumb = document.createElement('img');
-    thumb.src = s.t;
-    thumb.alt = `${pairs[at].n}: ${s.n}`;
-    slot.replaceChildren(thumb);
-    slot.title = `${pairs[at].n}: ${s.n}`;
-    if (!still.matches) {
-      const a = win.getBoundingClientRect(), b = slot.getBoundingClientRect();
-      const low = b.top > innerHeight - 20; // полиця за краєм екрана: картка летить просто вниз
-      const dx = low ? 0 : b.left + b.width / 2 - a.left - a.width / 2, dy = low ? innerHeight - a.top : b.top + b.height / 2 - a.top - a.height / 2;
-      const x = [
-        move(lose, [{ transform: 'none', opacity: 1 }, { transform: `translate(${-dir * 130}%, 40px) rotate(${-dir * 26}deg)`, opacity: 0 }], 380, 'cubic-bezier(.5,0,.8,.5)', 'forwards'),
-        move(win, [{ transform: `translateX(${from}px)`, opacity: 1 }, { transform: 'scale(1.05)', opacity: 1, offset: 0.35 }, { transform: `translate(${dx}px, ${dy}px) scale(.12)`, opacity: 0.5 }], 520, 'cubic-bezier(.4,0,.6,1)', 'forwards'),
-      ];
-      await Promise.all(x.map((k) => k?.finished.catch(() => {})));
-      x.forEach((k) => k?.cancel());
-      move(thumb, [{ transform: 'scale(1.5)' }, { transform: 'none' }], 200, 'steps(4)');
-    }
-    cards.forEach((c) => (c.style.transform = ''));
-    at++;
-    if (at < pairs.length) {
-      show();
-      cards.forEach((c, i) => move(c, [{ transform: `translateY(-26px) rotate(${i ? 3 : -3}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], 260, 'steps(6)'));
-    } else {
-      pips.forEach((e) => (e.className = 'ok'));
-      play.hidden = true;
-      end.hidden = false;
-      end.focus({ preventScroll: true });
-      move(end, [{ transform: 'scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], 320);
-    }
-    busy = false;
-  };
-  picks.forEach((b, i) => b.addEventListener('click', () => void choose(i)));
-  cards.forEach((c, i) => {
-    let x0 = 0, dx = 0, on = false;
-    c.addEventListener('pointerdown', (e) => {
-      if (busy) return;
-      on = true;
-      x0 = e.clientX;
-      dx = 0;
-      c.setPointerCapture(e.pointerId);
-    });
-    c.addEventListener('pointermove', (e) => {
-      if (!on) return;
-      dx = e.clientX - x0;
-      c.style.transform = `translateX(${dx}px) rotate(${dx / 26}deg)`;
-    });
-    const up = (go: boolean) => {
-      if (!on) return;
-      on = false;
-      // картку тягнуть назовні або просто торкаються: це вибір саме її
-      if (go && (Math.abs(dx) > 70 || Math.abs(dx) < 5)) void choose(i, dx);
-      else c.style.transform = '';
-    };
-    c.addEventListener('pointerup', () => up(true));
-    c.addEventListener('pointercancel', () => up(false));
-  });
-  let near = false;
-  new IntersectionObserver(([e]) => {
-    near = e.isIntersecting;
-    if (near && at === 0) preload(1);
-  }, { threshold: 0.6 }).observe(one(root, '.table'));
-  addEventListener('keydown', (e) => {
-    const t = e.target as HTMLElement;
-    if (!near || play.hidden || e.altKey || e.ctrlKey || e.metaKey || t.closest('input, canvas, [data-view]')) return;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault();
-      void choose(e.key === 'ArrowRight' ? 1 : 0);
-    }
-  });
-  one(root, '[data-again]').addEventListener('click', () => {
-    if (busy) return;
-    at = 0;
-    slots.forEach((s, i) => ((s.innerHTML = `<span class="sr-only">${pairs[i].n}: ще не вибрано</span>`), (s.title = pairs[i].n)));
-    end.hidden = true;
-    play.hidden = false;
-    show();
-  });
 });
 
 // ---------------------------------------------------------------- вітрина
@@ -173,7 +65,7 @@ all(document, '[data-skins]').forEach((root) => {
       void set();
     }),
   );
-  // гортаєш список, і вітрина сама показує пару навпроти
+  // гортаєш список, і вітрина сама показує скін навпроти
   let pinned = 0;
   root.addEventListener('click', () => (pinned = scrollY));
   let timer = 0;
@@ -185,7 +77,7 @@ all(document, '[data-skins]').forEach((root) => {
     timer = window.setTimeout(() => {
       if (li.dataset.pair === gun) return;
       gun = li.dataset.pair!;
-      skin = (li.querySelector<HTMLElement>('.won [data-show]') ?? one(li, '[data-show]')).dataset.show!;
+      skin = one(li, '[data-show]').dataset.show!;
       void set();
     }, 140);
   }, { rootMargin: '-42% 0px -56% 0px' });
@@ -197,7 +89,7 @@ all(document, '[data-skins]').forEach((root) => {
       items.forEach((li) => (li.hidden = b.dataset.c !== 'all' && li.dataset.cls !== b.dataset.c));
       const first = items.find((li) => !li.hidden)!;
       gun = first.dataset.pair!;
-      skin = (first.querySelector<HTMLElement>('.won [data-show]') ?? one(first, '[data-show]')).dataset.show!;
+      skin = one(first, '[data-show]').dataset.show!;
       void set();
     }),
   );

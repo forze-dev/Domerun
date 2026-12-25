@@ -4,20 +4,18 @@ import Base from '../layouts/Base.astro';
 import Kicker from '../components/Kicker.astro';
 import Button from '../components/Button.astro';
 import Countdown from '../components/Countdown.astro';
-import VoteClock from '../components/event/VoteClock.astro';
 import Garland from '../components/event/Garland.astro';
-import { getEventGroups, formatDay, formatDayYear, voteAttrs, voteEnd, formatDateTime, type EventEntry } from '../lib/events';
+import { getEventGroups, formatDay, formatDayYear, type EventEntry } from '../lib/events';
 import { HUB_PATH, TG_BOT } from '../config';
 import island from '../assets/events/island-winter.png';
 import ridge from '../assets/events/ridge.png';
 import candy from '../assets/events/skins/hero_candy.png';
-import elf from '../assets/events/skins/hero_elf.png';
+import cap from '../assets/events/skins/beretta_m9_cap.png';
 
 const { all, active, upcoming, past } = await getEventGroups();
 const base = new URL('/', Astro.site).href.replace(/\/$/, '');
 // велика подія з власною сторінкою стоїть зверху, решта списками
 const feature = [...active, ...upcoming].find((e) => e.data.landing);
-const until = feature && formatDateTime(voteEnd(feature)!);
 const plain = (l: EventEntry[]) => l.flatMap((e) => (e !== feature && e.data.start ? [{ ...e, data: { ...e.data, start: e.data.start } }] : []));
 const live = [
   { id: 'active', title: 'Зараз іде', items: plain(active) },
@@ -28,7 +26,7 @@ const title = 'Події Domerun на українському майнкраф
 const description =
   all.length === 0
     ? 'Події майнкрафт-сервера Domerun, кооперативного рогалика-шутера: дати, таймери, правила й нагороди. Зараз подій немає, слідкуй за оновленнями.'
-    : 'Події майнкрафт-сервера Domerun: що триває зараз, що скоро почнеться і що вже минуло. Новий рік 2027: Дід Мороз міняє цукерки з рейдів на скіни зброї.';
+    : 'Події майнкрафт-сервера Domerun: що триває зараз, що скоро почнеться і що вже минуло. Новий рік 2027: 17 скінів зброї, які обрали гравці.';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -63,7 +61,7 @@ const jsonLd = {
 
   {
     feature && (
-      <section class="feature" aria-labelledby="ny-title" {...voteAttrs(feature)}>
+      <section class="feature" aria-labelledby="ny-title">
         <div class="container">
           <article class="big">
             <canvas data-snow="back" aria-hidden="true" />
@@ -71,27 +69,24 @@ const jsonLd = {
             <div class="art" aria-hidden="true">
               <Image class="isle" src={island} alt="" widths={[300, 480, 760]} sizes="(max-width: 860px) 260px, 440px" quality={74} loading="eager" fetchpriority="high" />
               <Image class="g1" src={candy} alt="" widths={[260, 460]} sizes="(max-width: 860px) 150px, 270px" quality={80} loading="eager" />
-              <Image class="g2" src={elf} alt="" widths={[260, 460]} sizes="(max-width: 860px) 150px, 270px" quality={80} loading="eager" />
+              <Image class="g2" src={cap} alt="" widths={[260, 460]} sizes="(max-width: 860px) 150px, 270px" quality={80} loading="eager" />
             </div>
             <div class="ridge" aria-hidden="true">
               <Image src={ridge} alt="" widths={[900, 1400]} sizes="1240px" quality={70} loading="eager" />
             </div>
             <div class="txt">
               <p class="state mono">
-                <span data-when="live">Триває голосування</span>
-                <span data-when="done">Триває до 14 січня</span>
+                Триває до 14 січня
               </p>
               <h2 id="ny-title">
                 <a href={`/events/${feature.id}`}>{feature.data.title}</a>
               </h2>
               <p class="sum">{feature.data.summary}</p>
               <p class="when">
-                <span data-when="live">Голосування в Telegram-боті відкрите до {until}. До кінця вибір можна змінити.</span>
-                <span data-when="done">Дід Мороз стоїть на кожному острові й міняє цукерки на скіни до 14 січня включно.</span>
+                Голосування завершено. Подивись, які скіни обрали гравці й скільки цукерок вони коштують.
               </p>
-              <VoteClock />
               <div class="acts">
-                <Button href={`/events/${feature.id}`}>Що буде на події</Button>
+                <Button href={`/events/${feature.id}#skins`}>17 обраних скінів</Button>
                 <Button href={`/events/${feature.id}#did-moroz`} variant="ghost">
                   Як отримати скін
                 </Button>
@@ -197,8 +192,7 @@ const jsonLd = {
 </Base>
 
 <script>
-  import '../scripts/vote.ts';
-  import '../scripts/snow.ts';
+    import '../scripts/snow.ts';
 </script>
 
 <style>
@@ -253,16 +247,10 @@ const jsonLd = {
   }
   .state {
     padding: 4px 12px;
-    background: var(--gold);
+    background: var(--winter);
     color: var(--bg);
     font-size: 0.875rem;
     font-weight: 700;
-  }
-  [data-vote='live'] .state {
-    background: var(--emerald);
-  }
-  [data-vote='done'] .state {
-    background: var(--winter);
   }
   .big h2 {
     font-size: var(--fs-px-xl);
@@ -303,7 +291,7 @@ const jsonLd = {
     left: -86px;
   }
   .art :global(.g2) {
-    right: -48px;
+    right: -28px;
     top: 52%;
   }
   .ridge {

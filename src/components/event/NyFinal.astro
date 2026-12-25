@@ -1,11 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import Button from '../Button.astro';
-import VoteClock from './VoteClock.astro';
 import snowman from '../../assets/events/snowman.png';
 import ridge from '../../assets/events/ridge.png';
-import { HUB_PATH, TG_BOT } from '../../config';
-const bot = `https://t.me/${TG_BOT}`;
+import { HUB_PATH } from '../../config';
 ---
 
 <section class="final" aria-labelledby="final-title">
@@ -13,14 +11,10 @@ const bot = `https://t.me/${TG_BOT}`;
   <div class="ridge" aria-hidden="true"><Image src={ridge} alt="" widths={[900, 1400, 1920]} sizes="(max-width: 720px) 900px, 100vw" quality={70} loading="lazy" /></div>
   <div class="container in">
     <div class="copy">
-      <h2 id="final-title"><span data-when="live">Твій голос ще рахується</span><span data-when="done">Зустрінь зиму на сервері</span></h2>
-      <p class="lead" data-when="live">17 пар, по одному вибору на кожну. Передумав? До кінця голосування вибір можна змінити.</p>
-      <p class="lead" data-when="done">Дід Мороз, сніг на островах і святковий бар чекають до 14 січня включно.</p>
-      <VoteClock />
+      <h2 id="final-title">Зустрінь зиму на сервері</h2>
+      <p class="lead">Дід Мороз, сніг на островах і святковий бар чекають до 14 січня включно.</p>
       <div class="ctas">
-        <span data-when="live"><Button href={bot}>Голосувати в Telegram</Button></span>
-        <span data-when="done"><Button href="/#start">Як зайти на сервер</Button></span>
-        <span data-when="live"><Button href="/#start" variant="ghost">Як зайти на сервер</Button></span>
+        <Button href="/#start">Як зайти на сервер</Button>
       </div>
       <p class="links">
         <a href="/wiki/weapons">Зброя у вікі</a>

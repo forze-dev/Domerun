@@ -1,31 +1,21 @@
 ---
-// Дід Мороз: звідки цукерки, скільки коштує кожен скін, як його вдягти. Числа з src/data/wiki.json (docs/balance/holiday*.csv гри).
+// Дід Мороз: звідки цукерки, як обміняти й змінити скін. Числа з src/data/wiki.json (docs/balance/holiday*.csv гри).
 import { Image } from 'astro:assets';
 import Kicker from '../Kicker.astro';
 import moroz from '../../assets/events/did-moroz.png';
 import wiki from '../../data/wiki.json';
-import { PAIRS, skinImage } from '../../data/event-ny';
 import cane from '../../assets/events/candy-cane.png';
 import stocking from '../../assets/events/candy-stocking.png';
 import bauble from '../../assets/events/candy-bauble.png';
 import husk from '../../assets/mobs/husk-winter.png';
 import brute from '../../assets/mobs/brute-winter.png';
 import bonebow from '../../assets/mobs/bonebow-winter.png';
-interface Props {
-  /** переможці пар; порожньо, поки їх не названо */
-  winners?: Record<string, string>;
-}
-const { winners = {} } = Astro.props;
-const { rules, skins } = wiki.holiday;
+const { rules } = wiki.holiday;
 const chance = Math.round(rules.candyDropChance * 100);
-const prices = skins.map((s) => {
-  const p = PAIRS.find((x) => x.gun === s.weapon)!;
-  return { ...s, p, won: [p.a, p.b].find((k) => k.id === winners[p.gun]) };
-});
 const candies = [
-  { id: 'cane', img: cane, name: 'Льодяник', many: 'льодяників', alt: 'Смугастий льодяник-палиця' },
-  { id: 'stocking', img: stocking, name: 'Шкарпетка', many: 'шкарпеток', alt: 'Червона новорічна шкарпетка' },
-  { id: 'bauble', img: bauble, name: 'Іграшка', many: 'іграшок', alt: 'Червона куля на ялинку' },
+  { id: 'cane', img: cane, name: 'Льодяник', alt: 'Смугастий льодяник-палиця' },
+  { id: 'stocking', img: stocking, name: 'Шкарпетка', alt: 'Червона новорічна шкарпетка' },
+  { id: 'bauble', img: bauble, name: 'Іграшка', alt: 'Червона куля на ялинку' },
 ];
 const mobs = [
   { img: bonebow, name: 'Кістолук' },
@@ -45,7 +35,7 @@ const mobs = [
     <div class="trade">
       <div class="mobs">
         <h3>1. Рейд</h3>
-        <p>Кожен убитий тобою моб має {chance} % шансу дати цукерку, до {rules.candyRaidCap} за рейд. Великий бос дає ще по {rules.candyBossEach} кожного виду понад ліміт. Торкнися моба!</p>
+        <p>Кожен убитий тобою моб має {chance} % шансу дати цукерку: до {rules.candyRoomCap} за кімнату, до {rules.candyRaidCap} за рейд. Великий бос дає ще по {rules.candyBossEach} кожного виду понад ліміт. Торкнися моба!</p>
         <div class="row">
           {
             mobs.map((m) => (
@@ -73,33 +63,13 @@ const mobs = [
       </div>
       <div class="man">
         <h3>3. Обмін</h3>
-        <p>Дід Мороз стоїть біля входу до храму, ліворуч. Клікни по ньому й обміняй цукерки на скін.</p>
+        <p>Дід Мороз стоїть біля входу до храму, ліворуч. Клікни по ньому й обміняй цукерки на скін. <a href="#skins">Усі ціни</a>.</p>
         <Image src={moroz} alt="Дід Мороз у червоному вбранні махає рукою" widths={[170, 340]} sizes="170px" quality={82} loading="lazy" />
       </div>
     </div>
 
-    <div class="shop">
-      <h3>Скільки коштує кожен скін</h3>
-      <ul role="list">
-        {
-          prices.map(({ p, won, ...s }) => (
-            <li>
-              <span class="pic">{(won ? [won] : [p.a, p.b]).map((k) => <Image src={skinImage(p.gun, k.id)} alt={won ? `Скін «${k.name}» для ${p.name}` : ''} widths={[120, 240]} sizes="120px" quality={76} loading="lazy" />)}</span>
-              <span class="who"><b>{won ? won.name : p.name}</b><span>{won ? p.name : 'переможець пари'}</span></span>
-              <span class="cost mono">
-                {candies.map((c) => {
-                  const n = s[c.id === 'bauble' ? 'ornament' : (c.id as 'cane' | 'stocking')];
-                  return <span><Image src={c.img} alt="" width={44} quality={80} loading="lazy" />{n}<span class="sr-only"> {c.many}</span></span>;
-                })}
-              </span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
     <ol class="get" role="list">
-      <li><h3>Вдягни скін</h3><p>На острові відкрий <a href="/wiki/island/tablet">планшет</a> → «Інвентар» → «Скіни» → «Одягнути». Зняти можна будь-коли.</p></li>
+      <li><h3>Скін одразу на зброї</h3><p>Обміняв, і він уже одягнений. Змінити або зняти: <a href="/wiki/island/tablet">планшет</a> → «Інвентар» → «Скіни».</p></li>
       <li><h3>Забери подарунок</h3><p>Планшет → «Бонус» → «Пошта». Там по {rules.giftXmasEach} цукерці кожного виду, а хто голосував, отримає ще по {rules.giftVoteEach}.</p></li>
       <li><h3>Не відкладай</h3><p>Після 14 січня цукерки не падають і обміну немає. Куплені скіни лишаються. <a href="/wiki/island/did-moroz">Усе про Діда Мороза у вікі</a>.</p></li>
     </ol>
@@ -222,62 +192,8 @@ const mobs = [
     width: 176px;
     margin-top: var(--s3);
   }
-  .shop {
-    margin-top: calc(var(--s7) + 10px);
-  }
-  .shop > h3,
   .get h3 {
     color: #ffb3bb;
-  }
-  .shop ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-    gap: 2px var(--s5);
-    margin-top: var(--s4);
-  }
-  .shop li {
-    display: grid;
-    grid-template-columns: 84px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--s3);
-    min-height: 64px;
-    border-bottom: 2px solid rgb(203 182 245 / 0.16);
-  }
-  .pic {
-    display: flex;
-  }
-  .pic :global(img) {
-    flex: 1 1 0;
-    min-width: 0;
-    width: 100%;
-    height: 48px;
-    object-fit: contain;
-  }
-  .who {
-    display: grid;
-    line-height: 1.25;
-  }
-  .who > span {
-    font-size: 0.8125rem;
-    color: var(--text-3);
-  }
-  .cost {
-    display: flex;
-    gap: var(--s2);
-    font-weight: 700;
-    color: var(--gold);
-  }
-  .cost > span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 3px;
-    min-width: 46px;
-  }
-  .cost :global(img) {
-    width: 20px;
-    height: 22px;
-    object-fit: contain;
   }
   .get {
     display: grid;
@@ -289,29 +205,9 @@ const mobs = [
     margin-top: var(--s2);
     color: var(--text-2);
   }
+  .man a,
   .get a {
     color: var(--portal-text);
-  }
-  @media (max-width: 480px) {
-    .shop li {
-      grid-template-columns: 64px minmax(0, 1fr) auto;
-      gap: var(--s2);
-    }
-    .who > b {
-      font-size: 0.875rem;
-      overflow-wrap: anywhere;
-      hyphens: auto;
-    }
-    .cost {
-      gap: 4px;
-      font-size: 0.875rem;
-    }
-    .cost > span {
-      min-width: 42px;
-    }
-    .cost :global(img) {
-      width: 16px;
-    }
   }
   @media (max-width: 860px) {
     .get {

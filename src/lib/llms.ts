@@ -2,11 +2,11 @@
 import { HUB_PATH, SERVER_ADDRESS, SITE, STREAM_PATH } from '../config';
 import { GIFTS, STREAM, STREAM_FAQ, WHEEL } from '../data/streaming';
 import { FAQ, POSITIONING } from '../data/faq';
-import { nyFaq, PAIRS } from '../data/event-ny';
+import { nyFaq, chosenSkins } from '../data/event-ny';
 import game from '../data/game.json';
 import { SECTIONS, getWikiEntries, urlOf, sectionUrl, titleOf, descOf, data, CATEGORY, FIRE_MODE, fmt } from './wiki';
 import { getUpdates, isoDate } from './updates';
-import { getEventGroups, voteEnd } from './events';
+import { getEventGroups } from './events';
 
 export async function buildLlms(site: URL, full: boolean): Promise<string> {
   const abs = (p: string) => new URL(p, site).href;
@@ -110,13 +110,13 @@ export async function buildLlms(site: URL, full: boolean): Promise<string> {
   if (events.all.length) {
     out.push('## Події', '');
     for (const e of events.all) {
-      out.push(`### ${e.data.title}`, '', `URL: ${abs(`/events/${e.id}`)}`, '', voteEnd(e) && e.data.start ? `Голосування: ${e.data.start.toISOString()} — ${voteEnd(e)!.toISOString()}` : `${e.data.start?.toISOString() ?? 'дату старту ще не названо'} — ${e.data.end.toISOString()}`, '', e.data.summary, '');
+      out.push(`### ${e.data.title}`, '', `URL: ${abs(`/events/${e.id}`)}`, '', `${e.data.start?.toISOString() ?? 'дату старту ще не названо'} — ${e.data.end.toISOString()}`, '', e.data.summary, '');
       const body = e.body?.trim();
       if (body) out.push(demote(links(body), 2), '');
       // новорічна сторінка тримає текст у даних, а не в markdown
       if (e.id === 'new-year-2027') {
-        out.push('#### Новорічні скіни зброї: 17 пар на голосуванні', '', ...PAIRS.map((p) => `- ${p.name}: «${p.a.name}» (${p.a.look}) чи «${p.b.name}» (${p.b.look})`), '');
-        for (const f of nyFaq(e.data.start!, voteEnd(e)!)) out.push(`#### ${f.q}`, '', f.a, '');
+        out.push('#### 17 новорічних скінів, які обрали гравці', '', ...chosenSkins(e.data.winners).map((s) => `- ${s.gunName}: «${s.name}». ${s.look} Ціна: льодяники ${s.price.cane}, шкарпетки ${s.price.stocking}, іграшки ${s.price.ornament}`), '');
+        for (const f of nyFaq) out.push(`#### ${f.q}`, '', f.a, '');
       }
     }
   }

@@ -1,7 +1,6 @@
 // Новорічна подія 2027: пари скінів і тексти, які потрібні кільком секціям.
 // Пари й назви затвердив власник: docs/decisions.md репозиторію гри, «Голосування за новорічні скіни: пари».
 import type { ImageMetadata } from 'astro';
-import { formatDateTime } from '../lib/events';
 import wiki from './wiki.json';
 
 const R = wiki.holiday.rules;
@@ -74,21 +73,31 @@ export const PEOPLE = [
   { id: 'scout', name: 'Лиса', role: 'розвідниця', line: 'Скрині самі себе не відкриють.', quests: ['Скарбничка', 'Темп', 'Стара школа', 'Арсенал'], does: 'Цінує швидкість, повні кишені та різні стволи.' },
 ] as const;
 
+/** Обрані скіни в порядку стволів, з описом і ціною в цукерках. Порожній чи чужий id зупиняє збірку. */
+export const chosenSkins = (winners: Record<string, string>) =>
+  PAIRS.map((p) => {
+    const s = [p.a, p.b].find((k) => k.id === winners[p.gun]);
+    const price = wiki.holiday.skins.find((x) => x.weapon === p.gun);
+    if (!s || !price) throw new Error(`events/new-year-2027.md, winners: немає скіна для ${p.gun}`);
+    return { ...s, gun: p.gun, gunName: p.name, cls: p.cls, wiki: p.wiki, price };
+  });
+export type Chosen = ReturnType<typeof chosenSkins>[number];
+
 export interface Faq {
   q: string;
   a: string;
   link?: { href: string; label: string };
 }
-export const nyFaq = (start: Date, end: Date): Faq[] => [
+export const nyFaq: Faq[] = [
   {
     q: 'Як отримати новорічний скін для зброї?',
-    a: `Збирай цукерки в рейдах і обміняй їх у Діда Мороза: він стоїть біля входу до храму на твоєму острові. З убитого моба цукерка падає з шансом ${pctOf(R.candyDropChance)} %, до ${R.candyRaidCap} за рейд, а великий бос дає ще по ${R.candyBossEach} кожного виду. Потім планшет → «Інвентар» → «Скіни» → «Одягнути».`,
+    a: `Збирай цукерки в рейдах і обміняй їх у Діда Мороза: він стоїть біля входу до храму на твоєму острові. З убитого моба цукерка падає з шансом ${pctOf(R.candyDropChance)} %, до ${R.candyRoomCap} за кімнату й до ${R.candyRaidCap} за рейд, а великий бос дає ще по ${R.candyBossEach} кожного виду. Після обміну скін одягається одразу, а змінити його можна в планшеті: «Інвентар» → «Скіни».`,
     link: { href: '/wiki/island/did-moroz', label: 'Дід Мороз і цукерки' },
   },
   {
     q: 'Скільки коштує новорічний скін?',
     a: `Найдешевший скін для Glock 17: по 1 цукерці кожного виду. Найдорожчий для M134 Мініган: ${total('minigun')} цукерок разом. Ціна складається з трьох видів: льодяників, шкарпеток та іграшок.`,
-    link: { href: '#did-moroz', label: 'Усі 17 цін' },
+    link: { href: '#skins', label: 'Усі 17 скінів і ціни' },
   },
   {
     q: 'До якого числа можна обміняти цукерки?',
@@ -101,8 +110,8 @@ export const nyFaq = (start: Date, end: Date): Faq[] => [
   },
   {
     q: 'Як обирали новорічні скіни?',
-    a: `Голосуванням у Telegram, з ${formatDateTime(start)} до ${formatDateTime(end)} за київським часом. На кожен із 17 стволів було два варіанти, і в гру йде той, за який віддали більше голосів.`,
-    link: { href: '#skins', label: 'Усі 17 пар скінів' },
+    a: `Їх обрали гравці Domerun. На кожен із 17 стволів було два варіанти, і в гру потрапив один із них.`,
+    link: { href: '#skins', label: 'Усі 17 скінів' },
   },
   {
     q: 'Що таке скін зброї на Domerun?',

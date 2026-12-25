@@ -39,18 +39,13 @@ const events = defineCollection({
     end: z.coerce.date(),
     /** Власна сторінка src/pages/events/<id>.astro замість шаблону [slug].astro */
     landing: z.boolean().default(false),
-    /** Скільки годин від start триває голосування */
-    voteHours: z.number().positive().optional(),
-    /** Точний кінець голосування. Якщо є, має перевагу над voteHours */
-    voteEnd: z.coerce.date().optional(),
     /** Підсумок голосування: { ствол: id скіна } */
     winners: z.record(z.string(), z.string()).default({}),
     link: z.string().optional(),
     // Необов'язково: списки для сторінки події. Опис, правила й дати можна також писати markdown-текстом під frontmatter.
     rewards: z.array(z.string()).default([]),
     rules: z.array(z.string()).default([]),
-  }).refine((e) => e.start || e.landing, { message: 'Події без власної сторінки потрібен start' })
-    .refine((e) => !e.voteEnd || !e.start || e.voteEnd > e.start, { message: 'voteEnd має бути пізніше за start' }),
+  }).refine((e) => e.start || e.landing, { message: 'Події без власної сторінки потрібен start' }),
 });
 
 // Вікі: markdown у src/content/wiki/<розділ>/<slug>.md. Числа беруться з src/data/wiki.json (npm run sync:wiki).

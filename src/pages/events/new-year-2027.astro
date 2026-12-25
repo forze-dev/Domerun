@@ -3,41 +3,26 @@
 import Base from '../../layouts/Base.astro';
 import NyHero from '../../components/event/NyHero.astro';
 import NyPlan from '../../components/event/NyPlan.astro';
-import NyDuel from '../../components/event/NyDuel.astro';
 import NySkins from '../../components/event/NySkins.astro';
-import NyHow from '../../components/event/NyHow.astro';
 import NyWinter from '../../components/event/NyWinter.astro';
 import NyBar from '../../components/event/NyBar.astro';
 import NyMusic from '../../components/event/NyMusic.astro';
 import NyMoroz from '../../components/event/NyMoroz.astro';
 import NyFaq from '../../components/event/NyFaq.astro';
 import NyFinal from '../../components/event/NyFinal.astro';
-import { formatDateTime, getEvents, voteAttrs, voteEnd, voteState } from '../../lib/events';
-import { nyFaq, PAIRS } from '../../data/event-ny';
+import { getEvents } from '../../lib/events';
+import { chosenSkins, nyFaq } from '../../data/event-ny';
 import { SITE } from '../../config';
 
 const event = (await getEvents()).find((e) => e.id === 'new-year-2027')!;
-const { start, winners } = event.data;
-const end = voteEnd(event);
-if (!start || !end) throw new Error('events/new-year-2027.md: потрібні start і voteHours або voteEnd');
-const until = formatDateTime(end);
-// помилка в id переможця не має тихо зникнути зі сторінки
-for (const [gun, skin] of Object.entries(winners)) {
-  const p = PAIRS.find((x) => x.gun === gun);
-  if (!p || (p.a.id !== skin && p.b.id !== skin)) throw new Error(`events/new-year-2027.md, winners: немає пари ${gun}: ${skin}`);
-}
-const state = voteState(event);
-const faq = nyFaq(start, end);
-const listed = Object.keys(winners).length;
-if (listed && listed !== PAIRS.length) throw new Error(`events/new-year-2027.md, winners: ${listed} із ${PAIRS.length} пар`);
-// до кінця голосування переможців не показуємо, навіть якщо їх уже вписано
-const shown = state === 'done' ? winners : {};
+const { start } = event.data;
+if (!start) throw new Error('events/new-year-2027.md: потрібен start');
+const skins = chosenSkins(event.data.winners);
+const faq = nyFaq;
 
-const title = 'Новорічна подія на Minecraft-сервері 2027 | Domerun';
+const title = 'Новорічні скіни зброї на Minecraft-сервері 2027 | Domerun';
 const description =
-  state === 'done'
-    ? 'Новий рік на українському майнкрафт-сервері Domerun: Дід Мороз міняє цукерки з рейдів на 17 новорічних скінів зброї, сніг на островах і святковий бар. До 14 січня.'
-    : 'Голосуй за новорічні скіни для 17 стволів на українському майнкрафт-сервері Domerun. На островах уже сніг і сніговик, а в рейді святковий бар.';
+  '17 новорічних скінів зброї, які обрали гравці українського майнкрафт-сервера Domerun: картинки, ціни в цукерках і як виміняти їх у Діда Мороза. До 14 січня.';
 const image = '/og/new-year-2027.jpg';
 const home = new URL('/', Astro.site).href;
 const url = new URL('/events/new-year-2027', Astro.site).href;
@@ -69,7 +54,7 @@ const jsonLd = {
       '@type': 'Event',
       '@id': `${url}#event`,
       name: 'Новий рік 2027 на Minecraft-сервері Domerun',
-      description: 'Гравці голосують за новорічні скіни для 17 стволів, а Дід Мороз міняє на них цукерки з рейдів. На островах сніг, у рейді святковий бар.',
+      description: 'Гравці обрали новорічні скіни для 17 стволів, а Дід Мороз міняє на них цукерки з рейдів. На островах сніг, у рейді святковий бар.',
       startDate: start.toISOString(),
       endDate: event.data.end.toISOString(),
       eventStatus: 'https://schema.org/EventScheduled',
@@ -93,33 +78,21 @@ const jsonLd = {
 };
 ---
 
-<Base title={title} description={description} image={image} imageAlt="Новий рік 2027 на Domerun: засніжений острів під куполом і два новорічні скіни" jsonLd={jsonLd}>
-  <div class="ny" {...voteAttrs(event)}>
-    <NyHero until={until} winners={shown} />
-    <NyPlan until={until} />
-    {state === 'done' ? (
-      <>
-        <NyMoroz winners={shown} />
-        <NySkins winners={shown} />
-      </>
-    ) : (
-      <>
-        <NyDuel />
-        <NySkins />
-        <NyHow />
-      </>
-    )}
+<Base title={title} description={description} image={image} imageAlt="Новий рік 2027 на Domerun: засніжений острів під куполом і новорічні скіни «Льодяник» та «Вишиванка»" jsonLd={jsonLd}>
+  <div class="ny">
+    <NyHero />
+    <NySkins skins={skins} />
+    <NyMoroz />
+    <NyPlan />
     <NyWinter />
     <NyBar />
     <NyMusic />
-    {state !== 'done' && <NyMoroz />}
     <NyFaq items={faq} />
     <NyFinal />
   </div>
 </Base>
 
 <script>
-  import '../../scripts/vote.ts';
   import '../../scripts/event-ny.ts';
 </script>
 

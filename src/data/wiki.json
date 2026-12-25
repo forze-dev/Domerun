@@ -3362,6 +3362,9 @@
    "candyBossEach": 5,
    "candyRoomBossEach": 0,
    "candyRaidCap": 100,
+   "candyRoomCap": 25,
+   "candyKindFloor": 0.1,
+   "candyKindSoft": 10,
    "giftXmasEach": 1,
    "giftVoteEach": 10
   },

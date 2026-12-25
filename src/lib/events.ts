@@ -6,22 +6,6 @@ export type EventState = 'active' | 'upcoming' | 'past';
 export const stateOf = (e: EventEntry, now = Date.now()): EventState =>
   e.data.end.getTime() <= now ? 'past' : !e.data.start || e.data.start.getTime() > now ? 'upcoming' : 'active';
 
-/** Стан голосування: скоро, триває, завершено. Рахується від одного поля start. */
-export type VoteState = 'soon' | 'live' | 'done';
-export const voteEnd = (e: EventEntry) =>
-  e.data.voteEnd ?? (e.data.start && e.data.voteHours ? new Date(e.data.start.getTime() + e.data.voteHours * 3600e3) : undefined);
-export const voteState = (e: EventEntry, now = Date.now()): VoteState => {
-  const end = voteEnd(e);
-  return !e.data.start || !end || now < e.data.start.getTime() ? (now >= e.data.end.getTime() ? 'done' : 'soon') : now < end.getTime() ? 'live' : 'done';
-};
-/** Атрибути для scripts/vote.ts: сторінка перемикає стан сама, без перезбірки. */
-export const voteAttrs = (e: EventEntry) => ({
-  'data-vote': voteState(e),
-  'data-start': e.data.start?.toISOString(),
-  'data-end': voteEnd(e)?.toISOString(),
-  'data-until': e.data.end.toISOString(),
-});
-
 // Поки в src/content/events немає жодної події (лише шаблон _shablon.md), getCollection пише в консоль
 // попередження «collection does not exist or is empty». Тому порожню папку перевіряємо самі.
 const eventFiles = import.meta.glob('../content/events/[!_]*.md');
