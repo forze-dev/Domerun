@@ -91,7 +91,10 @@ const jsonLd = {
   // сніг вантажиться лише в сезон і після самої сторінки
   if (document.documentElement.classList.contains('winter')) {
     import('../scripts/vote');
-    const start = () => void import('../scripts/snow');
+    const start = () => {
+      void import('../scripts/snow');
+      void import('../scripts/globe');
+    };
     if (document.readyState === 'complete') start();
     else addEventListener('load', start, { once: true });
   }

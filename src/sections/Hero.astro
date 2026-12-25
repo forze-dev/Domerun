@@ -6,7 +6,12 @@ import Wordmark from '../components/Wordmark.astro';
 import game from '../data/game.json';
 import island from '../assets/island.png';
 import EventBadge from '../components/event/EventBadge.astro';
+import HeroGlobe from '../components/event/HeroGlobe.astro';
+import { WINTER } from '../config';
 import { BOSSES } from '../lib/bosses';
+
+// У сезон замість острова новорічна куля; звичайна картинка тоді схована й лінива, тож не вантажиться.
+const load = WINTER ? { loading: 'lazy' as const } : { priority: true };
 
 // Зірки та хмари генеруються на збірці (детерміновано), у браузер їде звичайний SVG.
 let seed = 7;
@@ -130,7 +135,8 @@ const facts = [
   <div class="stage">
     <div class="island-drift">
       <div class="island-float">
-        <div class="glow" aria-hidden="true"></div>
+        <HeroGlobe />
+        <div class="glow not-winter" aria-hidden="true"></div>
         <Picture
           src={island}
           alt="Воксельний острів гравця під скляним куполом: храм із трьома порталами, дерева, ліхтарі й вхід у шахту"
@@ -139,10 +145,10 @@ const facts = [
           widths={[480, 720, 1112]}
           sizes="(max-width: 719px) 92vw, (max-width: 1023px) 70vw, 640px"
           quality={72}
-          priority
-          class="island"
+          {...load}
+          class="island not-winter"
         />
-        <div class="portal-glow" aria-hidden="true"></div>
+        <div class="portal-glow not-winter" aria-hidden="true"></div>
       </div>
     </div>
     <div class="cubes" aria-hidden="true">
@@ -267,6 +273,14 @@ const facts = [
   .island-float {
     position: relative;
   }
+  :global(.winter) .not-winter,
+  :global(.winter) .island-float :global(.not-winter) {
+    display: none;
+  }
+  /* куля вища за острів: вужча, щоб висота лишилась та сама */
+  :global(.winter) .island-drift {
+    width: min(84%, 600px, 70svh);
+  }
   .island-float :global(.island) {
     position: relative;
     width: 100%;
@@ -333,6 +347,11 @@ const facts = [
     width: 100%;
     height: 100%;
     pointer-events: none;
+  }
+
+  /* іскри пролітають за кулею, а не крізь скло */
+  :global(.winter) .sparks {
+    z-index: -1;
   }
 
   .copy {
@@ -459,6 +478,13 @@ const facts = [
     .island-drift {
       width: min(96%, 82svh);
     }
+    :global(.winter) .island-drift {
+      width: min(88%, 70svh);
+    }
+    /* цей куб ліг би на підставку кулі */
+    :global(.winter) .cube:nth-child(3) {
+      display: none;
+    }
     h1 {
       width: 450px;
     }
@@ -503,6 +529,9 @@ const facts = [
     .island-drift {
       width: min(78%, 520px);
     }
+    :global(.winter) .island-drift {
+      width: min(66%, 450px);
+    }
     .cube {
       display: none;
     }
@@ -519,6 +548,9 @@ const facts = [
   @media (max-width: 520px) {
     .island-drift {
       width: 84%;
+    }
+    :global(.winter) .island-drift {
+      width: 76%;
     }
     .facts {
       grid-template-columns: 1fr 1fr;
