@@ -51,7 +51,7 @@ const stars = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137.5) % 100, y: (
       <span data-when="done">Уже працює, до 14 січня</span>
     </p>
     <p class="lead" data-when="live">Обери, які скіни для 17 стволів потраплять у гру. Два варіанти на кожен ствол, а вирішують гравці.</p>
-    <p class="lead" data-when="done">Гравці обрали новорічні скіни для 17 стволів. Збирай цукерки в рейдах і міняй їх на скіни в Діда Мороза, до 14 січня включно.</p>
+    <p class="lead" data-when="done">Збирай цукерки в рейдах і міняй їх у Діда Мороза на скіни, які обрали гравці.</p>
     <VoteClock />
     <div class="ctas">
       <span data-when="live"><Button href={bot}>Голосувати в Telegram</Button></span>
@@ -64,7 +64,7 @@ const stars = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137.5) % 100, y: (
   <div class="stage" aria-hidden="true">
     <div class="isle"><div class="float"><Image src={island} alt="" widths={[360, 560, 760, 1000]} sizes="(max-width: 720px) 300px, 560px" quality={74} loading="eager" fetchpriority="high" /></div></div>
     <a class="gun left" href="#skins" tabindex="-1"><span class="bob"><Image src={left.img} alt="" widths={[260, 460, 720]} sizes="(max-width: 720px) 170px, 400px" quality={82} loading="eager" /><em>{left.name}</em></span></a>
-    <a class="gun right" href="#skins" tabindex="-1"><span class="bob"><Image src={right.img} alt="" widths={[260, 460, 720]} sizes="(max-width: 720px) 170px, 400px" quality={82} loading="eager" /><em>{right.name}</em></span></a>
+    <a class:list={['gun', 'right', guns.length === 2 && 'thin']} href="#skins" tabindex="-1"><span class="bob"><Image src={right.img} alt="" widths={[260, 460, 720]} sizes="(max-width: 720px) 170px, 400px" quality={82} loading="eager" /><em>{right.name}</em></span></a>
   </div>
   <div class="ridge" aria-hidden="true"><Image src={ridge} alt="" widths={[900, 1400, 1920]} sizes="(max-width: 720px) 900px, 100vw" quality={72} loading="eager" /></div>
   <canvas class="snow front" data-snow="front" aria-hidden="true"></canvas>
@@ -162,7 +162,7 @@ const stars = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137.5) % 100, y: (
     font-size: clamp(1.0625rem, 0.9rem + 0.9vw, 1.625rem);
   }
   .lead {
-    max-width: 54ch;
+    max-width: 46ch;
     color: #dcd6f0;
     text-wrap: balance;
   }
@@ -222,6 +222,12 @@ const stars = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137.5) % 100, y: (
   }
   .right {
     right: max(1.5vw, calc(50% - 680px));
+  }
+  /* AK-47 нижчий за пістолет: підпис не має ховатися за ялинкою */
+  @media (min-width: 721px) {
+    .thin {
+      translate: 0 -64px;
+    }
   }
   .bob {
     position: relative;

@@ -292,6 +292,27 @@ const mobs = [
   .get a {
     color: var(--portal-text);
   }
+  @media (max-width: 480px) {
+    .shop li {
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      gap: var(--s2);
+    }
+    .who > b {
+      font-size: 0.875rem;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+    .cost {
+      gap: 4px;
+      font-size: 0.875rem;
+    }
+    .cost > span {
+      min-width: 42px;
+    }
+    .cost :global(img) {
+      width: 16px;
+    }
+  }
   @media (max-width: 860px) {
     .get {
       grid-template-columns: minmax(0, 1fr);
