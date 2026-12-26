@@ -18,6 +18,7 @@ import chest from '../../assets/stream/fx-chest.png';
 import cage from '../../assets/stream/fx-cage.png';
 import ammo from '../../assets/stream/fx-ammo.png';
 import skull from '../../assets/stream/fx-skull.png';
+import remington from '../../assets/guns/remington870.png';
 import jungle from '../../assets/biome-jungle.png';
 import desert from '../../assets/biome-desert.png';
 
@@ -39,6 +40,7 @@ const pool: [kind: string, name: string, img: ImageMetadata][] = [
   ['elite', '', eliteStone], ['elite', '', eliteBone],
   ['chest', '', chest],
   ...(['cage', 'ammo', 'skull'] as const).filter((k) => gifts.includes(({ cage: 'perfume', ammo: 'sunglasses', skull: 'kill' } as const)[k]) || (k === 'ammo' && gifts.includes('crown'))).map((k) => [k, '', { cage, ammo, skull }[k]] as [string, string, ImageMetadata]),
+  ...(gifts.includes('crown') ? [['gun', '', remington] as [string, string, ImageMetadata]] : []),
   ...(gifts.includes('corgi') || gifts.includes('crown') ? ['pyro', 'web_weaver', 'hive_queen', 'night_hyena'].map((a) => ['mini', boss(a).name, bossArt(boss(a))] as [string, string, ImageMetadata]) : []),
   ...['thicket_mother', 'golem', 'dune_reaper'].map((a) => ['big', boss(a).name, bossArt(boss(a))] as [string, string, ImageMetadata]),
 ];

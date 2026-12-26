@@ -160,7 +160,7 @@ $$(document, '[data-demo]').forEach((root) => {
       wheel.hidden = false;
       const i = weighted(odds.map((o) => o[0]));
       const [chance, what, kind, n] = odds[i];
-      if (kind !== 'heart') art.warm(kind);
+      if (kind !== 'heart' && kind !== 'take') art.warm(kind);
       await spinTo($<SVGElement>(wheel, '[data-disc]')!, odds.map((o) => o[0]), i);
       if (my !== turn) return;
       wheel.hidden = true;
@@ -170,7 +170,8 @@ $$(document, '[data-demo]').forEach((root) => {
       if (kind === 'heart') {
         health(0.1);
         hit(0.55);
-      } else for (let k = 0; k < n; k++) await put(kind, nick, my);
+      } else if (kind === 'take') hit(0.45);
+      else for (let k = 0; k < n; k++) await put(kind, nick, my);
       return;
     }
     const name = await put(KIND[id], nick, my);
@@ -215,7 +216,7 @@ $$(document, '[data-roulette]').forEach((root) => {
     const i = weighted(chances);
     await spinTo($<SVGElement>(root, '[data-disc]')!, chances, i);
     rows[i].classList.add('hit');
-    out.textContent = `Випало: ${rows[i].dataset.what} (${chances[i]} %)`;
+    out.textContent = `Випало: ${rows[i].dataset.what}`;
     btn.removeAttribute('aria-disabled');
   });
 });

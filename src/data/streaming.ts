@@ -46,38 +46,40 @@ export const GIFTS: Gift[] = [
   { id: 'rosa', short: 'Rosa', title: 'Скриня від фаната', price: '10', name: 'Rosa', raid: 'скриня: аптечка, граната, молотов', island: 'те саме', tone: 'var(--winter)' },
   { id: 'perfume', short: 'Perfume', title: 'Клітка з парфумів', price: '20', name: 'Perfume', raid: `клітка на ${STREAM.cageS} с`, island: 'те саме', tone: 'var(--text-2)' },
   { id: 'doughnut', short: 'Doughnut', title: 'Еліта на пончик', price: '30', name: 'Doughnut', raid: 'елітний моб', island: '4 моби: зомбі, скелет, павук, кріпер', tone: 'var(--gold)' },
-  { id: 'crown', short: 'Tsar', title: 'Колесо долі', price: '99–100', name: 'Little Crown, Tsar', raid: 'рулетка', island: 'рулетка', tone: '#ff8fd8' },
+  { id: 'crown', short: 'Tsar', title: 'Колесо долі', price: '99–100', name: 'Little Crown, Tsar', raid: 'рулетка: 10 варіантів по 10 %', island: 'та сама рулетка, частина призів інша', tone: '#ff8fd8' },
   { id: 'sunglasses', short: 'Sunglasses', title: 'Круті патрони', price: '199', name: 'Sunglasses', raid: 'усі стволи заряджені повністю', island: `+${STREAM.islandCoins} монет острова`, tone: 'var(--forest)' },
   { id: 'corgi', short: 'Corgi', title: 'Коргі привів міні-боса', price: '299', name: 'Corgi', raid: 'мінібос', island: '5 ТНТ навколо тебе', tone: 'var(--portal-text)' },
   { id: 'boss', short: 'Swan', title: 'БОС іде!', price: '500–999', name: 'Money Gun, Swan та інші', raid: `великий бос (${STREAM.bossHpPct} % HP боса арени)`, island: 'Візер або Варден', tone: 'var(--ember)' },
   { id: 'kill', short: 'Galaxy', title: 'ОБНУЛЕННЯ', price: `${STREAM.wipeFrom}+`, name: 'Galaxy, Lion та інші', raid: 'смерть і повне обнулення', island: 'смерть і повне обнулення', tone: 'var(--danger)' },
 ];
 
-export type WheelArt = 'mob' | 'chest' | 'elite' | 'mini' | 'heart' | 'ammo';
+export type WheelArt = 'mob' | 'chest' | 'elite' | 'mini' | 'heart' | 'ammo' | 'gun' | 'take';
 export interface WheelSector {
   /** шанс у відсотках; разом 100 (Roulette.Outcome у плагіні) */
   chance: number;
   raid: string;
-  /** на острові, якщо інакше */
-  island?: string;
+  /** уточнення дрібним текстом у таблиці */
+  note?: string;
+  /** що випаде на острові */
+  island: string;
   tone: string;
   art: WheelArt;
   /** скільки мобів показати в демо */
   n?: number;
 }
 
-/** Рулетка за 99–100 монет: сектори в порядку на колесі. */
+/** Рулетка за 99–100 монет: десять секторів у порядку на колесі, усі рівні. */
 export const WHEEL: WheelSector[] = [
-  { chance: 20, raid: '1 моб', tone: 'var(--jungle)', art: 'mob', n: 1 },
-  { chance: 15, raid: 'Скриня з припасами', tone: 'var(--winter)', art: 'chest' },
-  { chance: 5, raid: '10 мобів', tone: '#3f8f38', art: 'mob', n: 4 },
-  { chance: 15, raid: 'Еліта', island: 'силач у броні', tone: '#ff8fd8', art: 'elite' },
-  { chance: 3, raid: 'Скриня: 10 наборів припасів', tone: '#e8f7ff', art: 'chest' },
-  { chance: 10, raid: '5 мобів', tone: '#5cb344', art: 'mob', n: 3 },
-  { chance: 5, raid: 'Мінібос', island: 'Візер або Варден', tone: 'var(--portal)', art: 'mini' },
-  { chance: 10, raid: 'Здоров’я падає до одного серця', tone: 'var(--danger)', art: 'heart' },
-  { chance: 7, raid: 'Скриня: 5 наборів припасів', tone: '#5aa9d6', art: 'chest' },
-  { chance: 10, raid: 'Повні набої зброї в руках', island: '+20 монет', tone: 'var(--ember)', art: 'ammo' },
+  { chance: 10, raid: '10 сильних мобів', note: 'більше HP, ніж у звичайних', island: '10 сильних мобів', tone: 'var(--jungle)', art: 'mob', n: 4 },
+  { chance: 10, raid: 'Арсенал ×5', note: 'скриня з 5 наборами припасів', island: 'те саме', tone: '#5aa9d6', art: 'chest' },
+  { chance: 10, raid: 'Арсенал ×10', note: 'скриня з 10 наборами припасів', island: 'те саме', tone: '#e8f7ff', art: 'chest' },
+  { chance: 10, raid: 'Еліта', island: 'силач у броні', tone: '#ff8fd8', art: 'elite' },
+  { chance: 10, raid: 'Еліта ×5', island: '5 силачів у броні', tone: '#c04a98', art: 'elite', n: 4 },
+  { chance: 10, raid: '1 серце і 1 HP', island: 'лишається 1 HP', tone: 'var(--danger)', art: 'heart' },
+  { chance: 10, raid: 'Усі патрони', note: 'повний запас для всіх куплених стволів', island: '+30 монет острова', tone: 'var(--ember)', art: 'ammo' },
+  { chance: 10, raid: 'Мінібос', island: 'Візер або Варден', tone: 'var(--portal)', art: 'mini' },
+  { chance: 10, raid: 'Заряджений Remington 870', note: 'у руки або в Тайник', island: '6 алмазів у Скриню', tone: 'var(--emerald)', art: 'gun' },
+  { chance: 10, raid: 'Забирає зброю з рук', note: 'з Glock 17: гранати, молотови й аптечки', island: '−30 монет острова', tone: '#8d86a8', art: 'take' },
 ];
 
 export interface StreamFaq {
@@ -109,6 +111,16 @@ export const STREAM_FAQ: StreamFaq[] = [
     q: 'Який подарунок що робить?',
     a: `Rose (1 монета) кличе моба, Rosa (10) дає скриню з припасами, Perfume (20) садить у клітку, Doughnut (30) кличе еліту, Little Crown і Tsar (99–100) крутять рулетку, Sunglasses (199) заряджають усі стволи, Corgi (299) кличе мінібоса, подарунки за 500–999 монет викликають великого боса. На острові частина ефектів інша. Подарунок від ${STREAM.wipeFrom} монет убиває й обнуляє прогрес.`,
     link: { href: `${STREAM_PATH}#gifts`, label: 'Таблиця «подарунок → ефект»' },
+  },
+  {
+    q: 'Що може випасти в рулетці за 99–100 монет?',
+    a: `Десять варіантів, кожен із шансом 10 %. У рейді: ${WHEEL.map((w) => w.raid + (w.note ? ` (${w.note})` : '')).join('; ')}. На острові частина варіантів інша.`,
+    link: { href: `${STREAM_PATH}#roulette`, label: 'Покрутити колесо для проби' },
+  },
+  {
+    q: 'Чи дають моби від подарунків монети?',
+    a: 'Так, з версії 0.14.3. У рейді за них платять монети рану, як за звичайних: моб 1, еліта 30, мінібос 60, великий бос 100, 150 або 200 залежно від рівня. Цукерок, квестів і рекордів вони не дають, а на острові монет за них немає.',
+    link: { href: '/wiki/start/tiktok-live#монети-за-мобів-від-подарунків', label: 'Скільки платять за кожного' },
   },
   {
     q: 'Чи діють підписка, лайки та коментарі?',

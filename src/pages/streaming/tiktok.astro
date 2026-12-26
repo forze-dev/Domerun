@@ -77,7 +77,7 @@ const promises: [IconName, string, string][] = [
 ];
 const jumps = [['how', 'Як підключити'], ['gifts', 'Подарунки'], ['roulette', 'Рулетка'], ['bot', 'Бот'], ['risks', 'Ризики'], ['faq', 'Питання']];
 const rules: [string, string][] = [
-  ['0 монет', 'Моби з подарунків не дають монет, дропу, квестів і статистики.'],
+  ['Монети за бій', 'У рейді моб від подарунка дає 1 монету рану, еліта 30, мінібос 60, як звичайні. Дропу, цукерок і квестів немає, на острові монет теж.'],
   [`до ${STREAM.maxGiftMobs}`, 'Стільки живих мобів від подарунків буває водночас, зайві дешеві подарунки пропадають.'],
   [`${STREAM.islandMobS} с`, 'Через стільки моби зникають на острові. У рейді вони зникають, коли ви переходите далі.'],
   ['0 блоків', 'Подарунки нічого не ламають. ТНТ і рулетка самі тебе не добивають.'],
@@ -256,21 +256,21 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
 
         <div class="panel box luck" id="roulette" data-roulette>
           <h3>Рулетка за <span style="white-space:nowrap">99–100</span> монет</h3>
-          <p class="luck-note">Little Crown або Tsar крутять «Колесо долі». Сектори тут за справжніми шансами з гри.</p>
+          <p class="luck-note">Little Crown або Tsar крутять «Колесо долі». Десять варіантів, кожен із шансом 10 %.</p>
           <div class="luck-wheel"><Wheel /></div>
           <button class="luck-btn" type="button"><span>Крутнути для проби</span></button>
           <p class="luck-out mono" data-result aria-live="polite">Приклад: у грі крутять глядачі</p>
           <table class="roulette">
-            <caption class="sr-only">Що може випасти в рулетці та з яким шансом</caption>
+            <caption class="sr-only">Що може випасти в рулетці у рейді й на острові</caption>
             <thead>
-              <tr><th scope="col">Що випаде</th><th scope="col">Шанс, %</th></tr>
+              <tr><th scope="col">У рейді</th><th scope="col">На острові</th></tr>
             </thead>
             <tbody>
               {
                 WHEEL.map((w) => (
                   <tr data-chance={w.chance} data-what={w.raid} style={`--tone:${w.tone}`}>
-                    <td>{w.raid}{w.island && <span> (на острові {w.island})</span>}</td>
-                    <td class="mono">{w.chance}</td>
+                    <td>{w.raid}{w.note && <span>{w.note}</span>}</td>
+                    <td>{w.island}</td>
                   </tr>
                 ))
               }
@@ -1046,17 +1046,21 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
   }
   .roulette tbody td:first-child {
     padding-left: 20px;
-    background: linear-gradient(var(--tone), var(--tone)) 2px 50% / 10px 10px no-repeat;
+    background: linear-gradient(var(--tone), var(--tone)) 2px 10px / 10px 10px no-repeat;
+  }
+  .roulette td {
+    vertical-align: top;
   }
   .roulette td span {
+    display: block;
+    font-size: 0.8125rem;
     color: var(--text-3);
   }
   .roulette th + th,
   .roulette td + td {
+    width: 40%;
     padding-left: var(--s3);
-    text-align: right;
-    white-space: nowrap;
-    color: var(--gold);
+    color: var(--text-2);
   }
   .roulette .hit {
     background: rgb(250 195 36 / 0.2);
