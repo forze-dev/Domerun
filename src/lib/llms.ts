@@ -13,6 +13,8 @@ export async function buildLlms(site: URL, full: boolean): Promise<string> {
   const [entries, updates, events] = await Promise.all([getWikiEntries(), getUpdates(), getEventGroups()]);
   // посилання всередині markdown від кореня сайту -> абсолютні
   const links = (md: string) => md.replace(/\]\((\/[^)\s]*)\)/g, (_, p) => `](${abs(p)})`);
+  // картинки в статтях мають шляхи всередині src: у текст для LLM вони не йдуть
+  const noImages = (md: string) => md.replace(/^!\[[^\]]*\]\([^)]*\)\r?\n(\r?\n)?/gm, '');
   // заголовки вкладеного документа опускаємо на `by` рівнів, код не чіпаємо
   const demote = (md: string, by: number) =>
     md
@@ -97,7 +99,7 @@ export async function buildLlms(site: URL, full: boolean): Promise<string> {
     for (const e of entries.filter((x) => x.data.section === s.id)) {
       out.push(`### ${s.title}: ${titleOf(e)}`, '', `URL: ${abs(urlOf(e))}`, '', descOf(e), '');
       const body = e.body?.trim();
-      if (body) out.push(demote(links(body), 2), '');
+      if (body) out.push(demote(links(noImages(body)), 2), '');
     }
   }
 
@@ -106,7 +108,7 @@ export async function buildLlms(site: URL, full: boolean): Promise<string> {
     out.push(`### Версія ${u.data.version} (${isoDate(u.data.date)}): ${u.data.title}`, '', `URL: ${abs(`/updates/${u.id}`)}`, '', u.data.summary, '');
     if (u.data.changes.length) out.push(...u.data.changes.map((c) => `- ${c.label}: ${c.from} → ${c.to}`), '');
     const body = u.body?.trim();
-    if (body) out.push(demote(links(body), 2), '');
+    if (body) out.push(demote(links(noImages(body)), 2), '');
   }
 
   if (events.all.length) {
@@ -114,7 +116,7 @@ export async function buildLlms(site: URL, full: boolean): Promise<string> {
     for (const e of events.all) {
       out.push(`### ${e.data.title}`, '', `URL: ${abs(`/events/${e.id}`)}`, '', `${e.data.start?.toISOString() ?? 'дату старту ще не названо'} — ${e.data.end.toISOString()}`, '', e.data.summary, '');
       const body = e.body?.trim();
-      if (body) out.push(demote(links(body), 2), '');
+      if (body) out.push(demote(links(noImages(body)), 2), '');
       // новорічна сторінка тримає текст у даних, а не в markdown
       if (e.id === 'new-year-2027') {
         out.push('#### 17 новорічних скінів, які обрали гравці', '', ...chosenSkins(e.data.winners).map((s) => `- ${s.gunName}: «${s.name}». ${s.look} Ціна: льодяники ${s.price.cane}, шкарпетки ${s.price.stocking}, іграшки ${s.price.ornament}`), '');

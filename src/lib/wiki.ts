@@ -21,7 +21,7 @@ export interface Section {
 
 export const SECTIONS: Section[] = [
   { id: 'start', title: 'Початок', blurb: 'Як зайти на сервер, команди, клавіші, чат, скіни, перший ран, Telegram-бот і TikTok LIVE.', img: iconQuests, accent: 'var(--emerald)' },
-  { id: 'run', title: 'Ран', blurb: 'Рейд на 3 рівні, кімнати, бар із квестами й Тайником, магазин, прокачка, серця, чекальня, монети й рекорди.', img: iconRooms, accent: 'var(--portal-text)' },
+  { id: 'run', title: 'Ран', blurb: 'Рейд на 3 рівні, кімнати, бар із квестами, Тайником та ігровими автоматами, магазин, прокачка, серця, чекальня, монети й рекорди.', img: iconRooms, accent: 'var(--portal-text)' },
   { id: 'island', title: 'Острів', blurb: 'Купол, храм, зима, смерть на острові, гості, шахти, ринок, квести й енергія.', img: iconIsland, accent: 'var(--gold)' },
   { id: 'weapons', title: 'Зброя', blurb: '17 стволів із цифрами з гри, прокачка кожного, гранати й коктейль Молотова.', img: ak47, accent: 'var(--emerald)' },
   { id: 'mobs', title: 'Моби', blurb: 'Бестіарій, еліти й те, як моби з’являються в кімнаті.', img: iconRoom, accent: 'var(--danger)' },
