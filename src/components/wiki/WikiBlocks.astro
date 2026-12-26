@@ -109,7 +109,29 @@ const BAR_GOAL: Record<string, string> = {
   glock: 'убити мобів із Glock 17',
   arsenal: `різних стволів, по ${data.barRules.arsenalKills} вбивств кожним`,
 };
-const SPECIAL: Record<string, string> = { medkit: 'Аптечка', grenade: 'Граната', molotov: 'Коктейль Молотова', totem: 'Тотем безсмертя' };
+const SPECIAL: Record<string, string> = { medkit: 'Аптечка', grenade: 'Граната', molotov: 'Коктейль Молотова' };
+// Речі, які шахтар просить за прокачку (id з balance/mines.json `upgradeItems`).
+const THING: Record<string, string> = {
+  IRON_PICKAXE: 'залізна кирка', IRON_SHOVEL: 'залізна лопата', IRON_AXE: 'залізна сокира', GOLDEN_PICKAXE: 'золота кирка',
+  GOLDEN_SHOVEL: 'золота лопата', GOLDEN_AXE: 'золота сокира', DIAMOND_PICKAXE: 'алмазна кирка', DIAMOND_SHOVEL: 'алмазна лопата',
+  DIAMOND_AXE: 'алмазна сокира', SHEARS: 'ножиці', CAULDRON: 'казан', ANY_WOOL: 'вовна', CLOCK: 'годинник', GOLDEN_CARROT: 'золота морква',
+  GLISTERING_MELON_SLICE: 'блискуча скибка кавуна', DIAMOND_HOE: 'алмазна мотика', DIAMOND_SWORD: 'алмазний меч', GOLDEN_APPLE: 'золоте яблуко',
+  FLINT_AND_STEEL: 'кресало', CROSSBOW: 'арбалет', PISTON: 'поршень', POWERED_RAIL: 'енергорейки', GOLDEN_HELMET: 'золотий шолом',
+  GUNPOWDER: 'порох', DIAMOND_HELMET: 'алмазний шолом', GLASS_BOTTLE: 'скляна пляшка', CAMPFIRE: 'багаття', LANTERN: 'ліхтар',
+  GOLDEN_BOOTS: 'золоті чоботи', DIAMOND_BOOTS: 'алмазні чоботи',
+};
+const thing = (n: { item: string; count: number } | undefined) => {
+  if (!n) return '—';
+  const name = THING[n.item];
+  if (!name) throw new Error(`wiki: немає назви речі ${n.item}`);
+  return n.count > 1 ? `${name} ×${n.count}` : name;
+};
+const dur = (min: number) => (min < 60 ? `${min} хв` : `${fmt(Math.floor(min / 60))} год${min % 60 ? ` ${min % 60} хв` : ''}`);
+const TIERS: [string, string, number][] = [
+  ['easy', 'Легкий', data.daily.rules.rewardEasy],
+  ['medium', 'Середній', data.daily.rules.rewardMedium],
+  ['hard', 'Складний', data.daily.rules.rewardHard],
+];
 const ARMOR: [string, number][] = [
   ['Шкіра', cfg.armorLeather], ['Золото', cfg.armorGold], ['Мідь', cfg.armorCopper], ['Кольчуга', cfg.armorChain],
   ['Залізо', cfg.armorIron], ['Алмаз', cfg.armorDiamond], ['Незерит', cfg.armorNetherite],
@@ -479,13 +501,15 @@ const phaseRow = (b: typeof gol) =>
         <div class="hud">
           <div class="hud-scroll" tabindex="0" role="region" aria-label="Рівні шахтаря, таблиця">
             <table>
-              <thead><tr><th scope="col" class="n">Рівень</th><th scope="col" class="n">Видобуток 1 предмета кожні</th><th scope="col" class="n">Ціна покращення до наступного</th></tr></thead>
+              <thead><tr><th scope="col" class="n">Рівень</th><th scope="col" class="n">Видобуток 1 предмета кожні</th><th scope="col" class="n">До наступного, монет</th><th scope="col" class="n">Час прокачки</th><th scope="col">Річ (звичайний шахтар)</th></tr></thead>
               <tbody>
                 {levels.map((l) => (
                   <tr>
                     <th scope="row" class="n">{l}</th>
                     <td class="n">{mmss(Math.round(interval(mines.overworldIntervalMin, l) * 60))}</td>
                     <td class="n gold">{l < mines.maxLevel ? mines.upgradePrices[l - 1] : 'максимум'}</td>
+                    <td class="n">{l < mines.maxLevel ? dur(mines.upgradeMinutes[l - 1]) : '—'}</td>
+                    <td>{thing(mines.upgradeItems.overworld[l - 1])}</td>
                   </tr>
                 ))}
               </tbody>
@@ -514,6 +538,42 @@ const phaseRow = (b: typeof gol) =>
         </div>
       )}
 
+      {id === 'mine-slots' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Час на обраний предмет, таблиця">
+            <table>
+              <thead><tr><th scope="col">Рядок «Що копати»</th><th scope="col" class="n">1 предмет кожні</th></tr></thead>
+              <tbody>
+                {RARITY.map(([, label], i) => (
+                  <tr><th scope="row">{label}</th><td class="n">{dur(mines.slotIntervalMin[i])}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Лише звичайна шахта {mines.slotLevel} рівня. Заповнені рядки копаються одночасно, кожен у своєму темпі.</p>
+        </div>
+      )}
+
+      {id === 'daily-quests' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Щоденні квести, таблиця">
+            <table>
+              <thead><tr><th scope="col">Складність</th><th scope="col">Який квест може випасти</th><th scope="col" class="n">Монет</th></tr></thead>
+              <tbody>
+                {TIERS.map(([tier, label, reward]) => (
+                  <tr>
+                    <th scope="row">{label}</th>
+                    <td class="wrap" style="min-width:18ch">{data.daily.quests.filter((q) => q.tier === tier).map((q) => q.descriptionUk.replace(/\.$/, '')).join('; ')}.</td>
+                    <td class="n gold">{reward}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">Щодня по одному квесту кожної складності, разом до {sum(TIERS.map((t) => t[2]))} монет острова.</p>
+        </div>
+      )}
+
       {id === 'mine-special' && (
         <div class="wk-two">
           <div class="hud">
@@ -528,6 +588,23 @@ const phaseRow = (b: typeof gol) =>
                 </tbody>
               </table>
             </div>
+          </div>
+          <div class="hud">
+            <div class="hud-cap"><span>Речі за прокачку</span><b>особливі шахтарі</b></div>
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Речі за прокачку особливого шахтаря, таблиця">
+              <table>
+                <thead><tr><th scope="col" class="n">Рівень</th>{Object.keys(mines.special).map((k) => <th scope="col">{SPECIAL[k]}</th>)}</tr></thead>
+                <tbody>
+                  {levels.slice(0, -1).map((l) => (
+                    <tr>
+                      <th scope="row" class="n">{l} → {l + 1}</th>
+                      {Object.keys(mines.special).map((k) => <td>{thing((mines.upgradeItems as Record<string, { item: string; count: number }[]>)[k][l - 1])}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="hud-note">Ціна в монетах і час такі самі, як у звичайного шахтаря (таблиця рівнів вище).</p>
           </div>
           <div class="hud">
             <div class="hud-cap"><span>Їжа шахтаря</span><b>хвилин роботи</b></div>

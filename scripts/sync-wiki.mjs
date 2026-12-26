@@ -72,6 +72,8 @@ const data = {
     'raidCoinStep', 'raidClearStep', 'raidBossCoins1', 'raidBossCoins2', 'raidBossCoins3', 'raidBossCoins4',
     'raidIslandCoins1', 'raidIslandCoins2', 'raidIslandCoins3', 'raidIslandCoins4', 'raidIslandCoins5',
     'raidPortalTimeoutS', 'raidPortalHoldS',
+    // 0.16.0: припаси в рейді (ліміти на гравця й частки дропу з мобів)
+    'mobDropGrenadeShare', 'mobDropMolotovShare', 'mobDropMedkitShare', 'runCapMedkit', 'runCapGrenade', 'runCapMolotov',
     ...rbKeys,
   ]),
   upgrades: (({ levels, weapons, characteristics }) => ({ levels, weapons, characteristics }))(balance('upgrades')),
@@ -86,11 +88,16 @@ const data = {
   // 0.14.0: квести бару й правила роздачі
   barQuests: balance('bar_quests').quests.map((q) => pick(q, ['id', 'npc', 'type', 'mob', 'nameUk', 'goalUk', 'sizes', 'simple'])),
   barRules: balance('bar_quests').rules,
+  // 0.16.0: щоденні квести (без службових порогів ринку)
+  daily: (({ rules, quests }) => ({
+    rules: pick(rules, ['rewardEasy', 'rewardMedium', 'rewardHard', 'resetHour', 'sellHoldMinutes']),
+    quests: quests.map((q) => pick(q, ['id', 'tier', 'nameUk', 'descriptionUk', 'noteUk'])),
+  }))(balance('daily_quests')),
   // 0.14.2: цукерки й ціни новорічних скінів (зима 2026/27)
   holiday: (({ rules, skins }) => ({ rules, skins }))(balance('holiday')),
   loot: balance('loot').entries,
   mines: {
-    ...pick(mines, ['maxLevel', 'buyOverworld', 'buySpecial', 'priceNetherMult', 'priceEndMult', 'upgradePrices', 'overworldIntervalMin', 'overworldIntervalFactor', 'groups', 'special', 'food']),
+    ...pick(mines, ['maxLevel', 'buyOverworld', 'buySpecial', 'priceNetherMult', 'priceEndMult', 'upgradePrices', 'overworldIntervalMin', 'overworldIntervalFactor', 'groups', 'special', 'food', 'upgradeMinutes', 'slotLevel', 'slotIntervalMin', 'totemLevel', 'totemIntervalMin', 'eatPointMin', 'upgradeItems']),
   },
 };
 delete data.elites._meta;

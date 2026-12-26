@@ -1,5 +1,5 @@
 {
- "version": "0.15.0",
+ "version": "0.16.0",
  "mobDamageScale": 0.5,
  "weapons": [
   {
@@ -504,12 +504,19 @@
   "raidBossCoins3": 0,
   "raidPortalTimeoutS": 120,
   "raidPortalHoldS": 2,
+  "mobDropGrenadeShare": 0.4,
+  "mobDropMolotovShare": 0.4,
+  "mobDropMedkitShare": 0.2,
+  "runCapMedkit": 6,
+  "runCapGrenade": 9,
+  "runCapMolotov": 9,
   "rbSlotHpL2R1": 2800,
   "rbSlotHpL3R1": 5200,
   "rbTpHitRadius": 4.5,
   "rbTpKnockback": 1.3,
   "rbTpHideUp": 40,
   "rbSupplyPerPlayer": 1,
+  "rbSupplyMedkitChance": 0.5,
   "rbScatterMinR": 3,
   "rbScatterMaxR": 5,
   "rbChestEnabled": 1,
@@ -3356,6 +3363,143 @@
   "roomMobsMax": 400,
   "chestsPerRoomMax": 1
  },
+ "daily": {
+  "rules": {
+   "rewardEasy": 10,
+   "rewardMedium": 15,
+   "rewardHard": 25,
+   "resetHour": 5,
+   "sellHoldMinutes": 10
+  },
+  "quests": [
+   {
+    "id": "room1",
+    "tier": "easy",
+    "nameUk": "1 кімната",
+    "descriptionUk": "Пройти 1 кімнату в рейді.",
+    "noteUk": ""
+   },
+   {
+    "id": "mobs100",
+    "tier": "easy",
+    "nameUk": "100 мобів",
+    "descriptionUk": "Вбити 100 мобів.",
+    "noteUk": ""
+   },
+   {
+    "id": "elite1",
+    "tier": "easy",
+    "nameUk": "1 еліта",
+    "descriptionUk": "Вбити 1 еліту.",
+    "noteUk": ""
+   },
+   {
+    "id": "frag5",
+    "tier": "easy",
+    "nameUk": "5 гранат",
+    "descriptionUk": "Кинути 5 гранат.",
+    "noteUk": ""
+   },
+   {
+    "id": "molotov5",
+    "tier": "easy",
+    "nameUk": "5 молотовів",
+    "descriptionUk": "Кинути 5 молотовів.",
+    "noteUk": ""
+   },
+   {
+    "id": "medkit3",
+    "tier": "easy",
+    "nameUk": "3 аптечки",
+    "descriptionUk": "Застосувати 3 аптечки.",
+    "noteUk": ""
+   },
+   {
+    "id": "buy",
+    "tier": "easy",
+    "nameUk": "Купити на ринку",
+    "descriptionUk": "Купити щось на ринку.",
+    "noteUk": "Не випадає, коли на ринку мало лотів."
+   },
+   {
+    "id": "sell",
+    "tier": "easy",
+    "nameUk": "Виставити лот",
+    "descriptionUk": "Виставити щось на продаж на ринку.",
+    "noteUk": "Зараховується, коли лот простоїть 10 хв або його куплять."
+   },
+   {
+    "id": "mobs500",
+    "tier": "medium",
+    "nameUk": "500 мобів за день",
+    "descriptionUk": "Вбити 500 мобів за день.",
+    "noteUk": ""
+   },
+   {
+    "id": "mobs300",
+    "tier": "medium",
+    "nameUk": "300 мобів за рейд",
+    "descriptionUk": "Вбити 300 мобів за один рейд.",
+    "noteUk": ""
+   },
+   {
+    "id": "raids2",
+    "tier": "medium",
+    "nameUk": "2 рейди",
+    "descriptionUk": "Зіграти 2 рейди.",
+    "noteUk": "Рейд рахується від 1 пройденої кімнати."
+   },
+   {
+    "id": "elite3",
+    "tier": "medium",
+    "nameUk": "3 еліти",
+    "descriptionUk": "Вбити 3 еліти.",
+    "noteUk": ""
+   },
+   {
+    "id": "miniboss",
+    "tier": "medium",
+    "nameUk": "Мінібос",
+    "descriptionUk": "Вбити мінібоса.",
+    "noteUk": ""
+   },
+   {
+    "id": "mobs1000",
+    "tier": "hard",
+    "nameUk": "1000 мобів за день",
+    "descriptionUk": "Вбити 1000 мобів за день.",
+    "noteUk": ""
+   },
+   {
+    "id": "boss",
+    "tier": "hard",
+    "nameUk": "Великий бос",
+    "descriptionUk": "Вбити великого боса.",
+    "noteUk": ""
+   },
+   {
+    "id": "rooms6",
+    "tier": "hard",
+    "nameUk": "6 кімнат за рейд",
+    "descriptionUk": "Пройти 6 кімнат за один рейд.",
+    "noteUk": ""
+   },
+   {
+    "id": "fullraid",
+    "tier": "hard",
+    "nameUk": "Весь рейд",
+    "descriptionUk": "Пройти весь рейд до кінця.",
+    "noteUk": ""
+   },
+   {
+    "id": "minibosses3",
+    "tier": "hard",
+    "nameUk": "3 мінібоси",
+    "descriptionUk": "Вбити 3 мінібосів за день.",
+    "noteUk": ""
+   }
+  ]
+ },
  "holiday": {
   "rules": {
    "candyDropChance": 0.1,
@@ -3779,34 +3923,206 @@
   },
   "special": {
    "medkit": [
-    20,
-    5
+    60,
+    30
    ],
    "grenade": [
-    8,
-    2
+    60,
+    30
    ],
    "molotov": [
-    8,
-    2
-   ],
-   "totem": [
-    240,
-    60
+    60,
+    30
    ]
   },
   "food": {
-   "BREAD": 10,
-   "BAKED_POTATO": 10,
-   "COOKED_PORKCHOP": 15,
-   "COOKED_BEEF": 15,
-   "COOKED_MUTTON": 15,
-   "COOKED_CHICKEN": 15,
-   "COOKED_RABBIT": 15,
-   "COOKED_COD": 12,
-   "COOKED_SALMON": 12,
-   "GOLDEN_CARROT": 30,
-   "CAKE": 45
+   "BREAD": 20,
+   "BAKED_POTATO": 20,
+   "COOKED_PORKCHOP": 30,
+   "COOKED_BEEF": 30,
+   "COOKED_MUTTON": 30,
+   "COOKED_CHICKEN": 30,
+   "COOKED_RABBIT": 30,
+   "COOKED_COD": 24,
+   "COOKED_SALMON": 24,
+   "GOLDEN_CARROT": 60,
+   "CAKE": 90
+  },
+  "upgradeMinutes": [
+   1,
+   5,
+   15,
+   30,
+   60,
+   120,
+   180,
+   360,
+   540
+  ],
+  "slotLevel": 10,
+  "slotIntervalMin": [
+   3,
+   6,
+   12,
+   40,
+   180
+  ],
+  "totemLevel": 10,
+  "totemIntervalMin": 240,
+  "eatPointMin": 4,
+  "upgradeItems": {
+   "overworld": [
+    {
+     "item": "IRON_PICKAXE",
+     "count": 1
+    },
+    {
+     "item": "IRON_SHOVEL",
+     "count": 1
+    },
+    {
+     "item": "IRON_AXE",
+     "count": 1
+    },
+    {
+     "item": "GOLDEN_PICKAXE",
+     "count": 1
+    },
+    {
+     "item": "GOLDEN_SHOVEL",
+     "count": 1
+    },
+    {
+     "item": "GOLDEN_AXE",
+     "count": 1
+    },
+    {
+     "item": "DIAMOND_PICKAXE",
+     "count": 1
+    },
+    {
+     "item": "DIAMOND_SHOVEL",
+     "count": 1
+    },
+    {
+     "item": "DIAMOND_AXE",
+     "count": 1
+    }
+   ],
+   "medkit": [
+    {
+     "item": "SHEARS",
+     "count": 1
+    },
+    {
+     "item": "CAULDRON",
+     "count": 1
+    },
+    {
+     "item": "ANY_WOOL",
+     "count": 8
+    },
+    {
+     "item": "CLOCK",
+     "count": 1
+    },
+    {
+     "item": "GOLDEN_CARROT",
+     "count": 3
+    },
+    {
+     "item": "GLISTERING_MELON_SLICE",
+     "count": 4
+    },
+    {
+     "item": "DIAMOND_HOE",
+     "count": 1
+    },
+    {
+     "item": "DIAMOND_SWORD",
+     "count": 1
+    },
+    {
+     "item": "GOLDEN_APPLE",
+     "count": 1
+    }
+   ],
+   "grenade": [
+    {
+     "item": "FLINT_AND_STEEL",
+     "count": 1
+    },
+    {
+     "item": "CROSSBOW",
+     "count": 1
+    },
+    {
+     "item": "PISTON",
+     "count": 2
+    },
+    {
+     "item": "CLOCK",
+     "count": 1
+    },
+    {
+     "item": "POWERED_RAIL",
+     "count": 6
+    },
+    {
+     "item": "GOLDEN_HELMET",
+     "count": 1
+    },
+    {
+     "item": "GUNPOWDER",
+     "count": 3
+    },
+    {
+     "item": "DIAMOND_PICKAXE",
+     "count": 1
+    },
+    {
+     "item": "DIAMOND_HELMET",
+     "count": 1
+    }
+   ],
+   "molotov": [
+    {
+     "item": "FLINT_AND_STEEL",
+     "count": 1
+    },
+    {
+     "item": "GLASS_BOTTLE",
+     "count": 16
+    },
+    {
+     "item": "CAMPFIRE",
+     "count": 2
+    },
+    {
+     "item": "LANTERN",
+     "count": 4
+    },
+    {
+     "item": "GOLDEN_BOOTS",
+     "count": 1
+    },
+    {
+     "item": "GOLDEN_HELMET",
+     "count": 1
+    },
+    {
+     "item": "GUNPOWDER",
+     "count": 3
+    },
+    {
+     "item": "DIAMOND_AXE",
+     "count": 1
+    },
+    {
+     "item": "DIAMOND_BOOTS",
+     "count": 1
+    }
+   ]
   }
  }
 }
