@@ -9,7 +9,7 @@ import {
 } from '../../../lib/wiki';
 import { bossByRef, bossArt, hpSummary, bigHp, LEVELS, fmtInt } from '../../../lib/bosses';
 import MobArt from '../../../components/wiki/MobArt.astro';
-import { cardById, cards } from '../../../lib/bestiary';
+import { cardById, cards, mobDmg, TIER_MOBS } from '../../../lib/bestiary';
 import { rankScale } from '../../../lib/bars';
 import { SITE } from '../../../config';
 
@@ -132,24 +132,33 @@ if (d.kind === 'weapon' && d.ref) {
   const share = [1, 2, 3].map((r) => spawnShare(m.id, r as 1 | 2 | 3));
   const card = cardById(m.id);
   const hasArt = Boolean(card?.art.img);
-  const hpMax = Math.max(...data.mobs.filter((x) => x.kind === 'regular' && x.firstRoom <= 3).map((x) => x.hpBase * 1.44));
+  const tier = TIER_MOBS[m.id];
+  // смуга HP звичайних мобів не залежить від мобів Скрижалі
+  const hpMax = Math.max(...data.mobs.filter((x) => x.kind === 'regular' && x.firstRoom <= 3 && (tier || !TIER_MOBS[x.id])).map((x) => x.hpBase * 1.44));
+  const burns = m.id === 'warlock';
   spec = {
     view: hasArt,
     mob: card && hasArt ? { art: card.art, name: card.name, uid: card.id, portal: card.portal } : undefined,
     corner: m.id,
-    tags: [{ text: 'Моб кімнати' }, { text: `з кімнати ${m.firstRoom}`, hot: true }],
+    tags: tier
+      ? [{ text: 'Моб Скрижалі' }, { text: `зі ступеня ${tier}`, hot: true }]
+      : [{ text: 'Моб кімнати' }, { text: `з кімнати ${m.firstRoom}`, hot: true }],
     bars: [
       { label: 'HP, кімната 1', value: fmt(hp(0), 1), fill: bar(hp(0), hpMax) },
-      { label: 'Шкода за удар, кімната 1', value: fmt(m.dmgBase * data.mobDamageScale, 1), fill: bar(m.dmgBase, 12) },
+      ...(burns ? [] : [{ label: 'Шкода за удар, кімната 1', value: fmt(mobDmg(m, 0), 1), fill: bar(m.dmgBase, 12) }]),
       { label: 'Швидкість, бл/с', value: fmt(m.speedBps, 1), fill: bar(m.speedBps, 5) },
     ],
     rows: [
       { label: 'HP по кімнатах 1 / 2 / 3', value: [0, 1, 2].map((r) => fmt(hp(r), 1)).join(' / ') },
-      { label: 'Шкода по кімнатах 1 / 2 / 3', value: data.rooms.map((r) => fmt(m.dmgBase * r.dmgMult * data.mobDamageScale, 1)).join(' / ') },
+      burns
+        ? { label: 'Вогонь колби', value: `${fmt(data.config.warlockBurnHpS, 1)} HP/с, ${data.config.warlockBurnS} с` }
+        : { label: 'Шкода по кімнатах 1 / 2 / 3', value: [0, 1, 2].map((r) => fmt(mobDmg(m, r), 1)).join(' / ') },
       { label: 'Дальність атаки', value: `${fmt(m.attackRange, 1)} бл.` },
-      ...(m.attackCdS ? [{ label: 'Пауза між атаками', value: `${fmt(m.attackCdS, 1)} с` }] : []),
+      ...(m.attackCdS && !tier ? [{ label: 'Пауза між атаками', value: `${fmt(m.attackCdS, 1)} с` }] : []),
       { label: 'Броня', value: m.armorPct ? `${m.armorPct} %` : 'немає' },
-      { label: 'Частка серед мобів кімнати 1 / 2 / 3', value: share.map((s) => (s ? pct(s, 1) : '—')).join(' / ') },
+      tier
+        ? { label: 'Частка спавну в кімнатах', value: `${pct(data.config.tierMobShare)} на ${tier === 'V' ? 'ступені V' : `ступені ${tier} і вище`}` }
+        : { label: 'Частка серед мобів кімнати 1 / 2 / 3', value: share.map((s) => (s ? pct(s, 1) : '—')).join(' / ') },
       { label: 'Монети за вбивство', value: `${data.config.coinsPerKill}`, gold: true },
     ],
   };

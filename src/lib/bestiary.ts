@@ -2,7 +2,7 @@
 // Новий моб чи портал: додати запис у ENTRIES з `portal` і покласти PNG у src/assets/mobs/
 // (`<art>.png`, а для мобів зі стилями під локацію `<art>-jungle.png`, `-desert`, `-winter`, `-forest`).
 import type { ImageMetadata } from 'astro';
-import { data, fmt, mmss, mobById, mobUrl } from './wiki';
+import { data, fmt, mmss, mobById, mobUrl, type Mob } from './wiki';
 import { BOSSES, bossArt, bossUrl, hpSummary } from './bosses';
 
 export const PORTALS: Record<number, string> = { 1: 'Корені Світу', 2: 'Попелисті Кузні', 3: 'Зоряна Безодня' };
@@ -13,6 +13,13 @@ export const THEMES = [
   { id: 'winter', label: 'Зима', color: 'var(--winter)' },
   { id: 'forest', label: 'Ліс', color: 'var(--forest)' },
 ] as const;
+
+/** Моби Скрижалі (0.17.0): з якого ступеня моб з’являється в кімнатах. У звичайному спавні їх нема (ваги нульові). */
+export const TIER_MOBS: Record<string, string> = { shieldbearer: 'I', tusker: 'II', frost_archer: 'III', warlock: 'IV', bandit: 'V' };
+
+/** Шкода моба в кімнаті 1 / 2 / 3: власна по кімнатах (`dmgRoom`), інакше базова з множником кімнати. */
+export const mobDmg = (m: Mob, r: number) =>
+  (('dmgRoom' in m && m.dmgRoom ? (m.dmgRoom as number[])[r] : m.dmgBase * data.rooms[r].dmgMult)) * data.mobDamageScale;
 
 export type Group = 'mob' | 'elite' | 'room-boss' | 'final-boss';
 
@@ -36,12 +43,17 @@ interface Entry {
 const ENTRIES: Entry[] = [
   { id: 'rotwalker', group: 'mob', portal: 1, art: 'rotwalker', themed: true, desc: 'Основна маса орди й найшвидший моб кімнат. Біжить прямо на тебе та б’є зблизька.' },
   { id: 'bonebow', group: 'mob', portal: 1, art: 'bonebow', themed: true, desc: 'Тендітний скелет-лучник. Тримає дистанцію й стріляє, поки ти зайнятий кимось іншим.' },
-  { id: 'leaper', group: 'mob', portal: 1, art: 'leaper', desc: 'Швидкий, із малим запасом HP. Зблизька стрибає приблизно на 3 блоки й кусає.' },
+  { id: 'leaper', group: 'mob', portal: 1, art: 'leaper', desc: 'Швидкий павук із малим запасом HP. Біжить за тобою, стрибає й кусає.' },
   { id: 'jelly', group: 'mob', portal: 1, art: 'jelly', desc: 'Повільний драглистий моб. Випускає отруйний газ, тож не підходь до нього впритул.' },
   { id: 'husk', group: 'mob', portal: 1, art: 'husk', themed: true, desc: 'Висушений родич Гнилоброда: помітно більше HP і сильніший удар.' },
   { id: 'hisser', group: 'mob', portal: 1, art: 'hisser', desc: 'Жива бомба: мало HP, але вибух найболючіший серед звичайних мобів. Убий його, поки не підійшов.' },
   { id: 'brewer', group: 'mob', portal: 1, art: 'brewer', desc: 'Кидає колби, що сповільнюють і труять, та лікує інших мобів.' },
   { id: 'brute', group: 'mob', portal: 1, art: 'brute', themed: true, desc: 'Важкий бугай у броні: твої постріли б’ють його слабше. Повільний, але удар найсильніший серед мобів ближнього бою.' },
+  { id: 'shieldbearer', group: 'mob', portal: 1, art: 'shieldbearer', desc: 'Зомбі з великим щитом: спереду кулі не проходять. Заходь збоку або кидай вибухівку.' },
+  { id: 'tusker', group: 'mob', portal: 1, art: 'tusker', desc: 'Вепр, що таранить по червоній лінії. Зійди з неї, а врізавшись у стіну, він стоїть оглушений.' },
+  { id: 'frost_archer', group: 'mob', portal: 1, art: 'frost-archer', desc: 'Далекий лучник: його стріли сповільнюють на 3 секунди.' },
+  { id: 'warlock', group: 'mob', portal: 1, art: 'warlock', desc: 'Накриває мобів куполом, крізь який не проходить шкода, і кидає вогняні колби.' },
+  { id: 'bandit', group: 'mob', portal: 1, art: 'bandit', desc: 'Стрілець з арбалетом: спершу видно промінь прицілу, потім болт, який летить крізь мобів.' },
   { id: 'elite-stone', group: 'elite', portal: 1, art: 'elite-stone', themed: true, name: 'Еліта', variant: 'кам’яне тіло', href: '/wiki/mobs/elites', desc: 'Міні-бос кімнати: жовте світіння, нік і смуга HP, великий запас HP і випадковий афікс.' },
   { id: 'elite-bone', group: 'elite', portal: 1, art: 'elite-bone', themed: true, name: 'Еліта', variant: 'кістяне тіло', href: '/wiki/mobs/elites', desc: 'Еліта може бути й на кістяному тілі. У кімнаті стільки еліт, який номер рівня рейду; монети за еліту отримує вся паті.' },
   // 0.12.0: усі боси з lib/bosses.ts (5 великих + 11 мінібосів), арт src/assets/bosses
@@ -108,6 +120,17 @@ function statsOf(e: Entry): Card['stats'] {
   }
   const m = mobById(e.id);
   const hp = data.rooms.map((r, i) => fmt(m.hpRoom ? m.hpRoom[i] : m.hpBase * r.hpMult, 1));
+  const tier = TIER_MOBS[e.id];
+  if (tier)
+    return [
+      { label: 'HP у кімнатах 1 / 2 / 3', value: hp.join(' / '), wide: true },
+      e.id === 'warlock'
+        ? { label: 'Вогонь колби', value: `${fmt(data.config.warlockBurnHpS, 1)} HP/с, ${data.config.warlockBurnS} с` }
+        : { label: 'Шкода, кімната 1', value: fmt(mobDmg(m, 0), 1) },
+      { label: 'Швидкість', value: `${fmt(m.speedBps, 1)} бл/с` },
+      { label: 'Зі ступеня', value: tier },
+      { label: 'Частка спавну', value: `${fmt(data.config.tierMobShare * 100)} %` },
+    ];
   return [
     { label: 'HP у кімнатах 1 / 2 / 3', value: hp.join(' / '), wide: true },
     { label: 'Шкода, кімната 1', value: fmt(m.dmgBase * data.mobDamageScale, 1) },

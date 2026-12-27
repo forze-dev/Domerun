@@ -26,7 +26,7 @@ const rooms = balance('rooms');
 const boss = balance('boss');
 const mines = balance('mines');
 
-const mobFields = ['id', 'nameUk', 'entity', 'kind', 'firstRoom', 'hpBase', 'dmgBase', 'speedBps', 'attack', 'attackRange', 'attackCdS', 'armorPct', 'weights', 'hpRoom', 'splitCount'];
+const mobFields = ['id', 'nameUk', 'entity', 'kind', 'firstRoom', 'hpBase', 'dmgBase', 'speedBps', 'attack', 'attackRange', 'attackCdS', 'armorPct', 'weights', 'hpRoom', 'dmgRoom', 'splitCount'];
 const finalBoss = (id) => {
   const b = boss.apex.find((a) => a.id === id) ?? (boss.id === id ? boss : undefined);
   if (!b) throw new Error(`sync-wiki: немає боса ${id}`);
@@ -74,6 +74,8 @@ const data = {
     'raidPortalTimeoutS', 'raidPortalHoldS',
     // 0.16.0: припаси в рейді (ліміти на гравця й частки дропу з мобів)
     'mobDropGrenadeShare', 'mobDropMolotovShare', 'mobDropMedkitShare', 'runCapMedkit', 'runCapGrenade', 'runCapMolotov',
+    // 0.17.0: нові моби за ступенями Скрижалі
+    'tierMobShare', 'warlockBurnHpS', 'warlockBurnS',
     ...rbKeys,
   ]),
   upgrades: (({ levels, weapons, characteristics }) => ({ levels, weapons, characteristics }))(balance('upgrades')),

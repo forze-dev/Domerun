@@ -79,7 +79,7 @@ export const BOSSES: Boss[] = [
     id: 'rb_pyro', name: 'Палій-Вартовий', kind: 'mini', art: 'pyro', slug: 'pyro', tone: 'var(--ember)', epithet: 'Ковальський шолом без ковалів',
     blurb: 'Магмове ядро в темному ковальському шоломі. Висить над підлогою, тримає дистанцію й палить усе довкола.',
     skills: [
-      { title: 'Залп', text: 'три вогняні кулі поспіль, підпал' },
+      { title: 'Залп', text: 'три вогняні кулі поспіль, кожна б’є й підпалює' },
       { title: 'Кидок-молотов', text: 'пляшка з вогнем, земля горить кілька секунд' },
       { title: 'Телепорт', text: 'з’являється на мітці там, де ти стояв' },
     ],
@@ -97,20 +97,20 @@ export const BOSSES: Boss[] = [
   },
   {
     id: 'rb_burrower', name: 'Землерий', kind: 'mini', art: 'sand_burrower', slug: 'sand-burrower', tone: 'var(--desert)', epithet: 'Жив під цією підлогою раніше за кімнату',
-    blurb: 'Піщаний черв’як завдовжки сім-вісім блоків. Повзе по землі, пірнає під підлогу й виринає просто під гравцем.',
+    blurb: 'Піщаний черв’як завдовжки сім-вісім блоків. Пірнає під підлогу й виринає під гравцем, а на половині HP ділиться на двох.',
     skills: [
       { title: 'Підкоп', text: 'невразливий під землею, виринає колом із підкиданням' },
       { title: 'Камінний град', text: 'залп із трьох каменів із пащі' },
-      { title: 'Ошелешення', text: 'після виринання на 2 секунди отримує на 25 % більше шкоди' },
+      { title: 'Поділ на двох', text: 'на 50 % HP розпадається на двох менших черв’яків' },
     ],
     alt: 'Арт боса: Землерий, броньований піщаний черв’як із круглою пащею з кільцем зубів',
   },
   {
     id: 'rb_weaver', name: 'Ткаля', kind: 'mini', art: 'web_weaver', slug: 'web-weaver', tone: 'var(--portal-text)', epithet: 'Чекає, коли кімнати стануть її мережею',
-    blurb: 'Велика чорно-фіолетова павучиха з білим піщаним годинником на череві. Плює сітку й відкладає яйця.',
+    blurb: 'Велика чорно-фіолетова павучиха з білим піщаним годинником на череві. Плює сітку й отруту, ставить кокони з павучками.',
     skills: [
       { title: 'Павутина', text: 'сітка сповільнює на 60 %, Молотов її спалює' },
-      { title: 'Виводок', text: 'три яйця, з кожного вилуплюються павучки' },
+      { title: 'Отрута й виводок', text: 'колба отрути та кокони, з яких вилуплюються павучки' },
       { title: 'Телепорт', text: 'спускається на павутині над гравцем' },
     ],
     alt: 'Арт боса: Ткаля, чорно-фіолетова павучиха з білою позначкою піскового годинника на череві',
@@ -177,9 +177,9 @@ export const BOSSES: Boss[] = [
   },
   {
     id: 'rb_night_hyena', name: 'Нічна Гієна', kind: 'mini', art: 'night_hyena', slug: 'night-hyena', tone: 'var(--portal-text)', epithet: 'Завжди вже поряд, коли гасне смолоскип',
-    blurb: 'Низька кремезна гієна з темно-синіх пластин і гребенем із блакитних голок. Не літає, тож не сховається від тебе під стелею.',
+    blurb: 'Низька кремезна гієна з темно-синіх пластин із гребенем із блакитних голок. Бігає так само швидко, як гравець.',
     skills: [
-      { title: 'Кидок', text: 'прямий кидок по землі аж до тебе, лінія видна заздалегідь' },
+      { title: 'Голки й ривок', text: 'залп із п’яти голок і один ривок на випередження' },
       { title: 'Виття', text: 'кличе гієнят, до шести живих' },
       { title: 'Телепорт', text: 'зникає в темряві й виходить із мітки' },
     ],
@@ -263,7 +263,7 @@ export function miniRows(ref: string): SkillRow[] {
   switch (ref) {
     case 'rb_pyro':
       return [
-        { name: 'Залп', dmg: `${c.rbPyroBallDamage} + підпал ${c.rbPyroBallBurnS} с`, text: `${c.rbPyroVolleyCount} кулі поспіль зі швидкістю ${c.rbPyroBallSpeedBps} бл/с, дальність ${c.rbPyroRange} бл.`, cd: fmt(c.rbPyroVolleyCdS, 1) },
+        { name: 'Залп', dmg: `${c.rbPyroBallDamage} + підпал ${c.rbPyroBallBurnS} с`, text: `${c.rbPyroVolleyCount} кулі поспіль зі швидкістю ${c.rbPyroBallSpeedBps} бл/с, дальність ${c.rbPyroRange} бл.; кожна куля, що влучила, забирає здоров’я`, cd: fmt(c.rbPyroVolleyCdS, 1) },
         { name: 'Кидок-молотов', dmg: `${c.rbPyroMolotovDamage} + ${c.rbPyroMolotovDps} за с`, text: `пляшка летить ${fmt(c.rbPyroMolotovFlightS, 1)} с, радіус ${fmt(c.rbPyroMolotovRadius, 0)} бл., земля горить ${c.rbPyroMolotovMinS}–${c.rbPyroMolotovMaxS} с; перший кидок через ${c.rbPyroMolotovFirstS} с`, cd: String(c.rbPyroMolotovCdS) },
         { name: 'Дистанція', dmg: '—', text: `тримається за ${c.rbPyroStopDist} бл. від гравця, висить на ${fmt(c.rbPyroHoverH, 0)} бл. над підлогою`, cd: '—' },
         tp(),
@@ -278,15 +278,17 @@ export function miniRows(ref: string): SkillRow[] {
       ];
     case 'rb_burrower':
       return [
-        { name: 'Підкоп', dmg: String(c.rbBurrowerDamage), text: `невразливий, мчить під підлогою ${c.rbBurrowerSpeedBps} бл/с, виринає колом радіуса ${fmt(c.rbBurrowerRadius, 1)} бл. із підкиданням; нижче ${pct(c.rbBurrowerRageHp)} HP два підкопи поспіль`, cd: String(c.rbBurrowerCdS) },
-        { name: 'Камінний град', dmg: String(c.rbBurrowerRockDamage), text: `${c.rbBurrowerRockCount} камені поспіль зі швидкістю ${c.rbBurrowerRockSpeedBps} бл/с, раструб відкривається ${fmt(c.rbBurrowerRockWindupS, 1)} с`, cd: 'після виринання' },
+        { name: 'Підкоп', dmg: String(c.rbBurrowerDamage), text: `невразливий, мчить під підлогою ${c.rbBurrowerSpeedBps} бл/с, виринає колом радіуса ${fmt(c.rbBurrowerRadius, 1)} бл. із підкиданням`, cd: String(c.rbBurrowerCdS) },
+        { name: 'Камінний град', dmg: String(c.rbBurrowerRockDamage), text: `${c.rbBurrowerRockCount} камені по черзі зі швидкістю ${c.rbBurrowerRockSpeedBps} бл/с, паща відкривається ${fmt(c.rbBurrowerRockWindupS, 1)} с`, cd: 'після виринання' },
         { name: 'Ошелешення', dmg: '—', text: `після виринання ${fmt(c.rbBurrowerDazeS, 0)} с отримує на ${pct(c.rbBurrowerDazeBonus)} більше шкоди`, cd: '—' },
+        { name: 'Поділ на двох', dmg: '—', text: `на ${pct(c.rbBurrowerSplitHp)} HP два менших черв’яки по ${pct(c.rbBurrowerPartHp)} HP зі спільною смужкою; пірнають по черзі, не телепортуються; нагорода після обох`, cd: '—' },
         tp(),
       ];
     case 'rb_weaver':
       return [
-        { name: 'Павутина', dmg: String(c.rbWeaverWebDamage), text: `сітка радіусом ${c.rbWeaverWebRadius} бл. на ${c.rbWeaverWebLingerS} с, сповільнення ${c.rbWeaverWebSlowPct} %, Молотов спалює; дальність ${c.rbWeaverWebRange} бл.`, cd: String(c.rbWeaverWebCdS) },
-        { name: 'Виводок', dmg: String(c.rbWeaverSpiderDamage), text: `${c.rbWeaverBroodSacs} яйця по ${pct(c.rbWeaverEggHpFrac)} HP боса; через ${c.rbWeaverHatchS} с з кожного ${c.rbWeaverHatchMin}–${c.rbWeaverHatchMax} павучки по ${pct(c.rbWeaverSpiderHpFrac)} HP боса, живих до ${c.rbWeaverSpiderCap}; нижче ${pct(c.rbWeaverRageHp)} HP яйця частіше (x${fmt(c.rbWeaverBroodRageMult, 1)})`, cd: String(c.rbWeaverBroodCdS) },
+        { name: 'Павутина', dmg: String(c.rbWeaverWebDamage), text: `сітка радіусом ${c.rbWeaverWebRadius} бл. на ${c.rbWeaverWebLingerS} с, сповільнення ${c.rbWeaverWebSlowPct} %, Молотов спалює; дальність ${c.rbWeaverWebRange} бл.`, cd: `${c.rbWeaverWebCdS}, по черзі з колбою` },
+        { name: 'Колба отрути', dmg: `${c.mobPoisonHpPerS} за с, ${c.mobPoisonS} с`, text: 'летить по дузі, на підлозі коло; труїть і ненадовго сповільнює, калюжі не лишає', cd: `${c.rbWeaverWebCdS}, по черзі з сіткою` },
+        { name: 'Виводок', dmg: String(c.rbWeaverSpiderDamage), text: `по одному кокону (${pct(c.rbWeaverEggHpFrac)} HP боса, його можна розстріляти); через ${c.rbWeaverHatchS} с із нього павучок (${pct(c.rbWeaverSpiderHpFrac)} HP боса); коконів і павучків разом до ${c.rbWeaverSpiderCap}; нижче ${pct(c.rbWeaverRageHp)} HP кокон раз на ${fmt(c.rbWeaverBroodCdS * c.rbWeaverBroodRageMult, 1)} с`, cd: String(c.rbWeaverBroodCdS) },
         tp(),
       ];
     case 'rb_bomber':
@@ -329,7 +331,8 @@ export function miniRows(ref: string): SkillRow[] {
       ];
     case 'rb_night_hyena':
       return [
-        { name: 'Кидок', dmg: String(c.rbHyenaPounceDamage), text: `лінія видна ${fmt(c.rbHyenaPounceAimS, 1)} с, біжить ${c.rbHyenaPounceBps} бл/с до гравця й ще ${c.rbHyenaPounceOvershoot} бл. за нього, не далі за перешкоду`, cd: String(c.rbHyenaPounceCdS) },
+        { name: 'Голки', dmg: `${c.rbHyenaNeedleDamage} за голку`, text: `${c.rbHyenaNeedleCount} голок по черзі зі швидкістю ${c.rbHyenaNeedleSpeedBps} бл/с, дальність ${c.rbHyenaNeedleRange} бл.; кожна летить туди, де гравець у мить пострілу`, cd: `${c.rbHyenaNeedleCdS} (${fmt(c.rbHyenaNeedleRageCdS, 1)} нижче ${pct(c.rbHyenaRageHp)})` },
+        { name: 'Ривок', dmg: String(c.rbHyenaPounceDamage), text: `лінія видна ${fmt(c.rbHyenaPounceAimS, 1)} с, летить ${c.rbHyenaPounceBps} бл/с на випередження руху гравця; потім ${fmt(c.rbHyenaPounceRecoverS, 1)} с відсапується`, cd: String(c.rbHyenaPounceCdS) },
         { name: 'Виття', dmg: String(c.rbHyenaPupDamage), text: `${c.rbHyenaHowlMin}–${c.rbHyenaHowlMax} гієняти (HP ${c.rbHyenaPupHp}, шкода ${c.rbHyenaPupDamage}), живих до ${c.rbHyenaPupCap}; монет не дають`, cd: String(c.rbHyenaHowlCdS) },
         tp(),
       ];
