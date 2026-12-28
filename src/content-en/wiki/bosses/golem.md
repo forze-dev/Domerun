@@ -8,7 +8,7 @@ A massive stone golem with moss on its shoulders, orange eyes and a rune on its 
 
 ## Attacks
 
-- **Smash.** A cone attack in front of it when you’re close. There’s a short warning.
+- **Slam.** A cone attack in front of it when you’re close. There’s a short warning.
 - **Stomp.** A shockwave spreads **in a circle**. You can **jump over** it.
 - **Boulder.** From phase two it lifts and throws a boulder: a landing circle appears on the floor first. Don’t stand where it’s heading. In phase three it throws two at a time.
 - **Teleport.** A marker on the floor where a player was standing. 2 seconds later the boss appears on the marker with a strike.

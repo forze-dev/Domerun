@@ -58,6 +58,13 @@ const options = LANGS.filter((l) => l !== current && base !== '/404' && hasPage(
   .hint[hidden] {
     display: none;
   }
+  /* на телефоні знизу вона накривала б головну кнопку */
+  @media (max-width: 640px) {
+    .hint {
+      top: calc(var(--header-h) + 8px);
+      bottom: auto;
+    }
+  }
   a {
     padding: 8px 4px 8px 12px;
     color: var(--text);

@@ -352,6 +352,25 @@ const path = basePath(Astro.url.pathname);
       display: none;
     }
   }
+  /* три мови: довші пункти меню en і ru на вузькому десктопі та перемикач на 320 px */
+  .cta {
+    white-space: nowrap;
+  }
+  @media (min-width: 1024px) and (max-width: 1099px) {
+    :global(html:not([lang='uk'])) .desktop a {
+      padding: 0 8px;
+    }
+  }
+  @media (max-width: 359px) {
+    .row,
+    .actions {
+      gap: 6px;
+    }
+    .actions > :global(.langs a) {
+      min-width: 26px;
+      padding: 0 2px;
+    }
+  }
 
   .progress {
     position: absolute;
