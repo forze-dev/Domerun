@@ -55,7 +55,7 @@ for (const w of weapons) {
       <Kicker>Арсенал</Kicker>
       <h2 id="arsenal-title">{weapons.length} стволів. Обери свій.</h2>
       <p class="lead">
-        Починаєш із Glock 17, решту купуєш за монети прямо в рані. Моделі та цифри нижче взяті з гри, версія {game.version}.
+        Починаєш із Glock 17, решту купуєш за монети прямо в рейді. Моделі та цифри нижче взяті з гри, версія {game.version}.
       </p>
     </div>
 
@@ -132,7 +132,7 @@ for (const w of weapons) {
               <StatBar label="Перезарядка" value={`${w.reloadS} с`} fill={bars.reload(w)} />
             </dl>
             <p class="price">
-              <span>Ціна в магазині рану</span>
+              <span>Ціна в магазині рейду</span>
               {w.price > 0 ? (
                 <strong class="mono">
                   <svg viewBox="0 0 8 8" width="20" height="20" aria-hidden="true" shape-rendering="crispEdges">

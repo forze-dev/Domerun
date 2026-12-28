@@ -129,7 +129,7 @@ if (d.kind === 'weapon' && d.ref) {
       { label: 'Дальність', value: `${w.range} бл.` },
       { label: 'Розкид', value: `${fmt(w.spreadDeg, 1)}°` },
       ...(upg ? [{ label: 'Повна прокачка (усі рівні)', value: `${[...upg.dmg, ...upg.rate, ...upg.ammo, ...upg.acc].reduce((a, b) => a + b, 0)} монет` }] : []),
-      { label: 'Ціна в магазині рану', value: w.price > 0 ? `${w.price} монет` : 'стартовий', gold: true },
+      { label: 'Ціна в магазині рейду', value: w.price > 0 ? `${w.price} монет` : 'стартовий', gold: true },
     ],
     traits: weaponTraits(w),
   };
@@ -203,7 +203,7 @@ if (d.kind === 'weapon' && d.ref) {
         { label: 'HP соло (за місцем: від найлегшого до найважчого)', value: hp.solo },
         { label: 'HP на 4 гравців', value: hp.party },
         { label: 'Швидкість', value: `${fmt(m.speedBps, 1)} бл/с` },
-        { label: 'Монети рану: соло / пул паті', value: `${data.config.rbCoinsSolo} / ${data.config.rbCoinsParty}`, gold: true },
+        { label: 'Монети рейду: соло / пул паті', value: `${data.config.rbCoinsSolo} / ${data.config.rbCoinsParty}`, gold: true },
       ],
     };
   }

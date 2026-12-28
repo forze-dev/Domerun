@@ -224,7 +224,7 @@ const phaseRow = (b: typeof gol) =>
             Шкода/с = шкода x шротини x темп: теоретична, без критичних влучань (базовий шанс {pct(cfg.critChanceBase)}, множник x{fmt(cfg.critMultBase, 1)}) і промахів.
             Стійка шкода/с = шкода x шротини x магазин / ((магазин − 1) / темп + перезарядка): враховує перезарядку.
             Для вибухових (RPG-7, M32) це шкода по одному мобу; вибух б’є по площі, тож по групі виходить більше.
-            Смарагдовим виділено найкраще значення в колонці. Ціна в монетах рану; Glock 17 вже є на старті.
+            Смарагдовим виділено найкраще значення в колонці. Ціна в монетах рейду; Glock 17 вже є на старті.
           </p>
         </div>
       )}
@@ -277,7 +277,7 @@ const phaseRow = (b: typeof gol) =>
                 <tr>
                   <th scope="col">Кімната</th><th scope="col" class="n">Таймер</th><th scope="col" class="n">Еліта, від початку</th>
                   <th scope="col" class="n">HP мобів</th><th scope="col" class="n">Шкода мобів</th><th scope="col" class="n">Темп спавну</th>
-                  <th scope="col" class="n">Монети рану в сейв-зоні</th>
+                  <th scope="col" class="n">Монети рейду в сейв-зоні</th>
                 </tr>
               </thead>
               <tbody>
@@ -323,7 +323,7 @@ const phaseRow = (b: typeof gol) =>
                   </tr>
                 ))}
                 <tr>
-                  <th scope="row">Монети рану в сейв-зоні</th>
+                  <th scope="row">Монети рейду в сейв-зоні</th>
                   {rooms.map((r) => <td class="n gold">{r.clearBonus}</td>)}
                 </tr>
               </tbody>
@@ -385,7 +385,7 @@ const phaseRow = (b: typeof gol) =>
             </table>
           </div>
           <p class="hud-note">
-            Ціни в монетах рану. Кожен рівень: шкода +{pct(cfg.upgDmgPer)}, темп +{pct(cfg.upgRatePer)} (перезарядка на {pct(cfg.upgReloadPer)} швидша), запас набоїв +{pct(cfg.upgAmmoPer)} (щонайменше +1), розкид −{pct(cfg.upgSpreadPer)} і дальність +{pct(cfg.upgRangePer)}. Рівень N відкривається з рівня рейду N.
+            Ціни в монетах рейду. Кожен рівень: шкода +{pct(cfg.upgDmgPer)}, темп +{pct(cfg.upgRatePer)} (перезарядка на {pct(cfg.upgReloadPer)} швидша), запас набоїв +{pct(cfg.upgAmmoPer)} (щонайменше +1), розкид −{pct(cfg.upgSpreadPer)} і дальність +{pct(cfg.upgRangePer)}. Рівень N відкривається з рівня рейду N.
             «Поповнити набої» (окремо для кожного ствола): x{fmt(cfg.refillK)} від стійкої шкоди за секунду ствола з усіма покращеннями, округлено до 5, але не менше {cfg.refillMin} монет. Ціна завжди повна.
           </p>
         </div>
@@ -394,7 +394,7 @@ const phaseRow = (b: typeof gol) =>
       {id === 'characteristics' && (
         <div class="wk-two">
           <div class="hud">
-            <div class="hud-cap"><span>Ціни рівнів</span><b>монети рану</b></div>
+            <div class="hud-cap"><span>Ціни рівнів</span><b>монети рейду</b></div>
             <div class="hud-scroll" tabindex="0" role="region" aria-label="Ціни характеристик, таблиця">
               <table>
                 <thead><tr><th scope="col">Характеристика</th>{LVL.map((l) => <th scope="col" class="n">{l}</th>)}<th scope="col" class="n">Разом</th></tr></thead>
@@ -433,7 +433,7 @@ const phaseRow = (b: typeof gol) =>
                   <th scope="col">Рівень</th><th scope="col" class="n">HP мобів</th><th scope="col" class="n">Шкода мобів</th>
                   <th scope="col" class="n">Мобів одночасно (соло)</th><th scope="col" class="n">Еліт у кімнаті</th>
                   <th scope="col" class="n">HP боса (соло)</th><th scope="col" class="n">Монети за еліту й босів</th>
-                  <th scope="col" class="n">Бонус за кімнату</th><th scope="col" class="n">Дроп боса, монети рану</th>
+                  <th scope="col" class="n">Бонус за кімнату</th><th scope="col" class="n">Дроп боса, монети рейду</th>
                 </tr>
               </thead>
               <tbody>
@@ -493,7 +493,7 @@ const phaseRow = (b: typeof gol) =>
               </tbody>
             </table>
           </div>
-          <p class="hud-note">Монети острова за кімнати платяться на кожному рівні, ресурси кімнат (залізо, алмази, їжа, руда) лише на першому. Ресурси боса виплачуються за кожного боса окремо. Усе виплачується один раз, після повернення на острів. Вихід після «Далі» без вбитого боса рівня забирає 30 % накопичених монет (ресурси не зменшуються). За весь рейд не більше 16 алмазів. Дроп боса в монетах рану, життя, гранату, Молотов і аптечку дивись у таблиці «Рівні рейду» й статті про рейд.</p>
+          <p class="hud-note">Монети острова за кімнати платяться на кожному рівні, ресурси кімнат (залізо, алмази, їжа, руда) лише на першому. Ресурси боса виплачуються за кожного боса окремо. Усе виплачується один раз, після повернення на острів. Вихід після «Далі» без вбитого боса рівня забирає 30 % накопичених монет (ресурси не зменшуються). За весь рейд не більше 16 алмазів. Монети з боса, життя, гранату, Молотов і аптечку дивись у таблиці «Рівні рейду» й статті про рейд.</p>
         </div>
       )}
 
@@ -687,7 +687,7 @@ const phaseRow = (b: typeof gol) =>
                   </>
                 ))}
                 <tr>
-                  <th scope="row" colspan="2">Монет рану за квест</th>
+                  <th scope="row" colspan="2">Монет рейду за квест</th>
                   <td class="n gold">{data.barRules.rewardS1}</td><td class="n gold">{data.barRules.rewardS2}</td><td class="n gold">{data.barRules.rewardS3}</td>
                 </tr>
               </tbody>
@@ -771,7 +771,7 @@ const phaseRow = (b: typeof gol) =>
               </tbody>
             </table>
           </div>
-          <p class="hud-note">Монети: пул ділиться порівну між усіма, хто ще в рані, остача не виплачується. Множник HP великого боса: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого; мінібоса +{pct(cfg.rbPartyK1)}…+{pct(cfg.rbPartyK3)} залежно від рівня рейду (колонка для рівня 1).</p>
+          <p class="hud-note">Монети: пул ділиться порівну між усіма, хто ще в рейді, остача не виплачується. Множник HP великого боса: +{pct(cfg.partyBossHpK)} за кожного гравця понад першого; мінібоса +{pct(cfg.rbPartyK1)}…+{pct(cfg.rbPartyK3)} залежно від рівня (колонка для рівня 1).</p>
         </div>
       )}
 

@@ -21,8 +21,8 @@ export interface Section {
 }
 
 export const SECTIONS: Section[] = [
-  { id: 'start', title: 'Початок', blurb: 'Як зайти на сервер, команди, клавіші, чат, скіни, перший ран, Telegram-бот і TikTok LIVE.', img: iconQuests, accent: 'var(--emerald)' },
-  { id: 'run', title: 'Ран', blurb: 'Рейд на 3 рівні, ступені Скрижалі, дари Мари, кімнати, бар із квестами, Тайником та ігровими автоматами, магазин, прокачка, серця, чекальня, монети й рекорди.', img: iconRooms, accent: 'var(--portal-text)' },
+  { id: 'start', title: 'Початок', blurb: 'Як зайти на сервер, команди, клавіші, чат, скіни, перший рейд, Telegram-бот і TikTok LIVE.', img: iconQuests, accent: 'var(--emerald)' },
+  { id: 'run', title: 'Рейд', blurb: 'Рейд на 3 рівні, ступені Скрижалі, дари Мари, кімнати, бар із квестами, Тайником та ігровими автоматами, магазин, прокачка, серця, чекальня, монети й рекорди.', img: iconRooms, accent: 'var(--portal-text)' },
   { id: 'island', title: 'Острів', blurb: 'Купол, храм, зима, смерть на острові, гості, шахти, ринок, квести, календар нагород і енергія.', img: iconIsland, accent: 'var(--gold)' },
   { id: 'weapons', title: 'Зброя', blurb: '17 стволів із цифрами з гри, прокачка кожного, гранати й коктейль Молотова.', img: ak47, accent: 'var(--emerald)' },
   { id: 'mobs', title: 'Моби', blurb: 'Бестіарій, еліти й те, як моби з’являються в кімнаті.', img: iconRoom, accent: 'var(--danger)' },
@@ -113,7 +113,7 @@ export function spawnShare(id: string, room: 1 | 2 | 3): number {
   return mobById(id).weights[key] / total;
 }
 
-/** Мобів, що реально з’являються в кімнатах рану (вага > 0 хоча б в одній із трьох). */
+/** Мобів, що реально з’являються в кімнатах рейду (вага > 0 хоча б в одній із трьох). */
 export const roomMobs = () => wiki.mobs.filter((m) => m.kind === 'regular' && (m.weights.r1 > 0 || m.weights.r2 > 0 || m.weights.r3 > 0));
 
 /** HP фінального боса залежно від розміру паті: база x (1 + k x (n - 1)). */

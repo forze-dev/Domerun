@@ -105,7 +105,7 @@ function statsOf(e: Entry): Card['stats'] {
     return [
       { label: 'З’являється в кімнаті 1 / 2 / 3', value: data.rooms.map((r) => mmss(Math.round(r.eliteAt[0] * r.timerS))).join(' / '), wide: true },
       { label: 'Афіксів', value: String(data.elites.affixes.length) },
-      { label: 'Монети рану, соло', value: String(data.config.eliteCoinsSolo), gold: true },
+      { label: 'Монети рейду, соло', value: String(data.config.eliteCoinsSolo), gold: true },
     ];
   if (e.group === 'final-boss' || e.group === 'room-boss') {
     const boss = BOSSES.find((x) => x.id === e.id)!;
@@ -115,7 +115,7 @@ function statsOf(e: Entry): Card['stats'] {
       { label: 'HP соло', value: hp.solo, wide: true },
       { label: 'Швидкість', value: `${fmt(speed, 1)} бл/с` },
       { label: 'Де', value: e.group === 'final-boss' ? 'арена X-4' : 'кімнати рівнів 1-3' },
-      ...(e.group === 'room-boss' ? [{ label: 'Монети рану, соло', value: String(data.config.rbCoinsSolo), gold: true }] : []),
+      ...(e.group === 'room-boss' ? [{ label: 'Монети рейду, соло', value: String(data.config.rbCoinsSolo), gold: true }] : []),
     ];
   }
   const m = mobById(e.id);
