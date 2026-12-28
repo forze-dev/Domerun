@@ -4,10 +4,14 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import YAML from 'yaml';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '..', '..');
 const balance = (name) => JSON.parse(readFileSync(resolve(repo, `plugin/src/main/resources/balance/${name}.json`), 'utf8'));
+// Тексти квестів беремо з мовного файлу гри (там «рейд», а не «ран» з балансу)
+const names = YAML.parse(readFileSync(resolve(repo, 'plugin/src/main/resources/lang/uk/names.yml'), 'utf8'));
+const quest = (group, q) => ({ ...q, nameUk: names[group][q.id].name, descriptionUk: names[group][q.id].desc });
 const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => k in obj).map((k) => [k, obj[k]]));
 
 const releases = readFileSync(resolve(repo, 'docs/releases.md'), 'utf8');
@@ -86,14 +90,14 @@ const data = {
   finalBosses: Object.fromEntries(boss.apex.map((a) => [a.id, finalBoss(a.id)])),
   boosters: balance('boosters').boosters,
   shop: balance('shop').shops,
-  quests: balance('quests').quests.sort((a, b) => a.order - b.order).map((q) => pick(q, ['id', 'order', 'nameUk', 'descriptionUk', 'target', 'reward'])),
+  quests: balance('quests').quests.sort((a, b) => a.order - b.order).map((q) => pick(quest('quest', q), ['id', 'order', 'nameUk', 'descriptionUk', 'target', 'reward'])),
   // 0.14.0: квести бару й правила роздачі
   barQuests: balance('bar_quests').quests.map((q) => pick(q, ['id', 'npc', 'type', 'mob', 'nameUk', 'goalUk', 'sizes', 'simple'])),
   barRules: balance('bar_quests').rules,
   // 0.16.0: щоденні квести (без службових порогів ринку)
   daily: (({ rules, quests }) => ({
     rules: pick(rules, ['rewardEasy', 'rewardMedium', 'rewardHard', 'resetHour', 'sellHoldMinutes']),
-    quests: quests.map((q) => pick(q, ['id', 'tier', 'nameUk', 'descriptionUk', 'noteUk'])),
+    quests: quests.map((q) => pick(quest('daily', q), ['id', 'tier', 'nameUk', 'descriptionUk', 'noteUk'])),
   }))(balance('daily_quests')),
   // 0.14.2: цукерки й ціни новорічних скінів (зима 2026/27)
   holiday: (({ rules, skins }) => ({ rules, skins }))(balance('holiday')),
