@@ -36,17 +36,17 @@ In a party everyone sees their own cards and picks for themselves. Your gifts ar
 
 | Gift | Rarity | What it does |
 |---|---|---|
-| Incendiary Rounds | rare | 20% chance a hit sets a mob on fire for 3 s |
-| Heat | rare | +25% bullet damage to burning mobs (set alight by bullets or a Molotov) |
+| Incendiary Rounds | rare | 14% chance a hit sets a mob on fire for 3 s |
+| Heat | rare | +18% bullet damage to burning mobs (set alight by bullets or a Molotov) |
 | Blast | legendary | a burning mob explodes when it dies (except bosses and mini-bosses) |
 
 ### Crit
 
 | Gift | Rarity | What it does |
 |---|---|---|
-| Sharpshooter | common | 15% critical hit chance |
-| Armor Piercer | rare | 30% chance a bullet goes through a mob and hits the next one |
-| Big Caliber | legendary | +20% bullet damage |
+| Sharpshooter | common | 12% critical hit chance |
+| Armor Piercer | rare | 21% chance a bullet goes through a mob and hits the next one |
+| Big Caliber | legendary | +14% bullet damage |
 
 ### Speed
 
@@ -54,7 +54,7 @@ In a party everyone sees their own cards and picks for themselves. Your gifts ar
 |---|---|---|
 | Quick Hands | common | reload is 25% faster |
 | Extended Mag | rare | +25% rounds in the magazine, at least +2; doesn’t work on the RPG-7 |
-| Barrage | legendary | fire rate +15% |
+| Barrage | legendary | fire rate +11% |
 
 ### Single gifts
 
@@ -63,6 +63,6 @@ In a party everyone sees their own cards and picks for themselves. Your gifts ar
 | Well Keeper | common | the well can be used again, with a 1 min cooldown, and it heals 15 HP |
 | Miser | common | +10% raid coins when you enter a safe zone (50 at most) |
 | Grenadier | common | 20% chance a thrown grenade comes back |
-| Ironclad | rare | +8% protection |
+| Ironclad | rare | +6% protection |
 | Vampirism | rare | +1 HP for every 50 mobs killed |
 | Second Wind | legendary | once, a lethal hit doesn’t kill you |

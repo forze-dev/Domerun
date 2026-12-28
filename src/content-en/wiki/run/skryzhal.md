@@ -38,13 +38,13 @@ Click an unlocked tier to select it. The **normal raid** is always available: cl
 
 | Tier | Mob and elite HP | Mob and boss damage | Boss and mini-boss HP | Extra |
 |---|---|---|---|---|
-| I | +10% | +5% | +10% | |
-| II | +20% | +10% | +20% | |
-| III | +30% | +10% | +30% | one more elite per room |
-| IV | +40% | +15% | +40% | +1 elite, wells heal half as much, the big boss calls two elites at 50% HP |
+| I | +15% | +5% | +15% | |
+| II | +25% | +10% | +25% | |
+| III | +35% | +15% | +35% | one more elite per room |
+| IV | +45% | +20% | +45% | +1 elite, wells heal half as much, the big boss calls two elites at 50% HP |
 | V | +55% | +25% | +55% | +2 elites, no wells, the big boss calls two elites at 66% and 33% HP |
 
-Kills on tiers pay more raid coins: by the same percentage as the mobs are tougher. Elites summoned by a boss give no rewards.
+Kills on tiers pay the same as in a regular raid. Elites summoned by a boss give no rewards.
 
 On **IV and V** you can buy extra medkits, Molotovs and grenades at the [bar shop](/wiki/run/shop): one of each per bar, 10 raid coins each. On **V** the raid starts with 80 raid coins, and before 1-1 the bartender offers two pistols and two SMGs.
 

@@ -51,4 +51,4 @@ The [raid shop](/wiki/run/shop): weapons, gun upgrades, traits, ammo refills, he
 
 ## Tiers and gifts
 
-On [Runestone](/wiki/run/skryzhal) tiers kills pay more: by the same percentage as the mobs are tougher. The [Miser](/wiki/run/mara) gift adds 10% to your coins when you enter a safe zone, and [“Reroll”](/wiki/run/mara) at Mara’s costs 20 raid coins.
+On [Runestone](/wiki/run/skryzhal) tiers kills pay the same as in a regular raid. The [Miser](/wiki/run/mara) gift adds 10% to your coins when you enter a safe zone, and [“Reroll”](/wiki/run/mara) at Mara’s costs 20 raid coins.

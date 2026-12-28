@@ -34,4 +34,4 @@ Blast radius since 0.17.0: **RPG-7: 7 blocks** (was 4), **M32: 4 blocks** (was 3
 
 ## Critical hits
 
-Since 0.17.0 a crit hits **twice as hard** (it was one and a half times). The chance is the same, 5%, and the [“Sharpshooter”](/wiki/run/mara) gift raises it to 15%. You see a crit right away: the damage number above the mob briefly grows bigger, turns orange-red with a “!”, then goes white again. Rockets and grenade launchers don’t crit.
+Since 0.17.0 a crit hits **twice as hard** (it was one and a half times). The chance is the same, 5%, and the [“Sharpshooter”](/wiki/run/mara) gift raises it to 12%. You see a crit right away: the damage number above the mob briefly grows bigger, turns orange-red with a “!”, then goes white again. Rockets and grenade launchers don’t crit.

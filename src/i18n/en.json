@@ -1967,5 +1967,6 @@
  "арбалет": "crossbow",
  "Незерит": "Netherite",
  "магазин": "shop",
- "Тайник": "Stash"
+ "Тайник": "Stash",
+ "і ще {0} змін у повному записі": "and {0} more {0|change|changes} in the full entry"
 }
