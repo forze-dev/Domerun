@@ -13,9 +13,9 @@ Extra max HP and slow healing. +4 HP per level (32 HP instead of 20 on the third
 ## Plating
 
 - **Golden HP** at the start of every room: +2 HP per level, up to +6. They don’t regenerate on their own.
-- **Recoil:** a mob that hits you takes 10% of the hit back on the first level, up to 30% on the third.
+- **Thorns:** a mob that hits you takes 10% of the hit back on the first level, up to 30% on the third.
 
-Plating doesn’t reduce the damage you take. Recoil doesn’t affect bosses.
+Plating doesn’t reduce the damage you take. Thorns don’t affect bosses.
 
 ## Agility
 

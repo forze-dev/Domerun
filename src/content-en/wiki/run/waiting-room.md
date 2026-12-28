@@ -10,7 +10,7 @@ The **waiting room** only works in a party. It’s there so that a player who ha
 
 1. Your third heart broke (or you took a lethal hit with 0 hearts), and someone in the party is still playing.
 2. You’re moved to the **next safe zone** (the bar after this room) with 0 hearts and full HP. Your raid coins are divided by 2, rounded down.
-3. While you wait, you see a countdown: 40, 39 … 1. If the bars are already open, you can use the shop. A heart is restored at the usual price: 60 coins, each next one 40 more.
+3. While you wait, you see a countdown: 40, 39 … 1. If the iron bars are already open, you can use the shop. A heart is restored at the usual price: 60 coins, each next one 40 more.
 4. Once the party reaches this safe zone and everyone alive is inside, you’re a regular member again and go into the next room with them. Your hearts stay as they were, even zero. You never have to wait longer than **40 seconds** (before 0.14.0 it was 60): if the party is still fighting, you’re brought back to the start of the room with zero hearts, and you’re back in the game.
 
 ## Special cases

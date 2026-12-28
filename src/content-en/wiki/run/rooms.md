@@ -8,7 +8,7 @@ Each of the three raid levels has three rooms (on the first one, 1-1, 1-2, 1-3).
 
 ## Timer and exit
 
-The room timer is **2:00, 2:15 and 2:30** for rooms 1, 2 and 3 (on every raid level; before 0.13.0 it was 15 seconds longer). When time is up the exit opens, but that doesn’t end the fight.
+The room timer is **2:00, 2:15 and 2:30** for rooms 1, 2 and 3 (on every raid level; before 0.13.0 it was 15 seconds longer). When time is up the exit opens, but the raid doesn’t end there.
 
 - Spawning **doesn’t stop**, but only while the room’s mini-boss is alive. Once it dies, no new mobs appear (see “Mobs in a room” below). Room 1-1 has no mini-boss, so there spawning stops 45 seconds after the exit opens.
 - About 20 seconds after the timer ends, mobs from other floors move to the exit floor in waves (10 every 3 seconds). A mob with no living player near it on its floor may vanish and reappear where the exit is.

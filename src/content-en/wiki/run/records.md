@@ -40,7 +40,7 @@ Since 0.17.0 a result set on a [Runestone](/wiki/run/skryzhal) tier carries a ma
 - **Depth:** depth first, then tier.
 - **Kills:** only the number counts.
 
-Time is counted from the start of the timer in the first room, 1-1, to the boss kill. The starting bar is not included, but time in the shop between rooms is, so don’t linger at the bartender.
+Time is counted from the start of the timer in the first room, 1-1, to the boss kill. The starting bar and the time in the shop between rooms are included, so don’t linger at the bartender.
 
 Records open on the tablet: the **“Quests”** button (the “Activity” window), the **“Records”** tab, or the **“Profile”** button, “Records” tab. At the top are four party-size buttons, below them your results in rows. You can also open them with the “Records” button in the summary and with the `/dr records` command. Records started from zero in 0.13.0: old five-level raids don’t count.
 

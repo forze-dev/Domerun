@@ -14,7 +14,7 @@ The shop window has three tabs and one “Reroll” button:
 - **Arsenal.** Separate upgrades for each gun: Damage, Fire rate, Bandolier and Accuracy, three levels each, plus a “Refill ammo” button. More in [Weapon upgrades](/wiki/weapons/upgrades).
 - **Traits.** Vigor, Plating, Agility and Luck, three levels each. More in [Traits](/wiki/run/characteristics).
 
-Level N of any upgrade unlocks from raid level N: see [The 3-level raid](/wiki/run/raid). Since 0.13.0 there are three upgrade levels, and each costs 20% less. The old boosters (“Fury”, “Deft Hands”, the general “Bandolier”, “Caliber”, “Four-Leaf Clover”) and the ammo pack for all weapons are gone.
+Level N of any upgrade unlocks from raid level N: see [The 3-level raid](/wiki/run/raid). Since 0.13.0 there are three upgrade levels, and each costs 20% less. The old boosters (“Fury”, “Deft Hands”, the general “Bandolier”, “Caliber”, “Fourth leaf”) and the ammo pack for all weapons are gone.
 
 The shop doesn’t sell grenades: you bring them from the [Loadout Stand](/wiki/island/loadout) and get them from room supplies and from mob and boss drops.
 

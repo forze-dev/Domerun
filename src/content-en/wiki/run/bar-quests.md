@@ -25,7 +25,7 @@ In the [bar](/wiki/run/bar), guests hand out tasks for the rest of the raid. The
 
 ## Reward
 
-- **10, 20 or 30 raid coins** for an easy, medium or hard quest. They arrive when the whole party has reached the bar and the bars have lifted. If you complete a quest on a boss arena, the coins wait for you in the first bar of the next level.
+- **10, 20 or 30 raid coins** for an easy, medium or hard quest. They arrive when the whole party has reached the bar and the iron bars have opened. If you complete a quest on a boss arena, the coins wait for you in the first bar of the next level.
 - **+1 island coin** for every completed quest, up to **6 per raid**. You get it at the end of the raid, even if you died.
 - On the 3-4 arena there are no raid coins for a quest, since there’s nowhere left to spend them. You still get the island coin.
 
