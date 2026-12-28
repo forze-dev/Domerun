@@ -69,19 +69,23 @@ function latinNames() {
 // inside: назва й описи самої статті, які шаблон вставляє всередину свого рядка («Назва | Вікі Domerun»).
 // Заміняються лише на її сторінці (і в списках оновлень та подій), тому ключі словника не залежать
 // від того, які статті вже перекладені.
-const passthrough = (globalThis.__i18nPassthrough ??= new Set());
+// окремо на мову: російське слово з frontmatter не має лишати неперекладеним той самий рядок на /en
+const passthroughs = (globalThis.__i18nPassthrough ??= new Map());
 const insideByUrl = (globalThis.__i18nInside ??= new Map());
+const passthroughOf = (lang) => passthroughs.get(lang) ?? passthroughs.set(lang, new Set()).get(lang);
 let embedded = [];
-export function keep(strings, inside = [], url = '') {
+export function keep(lang, strings, inside = [], url = '') {
+  const passthrough = passthroughOf(lang);
   for (const s of [...strings, ...inside]) if (typeof s === 'string' && s.trim()) passthrough.add(squash(s));
   if (!url) return;
-  const set = insideByUrl.get(url) ?? insideByUrl.set(url, new Set()).get(url);
+  const id = `${lang} ${url}`;
+  const set = insideByUrl.get(id) ?? insideByUrl.set(id, new Set()).get(id);
   for (const s of inside) if (typeof s === 'string' && squash(s).length >= 6) set.add(squash(s));
 }
-function embeddedFor(ukPath = '') {
+function embeddedFor(lang, ukPath = '') {
   const lists = ukPath === '/' ? ['/updates/', '/events/'] : ukPath === '/updates' || ukPath === '/events' ? [`${ukPath}/`] : [];
-  const out = new Set(insideByUrl.get(ukPath));
-  for (const [url, set] of insideByUrl) if (lists.some((p) => url.startsWith(p))) set.forEach((s) => out.add(s));
+  const out = new Set(insideByUrl.get(`${lang} ${ukPath}`));
+  for (const [id, set] of insideByUrl) if (lists.some((p) => id.startsWith(`${lang} ${p}`))) set.forEach((s) => out.add(s));
   return [...out].sort((a, b) => b.length - a.length);
 }
 
@@ -150,7 +154,7 @@ function makeKey(lang, source) {
     if (key.includes(uk)) key = key.split(uk).map((part, i) => (i ? term(names.get(uk)[COLUMN[lang]]) + part : part)).join('');
   }
   // «Назва статті | Вікі Domerun»: короткі заголовки сюди не потрапляють через embedded
-  key = key.replace(/^([^|<>{}]+?)(?= \| )/, (m, name) => (!names.has(name) && passthrough.has(name) ? term(name) : m));
+  key = key.replace(/^([^|<>{}]+?)(?= \| )/, (m, name) => (!names.has(name) && passthroughOf(lang).has(name) ? term(name) : m));
   // назва в лапках «…» або на початку заголовка
   key = key.replace(/«([^«»<>{}]+)»/g, (m, name) => (nameIn(name) !== undefined ? `«${term(nameIn(name))}»` : m));
   key = key.replace(/^([^—:|<>{}]{3,}?)(?= — | \| |: )/, (m, name) => (nameIn(name) !== undefined ? term(nameIn(name)) : m));
@@ -182,7 +186,7 @@ export function tr(lang, text, where = '') {
   let value = dictOf(lang)[key];
   if (value === undefined) {
     if (CYR.test(key)) {
-      if (!passthrough.has(source)) miss(lang, key, where);
+      if (!passthroughOf(lang).has(source)) miss(lang, key, where);
       return text;
     }
     value = key; // лишились самі назви, числа й розділові знаки
@@ -357,7 +361,7 @@ export function translateHtml(lang, html, ctx = {}) {
     }).join('');
   };
 
-  embedded = embeddedFor(ctx.ukPath);
+  embedded = embeddedFor(lang, ctx.ukPath);
   const out = parseHtml(html).children.map((c) => render(c, false, false)).join('');
   embedded = [];
   // мовні OG-картинки: public/og/<мова>/<та сама назва>

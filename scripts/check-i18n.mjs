@@ -140,9 +140,10 @@ function checkDist(dist) {
       for (const s of dataStrings({ ...read(translationFile('uk', collection, id)).data, keywords: [] })) ukOnly.add(s);
     }
   }
-  const known = [...ukOnly, ...Object.values(LANG_NAME)].filter((s) => CYR.test(s) && s.length > 3).sort((a, b) => b.length - a.length);
+  const known = [...ukOnly].filter((s) => CYR.test(s) && s.length > 3).sort((a, b) => b.length - a.length);
   const language = (lang, value, where) => {
-    let s = value;
+    // назви мов пишуться своєю мовою
+    let s = Object.values(LANG_NAME).reduce((v, name) => v.split(name).join(''), value);
     // короткий заголовок прощається лише цілим рядком, інакше він сховає неперекладений інтерфейс
     for (const k of known) if (s.trim() === k || (k.length >= 12 && s.includes(k))) s = s.split(k).join('');
     if (lang === 'en' && CYR.test(s)) fail('Кирилиця на /en', `${where}: ${value.trim().slice(0, 90)}`);

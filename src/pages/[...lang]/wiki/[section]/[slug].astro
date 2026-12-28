@@ -29,7 +29,7 @@ export async function getStaticPaths() {
 const lang = langOf(Astro.url.pathname);
 const { entry } = Astro.props as { entry: WikiEntry };
 const { Content, headings } = await render(entry);
-if (lang !== 'uk') keep(headings.map((h) => h.text));
+if (lang !== 'uk') keep(lang, headings.map((h) => h.text));
 const d = entry.data;
 const section = sectionById(d.section)!;
 const all = (await getWikiEntries(lang)).filter((e) => e.data.section === d.section && e.translated);

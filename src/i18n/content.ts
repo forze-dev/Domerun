@@ -16,8 +16,9 @@ export async function getTranslations(name: Name, lang: string): Promise<any[]> 
 }
 
 /** Віддає рушію тексти, які вже потрібною мовою (або свідомо лишаються українськими без перекладу). */
-function keepTexts(data: any, url: string) {
+function keepTexts(lang: string, data: any, url: string) {
   keep(
+    lang,
     [...(data.rewards ?? []), ...(data.rules ?? []), ...(data.keywords ?? []), ...(data.changes ?? []).flatMap((c: any) => [c.label, c.from, c.to])],
     [data.title, data.summary, data.description],
     url,
@@ -32,7 +33,7 @@ export async function getLocalized<N extends Name>(name: N, lang: string): Promi
   return originals.map((uk: any) => {
     const tr = translations.get(uk.id);
     if (!tr) {
-      keepTexts(uk.data, urlOfEntry(name, uk.id)); // в списках лишається українським, доки нема перекладу
+      keepTexts(lang, uk.data, urlOfEntry(name, uk.id)); // в списках лишається українським, доки нема перекладу
       return { ...uk, translated: false };
     }
     const data = { ...uk.data };
@@ -40,7 +41,7 @@ export async function getLocalized<N extends Name>(name: N, lang: string): Promi
       if (value === undefined || (Array.isArray(value) && value.length === 0)) continue;
       data[key] = key === 'changes' ? uk.data.changes.map((c: any, i: number) => ({ ...c, ...(value as any)[i] })) : value;
     }
-    keepTexts(tr.data, urlOfEntry(name, uk.id));
+    keepTexts(lang, tr.data, urlOfEntry(name, uk.id));
     return { ...tr, collection: tr.collection, data, translated: true };
   });
 }

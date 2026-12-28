@@ -26,7 +26,7 @@ export async function getStaticPaths() {
 const { entry, newer, older } = Astro.props;
 const lang = langOf(Astro.url.pathname);
 const { Content, headings } = await render(entry);
-if (lang !== 'uk') keep(headings.map((h) => h.text));
+if (lang !== 'uk') keep(lang, headings.map((h) => h.text));
 const d = entry.data;
 const toc = [
   ...(d.changes.length > 0 ? [{ slug: 'changes', text: 'Було → стало' }] : []),

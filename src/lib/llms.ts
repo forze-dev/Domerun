@@ -20,7 +20,11 @@ export async function buildLlms(site: URL, full: boolean, lang = 'uk'): Promise<
   const entries = allEntries.filter((e) => e.translated);
   const updates = allUpdates.filter((u) => u.translated);
   // посилання всередині markdown від кореня сайту -> абсолютні
-  const links = (md: string) => md.replace(/\]\((\/[^)\s]*)\)/g, (_, p) => `](${abs(p)})`);
+  // у перекладі якорі лишаються українськими (як в оригіналі), тож їх треба перекласти й для посилань у межах статті
+  const links = (md: string, self: string) =>
+    md
+      .replace(/\]\((\/[^)\s]*)\)/g, (_, p) => `](${abs(p)})`)
+      .replace(/\]\((#[^)\s]*)\)/g, (m, hash) => (lang === 'uk' ? m : `](${abs(self + hash)})`));
   // картинки в статтях мають шляхи всередині src: у текст для LLM вони не йдуть
   const noImages = (md: string) => md.replace(/^!\[[^\]]*\]\([^)]*\)\r?\n(\r?\n)?/gm, '');
   // заголовки вкладеного документа опускаємо на `by` рівнів, код не чіпаємо
@@ -109,7 +113,7 @@ export async function buildLlms(site: URL, full: boolean, lang = 'uk'): Promise<
     for (const e of entries.filter((x) => x.data.section === s.id)) {
       out.push(`### ${t(s.title)}: ${t(titleOf(e))}`, '', `URL: ${abs(urlOf(e))}`, '', t(descOf(e)), '');
       const body = e.body?.trim();
-      if (body) out.push(demote(links(noImages(body)), 2), '');
+      if (body) out.push(demote(links(noImages(body), urlOf(e)), 2), '');
     }
   }
 
@@ -118,7 +122,7 @@ export async function buildLlms(site: URL, full: boolean, lang = 'uk'): Promise<
     out.push(`### ${t(`Версія ${u.data.version}`)} (${isoDate(u.data.date)}): ${u.data.title}`, '', `URL: ${abs(`/updates/${u.id}`)}`, '', u.data.summary, '');
     if (u.data.changes.length) out.push(...u.data.changes.map((c) => `- ${c.label}: ${c.from} → ${c.to}`), '');
     const body = u.body?.trim();
-    if (body) out.push(demote(links(noImages(body)), 2), '');
+    if (body) out.push(demote(links(noImages(body), `/updates/${u.id}`), 2), '');
   }
 
   if (events.all.length) {
@@ -126,7 +130,7 @@ export async function buildLlms(site: URL, full: boolean, lang = 'uk'): Promise<
     for (const e of events.all) {
       out.push(`### ${t(e.data.title)}`, '', `URL: ${abs(`/events/${e.id}`)}`, '', `${e.data.start?.toISOString() ?? t('дату старту ще не названо')} — ${e.data.end.toISOString()}`, '', t(e.data.summary), '');
       const body = e.body?.trim();
-      if (body) out.push(demote(links(noImages(body)), 2), '');
+      if (body) out.push(demote(links(noImages(body), `/events/${e.id}`), 2), '');
       // новорічна сторінка тримає текст у даних, а не в markdown
       if (e.id === 'new-year-2027') {
         out.push(t('#### 17 новорічних скінів, які обрали гравці'), '', ...chosenSkins(e.data.winners).map((s) => `- ${t(s.gunName)}: ${t(`«${s.name}»`)}. ${t(s.look)} ${t(`Ціна: льодяники ${s.price.cane}, шкарпетки ${s.price.stocking}, іграшки ${s.price.ornament}`)}`), '');
