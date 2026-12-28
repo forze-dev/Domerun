@@ -55,7 +55,7 @@ const headings = (body) => body.replace(/```[\s\S]*?```/g, '').split('\n').filte
 /** Числа тексту без адрес посилань, у спільному записі (крапка, без пробілів у тисячах). */
 function numbers(lang, text) {
   let s = text.replace(/\]\([^)]*\)/g, ']').replace(/\b(?:href|src)="[^"]*"/g, '');
-  s = lang === 'en' ? s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1') : s.replace(/(\d)[\u00a0\u202f ](?=\d{3}(?!\d))/g, '$1').replace(/(\d),(?=\d)/g, '$1.');
+  s = lang === 'en' ? s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1') : s.replace(/(?<![\w-])(\d{1,3})[\u00a0\u202f ](?=\d{3}(?!\d))/g, '$1').replace(/(\d),(?=\d)/g, '$1.');
   return (s.match(/\d+(?:\.\d+)*/g) ?? []).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 }
 const diff = (a, b) => {
@@ -137,13 +137,14 @@ function checkDist(dist) {
   for (const collection of COLLECTIONS) {
     for (const id of idsOf('uk', collection)) {
       if (TRANSLATED.every((l) => existsSync(translationFile(l, collection, id)))) continue;
-      for (const s of dataStrings(read(translationFile('uk', collection, id)).data)) ukOnly.add(s);
+      for (const s of dataStrings({ ...read(translationFile('uk', collection, id)).data, keywords: [] })) ukOnly.add(s);
     }
   }
   const known = [...ukOnly, ...Object.values(LANG_NAME)].filter((s) => CYR.test(s) && s.length > 3).sort((a, b) => b.length - a.length);
   const language = (lang, value, where) => {
     let s = value;
-    for (const k of known) if (s.includes(k)) s = s.split(k).join('');
+    // короткий заголовок прощається лише цілим рядком, інакше він сховає неперекладений інтерфейс
+    for (const k of known) if (s.trim() === k || (k.length >= 12 && s.includes(k))) s = s.split(k).join('');
     if (lang === 'en' && CYR.test(s)) fail('Кирилиця на /en', `${where}: ${value.trim().slice(0, 90)}`);
     if (lang === 'ru' && UK_ONLY.test(s)) fail('Українські літери на /ru', `${where}: ${value.trim().slice(0, 90)}`);
   };

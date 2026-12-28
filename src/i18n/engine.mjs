@@ -131,13 +131,9 @@ function makeKey(lang, source) {
   const names = glossary();
   const terms = [];
   const term = (value) => `{@${terms.push(value) - 1}}`;
-  const nameIn = (s) => (names.has(s) ? names.get(s)[COLUMN[lang]] : passthrough.has(s) ? s : undefined);
+  const nameIn = (s) => (names.has(s) ? names.get(s)[COLUMN[lang]] : embedded.includes(s) ? s : undefined);
   let key = source;
   if (nameIn(key) !== undefined) return { key: '{@0}', terms: [nameIn(key)], nums: [] };
-  // латинські назви стволів (Glock 17, AK-47) будь-де: щоб їхні цифри не ставали {0}
-  for (const uk of latinNames()) {
-    if (key.includes(uk)) key = key.split(uk).map((part, i) => (i ? term(names.get(uk)[COLUMN[lang]]) + part : part)).join('');
-  }
   // заголовки й описи контенту всередині складеного рядка, зокрема обрізані «…»
   for (const s of embedded) {
     const at = key.indexOf(s);
@@ -149,6 +145,12 @@ function makeKey(lang, source) {
       if (at >= 0 && s.startsWith(key.slice(at, -1))) { key = `${key.slice(0, at)}${term(key.slice(at, -1))}…`; break; }
     }
   }
+  // латинські назви стволів (Glock 17, AK-47) будь-де: щоб їхні цифри не ставали {0}
+  for (const uk of latinNames()) {
+    if (key.includes(uk)) key = key.split(uk).map((part, i) => (i ? term(names.get(uk)[COLUMN[lang]]) + part : part)).join('');
+  }
+  // «Назва статті | Вікі Domerun»: короткі заголовки сюди не потрапляють через embedded
+  key = key.replace(/^([^|<>{}]+?)(?= \| )/, (m, name) => (!names.has(name) && passthrough.has(name) ? term(name) : m));
   // назва в лапках «…» або на початку заголовка
   key = key.replace(/«([^«»<>{}]+)»/g, (m, name) => (nameIn(name) !== undefined ? `«${term(nameIn(name))}»` : m));
   key = key.replace(/^([^—:|<>{}]{3,}?)(?= — | \| |: )/, (m, name) => (nameIn(name) !== undefined ? term(nameIn(name)) : m));
@@ -173,6 +175,9 @@ export function tr(lang, text, where = '') {
   const lead = text.match(/^\s*/)[0], tail = text.match(/\s*$/)[0];
   const source = squash(text);
   if (!source) return text;
+  // точний рядок словника важливіший за заміну назв: «Паті» може бути й заголовком статті
+  const exact = dictOf(lang)[source];
+  if (exact !== undefined && !/\{|\d/.test(source)) return lead + exact + tail;
   const { key, terms, nums } = makeKey(lang, source);
   let value = dictOf(lang)[key];
   if (value === undefined) {
