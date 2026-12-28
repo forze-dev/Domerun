@@ -10,7 +10,7 @@ Every gun is upgraded **separately** in the “Arsenal” tab of the raid shop. 
 
 - **Damage:** +15% damage per level, +45% at level three.
 - **Fire rate:** +6% fire rate and −8% reload time per level. At level three, +18% fire rate and 24% faster reload.
-- **Bandolier:** +20% ammo reserve per level (at least +1). Magazine size doesn’t change. It only raises the reserve cap, no ammo is added: you have to buy it. The Glock 17 has unlimited ammo, so it has no Bandolier.
+- **Bandolier:** +20% ammo reserve per level (at least +1). Magazine size doesn’t change. It only raises the reserve cap, no ammo is added: you have to buy it.
 - **Accuracy:** 12% less spread and 6% more range per level. On the RPG-7 and M32 only the range changes.
 
 ## Example: AK-47

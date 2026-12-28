@@ -46,7 +46,7 @@ What you can lose:
 - 10 or 25 coins;
 - the reserve ammo of the gun in your hand;
 - the gun in your hand;
-- all your weapons, even those in the Stash: only the [Glock 17](/wiki/weapons/glock17) is left.
+- all your weapons, even those in the Stash, except the [Glock 17](/wiki/weapons/glock17).
 
 ## Blood Donor
 
@@ -68,8 +68,8 @@ What you can lose:
 
 ## Good to know
 
-- The “gun in your hand” is the one you’re holding. If you aren’t holding a weapon, the machine takes the first one you bought.
-- When all three slots for bought weapons are full, a gun you win goes to the [Stash](/wiki/run/stash). Supplies that don’t fit in your inventory go there too.
+- The “gun in your hand” is the one you’re holding. If you aren’t holding a gun (the knife, for example), the machine takes your first gun other than the Glock 17. Penalties never take the Glock 17 or its ammo.
+- When the [slot](/wiki/run/shop#місця-під-зброю) for a gun you win is taken, or you already hold the same one, it goes to the [Stash](/wiki/run/stash). Supplies that don’t fit in your inventory go there too.
 - “All your weapons”, “all your ammunition” and “all your guns” include whatever is in the Stash.
 - A gun you won sells in the [shop](/wiki/run/shop) for 60% of its price, just like a bought one. Upgrades you won add nothing to the sell price.
 - A machine never takes more coins than you have.

@@ -31,6 +31,10 @@ Online players, records and the market are visible to everyone. For stats, strea
 2. Join the server and type `/dr link CODE` in game chat. The code works for 10 minutes and only once.
 3. Go back to the mini app: the screen updates on its own.
 
+## News from the bot
+
+The bot sends news, events and reminders in your language: the one you picked in the mini app or in the game. If you haven’t picked one, it uses your Telegram language: Ukrainian, Russian, or English for any other.
+
 ## For streamers
 
 Viewers’ gifts on TikTok LIVE turn into mobs, bosses and supplies in the game. How to connect: [TikTok LIVE: gifts in the game](/wiki/start/tiktok-live). Short and visual: [Minecraft server with TikTok LIVE](/streaming/tiktok).

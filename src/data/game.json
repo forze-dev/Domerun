@@ -1,5 +1,6 @@
 {
-  "version": "0.17.5",
+  "version": "0.18.0",
+  "sidearm": "glock17",
   "hearts": 3,
   "rooms": [
     {
@@ -20,12 +21,12 @@
       "id": "glock17",
       "nameUk": "Glock 17",
       "category": "pistol",
-      "damage": 4,
+      "damage": 8,
       "pellets": 1,
       "fireRate": 3,
-      "magazine": 17,
+      "magazine": 12,
       "reloadS": 1.4,
-      "price": 0
+      "price": 30
     },
     {
       "id": "beretta_m9",

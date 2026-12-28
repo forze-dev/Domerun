@@ -10,13 +10,33 @@ The shop is run by **Grom**, the bartender in every raid [bar](/wiki/run/bar). H
 
 The shop window has three tabs and one “Reroll” button:
 
-- **Shop.** New guns at the price listed on their pages in the [Weapons](/wiki/weapons) section. A new gun comes with full ammo. Besides the Glock 17 there are three weapon slots, so you can have **up to 4 guns** in a raid. If all slots are full, a new gun is bought as a replacement and the old one is sold. If you don’t want to sell it, put it in the [Stash](/wiki/run/stash).
+- **Shop.** New guns at the price listed on their pages in the [Weapons](/wiki/weapons) section. A new gun comes with full ammo. Where it goes depends on your [weapon slots](/wiki/run/shop#місця-під-зброю). The Glock 17 isn’t sold here: everyone has it from the start.
 - **Arsenal.** Separate upgrades for each gun: Damage, Fire rate, Bandolier and Accuracy, three levels each, plus a “Refill ammo” button. More in [Weapon upgrades](/wiki/weapons/upgrades).
 - **Traits.** Vigor, Plating, Agility and Luck, three levels each. More in [Traits](/wiki/run/characteristics).
 
 Level N of any upgrade unlocks from raid level N: see [The 3-level raid](/wiki/run/raid). Since 0.13.0 there are three upgrade levels, and each costs 20% less. The old boosters (“Fury”, “Deft Hands”, the general “Bandolier”, “Caliber”, “Fourth leaf”) and the ammo pack for all weapons are gone.
 
 The shop doesn’t sell grenades: you bring them from the [Loadout Stand](/wiki/island/loadout) and get them from room supplies and from mob and boss drops.
+
+## Weapon slots
+
+You hold a [knife](/wiki/weapons/knife) and up to four guns, each in its own slot:
+
+| Slot | What goes there |
+|---|---|
+| Pistol or SMG | pistols and SMGs; the Glock 17 is here at the start |
+| Rifle or shotgun | there are two such slots |
+| Extra | RPG-7, M32 or the Minigun |
+
+Arrange them in the hotbar however you like. You can’t hold two identical guns.
+
+If the slot is free, a bought gun goes straight into your hands. If it’s taken, the **“Slot is taken”** window opens:
+
+- **sell the old gun and take the new one**: you pay the difference between the new price and what selling the old one returns;
+- **“To the stash”**: you pay the full price, and the guns in your hands stay;
+- **“Cancel”**: nothing is bought or sold.
+
+If you already hold the same gun, the new one can only be bought into the [Stash](/wiki/run/stash), and the shop warns you beforehand. When the Stash is full, you can’t buy into it.
 
 ## What’s in stock
 
@@ -28,7 +48,7 @@ The weapon selection depends on which raid room you’re standing before (since 
 - **Before arena 1-4:** five slots: an “extra” (a heavy weapon: RPG-7, M32 or Minigun) joins the four classes.
 - **From 2-1 to 3-4:** the full five-slot shop, all weapons.
 
-Within a class the weapon is random. **A reroll always gives a different weapon of the same class** than the one in the slot. A weapon you already have can turn up too: **you can buy duplicates** (within the gun limit), and each copy is upgraded separately. See the table below.
+Within a class the weapon is random. **A reroll always gives a different weapon of the same class** than the one in the slot. A weapon you already have can turn up too: the second copy goes to the Stash, and each copy is upgraded separately. See the table below.
 
 ## On Runestone tiers
 
@@ -39,7 +59,7 @@ More: [Runestone](/wiki/run/skryzhal).
 
 ## Selling, rerolls, hearts
 
-- **Selling a weapon** returns 60% of everything you put into it: the gun itself plus its upgrades. A gun won at a [slot machine](/wiki/run/bar-slots) or from the [TikTok](/wiki/start/tiktok-live) roulette also sells for 60% of its price (since 0.16.0, it was 0). Upgrades you won add nothing to the price.
+- **Selling a weapon** returns 60% of everything you put into it: the gun itself plus its upgrades. The Glock 17 sells the same way: 18 coins without upgrades. A gun won at a [slot machine](/wiki/run/bar-slots) or from the [TikTok](/wiki/start/tiktok-live) roulette also sells for 60% of its price (since 0.16.0, it was 0). Upgrades you won add nothing to the price.
 - **Reroll** changes the weapon within a slot, and each next one costs 1.5 times more.
 - **Restore Heart**: 60 coins, plus 40 coins for every previous restore. On every new raid level the price starts over.
 - **Refill ammo** separately for each gun. The price depends on how strong the gun is with all your upgrades: from 5 coins for a Beretta with no upgrades to a few dozen for a fully upgraded heavy weapon (AK-47: 10 coins, 30 fully upgraded). The price is always full, with no discounts.

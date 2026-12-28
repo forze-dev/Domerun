@@ -41,6 +41,7 @@ const finalBoss = (id) => {
 const rbKeys = Object.keys(config).filter((k) => /^rb[A-Z]/.test(k));
 const data = {
   version,
+  sidearm: weapons.sidearm,
   mobDamageScale: Number(density[1]) ** -Number(density[2]),
   weapons: weapons.weapons.map((w) => pick(w, ['id', 'nameUk', 'category', 'rarity', 'damage', 'pellets', 'fireRate', 'magazine', 'reloadS', 'spreadDeg', 'range', 'projectile', 'pierce', 'aoeRadius', 'ammoType', 'reserve', 'price', 'firstRoom', 'fireMode', 'upgradeCosts', 'behavior'])),
   config: pick(config, [

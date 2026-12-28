@@ -212,7 +212,7 @@ const phaseRow = (b: typeof gol) =>
                       <td class={`n ${best('reloadS', w.reloadS, 'min')}`} data-v={w.reloadS}>{fmt(w.reloadS, 1)}</td>
                       <td class={`n ${best('range', w.range, 'max')}`} data-v={w.range}>{w.range}</td>
                       <td class={`n ${best('spreadDeg', w.spreadDeg, 'min')}`} data-v={w.spreadDeg}>{fmt(w.spreadDeg, 1)}</td>
-                      <td class="n gold" data-v={w.price}>{w.price > 0 ? w.price : 'старт'}</td>
+                      <td class="n gold" data-v={w.id === data.sidearm ? 0 : w.price}>{w.id === data.sidearm ? 'старт' : w.price}</td>
                       <td data-v={w.fireMode}>{FIRE_MODE[w.fireMode]}</td>
                     </tr>
                   );

@@ -105,7 +105,7 @@ export async function buildLlms(site: URL, full: boolean, lang = 'uk'): Promise<
   out.push(t('## Зброя в цифрах'), '', t(`Дані балансу гри, версія ${data.version}.`), '');
   out.push(t('| Ствол | Клас | Шкода | Шротин | Пострілів/с | Магазин | Перезарядка, с | Стрільба | Ціна, монет рейду |'), '|---|---|---|---|---|---|---|---|---|');
   for (const w of data.weapons)
-    out.push(`| ${t(w.nameUk)} | ${t(CATEGORY[w.category])} | ${w.damage} | ${w.pellets} | ${t(fmt(w.fireRate, 1))} | ${w.magazine} | ${t(fmt(w.reloadS, 1))} | ${t(FIRE_MODE[w.fireMode])} | ${w.price > 0 ? w.price : t('стартовий')} |`);
+    out.push(`| ${t(w.nameUk)} | ${t(CATEGORY[w.category])} | ${w.damage} | ${w.pellets} | ${t(fmt(w.fireRate, 1))} | ${w.magazine} | ${t(fmt(w.reloadS, 1))} | ${t(FIRE_MODE[w.fireMode])} | ${w.id === data.sidearm ? t('стартовий') : w.price} |`);
   out.push('');
 
   out.push(t('## Вікі'), '');

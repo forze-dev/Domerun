@@ -4,7 +4,7 @@ description: "All 17 Domerun guns in one table: damage, fire rate, DPS, sustaine
 keywords: [weapons, weapon table, comparison, stats, dps, damage per second, guns, arsenal]
 ---
 
-The game has **17 guns** in five classes: pistols, SMGs (submachine guns), rifles, shotguns and “extras”. You start with the **Glock 17** (free, infinite ammo) and buy the rest in the raid shop with raid coins. Below are all the guns together: click a column header to sort, or a class to filter.
+The game has **17 guns** in five classes: pistols, SMGs (submachine guns), rifles, shotguns and “extras”. You start with a [knife](/wiki/weapons/knife) and the **Glock 17** (both free) and buy the rest in the raid shop with raid coins. Below are all the guns together: click a column header to sort, or a class to filter.
 
 ## How to read the table
 
@@ -12,7 +12,7 @@ The game has **17 guns** in five classes: pistols, SMGs (submachine guns), rifle
 - **DPS**: theoretical: damage × pellets × fire rate. No crits or misses. For a click-only gun, the fire rate means the maximum achievable.
 - **Sustained DPS**: how much damage a gun deals over long fire, reload time included: `damage × pellets × magazine ÷ ((magazine − 1) ÷ fire rate + reload)`. Reloading starts right after the last shot, which is why the denominator has “magazine − 1”. No crits, misses, upgrades or Minigun spin-up.
 - **Explosive** weapons (RPG-7, M32) hit an area. Both DPS columns are calculated for one mob: if several mobs are caught in the blast, the real damage is higher.
-- **Reserve**: the ammo you carry beyond the magazine. The Glock 17 has an infinite reserve.
+- **Reserve**: the ammo you carry beyond the magazine.
 - **Spread**: the scatter angle in degrees. Lower is more accurate.
 - **Price**: raid coins in the shop.
 
@@ -21,10 +21,10 @@ All numbers in the table are **base**, without upgrades. Every gun can be improv
 ## Classes
 
 - **Pistols:** Glock 17, Beretta M9, Revolver, Desert Eagle.
-- **SMGs:** UZI, MP5, Vector, P90. Sold only in the shop before the second room.
+- **SMGs:** UZI, MP5, Vector, P90. They appear in the shop from room 1-2.
 - **Rifles:** AK-47, M4A1, SCAR-H.
 - **Shotguns:** Remington 870, SPAS-12, AA-12.
-- **Extras:** RPG-7, M32, M134 Minigun. Sold only in the shop before the boss.
+- **Extras:** RPG-7, M32, M134 Minigun. First offered before arena 1-4, and from the second level on they’re in every shop.
 
 Grenades and Molotov cocktails are a separate category, see [Grenade and Molotov](/wiki/weapons/grenades).
 

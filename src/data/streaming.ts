@@ -76,10 +76,10 @@ export const WHEEL: WheelSector[] = [
   { chance: 10, raid: 'Еліта', island: 'силач у броні', tone: '#ff8fd8', art: 'elite' },
   { chance: 10, raid: 'Еліта ×5', island: '5 силачів у броні', tone: '#c04a98', art: 'elite', n: 4 },
   { chance: 10, raid: '1 серце і 1 HP', island: 'лишається 1 HP', tone: 'var(--danger)', art: 'heart' },
-  { chance: 10, raid: 'Усі патрони', note: 'повний запас для всіх куплених стволів', island: '+30 монет острова', tone: 'var(--ember)', art: 'ammo' },
+  { chance: 10, raid: 'Усі патрони', note: 'повний запас для всієї зброї', island: '+30 монет острова', tone: 'var(--ember)', art: 'ammo' },
   { chance: 10, raid: 'Мінібос', island: 'Візер або Варден', tone: 'var(--portal)', art: 'mini' },
   { chance: 10, raid: 'Заряджений Remington 870', note: 'у руки або в Тайник', island: '6 алмазів у Скриню', tone: 'var(--emerald)', art: 'gun' },
-  { chance: 10, raid: 'Забирає зброю з рук', note: 'з Glock 17: гранати, молотови й аптечки', island: '−30 монет острова', tone: '#8d86a8', art: 'take' },
+  { chance: 10, raid: 'Забирає зброю з рук', note: 'з ножем чи Glock 17: гранати, молотови й аптечки', island: '−30 монет острова', tone: '#8d86a8', art: 'take' },
 ];
 
 export interface StreamFaq {

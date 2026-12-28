@@ -89,7 +89,7 @@ export const dps = (w: Weapon) => w.damage * w.pellets * w.fireRate;
  * (WeaponEngine), тому стрільба займає (магазин - 1) / темп. Без критів, промахів і розкрутки.
  */
 export const sustainedDps = (w: Weapon) => (w.damage * w.pellets * w.magazine) / ((w.magazine - 1) / w.fireRate + w.reloadS);
-/** Уся шкода запасу: (магазин + запас) x шкода x шротини. Для Glock запас безкінечний. */
+/** Уся шкода запасу: (магазин + запас) x шкода x шротини. null, якщо запас безкінечний. */
 export const totalDamage = (w: Weapon) => (w.reserve < 0 ? null : (w.magazine + w.reserve) * w.damage * w.pellets);
 
 /** Опис особливості стволів з поля behavior (формат ID:арг:арг) і інших полів. Лише те, що є в даних і в рішеннях власника. */
@@ -192,7 +192,7 @@ export function descOf(e: WikiEntry): string {
     const w = weaponById(e.data.ref);
     const dmg = w.pellets > 1 ? `${w.damage}×${w.pellets}` : String(w.damage);
     const reserve = w.reserve < 0 ? 'безкінечний запас' : `запас ${w.reserve}`;
-    return `${w.nameUk} у Domerun: ${CATEGORY[w.category].toLowerCase()}, шкода ${dmg}, ${fmt(w.fireRate, 1)} ${shotsWord(Number(fmt(w.fireRate, 1).replace(',', '.')))} за секунду, магазин ${w.magazine}, ${reserve}, ${w.price > 0 ? `ціна ${w.price} монет` : 'стартова зброя'}.`;
+    return `${w.nameUk} у Domerun: ${CATEGORY[w.category].toLowerCase()}, шкода ${dmg}, ${fmt(w.fireRate, 1)} ${shotsWord(Number(fmt(w.fireRate, 1).replace(',', '.')))} за секунду, магазин ${w.magazine}, ${reserve}, ${w.id === wiki.sidearm ? 'стартова зброя' : `ціна ${w.price} монет`}.`;
   }
   if (e.data.kind === 'mob' && e.data.ref) {
     const m = mobById(e.data.ref);

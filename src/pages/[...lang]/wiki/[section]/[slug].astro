@@ -111,7 +111,7 @@ if (d.kind === 'weapon' && d.ref) {
   const total = totalDamage(w);
   spec = {
     corner: w.id,
-    tags: [{ text: CATEGORY[w.category] }, ...(w.price === 0 ? [{ text: 'стартовий', hot: true }] : [])],
+    tags: [{ text: CATEGORY[w.category] }, ...(w.id === data.sidearm ? [{ text: 'стартовий', hot: true }] : [])],
     img: gunImg(w.id),
     imgAlt: `${w.nameUk}: 3D-модель зброї з гри Domerun`,
     bars: [
@@ -129,7 +129,7 @@ if (d.kind === 'weapon' && d.ref) {
       { label: 'Дальність', value: `${w.range} бл.` },
       { label: 'Розкид', value: `${fmt(w.spreadDeg, 1)}°` },
       ...(upg ? [{ label: 'Повна прокачка (усі рівні)', value: `${[...upg.dmg, ...upg.rate, ...upg.ammo, ...upg.acc].reduce((a, b) => a + b, 0)} монет` }] : []),
-      { label: 'Ціна в магазині рейду', value: w.price > 0 ? `${w.price} монет` : 'стартовий', gold: true },
+      { label: 'Ціна в магазині рейду', value: w.id === data.sidearm ? 'не продається' : `${w.price} монет`, gold: true },
     ],
     traits: weaponTraits(w),
   };

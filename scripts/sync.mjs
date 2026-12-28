@@ -23,6 +23,7 @@ const num = (key) => Number(must(marketBlock.match(new RegExp(`^\\s+${key}:\\s*(
 const config = balance('config');
 const data = {
   version,
+  sidearm: balance('weapons').sidearm,
   hearts: config.heartsStart,
   rooms: balance('rooms').rooms.map((r) => ({ room: r.room, timerS: r.timerS })),
   weapons: balance('weapons').weapons.map((w) => ({

@@ -99,14 +99,14 @@ Since 0.14.3 the wheel has **ten options, 10% each**.
 | **Elite** | an armored strongman |
 | **Elite ×5** | 5 armored strongmen |
 | **1 heart and 1 HP** | you’re left with 1 HP |
-| **All ammo** for all bought guns, in the Stash too | +30 island coins |
+| **All ammo** for all your guns, in the Stash too | +30 island coins |
 | **Mini-boss** | a Wither or a Warden |
 | **Loaded Remington 870** | 6 diamonds into the Chest |
 | **Takes the weapon from your hand** | −30 island coins, but not below zero |
 
 - One supply set: a medkit, a grenade and a Molotov.
-- The **Remington** goes into your hands. If you already have three bought guns or already own a Remington, it goes into the [Stash](/wiki/run/stash). You can sell it in the [shop](/wiki/run/shop) for 60% of its price, like a bought one (since 0.16.0).
-- **Takes the weapon:** the gun in your hand disappears with no replacement. If you’re holding the Glock 17 or no weapon at all, all your grenades, Molotovs and medkits disappear. Armor and the Stash stay.
+- The **Remington** goes into your hands. If both “rifle or shotgun” slots are taken or you already hold a Remington, it goes into the [Stash](/wiki/run/stash). You can sell it in the [shop](/wiki/run/shop) for 60% of its price, like a bought one (since 0.16.0).
+- **Takes the weapon:** the gun in your hand disappears with no replacement. If you’re holding the Glock 17, the knife or no weapon at all, all your grenades, Molotovs and medkits disappear. Armor and the Stash stay.
 
 ### Coins for mobs from gifts
 
