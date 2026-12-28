@@ -21,7 +21,7 @@ The invite shows up in the “Players” list as an envelope: ✔ accept, ✖ de
 
 ## What guests can do
 
-On someone else’s island a guest **can** break and place blocks, and open and take from ordinary chests. A guest **can’t** use the temple chest, loadout stands or mines (doors, levers, chests and signs next to them), or hang, remove, rotate or empty item frames, paintings and armor stands in the temple and mines. So only invite people you trust.
+On someone else’s island a guest **can** break and place blocks, and open and take from ordinary chests. A guest **can’t** use the Storage (the temple chest), loadout stands or mines (doors, levers, chests and signs next to them), or hang, remove, rotate or empty item frames, paintings and armor stands in the temple and mines. So only invite people you trust.
 
 ## When access ends
 

@@ -4,7 +4,7 @@ description: "What you get after a raid: resources and island coins for rooms an
 keywords: [reward, rewards, loot, resources, death, risk, continue, iron, diamond, obsidian, island coins]
 ---
 
-For every raid boss and every cleared room you get island coins and resources. They go into the **storage on your island**, the chest in the middle of the temple next to the Energy Trader. You can only take them out there or with the `/dr storage` command. Identical items stack in the chest, and a double click gathers a stack from all pages and from your inventory.
+For every raid boss and every cleared room you get island coins and resources. They go into the **Storage**: the chest in the middle of the temple on your island, next to the Energy Trader. You can only take them out there or with the `/dr storage` command. Identical items stack in the chest, and a double click gathers a stack from all pages and from your inventory.
 
 ## What’s in the reward
 
@@ -43,4 +43,4 @@ Don’t mix them up: the island reward arrives in your Storage after the raid. R
 - **The totem** returns to the stand if it didn’t trigger.
 - **Medkits, grenades and Molotovs** you didn’t use go back to Storage, not to the stand: what counts is what’s in your inventory at the end of the raid (not what you threw out with Q). After death they disappear, just like the totem. Anything left in the [Stash](/wiki/run/stash) burns up.
 - **Leaving with the “Home” button** on the tablet or with `/dr home` in the middle of a level means leaving **with no reward at all** (a confirmation shows how many kills, rooms and coins you have). After the boss on levels 1-4 and 2-4 it takes you out right away, with the reward.
-- **Trophy:** after 3-4 the boss head is in your island storage by the temple. Every member who was **alive** when the boss fell gets one; those who died in the boss fight don’t. Raid weapons don’t stay on the island: guns you bought in the raid disappear when you leave, and only what you had before the raid, plus the reward, comes back to the island.
+- **Trophy:** after 3-4 the boss head is in your Storage (the chest in the temple). Every member who was **alive** when the boss fell gets one; those who died in the boss fight don’t. Raid weapons don’t stay on the island: guns you bought in the raid disappear when you leave, and only what you had before the raid, plus the reward, comes back to the island.

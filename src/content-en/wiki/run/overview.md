@@ -41,6 +41,6 @@ Every room has a **theme**: jungle, desert, winter or forest. The three rooms of
 ## How a raid ends
 
 - The level boss is dead and you picked the red portal: you’re home with the reward you collected.
-- The 3-4 boss is dead: the raid is cleared. All members, even those who watched the fight as spectators, get the reward, and those who were still alive when the boss died also get the **boss’s head** (into island storage). Then the [“Raid summary”](/wiki/run/records) window opens.
+- The 3-4 boss is dead: the raid is cleared. All members, even those who watched the fight as spectators, get the reward, and those who were still alive when the boss died also get the **boss’s head** (into your Storage, the chest in the temple). Then the [“Raid summary”](/wiki/run/records) window opens.
 - Everyone died: the raid is failed, but defeat still pays: you keep what you earned (after “Continue”, 70% of the level’s coins), see [Rewards](/wiki/run/rewards).
 - You left with the “Home” button on the tablet or the `/dr home` command: in the middle of a level that means leaving with no reward, and after the boss on levels 1-4 and 2-4 it’s the same as the red portal.

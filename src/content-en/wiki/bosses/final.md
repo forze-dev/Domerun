@@ -36,6 +36,6 @@ With two or more players in the raid, a random mini-boss escort from the pool jo
 
 ## Reward
 
-Every winner gets: island coins, iron, diamonds, obsidian and an enchanted book. How much depends on the level (on 1-4: 5–7 iron, 2–3 diamonds, 1 obsidian and 1 book; island coins 8–9 per boss on every level, plus coins for cleared rooms). See the table by level in [3-level raid](/wiki/run/raid). All participants get the reward, including spectators who died during the fight. Also, on 1-4 and 2-4 every party player gets a boss drop: a life, a grenade, a Molotov, a medkit and raid coins. On 3-4 there’s a boss head instead: everyone alive at the moment of the boss’s death gets it into their island storage.
+Every winner gets: island coins, iron, diamonds, obsidian and an enchanted book. How much depends on the level (on 1-4: 5–7 iron, 2–3 diamonds, 1 obsidian and 1 book; island coins 8–9 per boss on every level, plus coins for cleared rooms). See the table by level in [3-level raid](/wiki/run/raid). All participants get the reward, including spectators who died during the fight. Also, on 1-4 and 2-4 every party player gets a boss drop: a life, a grenade, a Molotov, a medkit and raid coins. On 3-4 there’s a boss head instead: everyone alive at the moment of the boss’s death gets it into their Storage (the chest in the temple).
 
 Quests tied to bosses: one “kill a boss” quest for each of the 16 bosses (big ones give 20 island coins), “Boss Hunter” (kill all 16, 100 coins), “Flawless” and “Veteran” ([all quests](/wiki/island/quests)).

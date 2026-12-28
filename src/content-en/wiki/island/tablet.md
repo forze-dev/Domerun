@@ -1,7 +1,7 @@
 ---
 title: "Tablet"
 description: "The tablet in your last hotbar slot: Profile, Players, Quests, Inventory, Market, Bonus, Home and Options buttons, and how to invite friends."
-keywords: [tablet, menu, profile, stats, statistics, inventory, skins, chest, storage, bonus, mail, calendar, players, market, quests, daily quests, home, options, invite, icons, invite to island, kick]
+keywords: [tablet, menu, profile, stats, statistics, inventory, skins, chest, storage, bonus, mail, calendar, players, market, quests, daily quests, home, options, language, game language, invite, icons, invite to island, kick]
 ---
 
 The **tablet** is an item in the last, ninth hotbar slot. It’s always with you on the island and isn’t dropped even [after death](/wiki/island/death). Since 0.14.2 it’s also in your raid inventory, in the ninth slot too: you can move it around, but you can’t throw it away. `/dr menu` opens the same menu. The main page has **eight buttons** with pictures, with the three biggest in the middle: “Quests”, “Inventory” and “Market”. Hover over any part of a picture to see a tooltip. The game’s windows share one style: crisp slots, a header with the title on top, and page and back-to-tablet buttons at the bottom. The new miner windows have their own portraits: [Mines and miners](/wiki/island/mines).
@@ -11,11 +11,11 @@ The **tablet** is an item in the last, ninth hotbar slot. It’s always with you
 | Profile | your profile and stats: the General, Combat and Records tabs (see below) |
 | Players | all registered players on the server: status, party and island invites; clicking a head opens that player’s profile. The button has a red badge with the number of invites |
 | Quests | the “Activity” window with four tabs: **Daily** (3 quests a day), **Quests** (nine regular ones), **Bosses** (16 “kill a boss” quests) and **Records**. The button has a red badge with the number of rewards ready. Details: [quests](/wiki/island/quests) and [records](/wiki/run/records) |
-| Inventory | on the island, a window with two tabs: **“Skins”** (your gun skins, “Equip” or “Unequip” button) and **“Chest”** (the storage with raid rewards, or `/dr storage`). In a raid it opens your raid items, and the button at the bottom right returns to the tablet |
+| Inventory | on the island, a window with two tabs: **“Skins”** (your gun skins, “Equip” or “Unequip” button) and **“Chest”** (the Storage, a chest in the temple with your raid rewards; or `/dr storage`). In a raid it opens your raid items, and the button at the bottom right returns to the tablet |
 | Market | [the trading post](/wiki/island/market). In a raid the button is gray |
 | Bonus | **“Mail”** with [letters and gifts](/wiki/island/mail) and the reward **“Calendar”** ([details](/wiki/island/calendar)); a red badge on the button shows how many letters are waiting. “Referrals” will start working later. In a raid the button is gray |
 | Home | teleport to your island. In a raid it asks “Leave the raid?”: mid-level you leave with no reward. After the boss on stages 1-4 and 2-4 it takes you out right away **with the reward**. `/dr home` does the same |
-| Options | a separate window: music, right panel, key hints |
+| Options | a separate window: music, right panel, key hints, game language |
 
 ## Profile
 
@@ -57,13 +57,14 @@ There are two actions: invite to a **party** ([Party basics](/wiki/party/basics)
 
 ## Options
 
-The “Options” button opens a separate window with three rows. Each has a plate button, like the quests:
+The “Options” button opens a separate window with four rows. Each has a plate button, like the quests:
 
 | Row | What it does |
 |---|---|
 | Music | turns the game music on and off just for you (“On” is gold, “Off” is gray). A switched-off track stops at once. Applies to the New Year music too |
 | Right panel | hides or shows the right info panel (see below); its data keeps updating |
 | Key hints | the “Chat” button prints the key hints to chat, the same as `/dr keys` |
+| Language | the language of windows, chat and panels. “Match the game” (the default) takes it from your Minecraft: Ukrainian or Russian stays the same, any other becomes English. Or pick one yourself: Ukrainian, Russian or English |
 
 Settings are saved for you and kept between logins.
 

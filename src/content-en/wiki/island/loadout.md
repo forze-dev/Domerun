@@ -60,7 +60,7 @@ The armor columns show the **best material the level allows**. “Coins” and �
 | 14 | netherite | diamond | netherite | netherite | 5 | 9 | 9 | one of two | 435 | 1 gunpowder, 10 glass bottles | 36 h | 1080 |
 | 15 | netherite | netherite | netherite | netherite | 5 | 9 | 9 | both | 500 | 4 netherite, 10 gold | 48 h | 1440 |
 
-Since 0.16.0 levels 14 and 15 give 9 grenades and 9 Molotovs instead of 10. The extras on your stand went back to the temple chest the first time you logged in. Because of this, level 14 doesn’t unlock any new gear.
+Since 0.16.0 levels 14 and 15 give 9 grenades and 9 Molotovs instead of 10. The extras on your stand went back to Storage (the chest in the temple) the first time you logged in. Because of this, level 14 doesn’t unlock any new gear.
 
 Netherite comes from the Nether (see [Island: dome and temple](/wiki/island/overview)) and from the big raid bosses (see the [Runestone](/wiki/run/skryzhal)).
 
@@ -74,7 +74,7 @@ Enchantments: Protection adds 1% per level per piece; Projectile, Blast and Fire
 
 - **Armor and elytra** return to the stand. Armor comes back worn, and **broken pieces are gone**.
 - **The totem** returns to the stand if it didn’t trigger. If it triggered during the raid, it’s gone.
-- **Unused medkits, grenades and Molotovs** don’t return to the stand but go to **Storage** (the storage chest in the temple). You can get them on the [tablet](/wiki/island/tablet): “Inventory” → “Chest”.
+- **Unused medkits, grenades and Molotovs** don’t return to the stand but go to **Storage** (the chest in the temple). You can get them on the [tablet](/wiki/island/tablet): “Inventory” → “Chest”.
 - **After death** medkits, grenades, Molotovs and the totem disappear, even unused ones. Only armor and elytra come back.
 
 The stand’s limits apply to what you take **at the start** of a raid. During the raid itself you can carry **no more than 6 medkits, 9 grenades and 9 Molotov cocktails**. Anything beyond what the stand gave you is picked up from drops, chests and bosses during the raid. Whoever already had more in reserve lost nothing: they just don’t get any more.

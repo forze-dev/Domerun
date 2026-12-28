@@ -6,10 +6,14 @@ keywords: [island, dome, temple, building, home, protection, diamond vein, spawn
 
 Every player has **their own island** in a shared world. It’s your home between raids: here you prepare your loadout, hire miners, trade and build.
 
+## Where the island is
+
+Since 0.17.5 the islands hang in the sky above a real Minecraft world and stand close together as one settlement, at different heights: you can see your neighbors from your own island. You can’t go down there: if you end up outside the dome, the game brings you back to your island.
+
 ## What’s on the island
 
 - **A glass dome** over the whole island (a hemisphere with a radius of 38 blocks). It can’t be broken.
-- **A 10×10 temple** with three portals on three walls and the entrance on the fourth. In the center stand the Energy Trader and a storage chest with your raid rewards. Each portal has a Loadout Stand next to it, and the first one also has the [Runestone](/wiki/run/skryzhal) on its other side.
+- **A 10×10 temple** with three portals on three walls and the entrance on the fourth. In the center stand the Energy Trader and the Storage, a chest with your raid rewards. Each portal has a Loadout Stand next to it, and the first one also has the [Runestone](/wiki/run/skryzhal) on its other side.
 - **Four 4×4 mine plots**: the Overworld and Nether to the west, the End and the special mine to the east. More in [Mines and miners](/wiki/island/mines).
 - **A diamond vein** of 3–5 diamond ore blocks, buried at a random spot under the surface. It’s created once per island.
 - **The spawn point** on the side of the island opposite the temple.
@@ -25,7 +29,7 @@ Inside the dome you can break and place any blocks except:
 - the four mines;
 - one layer of blocks under and around them (a protective shell).
 
-Only the island’s owner can open the mine chests and the temple chest. Guests you invite can also break and place blocks and use ordinary chests, but they have no access to the temple and mines: see [Island guests and invites](/wiki/island/guests).
+Only the island’s owner can open the mine chests and the Storage (the temple chest). Guests you invite can also break and place blocks and use ordinary chests, but they have no access to the temple and mines: see [Island guests and invites](/wiki/island/guests).
 
 ## Nether
 
@@ -34,12 +38,12 @@ You get to the Nether through **your own portal**: build it from obsidian on you
 Portals work like this:
 
 - **You can only light a portal on your own island.** It won’t light in the Nether itself or on someone else’s island.
-- **A portal in the Nether leads to the island it stands next to.** Yours takes you home, someone else’s takes you to their island. If there’s no island nearby, you end up at home.
+- **Every island has its own place in the Nether.** Its portal appears there: yours takes you home, someone else’s takes you to their island. A portal that belongs to no one takes you home.
 - **You come back from the Nether right out of the portal.** Both guests and the owner appear in the island’s portal; if there are several, in the one lit last. If the owner has no lit portal, they arrive on the plaza.
 - **The island portal and the Nether portal are a pair.** Break the last portal on your island and the one in the Nether disappears; light it again and it returns to the same spot. Break the portal in the Nether and every portal on the island goes out.
 - **You can’t break someone else’s portal,** on the island or in the Nether. Explosions don’t affect a lit portal either.
 - **You can reach someone else’s island without an invite**, even when the owner is offline. That’s a raid: ordinary chests can be looted and builds can be wrecked.
-- **The dome, temple, mines and stands are protected:** nobody can take the rewards from the temple chest.
+- **The dome, temple, mines and stands are protected:** nobody can take the rewards from the Storage (the temple chest).
 - **Not only players go through the portal:** items, animals, mobs, minecarts and boats do too, riders included. They come out of the same portal as a player. If the island already has too many mobs or vehicles, new ones won’t get through. NPCs, raid items and the tablet don’t pass.
 - **Protection: break your portal.** While no portal is lit on your island, no one else can get in. Once you’re back, rebuild and relight it. You can always get home yourself.
 

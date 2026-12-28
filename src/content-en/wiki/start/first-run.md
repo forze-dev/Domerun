@@ -8,7 +8,7 @@ A **raid** is one attempt to get through World Roots: three levels, each with th
 
 ## Before the portal
 
-1. On your island, take armor, medkits and grenades out of Storage and put them on the **Loadout Stand** by the portal. Exactly what’s on the stand goes into the raid; how much room it has and which armor is allowed depends on the stand’s level, and you can upgrade it (more in the article about the [stand and armor](/wiki/island/loadout)).
+1. On your island, take armor, medkits and grenades out of Storage (the chest in the temple) and put them on the **Loadout Stand** by the portal. Exactly what’s on the stand goes into the raid; how much room it has and which armor is allowed depends on the stand’s level, and you can upgrade it (more in the article about the [stand and armor](/wiki/island/loadout)).
 2. Make sure you have at least one **energy**: entering the portal takes 1 energy (more about [energy](/wiki/island/energy)).
 3. Step into the left portal. The party leader starts the raid, and everyone sees the countdown. If there are no free raid rooms, the portal shows “All rooms are busy”: come back a bit later.
 
@@ -19,7 +19,7 @@ A **raid** is one attempt to get through World Roots: three levels, each with th
 3. **[Bar](/wiki/run/bar).** Full HP healing, a coin bonus, the shop, [quests](/wiki/run/bar-quests) from the guests and the [Stash](/wiki/run/stash) for spare weapons. When everyone alive stands on the red carpet in front of the gate, a 5-second countdown starts and the party moves on.
 4. **Rooms 2 and 3.** Harder: the mobs have more HP and damage. An optional mini-boss waits at the end of rooms 2 and 3 (and from the second level, room 1 too).
 5. **Boss arena.** After the third room there is one more bar, and past it the arena. On levels 1-4 and 2-4 two portals appear after the boss: the red “Leave with reward” and the green “Continue” (to the next level; if you die before the new boss, you lose 30% of your island coins). Each level’s boss is random out of five big ones (Stone Golem Guardian, Warden, Thicket Mother, Dune Reaper, Frost Sovereign), each only once per raid; on 3-4 a party also faces an escort mini-boss alongside it (solo just the boss), and that’s the finale of the raid. See [Big bosses](/wiki/bosses/final) and [The 3-level raid](/wiki/run/raid).
-6. **Reward.** Resources and island coins for the levels you cleared go into the storage chest in the temple on your island.
+6. **Reward.** Resources and island coins for the levels you cleared go into Storage (the chest in the temple on your island).
 
 ## Harder raids
 

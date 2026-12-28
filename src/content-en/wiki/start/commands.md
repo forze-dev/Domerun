@@ -21,7 +21,7 @@ Most game commands start with `/dr` (the old `/sd` works too). Account, chat, sk
 | `/dr menu` | opens the tablet (same as the tablet in the last hotbar slot) |
 | `/dr keys` | shows a controls hint in chat |
 | `/dr home` | teleports you to your island. In a raid it works like the “Home” button on the tablet: in the middle of a level it asks for confirmation and takes you out with no reward, after a level boss it takes you out with the reward |
-| `/dr storage [page]` | opens the Storage with your rewards. Only works on an island |
+| `/dr storage [page]` | opens the Storage (the chest in the temple) with your rewards. Only works on an island |
 | `/dr top [1-4]` | the server’s top-10 records: deepest level and fastest full raid; a number 1-4 picks solo or the party size, without it all together |
 | `/dr records` | opens the “Records” tab of the “Activity” window on the tablet: your best results |
 

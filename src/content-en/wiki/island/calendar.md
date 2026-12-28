@@ -13,7 +13,7 @@ Since 0.16.0 you can claim a reward every day: island coins, supplies or resourc
 
 While the reward is unclaimed, the calendar opens by itself shortly after you arrive on the island. It’s unavailable during a raid. You can preview the rewards for every day of the month in the tooltips.
 
-Supplies and resources go into your inventory, and whatever doesn’t fit goes into the chest in the temple.
+Supplies and resources go into your inventory, and whatever doesn’t fit goes into Storage (the chest in the temple).
 
 ## When a new day starts
 

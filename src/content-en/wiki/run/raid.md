@@ -20,7 +20,7 @@ Big bosses also give a **Netherite Ingot**: always on 3-4, and on 1-4 and 2-4 wi
 
 After the boss on levels 1-4 and 2-4 two portals appear on the arena:
 
-- **the red “Leave with reward”**: you go to your island, and the reward is already in your Storage;
+- **the red “Leave with reward”**: you go to your island, and the reward is already in your Storage (the chest in the temple);
 - **the green “Continue”**: you wait for the others, and the next level begins.
 
 To choose, stand on the pad for 2 seconds. Everyone chooses for themselves: whoever leaves goes home with the reward, and the raid goes on for the rest. If you don’t choose within 120 seconds, you leave with the reward. The “Home” button on the tablet after the boss on levels 1-4 and 2-4 means the same as the red portal.
@@ -63,7 +63,7 @@ If you’re already full on a consumable (up to 6 medkits, 9 grenades and 9 Molo
 
 ## The boss head on 3-4
 
-When the 3-4 big boss dies, **every member who was alive at that moment** gets **their own head** of that boss. Anyone who died in the boss fight and watched it as a spectator (or sat in the waiting room) gets no head. Before 0.13.0 there was one head for the whole party, and it dropped on the arena. It’s a decorative block with its own model for each of the five big bosses. You can place it on your island, and it does nothing else. Break a placed head and the item comes back to you, and explosions don’t break it. Since 0.13.1 the head goes **into your island storage** (the chest by the temple) with the rest of the reward, not into your inventory.
+When the 3-4 big boss dies, **every member who was alive at that moment** gets **their own head** of that boss. Anyone who died in the boss fight and watched it as a spectator (or sat in the waiting room) gets no head. Before 0.13.0 there was one head for the whole party, and it dropped on the arena. It’s a decorative block with its own model for each of the five big bosses. You can place it on your island, and it does nothing else. Break a placed head and the item comes back to you, and explosions don’t break it. Since 0.13.1 the head goes **into your Storage** (the chest in the temple) with the rest of the reward, not into your inventory.
 
 ## Island reward
 

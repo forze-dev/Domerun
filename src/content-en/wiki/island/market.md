@@ -30,4 +30,4 @@ The window has two tabs: “Market” (other players’ listings) and “My lots
 ## Taking down and getting back
 
 - You can take down your own listing at any time: the item returns to you.
-- Unsold or withdrawn items, and items bought with a full inventory, go to **Storage**.
+- Unsold or withdrawn items, and items bought with a full inventory, go to **Storage** (the chest in the temple).
