@@ -20,21 +20,15 @@ The shop doesn’t sell grenades: you bring them from the [Loadout Stand](/wiki/
 
 ## Weapon slots
 
-You hold a [knife](/wiki/weapons/knife) and up to four guns, each in its own slot:
+You hold a [knife](/wiki/weapons/knife) and have **four free slots** for guns. Each slot takes any gun: a pistol, SMG, shotgun, rifle or an “extra”, in any mix and order. At the start the Glock 17 takes one of them.
 
-| Slot | What goes there |
-|---|---|
-| Pistol or SMG | pistols and SMGs; the Glock 17 is here at the start |
-| Rifle or shotgun | there are two such slots |
-| Extra | RPG-7, M32 or the Minigun |
+There’s only one restriction: **you can’t hold two identical guns**. Two Desert Eagles are not allowed, but a Beretta M9, a Desert Eagle and a Revolver together are.
 
-Arrange them in the hotbar however you like. You can’t hold two identical guns.
+If a slot is free, a bought gun goes straight into your hands. If all four are taken, the **“Slots are taken”** window opens:
 
-If the slot is free, a bought gun goes straight into your hands. If it’s taken, the **“Slot is taken”** window opens:
-
-- **sell the old gun and take the new one**: you pay the difference between the new price and what selling the old one returns;
-- **“To the stash”**: you pay the full price, and the guns in your hands stay;
-- **“Cancel”**: nothing is bought or sold.
+- **sell any of your guns and take the new one**: you pay the difference between the new price and what selling the old one returns;
+- **“To stash”**: you pay the full price, and the guns in your hands stay;
+- **“Back”**: nothing is bought or sold.
 
 If you already hold the same gun, the new one can only be bought into the [Stash](/wiki/run/stash), and the shop warns you beforehand. When the Stash is full, you can’t buy into it.
 

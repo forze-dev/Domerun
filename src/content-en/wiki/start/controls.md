@@ -14,13 +14,13 @@ The game runs on standard Minecraft keys, there is nothing to rebind. Run into t
 | Knife slash (14 damage) | left mouse button (LMB) |
 | Knife stab (16 damage) | right mouse button (RMB) |
 | Reload | F |
-| Inspect a gun or the knife | F (a gun only with a full magazine) |
+| Inspect a gun or the knife | F (a gun when there’s nothing to reload: full magazine or 0 reserve) |
 | Drop a gun or consumable | Q (Ctrl+Q for the whole stack of consumables) |
 | Tablet | 9 (last slot) on the island and in a raid, then RMB; or `/dr menu` |
 
 Reloading starts on its own when the magazine is empty. F is for reloading earlier. If you’ve rebound your Minecraft keys, your “Use Item” button shoots and “Swap Item With Offhand” reloads.
 
-**Inspecting a gun** takes 3 seconds: a shot, a reload or another item in your hand cuts it short. F with a magazine that isn’t full reloads. Everything about the knife is in its [article](/wiki/weapons/knife).
+**Inspecting a gun** takes 3 seconds: a shot, a reload or another item in your hand cuts it short. F with a magazine that isn’t full reloads, and when the reserve is 0 it inspects too. Everything about the knife is in its [article](/wiki/weapons/knife).
 
 ## Shooting with the left button
 

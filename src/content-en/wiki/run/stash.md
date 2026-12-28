@@ -19,7 +19,7 @@ A gun is stored as it is: with its ammo and all its upgrades. Any gun can go in,
 
 ## How to use it
 
-- **Weapons:** a click puts the gun into the Stash or returns it to your hands. “In hands” shows the four [weapon slots](/wiki/run/shop#місця-під-зброю) in order: if a slot is taken or you already hold the same gun, you can’t take it.
+- **Weapons:** a click puts the gun into the Stash or returns it to your hands. “In hands” shows the four [free weapon slots](/wiki/run/shop#місця-під-зброю): if all are taken or you already hold the same gun, you can’t take it.
 - **Supplies:** left click moves everything, right click one at a time.
 
 ## Good to know
@@ -30,4 +30,4 @@ A gun is stored as it is: with its ammo and all its upgrades. Any gun can go in,
 - **After the raid the Stash burns up** with everything left in it. The game warns you before you leave. Supplies from the [stand](/wiki/island/loadout) that you put in the Stash burn too, so take them back before the last boss.
 - You can reach it when the whole party is in the bar and the iron bars are open.
 
-In the [shop](/wiki/run/shop) you can buy a gun straight into the Stash if its slot in your hands is taken.
+In the [shop](/wiki/run/shop) you can buy a gun straight into the Stash if all four slots in your hands are taken or you already hold the same gun.
