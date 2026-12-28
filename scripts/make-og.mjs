@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Мовні OG-картинки: public/og/<мова>/<назва>.jpg з українських public/og/<назва>.jpg.
+// Там, де в картинки є поле uk, так само переписується й сама українська (зараз лише головна).
 // Старий текст на тлі затирається (sharp), новий набирається тими самими шрифтами сайту й знімається headless Chrome.
 //
 //   npm run build && node scripts/make-og.mjs
@@ -120,6 +121,7 @@ const IMAGES = {
       line(`// ${esc(t.kicker)}`, { x: 55, y: 186, size: 13, font: MONO, color: LAVENDER, spacing: 3 }),
       ...t.lines.map((l, i) => line(l, { x: 55, y: 355 + i * 32, size: 21, color: MUTED, max: 500 })),
     ],
+    uk: { kicker: 'КООП ДО 4 ГРАВЦІВ', lines: ['<b>Кооперативний рогалик-шутер у</b>', '<b>Minecraft.</b> Бери ствол, клич друзів,', 'пройди три рівні орд і завали босів.'] },
     en: { kicker: 'CO-OP UP TO 4 PLAYERS', lines: ['<b>Co-op roguelike shooter in</b>', '<b>Minecraft.</b> Grab a gun, call your friends,', 'clear three levels of hordes and beat the bosses.'] },
     ru: { kicker: 'КООП ДО 4 ИГРОКОВ', lines: ['<b>Кооперативный рогалик-шутер в</b>', '<b>Minecraft.</b> Бери ствол, зови друзей,', 'пройди три уровня орд и завали боссов.'] },
   },
@@ -175,12 +177,12 @@ try {
   for (const [name, image] of Object.entries(IMAGES)) {
     const source = path.join(root, 'public/og', `${name}.jpg`);
     if (!existsSync(source)) continue;
-    const { data } = await sharp(source).resize(W, H).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const { data } = await sharp(readFileSync(source)).resize(W, H).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     const clean = Buffer.from(data);
     for (const [rect, fill] of image.patches(data)) patch(clean, rect, fill);
     const bg = (await sharp(clean, { raw: { width: W, height: H, channels: 3 } }).png().toBuffer()).toString('base64');
 
-    for (const lang of ['en', 'ru']) {
+    for (const lang of ['en', 'ru', 'uk'].filter((l) => image[l])) {
       const html = `<!doctype html><meta charset="utf-8"><style>${fontCss}
 body{margin:0;width:${W}px;height:${H}px;overflow:hidden;position:relative;background:url(data:image/png;base64,${bg})}
 .t{position:absolute;white-space:nowrap}
@@ -207,10 +209,10 @@ document.fonts.ready.then(() => {
       // висота вікна із запасом: headless Chrome віддає під сторінку трохи менше, ніж просять
       execFileSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--user-data-dir=${path.join(tmp, 'profile')}`,
         `--window-size=${W},${H + 200}`, '--virtual-time-budget=3000', `--screenshot=${shot}`, pathToFileURL(file).href], { stdio: 'ignore', timeout: 60000 });
-      const out = path.join(root, 'public/og', lang);
+      const out = lang === 'uk' ? path.join(root, 'public/og') : path.join(root, 'public/og', lang);
       mkdirSync(out, { recursive: true });
       await sharp(shot).extract({ left: 0, top: 0, width: W, height: H }).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(out, `${name}.jpg`));
-      console.log(`public/og/${lang}/${name}.jpg`);
+      console.log(path.relative(root, path.join(out, `${name}.jpg`)).replace(/\\/g, '/'));
     }
   }
 } finally {
