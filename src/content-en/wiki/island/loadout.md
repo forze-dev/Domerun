@@ -24,11 +24,11 @@ Each portal has its own stand, and each player has their own. A slot your level 
 ## How to upgrade the stand
 
 1. Open the stand and press **“Upgrade”**. A window for the next level opens: what it gives, which resources it needs, how long it takes and what it costs.
-2. Put the required **resources in your inventory** (on the island, not on the stand) and have enough **island coins**. If something is missing, the “Level up” button is grey and tells you why.
+2. Put the required **resources in your inventory** (on the island, not on the stand) and have enough **island coins**. If something is missing, the “Level up” button is gray and tells you why.
 3. Press **“Level up”**. Resources and coins are taken right away, and a **real-time timer** starts. It runs even while you’re offline.
 4. When the timer ends, the new options unlock on their own and you get a message. If you left the game before that, the message arrives when you log in.
 
-The stand and upgrade windows (since 0.11.2) have their own hand-drawn look. In the upgrade window: resources “have / need” in green or red, the time, the price on the button, and when you’re short on resources or coins the button is grey with “Not enough resources” or “Not enough coins”. While an upgrade is running, the window shows a live countdown and a progress bar, and the stand’s button shows a clock; at level 15 the window shows “15/15”.
+The stand and upgrade windows (since 0.11.2) have their own hand-drawn look. In the upgrade window: resources “have / need” in green or red, the time, the price on the button, and when you’re short on resources or coins the button is gray with “Not enough resources” or “Not enough coins”. While an upgrade is running, the window shows a live countdown and a progress bar, and the stand’s button shows a clock; at level 15 the window shows “15/15”.
 
 You can only upgrade one level at a time. Resources are themed: armor needs its own material (iron, diamonds, netherite), grenades need exactly 1 gunpowder per level, Molotovs need glass bottles, medkits need paper and wool (any color), the elytra and totem slot needs gold.
 

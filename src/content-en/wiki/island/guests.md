@@ -36,4 +36,4 @@ People can also reach your island through the Nether without an invite, as long 
 - **Kick from the island:** the host can send a guest back to their own island (button in the guest’s row).
 - **Kick from the party:** the party leader can remove a member, even during a raid. See [Party basics](/wiki/party/basics).
 
-In the “Players” list the icon color shows the status: green means you can invite, yellow with a clock means already invited, blue is a guest on your island, grey with a lock means unavailable (the reason is in the tooltip).
+In the “Players” list the icon color shows the status: green means you can invite, yellow with a clock means already invited, blue is a guest on your island, gray with a lock means unavailable (the reason is in the tooltip).

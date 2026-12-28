@@ -4,13 +4,13 @@ description: "Mail on the Domerun tablet: unclaimed daily quest coins, the Chris
 keywords: [mail, bonus, daily quests, coins, gift, letter, candies, claim, voting, Christmas, referrals]
 ---
 
-Since 0.14.2 gifts from the game arrive as letters, and since 0.16.0 so do unclaimed [daily quest](/wiki/island/quests) rewards. Everything in a letter is credited only when you press **“Claim”**.
+Since 0.14.2 gifts from the game arrive as letters, and since 0.16.0 so do unclaimed [daily quest](/wiki/island/quests) rewards. Everything in a letter is credited only when you press **“Accept”**.
 
 ## How to claim
 
 1. On your island, open the [tablet](/wiki/island/tablet).
 2. Press **“Bonus”**. A red badge shows how many letters are waiting.
-3. In the **“Mail”** tab press **“Claim”**. The letter disappears, and the chat says what you received.
+3. In the **“Mail”** tab press **“Accept”**. The letter disappears, and the chat says what you received.
 
 Mail is closed during a raid.
 

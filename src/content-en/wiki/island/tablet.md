@@ -12,8 +12,8 @@ The **tablet** is an item in the last, ninth hotbar slot. It’s always with you
 | Players | all registered players on the server: status, party and island invites; clicking a head opens that player’s profile. The button has a red badge with the number of invites |
 | Quests | the “Activity” window with four tabs: **Daily** (3 quests a day), **Quests** (nine regular ones), **Bosses** (16 “kill a boss” quests) and **Records**. The button has a red badge with the number of rewards ready. Details: [quests](/wiki/island/quests) and [records](/wiki/run/records) |
 | Inventory | on the island, a window with two tabs: **“Skins”** (your gun skins, “Equip” or “Unequip” button) and **“Chest”** (the storage with raid rewards, or `/dr storage`). In a raid it opens your raid items, and the button at the bottom right returns to the tablet |
-| Market | [the trading post](/wiki/island/market). In a raid the button is grey |
-| Bonus | **“Mail”** with [letters and gifts](/wiki/island/mail) and the reward **“Calendar”** ([details](/wiki/island/calendar)); a red badge on the button shows how many letters are waiting. “Referrals” will start working later. In a raid the button is grey |
+| Market | [the trading post](/wiki/island/market). In a raid the button is gray |
+| Bonus | **“Mail”** with [letters and gifts](/wiki/island/mail) and the reward **“Calendar”** ([details](/wiki/island/calendar)); a red badge on the button shows how many letters are waiting. “Referrals” will start working later. In a raid the button is gray |
 | Home | teleport to your island. In a raid it asks “Leave the raid?”: mid-level you leave with no reward. After the boss on stages 1-4 and 2-4 it takes you out right away **with the reward**. `/dr home` does the same |
 | Options | a separate window: music, right panel, key hints |
 
@@ -35,7 +35,7 @@ In the **“Players”** window, clicking a **player’s head** opens **their pr
 
 ## Players
 
-The “Players” button opens a page showing **all registered players**, not just the ones online. Next to each: a green dot means online, grey means offline. Five per page. The heads show [player skins](/wiki/start/skins). Long names are cut off with “…”, and the full name is in the tooltip.
+The “Players” button opens a page showing **all registered players**, not just the ones online. Next to each: a green dot means online, gray means offline. Five per page. The heads show [player skins](/wiki/start/skins). Long names are cut off with “…”, and the full name is in the tooltip.
 
 The order is: first those who invited you (to a party or island), then your party (the leader with a crown first), then guests on your island, then other online players by name, then offline by name.
 
@@ -49,7 +49,7 @@ Each row has a party icon, an island icon and an action button. The color shows 
 | yellow with a clock | already invited, the invite lasts 60 s |
 | green with a checkmark | in your party |
 | blue | a guest on your island |
-| grey with a lock | unavailable; the reason is in the tooltip: busy, party full, not the leader, in a raid, offline |
+| gray with a lock | unavailable; the reason is in the tooltip: busy, party full, not the leader, in a raid, offline |
 
 An invite to you is shown as an envelope, with ✔ to accept and ✖ to decline. A new invite comes with a sound and a red badge with a number on the button.
 
@@ -61,7 +61,7 @@ The “Options” button opens a separate window with three rows. Each has a pla
 
 | Row | What it does |
 |---|---|
-| Music | turns the game music on and off just for you (“On” is gold, “Off” is grey). A switched-off track stops at once. Applies to the New Year music too |
+| Music | turns the game music on and off just for you (“On” is gold, “Off” is gray). A switched-off track stops at once. Applies to the New Year music too |
 | Right panel | hides or shows the right info panel (see below); its data keeps updating |
 | Key hints | the “Chat” button prints the key hints to chat, the same as `/dr keys` |
 

@@ -24,7 +24,7 @@ The full list is in the table below.
 
 - Progress counts from the moment the system appeared: earlier kills and raids don’t count.
 - State quests (miner, special miner, level 10 miner, Nether) complete immediately if the condition is already met at the first check.
-- The **“Claim”** button is gold when the quest is ready, grey while it isn’t, and a dark “Claimed” after you’ve collected. A double click doesn’t pay twice.
+- The **“Claim”** button is gold when the quest is ready, gray while it isn’t, and a dark “Claimed” after you’ve collected. A double click doesn’t pay twice.
 - There are four quests per page, with page buttons below. On the “Daily”, “Quests” and “Bosses” tabs a badge shows how many rewards are ready to claim.
 - Sorting: ready but unclaimed first, then those in progress by rising reward, claimed ones at the bottom.
 

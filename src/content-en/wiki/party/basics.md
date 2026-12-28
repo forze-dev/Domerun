@@ -14,7 +14,7 @@ Domerun is a co-op game: you can raid **solo or in a party of up to 4 players**.
 
 The same works with commands: `/dr party invite nick`, `/dr party accept`, `/dr party leave` and `/dr party list`.
 
-An invite lasts **60 seconds**. You can have several: `accept` takes the newest one. A grey icon with a lock means you can’t invite: the party is already at 4, you aren’t the leader, or the player is busy or offline (the tooltip says why). You can’t invite while either of you is in a raid, and you can’t invite a player who is in another party.
+An invite lasts **60 seconds**. You can have several: `accept` takes the newest one. A gray icon with a lock means you can’t invite: the party is already at 4, you aren’t the leader, or the player is busy or offline (the tooltip says why). You can’t invite while either of you is in a raid, and you can’t invite a player who is in another party.
 
 The leader can **kick a member from the party** with a button in their row (then you have to confirm). You can also call a friend over to your island: see [Guests and island invites](/wiki/island/guests).
 
@@ -34,7 +34,7 @@ It works on a living player, on one waiting after losing all hearts, and on one 
 
 ## Colors and panel
 
-Every party member gets a color in the order they joined: **1 red, 2 blue, 3 yellow, 4 green** (solo is red). The dot on the locator bar (the row of dots above the XP bar) has this color, and so do the square and name in the right panel. In a raid you can see everyone’s hearts next to their name: a dead player is grey.
+Every party member gets a color in the order they joined: **1 red, 2 blue, 3 yellow, 4 green** (solo is red). The dot on the locator bar (the row of dots above the XP bar) has this color, and so do the square and name in the right panel. In a raid you can see everyone’s hearts next to their name: a dead player is gray.
 
 In [chat and the TAB list](/wiki/start/chat) the color square sits before your teammate’s name, and only the party sees it. There is no separate party chat.
 

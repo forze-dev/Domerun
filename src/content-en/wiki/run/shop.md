@@ -44,4 +44,4 @@ More: [Runestone](/wiki/run/skryzhal).
 - **Restore Heart**: 60 coins, plus 40 coins for every previous restore. On every new raid level the price starts over.
 - **Refill ammo** separately for each gun. The price depends on how strong the gun is with all your upgrades: from 5 coins for a Beretta with no upgrades to a few dozen for a fully upgraded heavy weapon (AK-47: 10 coins, 30 fully upgraded). The price is always full, with no discounts.
 
-Whatever you can’t get in the shop has a grey icon, and if you’re short on coins the price turns red.
+Whatever you can’t get in the shop has a gray icon, and if you’re short on coins the price turns red.
