@@ -23,7 +23,7 @@ The main puzzle of the fight: **you can’t tell the real one from the copies**.
 ## Tips
 
 - Don’t chase the real one at random. Copies are easier to kill, and their threads hurt too.
-- Watch the behavior: the real one shoots threads, and the copies only weaker ones.
+- Watch the behavior: the real one shoots threads, and the copies’ threads are only weaker ones.
 
 ## HP and reward
 

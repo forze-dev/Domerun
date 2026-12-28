@@ -4,7 +4,7 @@ description: "Bomber, a raid room mini-boss: a soot-covered miner golem with a p
 keywords: [bomber, bombs, mines, mini-boss, miner, explosion, room]
 ---
 
-The **Bomber** is a mini-boss. A stocky miner golem-dwarf black with soot: an iron helmet with a glowing lantern, a barrel backpack with little powder kegs with burning fuses, a bandolier of bombs across his chest and thick arms with orange cracks. He slowly walks after the nearest player and throws bombs from a distance. He teaches you to spread out over the arena and not bunch up.
+The **Bomber** is a mini-boss. A stocky miner golem-dwarf, black with soot: an iron helmet with a glowing lantern, a barrel backpack with little powder kegs with burning fuses, a bandolier of bombs across his chest and thick arms with orange cracks. He slowly walks after the nearest player and throws bombs from a distance. He teaches you to spread out over the arena and not bunch up.
 
 ## How to deal with him
 

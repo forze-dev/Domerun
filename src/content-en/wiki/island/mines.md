@@ -17,7 +17,7 @@ There are four mine plots on your island. A miner (NPC) is hired for island coin
 
 You get **one special mine** per player, so only one of Wormwood, Temper and Ember works for you. The game decides which one: new players get whichever kind is currently the rarest, to keep the numbers even. The kind doesn’t change. There’s no separate “totem mine” since 0.16.0: whoever had it got one of the three kinds, and kept the level.
 
-The Nether and End plots have no miners yet: they show a “A miner is coming soon” sign.
+The Nether and End plots have no miners yet: there’s a sign there: “A miner is coming soon”.
 
 ## The miner window
 

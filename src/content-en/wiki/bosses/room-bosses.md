@@ -4,7 +4,7 @@ description: "The 11 raid room mini-bosses: no-repeat pool, the 3-4 arena escort
 keywords: [mini-boss, room boss, room 1, room 2, room 3, pool, HP by location, escort, Pyro Guardian, Weeper, Burrower, Weaver, Bomber, Hive Queen, Stormcaller, Shade Stalker, Prism Eye, Puppeteer, Night Hyena]
 ---
 
-At the end of rooms there’s an optional **mini-boss**. There are **eleven** of them, assigned to slots at random. Since 0.13.0 the slots are: **1-2, 1-3, 2-1, 2-2, 2-3, 3-1, 3-2, 3-3**. Room 1-1 has no mini-boss.
+An optional **mini-boss** waits at the end of rooms. There are **eleven** of them, assigned to slots at random. Since 0.13.0 the slots are: **1-2, 1-3, 2-1, 2-2, 2-3, 3-1, 3-2, 3-3**. Room 1-1 has no mini-boss.
 
 ## The pool
 

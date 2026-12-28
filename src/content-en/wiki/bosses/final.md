@@ -4,7 +4,7 @@ description: "The X-4 arena of each raid level: one of five big bosses, each onc
 keywords: [boss, big boss, final boss, arena, golem, warden, Thicket Mother, Dune Reaper, Frost Sovereign, teleport, reward]
 ---
 
-After the third room of a level and the last shop, the party enters the **boss arena**. There’s no safe zone after it, but there are two portals: “Leave with reward” and “Next” (see [3-level raid](/wiki/run/raid)); 3-4 is the final, with only an exit there.
+After the third room of a level and the last shop, the party enters the **boss arena**. There’s no safe zone after it, but there are two portals: “Leave with reward” and “Continue” (see [3-level raid](/wiki/run/raid)); 3-4 is the final, with only an exit there.
 
 ## Who shows up
 

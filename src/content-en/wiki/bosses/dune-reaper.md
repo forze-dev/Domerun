@@ -10,7 +10,7 @@ The fight takes place on a **desert arena**: dunes and half-buried columns under
 
 ## Abilities
 
-- **Sickle magnet.** The Reaper spins in place and pulls almost the whole arena toward itself. Sprinting barely takes you away, normal walking slowly drags you in, and anyone standing still flies straight to the boss. At the end come two circular strikes. The only way out: **sprint away from the very first second**.
+- **Sickle magnet.** The Reaper spins in place and pulls almost the whole arena toward itself. Sprinting barely gets you any distance, normal walking slowly drags you in, and anyone standing still flies straight to the boss. It ends with two circular strikes. The only way out: **sprint away from the very first second**.
 - **Stinger tail.** Three quick strikes along lines toward players. The line is visible on the floor, don’t stand in it.
 - **Sandstorm.** Two whirlwinds drift toward players and hurt on contact. Keep three blocks away: they’re slow.
 - **Leap slam** (from phase two). The boss jumps up under the vault and drops onto a player: a hit in a circle and a shock ring. First the boss crouches on the floor for a second, then flies for two seconds: the shadow circle is visible for **3 seconds** in total (before 0.13.1 it was 1.9). The circle is smaller: radius 3.5 blocks (was 5), ring up to 6 blocks (was 8). The shadow tracks the player but freezes 0.9 seconds before landing: that’s all the time you have to run out of the circle. Run out of the shadow circle and jump over the ring.

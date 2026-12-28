@@ -19,7 +19,7 @@ The fight takes place on a **winter arena**: an ice cave with a glass roof and f
 
 ## Tips
 
-- The pillars fall for defense too: put them between you and the boss before the blizzard and beam.
+- The pillars help you defend too: keep them between yourself and the boss before the blizzard and beam.
 - The arena floor has no ice, so the boss’s ice patches are easy to see.
 - She has no minions of her own, only winter mobs on the arena, so your attention goes to the boss’s attacks.
 

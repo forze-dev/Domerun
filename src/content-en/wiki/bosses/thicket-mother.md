@@ -4,7 +4,7 @@ description: "Thicket Mother, a jungle arena big boss: root spears, spore clouds
 keywords: [Thicket Mother, boss, forest, jungle, roots, vines, sap pods, bloom, arena, big boss]
 ---
 
-The **Thicket Mother** is a big boss of the X-4 arena in a raid. A colossal creature of dark bark and vines: in her chest, as in a split stump, glows an amber heart of sap, on her head a crown of living branches and orange-red mushrooms, and two green sparks in a bark mask serve as eyes. She’s very slow but anything but safe: the whole arena turns into a trap.
+The **Thicket Mother** is a big raid boss on the X-4 arena. A colossal creature of dark bark and vines: in her chest, as in a split stump, glows an amber heart of sap, on her head a crown of living branches and orange-red mushrooms, and two green sparks in a bark mask serve as eyes. She’s very slow but anything but safe: the whole arena turns into a trap.
 
 The fight takes place on a **jungle arena**: a forest glade under glass with tree trunks for columns instead of ordinary ones. Besides the boss, mobs of its theme appear on the arena.
 

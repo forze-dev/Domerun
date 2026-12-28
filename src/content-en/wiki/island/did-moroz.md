@@ -1,6 +1,6 @@
 ---
 title: "Santa and candies"
-description: "How to get New Year gun skins: where candies drop, where Santa stands, the prices of all 17 skins and how to switch skins. Available through January 14, 2027."
+description: "New Year gun skins: where candies drop, where Santa stands, prices for all 17 skins and how to switch them. Available through January 14, 2027."
 keywords: [santa, candies, candy cane, stocking, ornament, skin, gun skins, New Year skins, price, exchange, New Year, January 14]
 ---
 

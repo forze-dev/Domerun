@@ -1,6 +1,6 @@
 ---
 title: "Day, night and mobs on the island"
-description: "Your island works like a normal Minecraft world: day and night, animals and hostile mobs in the dark, creepers breaking blocks, crops growing while you’re away."
+description: "Your island is a normal Minecraft world: day and night, animals and hostile mobs in the dark, block-breaking creepers, crops that grow while you’re away."
 keywords: [island, day, night, mobs, creeper, TNT, wither, explosion, plants, farm, wheat, offline growth, time of day]
 ---
 

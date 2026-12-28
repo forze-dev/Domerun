@@ -14,7 +14,7 @@ The **Hive Queen** is a mini-boss. A huge flying wasp queen: a segmented abdomen
 ## Abilities
 
 - **Bees.** A constant skill with no cooldown: while the Queen lives, she releases a **new bee every two seconds**. A bee chases a player and stings. Each has only 1% of the boss’s HP, so they’re easy to shoot down one by one. Up to fifteen can be alive: at the limit the Queen stops until you kill a few. Below 50% HP the bees come more often.
-- **Stinger wave.** A wall of the swarm gathers by the arena wall and sweeps across the arena (since 0.13.1 it lasts no longer than 10 seconds even in big mazes, at the height of her floor, and only when someone is on her floor). The wall has one gap five blocks wide: anyone outside it takes damage. **The swarm doesn’t go through columns and walls**: there’s a safe shadow behind a column.
+- **Stinger wave.** A wall of the swarm gathers by the arena wall and sweeps across the arena (since 0.13.1 it lasts no longer than 10 seconds even in big mazes, level with her floor, and only when someone is on her floor). The wall has one gap five blocks wide: anyone outside it takes damage. **The swarm doesn’t go through columns and walls**: there’s a safe shadow behind a column.
 - **Teleport** to a player: she flies in and drops with a buzz. Since 0.13.1 the teleport and stinger wave also work in large multi-level rooms, the Queen appears on the party’s floor and goes to the nearest player on her floor by herself.
 
 ## Tips
