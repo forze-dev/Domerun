@@ -1,6 +1,6 @@
 ---
 title: "Island: dome and temple"
-description: "Your own island in Domerun: a glass dome, a temple with three portals, four mine plots, a diamond vein, Nether raids and the freedom to build."
+description: "Your own island in Domerun: a glass dome, a temple with three portals, four mine plots, a diamond vein and the freedom to build."
 keywords: [island, dome, temple, building, home, protection, diamond vein, spawn, Nether portal]
 ---
 
