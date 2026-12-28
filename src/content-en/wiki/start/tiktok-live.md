@@ -105,7 +105,7 @@ Since 0.14.3 the wheel has **ten options, 10% each**.
 | **Takes the weapon from your hand** | −30 island coins, but not below zero |
 
 - One supply set: a medkit, a grenade and a Molotov.
-- The **Remington** goes into your hands. If all four weapon slots are taken or you already hold a Remington, it goes into the [Stash](/wiki/run/stash). You can sell it in the [shop](/wiki/run/shop) for 60% of its price, like a bought one (since 0.16.0).
+- The **Remington** goes into your hands. If all three weapon slots are taken or you already hold a Remington, it goes into the [Stash](/wiki/run/stash). You can sell it in the [shop](/wiki/run/shop) for 60% of its price, like a bought one (since 0.16.0).
 - **Takes the weapon:** the gun in your hand disappears with no replacement. If you’re holding the Glock 17, the knife or no weapon at all, all your grenades, Molotovs and medkits disappear. Armor and the Stash stay.
 
 ### Coins for mobs from gifts

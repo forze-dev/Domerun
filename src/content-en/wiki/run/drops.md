@@ -17,7 +17,7 @@ Items lie on the ground until the room ends, and no more than 40 per raid. Elite
 
 In a raid, guns and consumables are real items, so **Q drops them on the ground**: a gun with all its upgrades, ammo and the coins put into it, or one consumable (a medkit, grenade or Molotov). **Ctrl+Q** throws the whole stack of consumables. You can drop both from your hand and from the inventory.
 
-- A raid teammate picks up what you dropped just by walking up to it. They only pick up a **gun** if they have a [free slot](/wiki/run/shop#місця-під-зброю) and don’t hold the same one, otherwise they see a hint.
+- A raid teammate picks up what you dropped just by walking up to it. They only pick up a **gun** if they have a [free slot](/wiki/run/shop#місця-під-зброю) for that kind of gun (regular or extra) and don’t hold the same one, otherwise they see a hint.
 - You won’t pick your own drop back up for 2 seconds, so it doesn’t snap right back to you. After that you can grab it again.
 - Anything not picked up disappears **after 60 seconds**, and always at the end of a room or the raid. Dropped items never leave the raid.
 - You can’t drop the **knife**. The Glock 17 can be dropped like any gun.

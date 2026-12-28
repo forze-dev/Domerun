@@ -4,7 +4,7 @@ description: "The tablet in your last hotbar slot: Profile, Players, Quests, Inv
 keywords: [tablet, menu, profile, stats, statistics, inventory, skins, chest, storage, bonus, mail, calendar, players, market, quests, daily quests, home, options, language, game language, invite, icons, invite to island, kick]
 ---
 
-The **tablet** is an item in the last, ninth hotbar slot. It’s always with you on the island and isn’t dropped even [after death](/wiki/island/death). Since 0.14.2 it’s also in your raid inventory, in the ninth slot too: you can move it around, but you can’t throw it away. `/dr menu` opens the same menu. The main page has **eight buttons** with pictures, with the three biggest in the middle: “Quests”, “Inventory” and “Market”. Hover over any part of a picture to see a tooltip. The game’s windows share one style: crisp slots, a header with the title on top, and page and back-to-tablet buttons at the bottom. The new miner windows have their own portraits: [Mines and miners](/wiki/island/mines).
+The **tablet** is an item in the last, ninth hotbar slot. It’s always with you on the island and isn’t dropped even [after death](/wiki/island/death). Since 0.14.2 it’s also in your raid inventory, in the ninth slot too: there you can’t move it or throw it away. `/dr menu` opens the same menu. The main page has **eight buttons** with pictures, with the three biggest in the middle: “Quests”, “Inventory” and “Market”. Hover over any part of a picture to see a tooltip. The game’s windows share one style: crisp slots, a header with the title on top, and page and back-to-tablet buttons at the bottom. The new miner windows have their own portraits: [Mines and miners](/wiki/island/mines).
 
 | Button | What it is |
 |---|---|

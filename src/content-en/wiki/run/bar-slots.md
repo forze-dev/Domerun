@@ -69,7 +69,7 @@ What you can lose:
 ## Good to know
 
 - The “gun in your hand” is the one you’re holding. If you aren’t holding a gun (the knife, for example), the machine takes your first gun other than the Glock 17. Penalties never take the Glock 17 or its ammo.
-- When all [four weapon slots](/wiki/run/shop#місця-під-зброю) are taken, or you already hold the gun you win, it goes to the [Stash](/wiki/run/stash). Supplies that don’t fit in your inventory go there too.
+- When the [weapon slots](/wiki/run/shop#місця-під-зброю) of that kind are taken, or you already hold the gun you win, it goes to the [Stash](/wiki/run/stash). Supplies that don’t fit in your inventory go there too.
 - “All your weapons”, “all your ammunition” and “all your guns” include whatever is in the Stash.
 - A gun you won sells in the [shop](/wiki/run/shop) for 60% of its price, just like a bought one. Upgrades you won add nothing to the sell price.
 - A machine never takes more coins than you have.

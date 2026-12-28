@@ -28,7 +28,7 @@ If you prefer to shoot with the left button, the game suggests swapping “Attac
 
 ## What sits where in the hotbar
 
-In a raid guns and consumables are real items, and the layout is **free**: arrange them in the hotbar and inventory however you like. The gun in your hand is the one that fires, from any slot (medkits, grenades and Molotovs also work from your hand from any slot). At the start of a raid the order is:
+In a raid guns and consumables are real items, and the layout is **free** except for two slots: **the knife is always in the first one and the tablet in the last**, and they can’t be moved. Arrange the rest in the hotbar and inventory however you like. The gun in your hand is the one that fires, from any slot (medkits, grenades and Molotovs also work from your hand from any slot). At the start of a raid the order is:
 
 | Slot | What’s there |
 |---|---|
@@ -40,7 +40,7 @@ In a raid guns and consumables are real items, and the layout is **free**: arran
 
 New guns go into the first free slot, hotbar first. In a raid the armor slots that aren’t yours, the 2×2 crafting grid and the off hand are locked, and shift-click and F don’t work: you can only move things around within your own inventory.
 
-On the island the last, ninth slot holds the tablet: a menu with the buttons “Profile”, “Players”, “Quests” (the “Activity” window: dailies, quests, bosses, records), “Inventory”, “Market”, “Bonus”, “Home” and “Options”. You have it in a raid too: you can move it but not throw it away. So you don’t open it in the middle of a fight, release the right button before clicking with the tablet.
+On the island the last, ninth slot holds the tablet: a menu with the buttons “Profile”, “Players”, “Quests” (the “Activity” window: dailies, quests, bosses, records), “Inventory”, “Market”, “Bonus”, “Home” and “Options”. You have it in a raid too, always in the ninth slot: you can’t move it or throw it away. So you don’t open it in the middle of a fight, release the right button before clicking with the tablet.
 
 There is no separate “Home” item: it’s a button on the tablet. In the middle of a level it takes you to your island **with no reward at all**, so it first asks “Leave the raid?”. After a level boss it takes you out right away, with the reward.
 

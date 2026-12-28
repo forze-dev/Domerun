@@ -11,6 +11,6 @@ Otherwise it’s an ordinary pistol:
 - sell it: **18 coins** without upgrades, more with them (60% of what you put in);
 - put it in the [Stash](/wiki/run/stash).
 
-The [shop](/wiki/run/shop) doesn’t sell the Glock, so once sold you can’t buy it again in that raid. It takes one of your four [weapon slots](/wiki/run/shop#місця-під-зброю): you can carry other pistols and SMGs alongside it. [Slot machine](/wiki/run/bar-slots) penalties and the viewer gift “Takes the weapon” never take the Glock.
+The [shop](/wiki/run/shop) doesn’t sell the Glock, so once sold you can’t buy it again in that raid. It takes one of your three regular [weapon slots](/wiki/run/shop#місця-під-зброю): you can carry other pistols and SMGs alongside it. [Slot machine](/wiki/run/bar-slots) penalties and the viewer gift “Takes the weapon” never take the Glock.
 
 Compare it with the other guns in the [weapon table](/wiki/weapons/table).

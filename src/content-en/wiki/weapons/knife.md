@@ -24,4 +24,4 @@ For shooting with the left button, the game suggests swapping these two actions 
 
 ## What you can’t do with the knife
 
-Drop it, sell it or put it in the [Stash](/wiki/run/stash). It has no upgrades either.
+Drop it, sell it, put it in the [Stash](/wiki/run/stash) or move it: in a raid it always sits in the first hotbar slot. It has no upgrades either.

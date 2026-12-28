@@ -20,17 +20,19 @@ The shop doesn’t sell grenades: you bring them from the [Loadout Stand](/wiki/
 
 ## Weapon slots
 
-You hold a [knife](/wiki/weapons/knife) and have **four free slots** for guns. Each slot takes any gun: a pistol, SMG, shotgun, rifle or an “extra”, in any mix and order. At the start the Glock 17 takes one of them.
+You hold a [knife](/wiki/weapons/knife), **three slots for any guns** and **one for an extra**. The three regular slots take pistols, SMGs, shotguns and rifles in any mix and order. An extra is the RPG-7, the M32 or the Minigun: you hold only one, and a fourth regular gun doesn’t go into its slot. For example: AK-47, M4A1, SCAR-H and RPG-7. At the start the Glock 17 takes one regular slot.
 
-There’s only one restriction: **you can’t hold two identical guns**. Two Desert Eagles are not allowed, but a Beretta M9, a Desert Eagle and a Revolver together are.
+**You can’t hold two identical guns**. Two Desert Eagles are not allowed, but a Beretta M9, a Desert Eagle and a Revolver together are.
 
-If a slot is free, a bought gun goes straight into your hands. If all four are taken, the **“Slots are taken”** window opens:
+If a slot of that kind is free, a bought gun goes straight into your hands. If it’s taken, the shop tells you beforehand that you can buy the gun into the Stash, and opens the **“Slots are taken”** window:
 
-- **sell any of your guns and take the new one**: you pay the difference between the new price and what selling the old one returns;
-- **“To stash”**: you pay the full price, and the guns in your hands stay;
+- **sell and take the new one**: only the guns in the way are offered (the three regular ones or your extra); you pay the difference between the new price and what selling the old one returns;
+- **“To stash”**: you pay the full price, the guns in your hands stay, and the game writes in chat that the new gun is in the Stash;
 - **“Back”**: nothing is bought or sold.
 
-If you already hold the same gun, the new one can only be bought into the [Stash](/wiki/run/stash), and the shop warns you beforehand. When the Stash is full, you can’t buy into it.
+If you already hold the same gun, the new one can only be bought into the [Stash](/wiki/run/stash), and the shop warns you beforehand.
+
+**A second extra** goes into the Stash too, and you can swap them there: put away the one in your hands and take the other. When all 9 places in the Stash are taken, you can’t buy into it, and to swap you first make room: drop (Q) or sell the extra you hold, then take the other one.
 
 ## What’s in stock
 
