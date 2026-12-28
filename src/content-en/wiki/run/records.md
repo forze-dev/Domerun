@@ -22,7 +22,7 @@ The depth and time of the raid are in the window’s header. At the bottom are t
 
 ## Records
 
-The game keeps separate records for **solo and parties of two, three and four**, so a solo run doesn’t compete with a team. For each party size it stores:
+The game keeps separate records for **solo and parties of two, three and four**, so solo players don’t compete with teams. For each party size it stores:
 
 - the deepest level (for example, “2-3” or “3-4”);
 - the fastest time to kill the 1-4 boss;

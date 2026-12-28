@@ -1,7 +1,7 @@
 ---
 title: "How a raid works"
 description: "A Domerun raid from start to finish: three levels, each with a bar, shop and quests, three timed rooms and a boss arena. Leave with your reward or push on."
-keywords: [raid, run, roguelike, levels, game loop, stages, overview, how to play]
+keywords: [raid, roguelike, levels, game loop, stages, overview, how to play]
 ---
 
 The **raid** is the main game mode. You step into the portal on your island, enter the World Roots dungeon and go through **three levels**. Play in a party of up to 4, or go solo.

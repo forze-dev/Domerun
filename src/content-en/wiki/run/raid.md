@@ -4,7 +4,7 @@ description: "How a Domerun raid works: three levels of three rooms and a boss, 
 keywords: [raid, levels, boss, big bosses, mini-bosses, portal, leave with reward, continue, risk, 3 levels, boss head, trophy, boss drop]
 ---
 
-A run used to be a single pass: three rooms and a boss. Since 0.10.0 it was a five-level raid, and **since 0.13.0 the raid has three levels**: levels 4 and 5 are gone. Each level: a starting safe zone with a shop, three rooms and a boss arena. The rooms are called 1-1, 1-2, 1-3, the boss arena 1-4, then “2-1” … “3-4”. Room names and titles show the level number (“Room 2-3”, “Arena 3-4”).
+A raid used to be a single pass: three rooms and a boss. Since 0.10.0 it was a five-level raid, and **since 0.13.0 the raid has three levels**: levels 4 and 5 are gone. Each level: a starting safe zone with a shop, three rooms and a boss arena. The rooms are called 1-1, 1-2, 1-3, the boss arena 1-4, then “2-1” … “3-4”. Room names and titles show the level number (“Room 2-3”, “Arena 3-4”).
 
 ## Bosses by level
 
