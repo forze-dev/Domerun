@@ -97,7 +97,7 @@ boss_add.rb_hyena_pup,boss_add,Гієна-маля,Детёныш гиены,Hye
 boss_add.rb_burrower_seg,boss_add,Сегмент Землерия,Сегмент Землероя,Burrower Segment,
 boss_add.thicket_pod,boss_add,Живична брунька,Смоляная почка,Sap Pod,
 boss_add.dune_scarab,boss_add,Скарабей,Скарабей,Scarab,
-boss_add.dune_scarab_bomb,boss_add,Скарабей-самопідривник,Скарабей-смертник,Bomb Scarab,
+boss_add.dune_scarab_bomb,boss_add,Скарабей-самопідривник,Скарабей-подрывник,Bomb Scarab,
 affix.armored,affix,Броньований,Бронированный,Armored,
 affix.frenzied,affix,Шалений,Бешеный,Frenzied,
 affix.volatile,affix,Вибуховий,Взрывной,Volatile,
@@ -166,7 +166,7 @@ gift.storm,gift,Шквал,Шквал,Barrage,
 gift.well,gift,Колодязник,Водочерпий,Well Keeper,
 gift.miser,gift,Скнара,Скряга,Miser,
 gift.pocket,gift,Гренадер,Гренадёр,Grenadier,
-gift.iron,gift,Заліззя,Железяка,Ironclad,
+gift.iron,gift,Заліззя,Железный,Ironclad,
 gift.vamp,gift,Вампіризм,Вампиризм,Vampirism,
 gift.breath,gift,Друге дихання,Второе дыхание,Second Wind,
 rarity.common,rarity,звичайний,обычный,common,
@@ -317,6 +317,26 @@ event.christmas,event,Різдво,Рождество,Christmas,
 event.holiday_skins,event,Новорічні скіни,Новогодние скины,New Year skins,
 event.winter_islands,event,Зима на островах,Зима на островах,Winter on the Islands,
 event.streak,event,серія входів,серия входов,login streak,календар
+skin.candy,skin,Льодяник,Леденец,Candy Cane,новорічний скін зброї
+skin.hat,skin,Ковпак,Колпак,Santa Hat,новорічний скін зброї
+skin.bell,skin,Дзвіночок,Колокольчик,Jingle Bell,новорічний скін зброї
+skin.snowflake,skin,Сніжинка,Снежинка,Snowflake,новорічний скін зброї
+skin.sparkler,skin,Бенгальський вогонь,Бенгальский огонь,Sparkler,новорічний скін зброї
+skin.viburnum,skin,Калина,Калина,Viburnum,новорічний скін зброї
+skin.globe,skin,Скляна куля,Стеклянный шар,Snow Globe,новорічний скін зброї
+skin.penguin,skin,Пінгвін,Пингвин,Penguin,новорічний скін зброї
+skin.cocoa,skin,Какао,Какао,Cocoa,новорічний скін зброї
+skin.shchedryk,skin,Щедрик,Щедрик,Shchedryk,новорічний скін зброї
+skin.vyshyvanka,skin,Вишиванка,Вышиванка,Vyshyvanka,новорічний скін зброї
+skin.garland,skin,Гірлянда,Гирлянда,Fairy Lights,новорічний скін зброї
+skin.snowman,skin,Сніговик,Снеговик,Snowman,новорічний скін зброї
+skin.sweater,skin,Светр,Свитер,Sweater,новорічний скін зброї
+skin.baubles,skin,Ялинкові кулі,Ёлочные шары,Baubles,новорічний скін зброї
+skin.fireworks,skin,Феєрверк,Фейерверк,Fireworks,новорічний скін зброї
+skin.icicles,skin,Бурульки,Сосульки,Icicles,новорічний скін зброї
+booster.fury,booster,Гнів,Ярость,Fury,бустер
+booster.hands,booster,Спритні руки,Ловкие руки,Deft Hands,бустер
+booster.bandolier,booster,Патронташ,Патронташ,Bandolier,бустер
 tiktok.gift,tiktok,подарунок (TikTok),подарок (TikTok),gift (TikTok),"назви подарунків TikTok (Rose, Corgi, Galaxy...) не перекладаються"
 tiktok.follow,tiktok,підписка,подписка,follow,
 tiktok.likes,tiktok,лайки,лайки,likes,

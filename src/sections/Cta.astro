@@ -11,7 +11,8 @@ import portal from '../assets/cta-portal.png';
 import { langOf } from '../i18n/config.mjs';
 import { tr } from '../i18n/engine.mjs';
 
-const words = tr(langOf(Astro.url.pathname), 'Портал відкритий.', 'cta').split(' ').map((w) => [...w]);
+const lang = langOf(Astro.url.pathname);
+const words = tr(lang, 'Портал відкритий.', 'cta').split(' ').map((w) => [...w]);
 let n = 0;
 const letters = words.map((w) =>
   w.map((ch) => {
@@ -79,7 +80,7 @@ for (let y = 0; y < H; y++)
       <div class="a up" style="--from:.47;--len:.14"><Kicker>Корені Світу</Kicker></div>
       <h2 id="cta-title">
         <span class="sr-only">Портал відкритий.</span>
-        <span aria-hidden="true">
+        <span aria-hidden="true" data-i18n-skip={lang !== 'uk' || undefined}>
           {letters.map((word, wi) => (
             <>
               {wi > 0 && ' '}

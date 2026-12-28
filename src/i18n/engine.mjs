@@ -66,12 +66,23 @@ function latinNames() {
 }
 
 /** Рядки, які вже є потрібною мовою (frontmatter перекладів) або свідомо лишаються як є. */
-// embedded: назви й описи контенту, які шаблон вставляє всередину свого рядка («Назва — Вікі Domerun»)
+// inside: назва й описи самої статті, які шаблон вставляє всередину свого рядка («Назва | Вікі Domerun»).
+// Заміняються лише на її сторінці (і в списках оновлень та подій), тому ключі словника не залежать
+// від того, які статті вже перекладені.
 const passthrough = (globalThis.__i18nPassthrough ??= new Set());
-const embedded = (globalThis.__i18nEmbedded ??= new Set());
-export function keep(strings, inside = []) {
+const insideByUrl = (globalThis.__i18nInside ??= new Map());
+let embedded = [];
+export function keep(strings, inside = [], url = '') {
   for (const s of [...strings, ...inside]) if (typeof s === 'string' && s.trim()) passthrough.add(squash(s));
-  for (const s of inside) if (typeof s === 'string' && squash(s).length >= 6) embedded.add(squash(s));
+  if (!url) return;
+  const set = insideByUrl.get(url) ?? insideByUrl.set(url, new Set()).get(url);
+  for (const s of inside) if (typeof s === 'string' && squash(s).length >= 6) set.add(squash(s));
+}
+function embeddedFor(ukPath = '') {
+  const lists = ukPath === '/' ? ['/updates/', '/events/'] : ukPath === '/updates' || ukPath === '/events' ? [`${ukPath}/`] : [];
+  const out = new Set(insideByUrl.get(ukPath));
+  for (const [url, set] of insideByUrl) if (lists.some((p) => url.startsWith(p))) set.forEach((s) => out.add(s));
+  return [...out].sort((a, b) => b.length - a.length);
 }
 
 const MONTHS = 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split(' ');
@@ -127,11 +138,8 @@ function makeKey(lang, source) {
   for (const uk of latinNames()) {
     if (key.includes(uk)) key = key.split(uk).map((part, i) => (i ? term(names.get(uk)[COLUMN[lang]]) + part : part)).join('');
   }
-  // назва в лапках «…» або на початку заголовка
-  key = key.replace(/«([^«»<>{}]+)»/g, (m, name) => (nameIn(name) !== undefined ? `«${term(nameIn(name))}»` : m));
-  key = key.replace(/^([^—:|<>{}]{3,}?)(?= — | \| |: )/, (m, name) => (nameIn(name) !== undefined ? term(nameIn(name)) : m));
   // заголовки й описи контенту всередині складеного рядка, зокрема обрізані «…»
-  for (const s of [...embedded].sort((a, b) => b.length - a.length)) {
+  for (const s of embedded) {
     const at = key.indexOf(s);
     if (at >= 0 && !LETTER.test(key[at - 1] ?? '') && !LETTER.test(key[at + s.length] ?? '')) key = key.slice(0, at) + term(s) + key.slice(at + s.length);
   }
@@ -141,6 +149,9 @@ function makeKey(lang, source) {
       if (at >= 0 && s.startsWith(key.slice(at, -1))) { key = `${key.slice(0, at)}${term(key.slice(at, -1))}…`; break; }
     }
   }
+  // назва в лапках «…» або на початку заголовка
+  key = key.replace(/«([^«»<>{}]+)»/g, (m, name) => (nameIn(name) !== undefined ? `«${term(nameIn(name))}»` : m));
+  key = key.replace(/^([^—:|<>{}]{3,}?)(?= — | \| |: )/, (m, name) => (nameIn(name) !== undefined ? term(nameIn(name)) : m));
   key = key.replace(DATE, (m, day, month, year) => term(date(lang, day, month, year?.trim())));
   const nums = [];
   key = key.split(/(<\/?\d+\/?>|\{@\d+\})/).map((part, i) => (i % 2 ? part : part.replace(NUMBER, (n) => `{${nums.push(n) - 1}}`))).join('');
@@ -313,7 +324,7 @@ export function translateHtml(lang, html, ctx = {}) {
     }
     const s = skip || has(node, 'data-i18n-skip');
     const n = nolink || has(node, 'data-i18n-nolink');
-    const inner = !s && isUnit(node) ? unit(node, n) : node.children.map((c) => render(c, s || node.tag === 'code', n)).join('');
+    const inner = !s && isUnit(node) ? unit(node, n) : node.children.map((c) => render(c, s, n)).join('');
     return openTag(node, s, n) + inner + node.close;
   };
 
@@ -336,12 +347,14 @@ export function translateHtml(lang, html, ctx = {}) {
       if (!tag) return encodeText(part);
       const el = tags[Number(tag[2])];
       if (!el) return '';
-      if (tag[3]) return render(el, el.tag === 'code', nolink);
+      if (tag[3]) return render(el, false, nolink);
       return tag[1] ? el.close : openTag(el, false, nolink || has(el, 'data-i18n-nolink'));
     }).join('');
   };
 
+  embedded = embeddedFor(ctx.ukPath);
   const out = parseHtml(html).children.map((c) => render(c, false, false)).join('');
+  embedded = [];
   // мовні OG-картинки: public/og/<мова>/<та сама назва>
   return out.replace(/\/og\/([\w-]+\.jpg)/g, (m, file) => (existsSync(path.join(root, 'public/og', lang, file)) ? `/og/${lang}/${file}` : m));
 }

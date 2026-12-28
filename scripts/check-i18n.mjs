@@ -212,7 +212,13 @@ function checkDist(dist) {
 
   for (const lang of TRANSLATED) {
     for (const file of walk(path.join(dist, lang), '').filter((f) => /\.(txt|xml|json)$/.test(f))) {
-      for (const line of readFileSync(file, 'utf8').split(/\n|(?<=},)/)) language(lang, line, path.relative(dist, file).replace(/\\/g, '/'));
+      const name = path.relative(dist, file).replace(/\\/g, '/');
+      const src = readFileSync(file, 'utf8');
+      // у пошуку стаття без перекладу веде на український оригінал і лишається українською
+      const lines = name.endsWith('search-index.json')
+        ? JSON.parse(src).filter((d) => d.u.startsWith(`/${lang}/`)).map((d) => JSON.stringify(d))
+        : src.split(/\n|(?<=},)/);
+      for (const line of lines) language(lang, line, name);
     }
   }
 }

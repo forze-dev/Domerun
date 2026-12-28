@@ -129,7 +129,7 @@ export async function buildLlms(site: URL, full: boolean, lang = 'uk'): Promise<
       if (body) out.push(demote(links(noImages(body)), 2), '');
       // новорічна сторінка тримає текст у даних, а не в markdown
       if (e.id === 'new-year-2027') {
-        out.push(t('#### 17 новорічних скінів, які обрали гравці'), '', ...chosenSkins(e.data.winners).map((s) => `- ${s.gunName}: ${t(`«${s.name}»`)}. ${t(s.look)} ${t(`Ціна: льодяники ${s.price.cane}, шкарпетки ${s.price.stocking}, іграшки ${s.price.ornament}`)}`), '');
+        out.push(t('#### 17 новорічних скінів, які обрали гравці'), '', ...chosenSkins(e.data.winners).map((s) => `- ${t(s.gunName)}: ${t(`«${s.name}»`)}. ${t(s.look)} ${t(`Ціна: льодяники ${s.price.cane}, шкарпетки ${s.price.stocking}, іграшки ${s.price.ornament}`)}`), '');
         for (const f of nyFaq) out.push(`#### ${t(f.q)}`, '', t(f.a), '');
       }
     }
