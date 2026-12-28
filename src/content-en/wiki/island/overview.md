@@ -31,13 +31,16 @@ Only the island’s owner can open the mine chests and the temple chest. Guests 
 
 You get to the Nether through **your own portal**: build it from obsidian on your island and light it with flint and steel. Obsidian drops from raid bosses.
 
-Since 0.17.0 portals work like this:
+Portals work like this:
 
 - **You can only light a portal on your own island.** It won’t light in the Nether itself or on someone else’s island.
 - **A portal in the Nether leads to the island it stands next to.** Yours takes you home, someone else’s takes you to their island. If there’s no island nearby, you end up at home.
+- **You come back from the Nether right out of the portal.** Both guests and the owner appear in the island’s portal; if there are several, in the one lit last. If the owner has no lit portal, they arrive on the plaza.
+- **The island portal and the Nether portal are a pair.** Break the last portal on your island and the one in the Nether disappears; light it again and it returns to the same spot. Break the portal in the Nether and every portal on the island goes out.
+- **You can’t break someone else’s portal,** on the island or in the Nether. Explosions don’t affect a lit portal either.
 - **You can reach someone else’s island without an invite**, even when the owner is offline. That’s a raid: ordinary chests can be looted and builds can be wrecked.
 - **The dome, temple, mines and stands are protected:** nobody can take the rewards from the temple chest.
-- **Not only players go through the portal:** items, animals, mobs, minecarts and boats do too, riders included. They come out where a player would: a rider by the same rules, items and riderless mobs on the area around the arrival point. If the island already has too many mobs or vehicles, new ones won’t get through. NPCs, raid items and the tablet don’t pass.
+- **Not only players go through the portal:** items, animals, mobs, minecarts and boats do too, riders included. They come out of the same portal as a player. If the island already has too many mobs or vehicles, new ones won’t get through. NPCs, raid items and the tablet don’t pass.
 - **Protection: break your portal.** While no portal is lit on your island, no one else can get in. Once you’re back, rebuild and relight it. You can always get home yourself.
 
 Don’t keep valuables in ordinary chests if you leave your portal lit.
