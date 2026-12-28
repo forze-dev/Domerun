@@ -1,4 +1,5 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { getLocalized, type Localized } from '../i18n/content';
 
 export type UpdateEntry = CollectionEntry<'updates'>;
 
@@ -10,8 +11,8 @@ export const CATEGORIES = {
 export type Category = keyof typeof CATEGORIES;
 
 /** Від новішої версії до старішої. */
-export async function getUpdates(): Promise<UpdateEntry[]> {
-  const all = await getCollection('updates');
+export async function getUpdates(lang = 'uk'): Promise<Localized<'updates'>[]> {
+  const all = await getLocalized('updates', lang);
   return all.sort((a, b) => b.data.version.localeCompare(a.data.version, undefined, { numeric: true }));
 }
 

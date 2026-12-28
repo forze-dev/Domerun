@@ -1,0 +1,74 @@
+---
+// Підказка, коли в браузері нема мови сторінки. Без редіректу: людина сама вирішує, пошуковик бачить те, що відкрив.
+import { basePath, langOf, withLang, LANGS } from '../i18n/config.mjs';
+import { hasPage } from '../i18n/pages.mjs';
+
+const current = langOf(Astro.url.pathname);
+const base = basePath(Astro.url.pathname);
+const TEXT = {
+  uk: { text: 'Ця сторінка є українською', close: 'Закрити' },
+  ru: { text: 'Эта страница есть на русском', close: 'Закрыть' },
+  en: { text: 'This page is available in English', close: 'Close' },
+};
+const options = LANGS.filter((l) => l !== current && base !== '/404' && hasPage(l, base)) as (keyof typeof TEXT)[];
+---
+
+<div data-i18n-skip data-i18n-nolink>
+  {options.map((l) => (
+    <div class="hint" lang={l} data-lang={l} hidden>
+      <a href={withLang(base, l)} hreflang={l}>{TEXT[l].text} →</a>
+      <button type="button" aria-label={TEXT[l].close}>✕</button>
+    </div>
+  ))}
+</div>
+
+<script>
+  const KEY = 'domerun-lang-hint';
+  let dismissed = false;
+  try { dismissed = localStorage.getItem(KEY) === '1'; } catch {}
+  const wanted = (navigator.languages?.length ? navigator.languages : [navigator.language]).map((l) => l.slice(0, 2).toLowerCase());
+  const page = document.documentElement.lang;
+  if (!dismissed && !wanted.includes(page)) {
+    const best = wanted.find((l) => ['uk', 'ru', 'en'].includes(l)) ?? 'en';
+    const hint = document.querySelector<HTMLElement>(`.hint[data-lang="${best}"]`);
+    if (hint) {
+      hint.hidden = false;
+      hint.querySelector('button')!.addEventListener('click', () => {
+        hint.hidden = true;
+        try { localStorage.setItem(KEY, '1'); } catch {}
+      });
+    }
+  }
+</script>
+
+<style>
+  .hint {
+    position: fixed;
+    z-index: 40;
+    left: max(12px, env(safe-area-inset-left));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+    display: flex;
+    align-items: center;
+    background: var(--panel-2);
+    border: 2px solid #000;
+    box-shadow: 0 4px 0 rgb(0 0 0 / 0.35);
+    font-size: 0.875rem;
+  }
+  .hint[hidden] {
+    display: none;
+  }
+  a {
+    padding: 8px 4px 8px 12px;
+    color: var(--text);
+  }
+  button {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: none;
+    color: var(--text-3);
+    cursor: pointer;
+  }
+</style>

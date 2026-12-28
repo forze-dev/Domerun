@@ -66,4 +66,36 @@ const wiki = defineCollection({
   }),
 });
 
-export const collections = { updates, events, wiki };
+const hasMd = (dir: string) => existsSync(dir) && readdirSync(dir, { recursive: true }).some((f) => /(^|[\\/])[^_\\/][^\\/]*\.md$/.test(String(f)));
+
+// Переклади: src/content-en і src/content-ru, ті самі відносні шляхи, що й в оригіналу.
+// Лише тексти; дати, порядок, блоки, числа гри й усе інше беруться з українського файлу.
+const translation = (name: string, lang: string) =>
+  defineCollection({
+    loader: hasMd(`./src/content-${lang}/${name}`)
+      ? glob({ pattern: '**/[^_]*.md', base: `./src/content-${lang}/${name}` })
+      : { name: 'translation-empty', load: async () => {} },
+    schema: z
+      .object({
+        title: z.string().optional(),
+        description: z.string().optional(),
+        summary: z.string().optional(),
+        keywords: z.array(z.string()).optional(),
+        changes: z.array(z.object({ label: z.string(), from: z.string(), to: z.string() }).strict()).optional(),
+        rewards: z.array(z.string()).optional(),
+        rules: z.array(z.string()).optional(),
+      })
+      .strict(),
+  });
+
+export const collections = {
+  updates,
+  events,
+  wiki,
+  'updates-en': translation('updates', 'en'),
+  'updates-ru': translation('updates', 'ru'),
+  'events-en': translation('events', 'en'),
+  'events-ru': translation('events', 'ru'),
+  'wiki-en': translation('wiki', 'en'),
+  'wiki-ru': translation('wiki', 'ru'),
+};

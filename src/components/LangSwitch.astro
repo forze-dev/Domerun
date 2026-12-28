@@ -1,0 +1,53 @@
+---
+// Перемикач мови: звичайні посилання на ту саму сторінку іншою мовою, працює без JS.
+import { basePath, langOf, withLang, SWITCH_LABEL, LANG_NAME } from '../i18n/config.mjs';
+import { hasPage } from '../i18n/pages.mjs';
+
+const current = langOf(Astro.url.pathname);
+const base = basePath(Astro.url.pathname);
+// нема перекладу саме цієї сторінки: ведемо на найближчий розділ тією мовою
+const href = (l: string) => {
+  let path = base === '/404' ? '/' : base;
+  while (path !== '/' && !hasPage(l, path)) path = path.replace(/\/[^/]*$/, '') || '/';
+  return withLang(path, l);
+};
+const order = ['uk', 'ru', 'en'] as const;
+---
+
+<div class="langs" data-i18n-skip data-i18n-nolink>
+  {order.map((l) => (
+    <a href={href(l)} hreflang={l} lang={l} aria-label={LANG_NAME[l]} aria-current={l === current ? 'true' : undefined}>{SWITCH_LABEL[l]}</a>
+  ))}
+</div>
+
+<style>
+  .langs {
+    display: flex;
+    border: 2px solid #000;
+    background: var(--panel-2);
+  }
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    min-height: 36px;
+    padding: 0 6px;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text-2);
+  }
+  a:hover {
+    color: var(--text);
+    background: var(--portal);
+  }
+  a[aria-current] {
+    color: var(--bg);
+    background: var(--emerald);
+  }
+  a:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: -2px;
+  }
+</style>

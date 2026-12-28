@@ -48,7 +48,16 @@ const loading = eager ? 'eager' : 'lazy';
 const priceOf = (p: string | null) => (p ? `${p} мон.` : 'безкоштовно');
 ---
 
-<div class:list={['live', { wide }]} data-demo data-wheel-odds={JSON.stringify(WHEEL.map((w) => [w.chance, w.raid, w.art, w.n ?? 1]))}>
+<div class:list={['live', { wide }]} data-demo
+  data-msg-viewer="Глядач_{n}"
+  data-msg-from="від {nick}"
+  data-msg-cage="Клітка від {nick}"
+  data-msg-wheel-from="Колесо долі · від {nick}"
+  data-msg-wheel-line="Колесо долі від {nick}: {what}"
+  data-msg-say="Випало «{what}», шанс {chance} %."
+  data-msg-gift="{name} від {nick}!"
+  data-msg-ammo="Усі стволи заряджені повністю"
+  data-wheel-odds={JSON.stringify(WHEEL.map((w) => [w.chance, w.raid, w.art, w.n ?? 1]))}>
   <div class="screen panel">
     <div class="hud mono" aria-hidden="true">
       <span class="onair"><i></i>ефір</span>

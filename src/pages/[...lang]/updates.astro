@@ -1,12 +1,16 @@
 ---
-import Base from '../layouts/Base.astro';
-import Kicker from '../components/Kicker.astro';
-import Button from '../components/Button.astro';
-import Delta from '../components/Delta.astro';
-import CategoryChips from '../components/CategoryChips.astro';
-import { CATEGORIES, getUpdates, formatDate, isoDate, type Category } from '../lib/updates';
+import Base from '../../layouts/Base.astro';
+import Kicker from '../../components/Kicker.astro';
+import Button from '../../components/Button.astro';
+import Delta from '../../components/Delta.astro';
+import CategoryChips from '../../components/CategoryChips.astro';
+import { CATEGORIES, getUpdates, formatDate, isoDate, type Category } from '../../lib/updates';
+import { langPaths, langOf } from '../../i18n/config.mjs';
 
-const all = await getUpdates();
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url.pathname);
+
+const all = await getUpdates(lang);
 const [latest, ...older] = all;
 const base = new URL('/', Astro.site).href.replace(/\/$/, '');
 const shown = latest ? latest.data.changes.slice(0, 5) : [];

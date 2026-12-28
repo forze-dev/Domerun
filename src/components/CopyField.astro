@@ -13,7 +13,7 @@ const { value, label } = Astro.props;
     value ? (
       <>
         <code class="addr mono">{value}</code>
-        <button type="button" data-copy={value}>Скопіювати</button>
+        <button type="button" data-copy={value} data-label="Скопіювати" data-done="Скопійовано" data-fail="Не вийшло">Скопіювати</button>
       </>
     ) : (
       <>
@@ -30,17 +30,17 @@ const { value, label } = Astro.props;
     const status = btn.parentElement?.querySelector('[data-copy-status]');
     let timer = 0;
     btn.addEventListener('click', async () => {
-      let message = 'Скопійовано';
+      let message = btn.dataset.done!;
       try {
         await navigator.clipboard.writeText(btn.dataset.copy ?? '');
       } catch {
-        message = 'Не вийшло';
+        message = btn.dataset.fail!;
       }
       btn.textContent = message;
       if (status) status.textContent = message;
       clearTimeout(timer);
       timer = window.setTimeout(() => {
-        btn.textContent = 'Скопіювати';
+        btn.textContent = btn.dataset.label!;
         if (status) status.textContent = '';
       }, 1800);
     });

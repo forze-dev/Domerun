@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
+import { getUpdates } from '../lib/updates';
+import { langOf } from '../i18n/config.mjs';
 import Kicker from '../components/Kicker.astro';
 import Delta from '../components/Delta.astro';
 import Button from '../components/Button.astro';
 
-const byVersion = (a: string, b: string) => b.localeCompare(a, undefined, { numeric: true });
-const updates = (await getCollection('updates')).sort((a, b) => byVersion(a.data.version, b.data.version)).slice(0, 2);
+const updates = (await getUpdates(langOf(Astro.url.pathname))).slice(0, 2);
 const date = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 

@@ -1,11 +1,12 @@
 ---
+import { langOf } from '../i18n/config.mjs';
 import { getEvents } from '../lib/events';
 import Kicker from '../components/Kicker.astro';
 import Button from '../components/Button.astro';
 
 // Секція рендериться лише коли є активна або майбутня подія в src/content/events. Події з landing: true сюди не входять.
 const now = Date.now();
-const events = (await getEvents())
+const events = (await getEvents(langOf(Astro.url.pathname)))
   .flatMap((e) => (e.data.start && !e.data.landing && e.data.end.getTime() > now ? [{ ...e, data: { ...e.data, start: e.data.start } }] : []))
   .sort((a, b) => a.data.start.getTime() - b.data.start.getTime())
   .slice(0, 3);
@@ -13,7 +14,7 @@ const events = (await getEvents())
 
 {
   events.length > 0 && (
-    <section class="section events" id="events" aria-labelledby="events-title" data-events>
+    <section class="section events" id="events" aria-labelledby="events-title" data-events data-msg-soon="скоро" data-msg-on="триває" data-msg-starts="почнеться через" data-msg-ends="залишилось" data-msg-days="дн">
       <div class="container">
         <div class="section-head reveal">
           <Kicker>Події</Kicker>
@@ -45,6 +46,7 @@ const events = (await getEvents())
   const items = document.querySelectorAll<HTMLElement>('[data-events] .event');
   if (items.length) {
     const pad = (n: number) => String(n).padStart(2, '0');
+    const msg = document.querySelector<HTMLElement>('[data-events]')!.dataset;
     const tick = () => {
       let left = 0;
       items.forEach((el) => {
@@ -58,9 +60,9 @@ const events = (await getEvents())
         left++;
         const soon = now < start;
         const s = Math.floor(((soon ? start : end) - now) / 1000);
-        el.querySelector('[data-status]')!.textContent = soon ? 'скоро' : 'триває';
+        el.querySelector('[data-status]')!.textContent = soon ? msg.msgSoon! : msg.msgOn!;
         el.querySelector('[data-timer]')!.textContent =
-          `${soon ? 'почнеться через' : 'залишилось'} ${Math.floor(s / 86400)} дн ${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+          `${soon ? msg.msgStarts : msg.msgEnds} ${Math.floor(s / 86400)} ${msg.msgDays} ${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
       });
       const section = document.querySelector<HTMLElement>('[data-events]');
       if (section) section.hidden = left === 0;

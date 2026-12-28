@@ -1,19 +1,28 @@
 ---
 import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Kicker from '../../components/Kicker.astro';
-import Button from '../../components/Button.astro';
-import Prose from '../../components/Prose.astro';
-import Countdown from '../../components/Countdown.astro';
-import { getEventGroups, stateOf, formatDateTime } from '../../lib/events';
-import { SITE } from '../../config';
+import Base from '../../../layouts/Base.astro';
+import Kicker from '../../../components/Kicker.astro';
+import Button from '../../../components/Button.astro';
+import Prose from '../../../components/Prose.astro';
+import Countdown from '../../../components/Countdown.astro';
+import { getEventGroups, stateOf, formatDateTime } from '../../../lib/events';
+import { SITE } from '../../../config';
+import { LANGS, langOf } from '../../../i18n/config.mjs';
+import { keep } from '../../../i18n/engine.mjs';
 
 export async function getStaticPaths() {
-  const { all } = await getEventGroups();
-  return all.filter((e) => !e.data.landing).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const paths = await Promise.all(
+    LANGS.map(async (l) =>
+      (await getEventGroups(l)).all
+        .filter((e) => !e.data.landing && (e as { translated?: boolean }).translated !== false)
+        .map((entry) => ({ params: { lang: l === 'uk' ? undefined : l, slug: entry.id }, props: { entry } })),
+    ),
+  );
+  return paths.flat();
 }
 
 const { entry } = Astro.props;
+const lang = langOf(Astro.url.pathname);
 const { Content } = await render(entry);
 const d = { ...entry.data, start: entry.data.start! };
 const state = stateOf(entry);
@@ -45,7 +54,7 @@ const jsonLd = {
       eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
       location: { '@type': 'VirtualLocation', url: `${base}/` },
       image: [new URL('/og/home.jpg', Astro.site).href],
-      inLanguage: 'uk',
+      inLanguage: lang,
       url,
       organizer: { '@type': 'Organization', name: SITE.name, url: `${base}/` },
     },
@@ -111,7 +120,7 @@ const jsonLd = {
       {
         hasBody && (
           <section class="block" aria-label="Опис події">
-            <Prose>
+            <Prose skip={lang !== 'uk'}>
               <Content />
             </Prose>
           </section>

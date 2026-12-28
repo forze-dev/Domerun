@@ -4,5 +4,10 @@ import SoonPage from '../components/SoonPage.astro';
 ---
 
 <Base title="Сторінку не знайдено | Domerun" description="Такої сторінки на сайті Domerun немає." noindex>
+  {/* Vercel віддає лише кореневий 404.html: для /en і /ru переходимо на їхню сторінку 404. */}
+  <script is:inline slot="head">
+    var m = location.pathname.match(/^\/(en|ru)\/(?!404$)/);
+    if (m) location.replace('/' + m[1] + '/404');
+  </script>
   <SoonPage kicker="404" title="Тут порожня кімната" text="Такої сторінки немає. Мобів тут теж. Повертайся на острів." />
 </Base>

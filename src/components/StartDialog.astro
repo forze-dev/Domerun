@@ -127,7 +127,7 @@ import StartSteps from './StartSteps.astro';
 
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = (e.target as Element).closest?.<HTMLAnchorElement>('a[href="#start"], a[href="/#start"]');
+      const link = (e.target as Element).closest?.<HTMLAnchorElement>('a[href="#start"], a[href="/#start"], a[href="/en#start"], a[href="/ru#start"]');
       if (!link || link.target === '_blank') return;
       e.preventDefault();
       open(link);

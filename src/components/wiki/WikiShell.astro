@@ -1,4 +1,5 @@
 ---
+import { langOf } from '../../i18n/config.mjs';
 import Base from '../../layouts/Base.astro';
 import { SECTIONS, getWikiEntries, urlOf, sectionUrl, titleOf, articles, type SectionId } from '../../lib/wiki';
 import '../../styles/wiki.css';
@@ -19,7 +20,7 @@ interface Props {
 }
 const { title, description, crumbs, sectionId, currentUrl, toc = [], jsonLd, type = 'article' } = Astro.props;
 
-const entries = await getWikiEntries();
+const entries = await getWikiEntries(langOf(Astro.url.pathname));
 const bySection = SECTIONS.map((s) => ({ ...s, items: entries.filter((e) => e.data.section === s.id) }));
 const here = bySection.find((s) => s.id === sectionId);
 const tocItems = toc.filter((h) => h.depth <= 3);

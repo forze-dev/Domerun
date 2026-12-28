@@ -1,18 +1,22 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import Kicker from '../components/Kicker.astro';
-import Button from '../components/Button.astro';
-import Countdown from '../components/Countdown.astro';
-import Garland from '../components/event/Garland.astro';
-import { getEventGroups, formatDay, formatDayYear, type EventEntry } from '../lib/events';
-import { HUB_PATH, TG_BOT } from '../config';
-import island from '../assets/events/island-winter.png';
-import ridge from '../assets/events/ridge.png';
-import candy from '../assets/events/skins/hero_candy.png';
-import cap from '../assets/events/skins/beretta_m9_cap.png';
+import Base from '../../layouts/Base.astro';
+import Kicker from '../../components/Kicker.astro';
+import Button from '../../components/Button.astro';
+import Countdown from '../../components/Countdown.astro';
+import Garland from '../../components/event/Garland.astro';
+import { getEventGroups, formatDay, formatDayYear, type EventEntry } from '../../lib/events';
+import { HUB_PATH, TG_BOT } from '../../config';
+import island from '../../assets/events/island-winter.png';
+import ridge from '../../assets/events/ridge.png';
+import candy from '../../assets/events/skins/hero_candy.png';
+import cap from '../../assets/events/skins/beretta_m9_cap.png';
+import { langPaths, langOf } from '../../i18n/config.mjs';
 
-const { all, active, upcoming, past } = await getEventGroups();
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url.pathname);
+
+const { all, active, upcoming, past } = await getEventGroups(lang);
 const base = new URL('/', Astro.site).href.replace(/\/$/, '');
 // велика подія з власною сторінкою стоїть зверху, решта списками
 const feature = [...active, ...upcoming].find((e) => e.data.landing);
@@ -192,7 +196,7 @@ const jsonLd = {
 </Base>
 
 <script>
-    import '../scripts/snow.ts';
+    import '../../scripts/snow.ts';
 </script>
 
 <style>

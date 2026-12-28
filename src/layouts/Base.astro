@@ -6,7 +6,10 @@ import Seo, { type Props as SeoProps } from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StartDialog from '../components/StartDialog.astro';
+import LangHint from '../components/LangHint.astro';
 import { SEASON, SITE, WINTER } from '../config';
+import { langOf, withLang } from '../i18n/config.mjs';
+const lang = langOf(Astro.url.pathname);
 const ico = WINTER ? '-winter' : '';
 
 type Props = SeoProps;
@@ -46,7 +49,7 @@ type Props = SeoProps;
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" preload={[{ subset: 'cyrillic' }]} />
     <Font cssVariable="--font-mono" />
-    <link rel="alternate" type="application/rss+xml" title="Оновлення Domerun" href="/updates/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Оновлення Domerun" href={withLang('/updates/rss.xml', lang)} />
     <Seo {...Astro.props} />
     <slot name="head" />
   </head>
@@ -58,6 +61,7 @@ type Props = SeoProps;
     </main>
     <Footer />
     <StartDialog />
+    <LangHint />
     {/* Vercel Web Analytics. Не в head: кастомний елемент компонента закрив би head завчасно.
          Черга нижче прибирає .html зі шляхів, які компонент бере з Astro.url (build.format: file). */}
     <script is:inline>

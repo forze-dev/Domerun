@@ -12,7 +12,14 @@ const tracks = [
 const wave = (p: number[]) => p.map((h, i) => `M${i * 4} ${(20 - h * 1.8).toFixed(1)}h3v${(h * 3.6).toFixed(1)}h-3z`).join('');
 ---
 
-<section class="section music" id="music" aria-labelledby="music-title" data-music>
+<section class="section music" id="music" aria-labelledby="music-title" data-music
+  data-msg-own="Грає твоя платівка, «{n}» стих"
+  data-msg-own-silent="Грає твоя платівка, новорічна музика мовчить"
+  data-msg-playing="Тихо грає «{n}»"
+  data-msg-idle="На острові тихо грає новорічна музика"
+  data-msg-put="Покласти свою платівку"
+  data-msg-take="Забрати платівку"
+  data-msg-error="Не вдалося ввімкнути звук">
   <div class="container grid">
     <div class="box" data-box>
       <span class="disc" aria-hidden="true"><svg viewBox="0 0 16 16" width="150" height="150" shape-rendering="crispEdges"><path fill="#17151f" d="M5 0h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1v-2H0V5h1V3h1V2h1V1h2z" /><path fill="#35304a" d="M5 2h6v1H5zM3 5h1v5H3zM12 6h1v5h-1zM5 13h6v1H5z" /><path fill="#8fd8ff" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1z" /><path fill="#17151f" d="M7 7h2v2H7z" /></svg></span>

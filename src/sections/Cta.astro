@@ -8,8 +8,10 @@ import { Image } from 'astro:assets';
 import Button from '../components/Button.astro';
 import Kicker from '../components/Kicker.astro';
 import portal from '../assets/cta-portal.png';
+import { langOf } from '../i18n/config.mjs';
+import { tr } from '../i18n/engine.mjs';
 
-const words = 'Портал відкритий.'.split(' ').map((w) => [...w]);
+const words = tr(langOf(Astro.url.pathname), 'Портал відкритий.', 'cta').split(' ').map((w) => [...w]);
 let n = 0;
 const letters = words.map((w) =>
   w.map((ch) => {

@@ -1,8 +1,10 @@
 ---
 import Logo from './Logo.astro';
 import Button from './Button.astro';
+import LangSwitch from './LangSwitch.astro';
+import { basePath } from '../i18n/config.mjs';
 import { NAV } from '../config';
-const path = Astro.url.pathname.replace(/\.html$/, '');
+const path = basePath(Astro.url.pathname);
 ---
 
 <header class="header">
@@ -15,6 +17,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
       ))}
     </nav>
     <div class="actions">
+      <LangSwitch />
       <span class="cta"><Button href="/#start" size="sm">Як зайти</Button></span>
       <details class="mobile">
         <summary aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">
@@ -32,6 +35,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
             <a href={item.href} style={`--i:${i}`} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
           ))}
           <a href="/#start" class="accent" style={`--i:${NAV.length}`}>Як зайти</a>
+          <div class="menu-langs"><LangSwitch /></div>
         </nav>
         </div>
       </details>
@@ -160,6 +164,15 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
     display: flex;
     align-items: center;
     gap: var(--s2);
+  }
+  .menu-langs {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--s2);
+  }
+  .menu-langs :global(a) {
+    min-width: 56px;
+    min-height: 44px;
   }
   .mobile {
     display: none;

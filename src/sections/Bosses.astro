@@ -23,7 +23,7 @@ const nextOf = (i: number) => anchor((i + 1) % total);
       </p>
     </div>
 
-    <div class="slider" data-slider role="region" aria-roledescription="carousel" aria-label="Боси Domerun">
+    <div class="slider" data-slider data-msg-announce="Бос {i} з {n}: {name}" role="region" aria-roledescription="carousel" aria-label="Боси Domerun">
       <div class="viewport" data-viewport tabindex="0" aria-label="Слайди босів: гортай вбік або стрілками клавіатури">
         {
           BOSSES.map((b, i) => {
@@ -129,7 +129,7 @@ const nextOf = (i: number) => anchor((i + 1) % total);
       dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
       prev.href = `#${slides[(i + n - 1) % n].id}`;
       next.href = `#${slides[(i + 1) % n].id}`;
-      if (announce) live.textContent = `Бос ${i + 1} з ${n}: ${slides[i].dataset.name}`;
+      if (announce) live.textContent = root.dataset.msgAnnounce!.replace('{i}', String(i + 1)).replace('{n}', String(n)).replace('{name}', slides[i].dataset.name!);
     };
     const go = (i: number, smooth = true) => {
       const t = (i + n) % n;

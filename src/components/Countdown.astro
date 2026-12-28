@@ -14,7 +14,7 @@ const text = {
 }[state];
 ---
 
-<div class:list={['cd', state]} data-countdown data-start={start.toISOString()} data-end={end.toISOString()}>
+<div class:list={['cd', state]} data-countdown data-ended="Завершилась {d}" data-before="До початку" data-left="До кінця" data-start={start.toISOString()} data-end={end.toISOString()}>
   <p class="state mono"><time datetime={(state === 'upcoming' ? start : end).toISOString()} data-state>{text}</time></p>
   {
     state !== 'past' && (
@@ -33,7 +33,7 @@ const text = {
 
 <script>
   const pad = (n: number) => String(n).padStart(2, '0');
-  const dateFmt = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Kyiv' });
+  const dateFmt = new Intl.DateTimeFormat({ uk: 'uk-UA', en: 'en-US', ru: 'ru-RU' }[document.documentElement.lang] ?? 'uk-UA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Kyiv' });
   const roots = document.querySelectorAll<HTMLElement>('[data-countdown]');
   const tick = () => {
     roots.forEach((el) => {
@@ -46,7 +46,7 @@ const text = {
         boxes.hidden = true;
         el.classList.remove('active', 'upcoming');
         el.classList.add('past');
-        el.querySelector('[data-state]')!.textContent = `Завершилась ${dateFmt.format(end)}`;
+        el.querySelector('[data-state]')!.textContent = el.dataset.ended!.replace('{d}', dateFmt.format(end));
         return;
       }
       const upcoming = now < start;
@@ -54,7 +54,7 @@ const text = {
       el.classList.toggle('active', !upcoming);
       const s = Math.floor(((upcoming ? start : end) - now) / 1000);
       boxes.hidden = false;
-      boxes.querySelector('[data-label]')!.textContent = upcoming ? 'До початку' : 'До кінця';
+      boxes.querySelector('[data-label]')!.textContent = upcoming ? el.dataset.before! : el.dataset.left!;
       boxes.querySelector('[data-d]')!.textContent = pad(Math.floor(s / 86400));
       boxes.querySelector('[data-h]')!.textContent = pad(Math.floor(s / 3600) % 24);
       boxes.querySelector('[data-m]')!.textContent = pad(Math.floor(s / 60) % 60);

@@ -1,11 +1,20 @@
 ---
 // Пошук по сторінках вікі: індекс /wiki/search-index.json вантажиться при першому фокусі, далі все локально.
+import { langOf, withLang } from '../../i18n/config.mjs';
 interface Props {
   autofocus?: boolean;
 }
 ---
 
-<div class="wk-search" data-wiki-search data-index="/wiki/search-index.json">
+<div
+  class="wk-search"
+  data-wiki-search
+  data-index={withLang('/wiki/search-index.json', langOf(Astro.url.pathname))}
+  data-msg-fail="Не вдалося завантажити індекс пошуку. Скористайся меню розділів."
+  data-msg-loading="Завантажую індекс…"
+  data-msg-found="Знайдено сторінок: {n}"
+  data-msg-none="Нічого не знайдено. Спробуй коротше слово або назву зброї."
+>
   <label for="wk-q">Пошук по вікі</label>
   <div class="field">
     <svg class="glass" viewBox="0 0 8 8" width="24" height="24" aria-hidden="true" shape-rendering="crispEdges">
@@ -65,7 +74,7 @@ interface Props {
           docs = raw.map((x) => ({ ...x, nt: normalize(x.t), sq: squash(x.t + ' ' + x.k), nk: normalize(x.k), nd: normalize(x.d) }));
         })
         .catch(() => {
-          status.textContent = 'Не вдалося завантажити індекс пошуку. Скористайся меню розділів.';
+          status.textContent = root.dataset.msgFail!;
         }));
 
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -115,7 +124,7 @@ interface Props {
         }
         if (ok) scored.push({ doc, score });
       }
-      return scored.sort((a, b) => b.score - a.score || a.doc.t.localeCompare(b.doc.t, 'uk')).slice(0, 12);
+      return scored.sort((a, b) => b.score - a.score || a.doc.t.localeCompare(b.doc.t, document.documentElement.lang)).slice(0, 12);
     };
 
     const render = () => {
@@ -127,7 +136,7 @@ interface Props {
         return;
       }
       if (!docs) {
-        status.textContent = 'Завантажую індекс…';
+        status.textContent = root.dataset.msgLoading!;
         return;
       }
       const res = search(q);
@@ -139,7 +148,7 @@ interface Props {
             `<li><a href="${doc.u}"><span class="sec">${esc(doc.s)}</span><strong>${mark(doc.t, tokens)}</strong><span class="d">${esc(doc.d)}</span></a></li>`,
         )
         .join('');
-      status.textContent = res.length ? `Знайдено сторінок: ${res.length}` : 'Нічого не знайдено. Спробуй коротше слово або назву зброї.';
+      status.textContent = res.length ? root.dataset.msgFound!.replace('{n}', String(res.length)) : root.dataset.msgNone!;
     };
 
     input.addEventListener('focus', () => void load().then(render), { once: true });

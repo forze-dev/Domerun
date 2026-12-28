@@ -1,5 +1,7 @@
 ---
 import { SITE } from '../config';
+import { basePath, langOf, withLang, OG_LOCALE, X_DEFAULT } from '../i18n/config.mjs';
+import { langsOf } from '../i18n/pages.mjs';
 
 export interface Props {
   title?: string;
@@ -25,6 +27,10 @@ const {
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const canonical = new URL(path, Astro.site);
 const imageUrl = new URL(image, Astro.site);
+const lang = langOf(Astro.url.pathname);
+const base = basePath(Astro.url.pathname);
+const langs = noindex ? [] : langsOf(base);
+const alternate = (l: string) => new URL(withLang(base, l), Astro.site);
 ---
 
 <title>{title}</title>
@@ -32,7 +38,10 @@ const imageUrl = new URL(image, Astro.site);
 {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE.name} />
-<meta property="og:locale" content="uk_UA" />
+<meta property="og:locale" content={OG_LOCALE[lang as 'uk']} />
+{langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l as 'uk']} />)}
+{langs.map((l) => <link rel="alternate" hreflang={l} href={alternate(l)} />)}
+{!noindex && <link rel="alternate" hreflang="x-default" href={alternate(langs.includes(X_DEFAULT) ? X_DEFAULT : 'uk')} />}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />

@@ -1,21 +1,25 @@
 ---
-import Base from '../layouts/Base.astro';
-import Hero from '../sections/Hero.astro';
-import Ticker from '../sections/Ticker.astro';
-import What from '../sections/What.astro';
-import RunPath from '../sections/RunPath.astro';
-import Biomes from '../sections/Biomes.astro';
-import Arsenal from '../sections/Arsenal.astro';
-import Bosses from '../sections/Bosses.astro';
-import Island from '../sections/Island.astro';
-import Start from '../sections/Start.astro';
-import Streaming from '../sections/Streaming.astro';
-import Updates from '../sections/Updates.astro';
-import Events from '../sections/Events.astro';
-import Faq from '../sections/Faq.astro';
-import Cta from '../sections/Cta.astro';
-import { SITE } from '../config';
-import { FAQ } from '../data/faq';
+import Base from '../../layouts/Base.astro';
+import Hero from '../../sections/Hero.astro';
+import Ticker from '../../sections/Ticker.astro';
+import What from '../../sections/What.astro';
+import RunPath from '../../sections/RunPath.astro';
+import Biomes from '../../sections/Biomes.astro';
+import Arsenal from '../../sections/Arsenal.astro';
+import Bosses from '../../sections/Bosses.astro';
+import Island from '../../sections/Island.astro';
+import Start from '../../sections/Start.astro';
+import Streaming from '../../sections/Streaming.astro';
+import Updates from '../../sections/Updates.astro';
+import Events from '../../sections/Events.astro';
+import Faq from '../../sections/Faq.astro';
+import Cta from '../../sections/Cta.astro';
+import { SITE } from '../../config';
+import { FAQ } from '../../data/faq';
+import { langPaths, langOf } from '../../i18n/config.mjs';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url.pathname);
 
 const home = new URL('/', Astro.site).href;
 const jsonLd = {
@@ -87,12 +91,12 @@ const jsonLd = {
 </Base>
 
 <script>
-  import '../scripts/particles.ts';
+  import '../../scripts/particles.ts';
   // сніг вантажиться лише в сезон і після самої сторінки
   if (document.documentElement.classList.contains('winter')) {
     const start = () => {
-      void import('../scripts/snow');
-      void import('../scripts/globe');
+      void import('../../scripts/snow');
+      void import('../../scripts/globe');
     };
     if (document.readyState === 'complete') start();
     else addEventListener('load', start, { once: true });

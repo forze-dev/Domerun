@@ -1,0 +1,544 @@
+id,category,uk,ru,en,note
+brand.domerun,brand,Domerun,Domerun,Domerun,не перекладається
+brand.prefix,brand,[DR],[DR],[DR],не перекладається
+core.raid,core,рейд,рейд,raid,слово «ран» у текстах для гравця не вживати
+core.raid_full,core,повний рейд,полный рейд,full raid,
+core.island,core,острів,остров,island,
+core.temple,core,храм,храм,temple,
+core.dome,core,купол,купол,dome,
+core.portal,core,портал,портал,portal,
+core.room,core,кімната,комната,room,
+core.stage,core,етап,этап,stage,"1-1, 3-4"
+core.level,core,рівень,уровень,level,
+core.safe_zone,core,сейв-зона,безопасная зона,safe zone,
+core.bar,core,бар,бар,bar,
+core.arena,core,арена боса,арена босса,boss arena,
+core.waiting_room,core,чекальня,зал ожидания,waiting room,
+core.party,core,паті,пати,party,
+core.leader,core,лідер,лидер,leader,
+core.solo,core,соло,соло,solo,
+core.guest,core,гість,гость,guest,
+core.invite,core,запрошення,приглашение,invite,
+core.hearts,core,серця,сердца,hearts,3 життя на рейд
+core.life,core,життя,жизнь,life,мн. жизни / lives
+core.hp,core,HP,HP,HP,не перекладається
+core.damage,core,шкода,урон,damage,
+core.crit,core,крит,крит,crit,
+core.assist,core,асист,ассист,assist,
+core.kill,core,вбивство,убийство,kill,
+core.kda,core,К/С/А,У/С/А,K/D/A,вбивства / смерті / асисти
+core.wave,core,хвиля,волна,wave,
+core.mob,core,моб,моб,mob,
+core.elite,core,еліта,элита,elite,мн. elites
+core.miniboss,core,мінібос,минибосс,mini-boss,
+core.boss,core,великий бос,большой босс,big boss,
+core.affix,core,афікс,аффикс,affix,
+core.timer,core,таймер,таймер,timer,
+core.record,core,рекорд,рекорд,record,
+core.reward,core,нагорода,награда,reward,
+core.energy,core,енергія,энергия,energy,
+currency.raid_coins,currency,монети рейду,монеты рейда,raid coins,раніше «монети рану»
+currency.island_coins,currency,монети острова,монеты острова,island coins,
+currency.coins,currency,монети,монеты,coins,
+currency.candy,currency,цукерки,конфеты,candies,новорічна валюта
+currency.candy_cane,currency,льодяник,леденец,candy cane,
+currency.stocking,currency,шкарпетка,носок,stocking,
+currency.ornament,currency,іграшка,игрушка,ornament,ялинкова іграшка
+portal.roots,portal,Корені Світу,Корни Мира,World Roots,портал 1
+portal.forges,portal,Попелисті Кузні,Пепельные Кузни,Ashen Forges,портал 2
+portal.abyss,portal,Зоряна Безодня,Звёздная Бездна,Starry Abyss,портал 3
+world.overworld,world,Звичайний світ,Обычный мир,Overworld,
+world.nether,world,Незер,Незер,Nether,як у ru_ru advancements
+world.end,world,Енд,Энд,The End,
+theme.jungle,theme,Джунглі,Джунгли,Jungle,тема кімнат
+theme.desert,theme,Пустеля,Пустыня,Desert,тема кімнат
+theme.winter,theme,Зима,Зима,Winter,тема кімнат
+theme.forest,theme,Ліс,Лес,Forest,тема кімнат
+mob.rotwalker,mob,Гнилоброд,Гнилоброд,Rotwalker,
+mob.bonebow,mob,Кістолук,Костолук,Bonebow,
+mob.leaper,mob,Стрибунець,Прыгун,Leaper,
+mob.jelly,mob,Драглик,Студень,Jelly,
+mob.husk,mob,Сухотник,Иссохший,Husk,
+mob.hisser,mob,Шипун,Шипун,Hisser,
+mob.brewer,mob,Зіллєварка,Зельеварка,Brewer,
+mob.brute,mob,Броньоскіп,Бронелом,Brute,
+mob.golem_shard,mob,Уламок Голема,Осколок Голема,Golem Shard,
+mob.shieldbearer,mob,Щитоносець,Щитоносец,Shieldbearer,
+mob.tusker,mob,Іклорог,Клыкорог,Tusker,
+mob.frost_archer,mob,Інеєстріл,Инеестрел,Frost Archer,
+mob.warlock,mob,Відьмун,Ведьмак,Warlock,
+mob.bandit,mob,Розбійник,Разбойник,Bandit,
+boss.mordan,boss,"Мордан, Гнилий Король","Мордан, Гнилой Король","Mordan, the Rot King",
+boss.warden,boss,Варден,Варден,Warden,"у грі власна назва, не «Боронитель»"
+boss.golem,boss,Кам'яний Голем-Вартовий,Каменный Голем-Страж,Stone Golem Guardian,
+boss.golem_short,boss,Кам'яний Голем,Каменный Голем,Stone Golem,
+boss.thicket_mother,boss,Матір Хащі,Мать Чащи,Thicket Mother,
+boss.dune_reaper,boss,Піщаний Жнець,Песчаный Жнец,Dune Reaper,
+boss.frost_sovereign,boss,Крижана Владичиця,Ледяная Владычица,Frost Sovereign,
+miniboss.rb_pyro,miniboss,Палій-Вартовий,Поджигатель-Страж,Pyro Guardian,
+miniboss.rb_weeper,miniboss,Плакальниця,Плакальщица,Weeper,
+miniboss.rb_burrower,miniboss,Землерий,Землерой,Burrower,
+miniboss.rb_weaver,miniboss,Ткаля,Ткачиха,Weaver,
+miniboss.rb_bomber,miniboss,Підривник,Подрывник,Bomber,
+miniboss.rb_queen,miniboss,Рій-Матка,Матка Роя,Hive Queen,
+miniboss.rb_stormcaller,miniboss,Громовик,Громовержец,Stormcaller,
+miniboss.rb_shade_stalker,miniboss,Тінь-Мисливець,Теневой Охотник,Shade Stalker,
+miniboss.rb_prism_eye,miniboss,Око-Призма,Око-Призма,Prism Eye,
+miniboss.rb_puppeteer,miniboss,Лялькар,Кукловод,Puppeteer,
+miniboss.rb_night_hyena,miniboss,Нічна Гієна,Ночная Гиена,Night Hyena,
+boss_add.rb_fireball,boss_add,Відбивна куля,Отражаемый шар,Reflect Orb,
+boss_add.rb_egg,boss_add,Яйце,Яйцо,Egg,
+boss_add.rb_spiderling,boss_add,Павучок,Паучок,Spiderling,
+boss_add.rb_mine,boss_add,Міна,Мина,Mine,
+boss_add.rb_bee,boss_add,Бджола,Пчела,Bee,
+boss_add.rb_prism_shard,boss_add,Дзеркальний осколок,Зеркальный осколок,Mirror Shard,
+boss_add.rb_puppet_decoy,boss_add,Лялька-копія,Кукла-копия,Puppet Decoy,
+boss_add.rb_hyena_pup,boss_add,Гієна-маля,Детёныш гиены,Hyena Pup,у balance «Гієня-мале»
+boss_add.rb_burrower_seg,boss_add,Сегмент Землерия,Сегмент Землероя,Burrower Segment,
+boss_add.thicket_pod,boss_add,Живична брунька,Смоляная почка,Sap Pod,
+boss_add.dune_scarab,boss_add,Скарабей,Скарабей,Scarab,
+boss_add.dune_scarab_bomb,boss_add,Скарабей-самопідривник,Скарабей-смертник,Bomb Scarab,
+affix.armored,affix,Броньований,Бронированный,Armored,
+affix.frenzied,affix,Шалений,Бешеный,Frenzied,
+affix.volatile,affix,Вибуховий,Взрывной,Volatile,
+weapon.glock17,weapon,Glock 17,Glock 17,Glock 17,модель не перекладається
+weapon.beretta_m9,weapon,Beretta M9,Beretta M9,Beretta M9,
+weapon.revolver,weapon,Револьвер,Револьвер,Revolver,
+weapon.deagle,weapon,Desert Eagle,Desert Eagle,Desert Eagle,
+weapon.ak47,weapon,AK-47,AK-47,AK-47,
+weapon.m4a1,weapon,M4A1,M4A1,M4A1,
+weapon.scar_h,weapon,SCAR-H,SCAR-H,SCAR-H,
+weapon.remington870,weapon,Remington 870,Remington 870,Remington 870,
+weapon.spas12,weapon,SPAS-12,SPAS-12,SPAS-12,
+weapon.aa12,weapon,AA-12,AA-12,AA-12,
+weapon.uzi,weapon,UZI,UZI,UZI,
+weapon.mp5,weapon,MP5,MP5,MP5,
+weapon.vector,weapon,Vector,Vector,Vector,
+weapon.p90,weapon,P90,P90,P90,
+weapon.rpg7,weapon,RPG-7,RPG-7,RPG-7,
+weapon.m32,weapon,M32,M32,M32,
+weapon.minigun,weapon,M134 Мініган,M134 Миниган,M134 Minigun,
+weapon_class.pistol,weapon_class,Пістолет,Пистолет,Pistol,
+weapon_class.smg,weapon_class,ПП,ПП,SMG,пістолет-кулемет
+weapon_class.shotgun,weapon_class,Дробовик,Дробовик,Shotgun,
+weapon_class.rifle,weapon_class,Автомат,Автомат,Rifle,
+weapon_class.launcher,weapon_class,Гранатомет,Гранатомёт,Launcher,
+weapon_class.hmg,weapon_class,Кулемет,Пулемёт,Heavy MG,
+weapon_stat.magazine,weapon_stat,Магазин (набоїв),Магазин,Magazine,
+weapon_stat.reload,weapon_stat,Перезарядка,Перезарядка,Reload,
+weapon_stat.fire_rate,weapon_stat,Темп стрільби,Темп стрельбы,Fire rate,
+weapon_stat.spread,weapon_stat,Розкид,Разброс,Spread,
+weapon_stat.range,weapon_stat,Дальність,Дальность,Range,
+weapon_stat.pierce,weapon_stat,Пробиття,Пробитие,Pierce,
+ammo.ammo,ammo,набої,патроны,ammo,
+ammo.reserve,ammo,запас,запас,reserve,
+ammo.ammo_pack,ammo,пакет набоїв,пачка патронов,ammo pack,
+item.medkit,item,Аптечка,Аптечка,Medkit,
+item.grenade,item,Граната,Граната,Grenade,
+item.molotov,item,Молотов,Молотов,Molotov,повна: коктейль Молотова / коктейль Молотова / Molotov cocktail
+item.tablet,item,Планшет,Планшет,Tablet,
+item.stash,item,Тайник,Тайник,Stash,
+item.key,item,ключ,ключ,key,
+item.tnt,item,ТНТ,ТНТ,TNT,
+booster.booster,booster,Бустер,Бустер,Booster,
+booster.vigor,booster,Міцне тіло,Крепкое тело,Vigor,характеристика
+booster.plate,booster,Панцир,Панцирь,Plating,характеристика
+booster.agility,booster,Спритність,Ловкость,Agility,характеристика
+booster.luck,booster,Удача,Удача,Luck,характеристика
+booster.heart_restore,booster,Відновити серце,Восстановить сердце,Restore Heart,
+booster.reroll,booster,Реролл,Реролл,Reroll,
+booster.characteristics,booster,Характеристики,Характеристики,Traits,вкладка магазину
+gift.gift,gift,дар,дар,gift,дари Мари
+gift.path,gift,шлях,путь,path,
+gift.path_fire,gift,Вогонь,Огонь,Fire,шлях
+gift.path_crit,gift,Крит,Крит,Crit,шлях
+gift.path_speed,gift,Швидкість,Скорость,Speed,шлях
+gift.path_none,gift,Окремий дар,Отдельный дар,Single gift,
+gift.incendiary,gift,Запальні кулі,Зажигательные пули,Incendiary Rounds,
+gift.heat,gift,Жар,Жар,Heat,
+gift.blast,gift,Вибух,Взрыв,Blast,
+gift.aim,gift,Прицільний,Прицельный,Sharpshooter,
+gift.pierce,gift,Бронебій,Бронебой,Armor Piercer,
+gift.caliber,gift,Великий калібр,Крупный калибр,Big Caliber,
+gift.hands,gift,Швидкі руки,Быстрые руки,Quick Hands,
+gift.mag,gift,Велика обойма,Большая обойма,Extended Mag,
+gift.storm,gift,Шквал,Шквал,Barrage,
+gift.well,gift,Колодязник,Водочерпий,Well Keeper,
+gift.miser,gift,Скнара,Скряга,Miser,
+gift.pocket,gift,Гренадер,Гренадёр,Grenadier,
+gift.iron,gift,Заліззя,Железяка,Ironclad,
+gift.vamp,gift,Вампіризм,Вампиризм,Vampirism,
+gift.breath,gift,Друге дихання,Второе дыхание,Second Wind,
+rarity.common,rarity,звичайний,обычный,common,
+rarity.rare,rarity,рідкісний,редкий,rare,
+rarity.epic,rarity,епічний,эпический,epic,
+rarity.legendary,rarity,легендарний,легендарный,legendary,
+rarity.uncommon,rarity,незвичайний,необычный,uncommon,
+skryzhal.skryzhal,skryzhal,Скрижаль,Скрижаль,Runestone,НЕ Tablet
+skryzhal.tier,skryzhal,ступінь,ступень,tier,"I-V, римські"
+skryzhal.normal_raid,skryzhal,Звичайний рейд,Обычный рейд,Normal raid,
+skryzhal.awaken,skryzhal,пробудити,пробудить,awaken,
+skryzhal.unlock_tier,skryzhal,відкрити ступінь,открыть ступень,unlock a tier,
+npc.mara,npc,Мара,Мара,Mara,ворожка
+npc.fortune_teller,npc,ворожка,гадалка,fortune teller,
+npc.grim,npc,Грім,Гром,Grom,бармен
+npc.sirko,npc,Сірко,Серко,Sirko,"бар, солдат"
+npc.lida,npc,Ліда,Лида,Lida,"бар, лікарка"
+npc.kremin,npc,Кремінь,Кремень,Flint,"бар, підривник"
+npc.lysa,npc,Лиса,Лиса,Vixen,"бар, розвідниця"
+npc.bartender,npc,бармен,бармен,bartender,
+npc.soldier,npc,солдат,солдат,soldier,
+npc.medic,npc,лікарка,врач,medic,
+npc.sapper_role,npc,підривник,подрывник,sapper,
+npc.scout,npc,розвідниця,разведчица,scout,
+npc.miner,npc,Шахтар,Шахтёр,Miner,
+npc.mole,npc,Кріт,Крот,Mole,шахтар звичайної шахти
+npc.polyn,npc,Полин,Полынь,Wormwood,алхімік
+npc.hart,npc,Гарт,Закал,Temper,зброяр
+npc.zharko,npc,Жарко,Уголёк,Ember,підривник
+npc.alchemist,npc,Алхімік,Алхимик,Alchemist,
+npc.gunsmith,npc,Зброяр,Оружейник,Gunsmith,
+npc.demolisher,npc,Підривник (шахтар),Подрывник,Demolitionist,
+npc.energy_trader,npc,Торговець енергії,Торговец энергией,Energy Trader,
+npc.block_trader,npc,Торговець блоків,Торговец блоками,Block Trader,
+npc.wandering_trader,npc,Мандрівний торговець,Странствующий торговец,Wandering Trader,
+npc.santa,npc,Дід Мороз,Дед Мороз,Santa,новорічний NPC
+npc.snowman,npc,Сніговик,Снеговик,Snowman,
+island.stand,island,Стенд спорядження,Стенд снаряжения,Loadout Stand,
+island.armor,island,броня,броня,armor,
+island.helmet,island,Шолом,Шлем,Helmet,
+island.chestplate,island,Кираса,Кираса,Chestplate,
+island.leggings,island,Штани,Поножи,Leggings,
+island.boots,island,Чоботи,Ботинки,Boots,
+island.protection,island,Захист,Защита,Protection,
+island.upgrade,island,Покращити,Улучшить,Upgrade,кнопка
+island.mine,island,шахта,шахта,mine,
+island.mine_normal,island,звичайна шахта,обычная шахта,regular mine,
+island.mine_special,island,особлива шахта,особая шахта,special mine,
+island.diamond_vein,island,алмазна жила,алмазная жила,diamond vein,
+island.miner_chest,island,скриня шахтаря без дна,бездонный сундук шахтёра,miner's bottomless chest,
+island.food,island,їжа,еда,food,
+island.feed,island,Нагодувати,Накормить,Feed,кнопка
+island.what_to_dig,island,Що копати,Что копать,What to dig,
+island.storage,island,Сховище,Хранилище,Storage,
+island.chest,island,Скриня,Сундук,Chest,
+island.reward_chest,island,скриня нагород,сундук наград,reward chest,
+window.tablet_dossier,window,Досьє,Досье,Profile,кнопка планшета
+window.tablet_players,window,Гравці,Игроки,Players,
+window.tablet_quests,window,Квести,Квесты,Quests,
+window.tablet_activity,window,Активність,Активность,Activity,
+window.tablet_inventory,window,Інвентар,Инвентарь,Inventory,
+window.tablet_market,window,Ринок,Рынок,Market,
+window.tablet_bonus,window,Бонус,Бонус,Bonus,
+window.tablet_home,window,Дім,Дом,Home,
+window.tablet_options,window,Опції,Опции,Options,
+window.shop,window,Магазин,Магазин,Shop,
+window.run_inventory,window,Інвентар рейду,Инвентарь рейда,Raid Inventory,
+window.calendar,window,Календар нагород,Календарь наград,Reward Calendar,
+window.mail,window,Пошта,Почта,Mail,
+window.referrals,window,Реферали,Рефералы,Referrals,
+window.invite_friend,window,Запросити друга,Пригласить друга,Invite a Friend,
+window.skins,window,Скіни,Скины,Skins,
+window.energy_window,window,Енергія,Энергия,Energy,
+tab.arsenal,tab,Арсенал,Арсенал,Arsenal,
+tab.weapons,tab,Зброя,Оружие,Weapons,
+tab.ammo,tab,Набої,Патроны,Ammo,
+tab.boosters,tab,Бустери,Бустеры,Boosters,
+tab.life,tab,Життя,Жизни,Lives,
+tab.daily,tab,Щоденні,Ежедневные,Daily,
+tab.quests,tab,Квести,Квесты,Quests,
+tab.bosses,tab,Боси,Боссы,Bosses,
+tab.records,tab,Рекорди,Рекорды,Records,
+tab.general,tab,Загальне,Общее,General,
+tab.combat,tab,Бій,Бой,Combat,
+tab.sell,tab,Виставити,Выставить,Sell,
+tab.my_lots,tab,Мої лоти,Мои лоты,My lots,
+tab.lot,tab,Лот,Лот,Listing,ринок
+button.buy,button,Купити,Купить,Buy,
+button.claim,button,Забрати,Забрать,Claim,
+button.cancel,button,Скасувати,Отмена,Cancel,
+button.close,button,Закрити,Закрыть,Close,
+button.back,button,Назад,Назад,Back,
+button.open,button,Відкрити,Открыть,Open,
+button.equip,button,Одягнути,Надеть,Equip,
+button.unequip,button,Зняти,Снять,Unequip,
+button.exchange,button,Обміняти,Обменять,Exchange,
+button.unlock,button,Відімкнути,Отпереть,Unlock,замок автомата
+button.spin,button,Крутити,Крутить,Spin,
+button.invite,button,Запросити,Пригласить,Invite,
+button.accept,button,Прийняти,Принять,Accept,
+button.decline,button,Відхилити,Отклонить,Decline,
+button.kick,button,Викинути,Выгнать,Kick,
+button.leave,button,Вийти,Выйти,Leave,
+button.finish_now,button,Завершити зараз,Завершить сейчас,Finish now,
+button.refresh,button,Оновити,Обновить,Reroll,карти Мари
+button.done,button,Готово,Готово,Done,
+button.soon,button,Скоро,Скоро,Soon,
+button.max,button,Максимум,Максимум,Maxed,
+status.online,status,в мережі,в сети,online,
+status.offline,status,немає в мережі,не в сети,offline,
+status.locked,status,Закрито,Закрыто,Locked,
+casino.machines,casino,Ігрові автомати,Игровые автоматы,Slot machines,тільки за монети рейду
+casino.weapon_machine,casino,Збройовий автомат,Оружейный автомат,Weapon Machine,
+casino.blood_donor,casino,Донор крові,Донор крови,Blood Donor,
+casino.jackpot,casino,джекпот,джекпот,jackpot,
+casino.reels,casino,барабани,барабаны,reels,
+quest.boss_hunter,quest,Мисливець на босів,Охотник на боссов,Boss Hunter,разовий квест
+quest.kills,quest,Тисяча,Тысяча,A Thousand,разовий квест
+quest.special,quest,Зброяр,Оружейник,Gunsmith,разовий квест
+quest.earn,quest,Скарбник,Казначей,Treasurer,разовий квест
+quest.flawless,quest,Без подряпин,Без царапин,Flawless,разовий квест
+quest.nether,quest,Незер,Незер,Nether,разовий квест
+quest.miner,quest,Шахтар,Шахтёр,Miner,разовий квест
+quest.miner10,quest,Майстер-шахтар,Мастер-шахтёр,Master Miner,разовий квест
+quest.veteran,quest,Ветеран,Ветеран,Veteran,разовий квест
+daily_quest.buy,daily_quest,Купити на ринку,Покупка на рынке,Buy on Market,
+daily_quest.sell,daily_quest,Виставити лот,Выставить лот,List an Item,
+daily_quest.fullraid,daily_quest,Весь рейд,Весь рейд,Full Raid,
+daily_quest.boss,daily_quest,Великий бос,Большой босс,Big Boss,
+daily_quest.miniboss,daily_quest,Мінібос,Минибосс,Mini-boss,
+bar_quest.clear,bar_quest,Зачистка,Зачистка,Clear-out,
+bar_quest.elites,bar_quest,Еліта,Элита,Elite,
+bar_quest.minibosses,bar_quest,Мінібоси,Минибоссы,Mini-bosses,
+bar_quest.no_hearts,bar_quest,Без втрат,Без потерь,No Losses,
+bar_quest.no_medkits,bar_quest,Без аптечок,Без аптечек,No Medkits,
+bar_quest.well,bar_quest,Колодязь,Колодец,The Well,
+bar_quest.adrenaline,bar_quest,Адреналін,Адреналин,Adrenaline,
+bar_quest.grenade,bar_quest,Феєрверк,Фейерверк,Fireworks,
+bar_quest.molotov,bar_quest,Пекло,Пекло,Inferno,
+bar_quest.rocket,bar_quest,Ракета,Ракета,Rocket,
+bar_quest.m32,bar_quest,Канонада,Канонада,Cannonade,
+bar_quest.chests,bar_quest,Скарбничка,Копилка,Treasure Trove,
+bar_quest.tempo,bar_quest,Темп,Темп,Tempo,
+bar_quest.glock,bar_quest,Стара школа,Старая школа,Old School,
+bar_quest.arsenal,bar_quest,Арсенал,Арсенал,Arsenal,
+event.new_year,event,Новий рік,Новый год,New Year,
+event.christmas,event,Різдво,Рождество,Christmas,
+event.holiday_skins,event,Новорічні скіни,Новогодние скины,New Year skins,
+event.winter_islands,event,Зима на островах,Зима на островах,Winter on the Islands,
+event.streak,event,серія входів,серия входов,login streak,календар
+tiktok.gift,tiktok,подарунок (TikTok),подарок (TikTok),gift (TikTok),"назви подарунків TikTok (Rose, Corgi, Galaxy...) не перекладаються"
+tiktok.follow,tiktok,підписка,подписка,follow,
+tiktok.likes,tiktok,лайки,лайки,likes,
+tiktok.stream,tiktok,стрім,стрим,stream,
+tiktok.viewer,tiktok,глядач,зритель,viewer,
+tiktok.roulette,tiktok,рулетка,рулетка,roulette,
+tiktok.death_reset,tiktok,смерть і обнулення,смерть и обнуление,death and reset,
+vanilla.acacia_leaves,vanilla,Акацієве листя,Акациевые листья,Acacia Leaves,офіційний мовний файл Minecraft block
+vanilla.acacia_log,vanilla,Акацієва колода,Акациевое бревно,Acacia Log,офіційний мовний файл Minecraft block
+vanilla.acacia_sapling,vanilla,Паросток акації,Саженец акации,Acacia Sapling,офіційний мовний файл Minecraft block
+vanilla.allium,vanilla,Різанець,Лук-батун,Allium,офіційний мовний файл Minecraft block
+vanilla.amethyst_shard,vanilla,Аметистовий уламок,Осколок аметиста,Amethyst Shard,офіційний мовний файл Minecraft item
+vanilla.andesite,vanilla,Андезит,Андезит,Andesite,офіційний мовний файл Minecraft block
+vanilla.apple,vanilla,Яблуко,Яблоко,Apple,офіційний мовний файл Minecraft item
+vanilla.armadillo_scute,vanilla,Щиток броненосця,Щиток броненосца,Armadillo Scute,офіційний мовний файл Minecraft item
+vanilla.azalea,vanilla,Азалія,Азалия,Azalea,офіційний мовний файл Minecraft block
+vanilla.azalea_leaves,vanilla,Азалієве листя,Листья азалии,Azalea Leaves,офіційний мовний файл Minecraft block
+vanilla.azure_bluet,vanilla,Черемша,Хаустония серая,Azure Bluet,офіційний мовний файл Minecraft block
+vanilla.bamboo,vanilla,Бамбук,Бамбук,Bamboo,офіційний мовний файл Minecraft block
+vanilla.bamboo_block,vanilla,Блок бамбука,Блок бамбука,Block of Bamboo,офіційний мовний файл Minecraft block
+vanilla.beetroot,vanilla,Буряк,Свёкла,Beetroot,офіційний мовний файл Minecraft item
+vanilla.beetroot_seeds,vanilla,Насіння буряка,Семена свёклы,Beetroot Seeds,офіційний мовний файл Minecraft item
+vanilla.big_dripleaf,vanilla,Великий краплелист,Большая бросянка,Big Dripleaf,офіційний мовний файл Minecraft block
+vanilla.birch_leaves,vanilla,Березове листя,Берёзовые листья,Birch Leaves,офіційний мовний файл Minecraft block
+vanilla.birch_log,vanilla,Березова колода,Берёзовое бревно,Birch Log,офіційний мовний файл Minecraft block
+vanilla.birch_sapling,vanilla,Паросток берези,Саженец берёзы,Birch Sapling,офіційний мовний файл Minecraft block
+vanilla.blue_ice,vanilla,Синій лід,Синий лёд,Blue Ice,офіційний мовний файл Minecraft block
+vanilla.blue_orchid,vanilla,Синя орхідея,Синяя орхидея,Blue Orchid,офіційний мовний файл Minecraft block
+vanilla.bone,vanilla,Кістка,Кость,Bone,офіційний мовний файл Minecraft item
+vanilla.brown_mushroom,vanilla,Коричневий гриб,Коричневый гриб,Brown Mushroom,офіційний мовний файл Minecraft block
+vanilla.bush,vanilla,Кущ,Куст,Bush,офіційний мовний файл Minecraft block
+vanilla.cactus,vanilla,Кактус,Кактус,Cactus,офіційний мовний файл Minecraft block
+vanilla.cactus_flower,vanilla,Квітка кактуса,Цветок кактуса,Cactus Flower,офіційний мовний файл Minecraft block
+vanilla.calcite,vanilla,Кальцит,Кальцит,Calcite,офіційний мовний файл Minecraft block
+vanilla.carrot,vanilla,Морква,Морковь,Carrot,офіційний мовний файл Minecraft item
+vanilla.cherry_leaves,vanilla,Вишневе листя,Вишнёвые листья,Cherry Leaves,офіційний мовний файл Minecraft block
+vanilla.cherry_log,vanilla,Вишнева колода,Вишнёвое бревно,Cherry Log,офіційний мовний файл Minecraft block
+vanilla.cherry_sapling,vanilla,Паросток вишні,Саженец вишни,Cherry Sapling,офіційний мовний файл Minecraft block
+vanilla.clay,vanilla,Глина,Глина,Clay,офіційний мовний файл Minecraft block
+vanilla.closed_eyeblossom,vanilla,Закритий окоцвіт,Закрытая глазалия,Closed Eyeblossom,офіційний мовний файл Minecraft block
+vanilla.coal,vanilla,Вугілля,Уголь,Coal,офіційний мовний файл Minecraft item
+vanilla.coarse_dirt,vanilla,Загрубілий ґрунт,Каменистая земля,Coarse Dirt,офіційний мовний файл Minecraft block
+vanilla.cobbled_deepslate,vanilla,Глибосланцевий кругляк,Колотый глубинный сланец,Cobbled Deepslate,офіційний мовний файл Minecraft block
+vanilla.cobblestone,vanilla,Кругляк,Булыжник,Cobblestone,офіційний мовний файл Minecraft block
+vanilla.cocoa_beans,vanilla,Какао-боби,Какао-бобы,Cocoa Beans,офіційний мовний файл Minecraft item
+vanilla.cornflower,vanilla,Волошка,Синий василёк,Cornflower,офіційний мовний файл Minecraft block
+vanilla.dandelion,vanilla,Кульбаба,Одуванчик,Dandelion,офіційний мовний файл Minecraft block
+vanilla.dark_oak_leaves,vanilla,Темно-дубове листя,Листья тёмного дуба,Dark Oak Leaves,офіційний мовний файл Minecraft block
+vanilla.dark_oak_log,vanilla,Темно-дубова колода,Бревно тёмного дуба,Dark Oak Log,офіційний мовний файл Minecraft block
+vanilla.dark_oak_sapling,vanilla,Паросток темного дуба,Саженец тёмного дуба,Dark Oak Sapling,офіційний мовний файл Minecraft block
+vanilla.dead_bush,vanilla,Мертвий кущ,Мёртвый куст,Dead Bush,офіційний мовний файл Minecraft block
+vanilla.deepslate,vanilla,Глибосланець,Глубинный сланец,Deepslate,офіційний мовний файл Minecraft block
+vanilla.diamond,vanilla,Діамант,Алмаз,Diamond,офіційний мовний файл Minecraft item
+vanilla.diorite,vanilla,Діорит,Диорит,Diorite,офіційний мовний файл Minecraft block
+vanilla.dirt,vanilla,Ґрунт,Земля,Dirt,офіційний мовний файл Minecraft block
+vanilla.dripstone_block,vanilla,Сталактитовий блок,Натёчный камень,Dripstone Block,офіційний мовний файл Minecraft block
+vanilla.echo_shard,vanilla,Уламок відлуння,Осколок эха,Echo Shard,офіційний мовний файл Minecraft item
+vanilla.egg,vanilla,Яйце,Яйцо,Egg,офіційний мовний файл Minecraft item
+vanilla.emerald,vanilla,Смарагд,Изумруд,Emerald,офіційний мовний файл Minecraft item
+vanilla.enchanted_golden_apple,vanilla,Зачароване золоте яблуко,Зачарованное золотое яблоко,Enchanted Golden Apple,офіційний мовний файл Minecraft item
+vanilla.feather,vanilla,Перо,Перо,Feather,офіційний мовний файл Minecraft item
+vanilla.fern,vanilla,Папороть,Папоротник,Fern,офіційний мовний файл Minecraft block
+vanilla.firefly_bush,vanilla,Кущ зі світляками,Куст со светлячками,Firefly Bush,офіційний мовний файл Minecraft block
+vanilla.flint,vanilla,Кремінь,Кремень,Flint,офіційний мовний файл Minecraft item
+vanilla.flowering_azalea,vanilla,Квітуча азалія,Цветущая азалия,Flowering Azalea,офіційний мовний файл Minecraft block
+vanilla.flowering_azalea_leaves,vanilla,Квітучо-азалієве листя,Листья цветущей азалии,Flowering Azalea Leaves,офіційний мовний файл Minecraft block
+vanilla.glow_berries,vanilla,Сяйні ягоди,Светящиеся ягоды,Glow Berries,офіційний мовний файл Minecraft item
+vanilla.glow_ink_sac,vanilla,Сяйний чорнильний мішок,Светящийся чернильный мешок,Glow Ink Sac,офіційний мовний файл Minecraft item
+vanilla.glow_lichen,vanilla,Світлолишайник,Светящийся лишайник,Glow Lichen,офіційний мовний файл Minecraft block
+vanilla.golden_apple,vanilla,Золоте яблуко,Золотое яблоко,Golden Apple,офіційний мовний файл Minecraft item
+vanilla.granite,vanilla,Граніт,Гранит,Granite,офіційний мовний файл Minecraft block
+vanilla.grass_block,vanilla,Трав'яний блок,Дёрн,Grass Block,офіційний мовний файл Minecraft block
+vanilla.gravel,vanilla,Гравій,Гравий,Gravel,офіційний мовний файл Minecraft block
+vanilla.gunpowder,vanilla,Порох,Порох,Gunpowder,офіційний мовний файл Minecraft item
+vanilla.hanging_roots,vanilla,Висяче коріння,Свисающие корни,Hanging Roots,офіційний мовний файл Minecraft block
+vanilla.heart_of_the_sea,vanilla,Серце моря,Сердце моря,Heart of the Sea,офіційний мовний файл Minecraft item
+vanilla.honeycomb,vanilla,Медові стільники,Пчелиные соты,Honeycomb,офіційний мовний файл Minecraft item
+vanilla.honey_bottle,vanilla,Пляшка меду,Бутылочка мёда,Honey Bottle,офіційний мовний файл Minecraft item
+vanilla.ice,vanilla,Лід,Лёд,Ice,офіційний мовний файл Minecraft block
+vanilla.ink_sac,vanilla,Чорнильний мішок,Чернильный мешок,Ink Sac,офіційний мовний файл Minecraft item
+vanilla.jungle_leaves,vanilla,Тропічне листя,Листья джунглевого дерева,Jungle Leaves,офіційний мовний файл Minecraft block
+vanilla.jungle_log,vanilla,Тропічна колода,Бревно джунглевого дерева,Jungle Log,офіційний мовний файл Minecraft block
+vanilla.jungle_sapling,vanilla,Паросток тропічного дерева,Саженец джунглевого дерева,Jungle Sapling,офіційний мовний файл Minecraft block
+vanilla.kelp,vanilla,Ламінарія,Ламинария,Kelp,офіційний мовний файл Minecraft block
+vanilla.lapis_lazuli,vanilla,Лазурит,Лазурит,Lapis Lazuli,офіційний мовний файл Minecraft item
+vanilla.large_fern,vanilla,Велика папороть,Раскидистый папоротник,Large Fern,офіційний мовний файл Minecraft block
+vanilla.leaf_litter,vanilla,Опале листя,Сухие листья,Leaf Litter,офіційний мовний файл Minecraft block
+vanilla.leather,vanilla,Шкіра,Кожа,Leather,офіційний мовний файл Minecraft item
+vanilla.lilac,vanilla,Бузок,Сирень,Lilac,офіційний мовний файл Minecraft block
+vanilla.lily_of_the_valley,vanilla,Конвалія,Ландыш,Lily of the Valley,офіційний мовний файл Minecraft block
+vanilla.lily_pad,vanilla,Латаття,Кувшинка,Lily Pad,офіційний мовний файл Minecraft block
+vanilla.mangrove_leaves,vanilla,Мангрове листя,Мангровые листья,Mangrove Leaves,офіційний мовний файл Minecraft block
+vanilla.mangrove_log,vanilla,Мангрова колода,Мангровое бревно,Mangrove Log,офіційний мовний файл Minecraft block
+vanilla.mangrove_propagule,vanilla,Мангровий живець,Мангровый отросток,Mangrove Propagule,офіційний мовний файл Minecraft block
+vanilla.mangrove_roots,vanilla,Мангрове коріння,Мангровые корни,Mangrove Roots,офіційний мовний файл Minecraft block
+vanilla.melon,vanilla,Кавун,Арбуз,Melon,офіційний мовний файл Minecraft block
+vanilla.melon_seeds,vanilla,Насіння кавуна,Семена арбуза,Melon Seeds,офіційний мовний файл Minecraft item
+vanilla.melon_slice,vanilla,Скибка кавуна,Ломтик арбуза,Melon Slice,офіційний мовний файл Minecraft item
+vanilla.mossy_cobblestone,vanilla,Моховитий кругляк,Замшелый булыжник,Mossy Cobblestone,офіційний мовний файл Minecraft block
+vanilla.moss_block,vanilla,Моховий блок,Блок мха,Moss Block,офіційний мовний файл Minecraft block
+vanilla.moss_carpet,vanilla,Моховий покрив,Моховой ковёр,Moss Carpet,офіційний мовний файл Minecraft block
+vanilla.mud,vanilla,Багно,Грязь,Mud,офіційний мовний файл Minecraft block
+vanilla.music_disc_11,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_13,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_5,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_blocks,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_bounce,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_cat,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_chirp,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_creator,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_creator_music_box,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_far,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_lava_chicken,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_mall,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_mellohi,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_otherside,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_precipice,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_relic,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_stal,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_strad,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_tears,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_wait,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.music_disc_ward,vanilla,Платівка,Пластинка,Music Disc,офіційний мовний файл Minecraft item
+vanilla.mycelium,vanilla,Грибниця,Мицелий,Mycelium,офіційний мовний файл Minecraft block
+vanilla.name_tag,vanilla,Ярлик,Бирка,Name Tag,офіційний мовний файл Minecraft item
+vanilla.nautilus_shell,vanilla,Мушля навтилуса,Раковина наутилуса,Nautilus Shell,офіційний мовний файл Minecraft item
+vanilla.oak_leaves,vanilla,Дубове листя,Дубовые листья,Oak Leaves,офіційний мовний файл Minecraft block
+vanilla.oak_log,vanilla,Дубова колода,Дубовое бревно,Oak Log,офіційний мовний файл Minecraft block
+vanilla.oak_sapling,vanilla,Паросток дуба,Саженец дуба,Oak Sapling,офіційний мовний файл Minecraft block
+vanilla.open_eyeblossom,vanilla,Розкритий окоцвіт,Раскрытая глазалия,Open Eyeblossom,офіційний мовний файл Minecraft block
+vanilla.orange_poplar_leaves,vanilla,Помаранчеве тополеве листя,Оранжевые тополиные листья,Orange Poplar Leaves,офіційний мовний файл Minecraft block
+vanilla.orange_tulip,vanilla,Помаранчевий тюльпан,Оранжевый тюльпан,Orange Tulip,офіційний мовний файл Minecraft block
+vanilla.oxeye_daisy,vanilla,Королиця,Ромашка,Oxeye Daisy,офіційний мовний файл Minecraft block
+vanilla.packed_ice,vanilla,Твердий лід,Плотный лёд,Packed Ice,офіційний мовний файл Minecraft block
+vanilla.packed_mud,vanilla,Спресоване багно,Плотная грязь,Packed Mud,офіційний мовний файл Minecraft block
+vanilla.pale_hanging_moss,vanilla,Блідий висячий мох,Свисающий бледный мох,Pale Hanging Moss,офіційний мовний файл Minecraft block
+vanilla.pale_moss_block,vanilla,Блідий моховий блок,Блок бледного мха,Pale Moss Block,офіційний мовний файл Minecraft block
+vanilla.pale_moss_carpet,vanilla,Блідий моховий покрив,Бледный моховой ковёр,Pale Moss Carpet,офіційний мовний файл Minecraft block
+vanilla.pale_oak_leaves,vanilla,Блідо-дубове листя,Листья бледного дуба,Pale Oak Leaves,офіційний мовний файл Minecraft block
+vanilla.pale_oak_log,vanilla,Блідо-дубова колода,Бревно бледного дуба,Pale Oak Log,офіційний мовний файл Minecraft block
+vanilla.pale_oak_sapling,vanilla,Паросток блідого дуба,Саженец бледного дуба,Pale Oak Sapling,офіційний мовний файл Minecraft block
+vanilla.peony,vanilla,Півонія,Пион,Peony,офіційний мовний файл Minecraft block
+vanilla.pink_petals,vanilla,Рожеві пелюстки,Розовые лепестки,Pink Petals,офіційний мовний файл Minecraft block
+vanilla.pink_tulip,vanilla,Рожевий тюльпан,Розовый тюльпан,Pink Tulip,офіційний мовний файл Minecraft block
+vanilla.pitcher_pod,vanilla,Стручок глечника,Стручок кувшинницы,Pitcher Pod,офіційний мовний файл Minecraft item
+vanilla.podzol,vanilla,Підзол,Подзол,Podzol,офіційний мовний файл Minecraft block
+vanilla.pointed_dripstone,vanilla,Загострений сталактит,Капельник,Pointed Dripstone,офіційний мовний файл Minecraft block
+vanilla.poplar_log,vanilla,Тополева колода,Тополевое бревно,Poplar Log,офіційний мовний файл Minecraft block
+vanilla.poplar_sapling,vanilla,Паросток тополі,Саженец тополя,Poplar Sapling,офіційний мовний файл Minecraft block
+vanilla.poppy,vanilla,Мак,Мак,Poppy,офіційний мовний файл Minecraft block
+vanilla.potato,vanilla,Картопля,Картофель,Potato,офіційний мовний файл Minecraft item
+vanilla.prismarine_crystals,vanilla,Призмаринові кристали,Кристалл призмарина,Prismarine Crystals,офіційний мовний файл Minecraft item
+vanilla.prismarine_shard,vanilla,Призмариновий уламок,Осколок призмарина,Prismarine Shard,офіційний мовний файл Minecraft item
+vanilla.pumpkin,vanilla,Гарбуз,Тыква,Pumpkin,офіційний мовний файл Minecraft block
+vanilla.pumpkin_seeds,vanilla,Насіння гарбуза,Семена тыквы,Pumpkin Seeds,офіційний мовний файл Minecraft item
+vanilla.rabbit_hide,vanilla,Кроляча шкурка,Кроличья шкурка,Rabbit Hide,офіційний мовний файл Minecraft item
+vanilla.raw_copper,vanilla,Необроблена мідь,Рудная медь,Raw Copper,офіційний мовний файл Minecraft item
+vanilla.raw_gold,vanilla,Необроблене золото,Рудное золото,Raw Gold,офіційний мовний файл Minecraft item
+vanilla.raw_iron,vanilla,Необроблене залізо,Рудное железо,Raw Iron,офіційний мовний файл Minecraft item
+vanilla.redstone,vanilla,Редстоуновий пил,Редстоуновая пыль,Redstone Dust,офіційний мовний файл Minecraft item
+vanilla.red_mushroom,vanilla,Червоний гриб,Красный гриб,Red Mushroom,офіційний мовний файл Minecraft block
+vanilla.red_poplar_leaves,vanilla,Червоне тополеве листя,Красные тополиные листья,Red Poplar Leaves,офіційний мовний файл Minecraft block
+vanilla.red_sand,vanilla,Червоний пісок,Красный песок,Red Sand,офіційний мовний файл Minecraft block
+vanilla.red_sandstone,vanilla,Червоний пісковик,Красный песчаник,Red Sandstone,офіційний мовний файл Minecraft block
+vanilla.red_tulip,vanilla,Червоний тюльпан,Красный тюльпан,Red Tulip,офіційний мовний файл Minecraft block
+vanilla.rooted_dirt,vanilla,Кореневий ґрунт,Корнистая земля,Rooted Dirt,офіційний мовний файл Minecraft block
+vanilla.rose_bush,vanilla,Трояндовий кущ,Розовый куст,Rose Bush,офіційний мовний файл Minecraft block
+vanilla.rotten_flesh,vanilla,Гнила плоть,Гнилая плоть,Rotten Flesh,офіційний мовний файл Minecraft item
+vanilla.saddle,vanilla,Сідло,Седло,Saddle,офіційний мовний файл Minecraft item
+vanilla.sand,vanilla,Пісок,Песок,Sand,офіційний мовний файл Minecraft block
+vanilla.sandstone,vanilla,Пісковик,Песчаник,Sandstone,офіційний мовний файл Minecraft block
+vanilla.seagrass,vanilla,Морська трава,Морская трава,Seagrass,офіційний мовний файл Minecraft block
+vanilla.short_dry_grass,vanilla,Низька суха трава,Низкая сухая трава,Short Dry Grass,офіційний мовний файл Minecraft block
+vanilla.short_grass,vanilla,Низька трава,Низкая трава,Short Grass,офіційний мовний файл Minecraft block
+vanilla.slime_ball,vanilla,Слизова кулька,Сгусток слизи,Slimeball,офіційний мовний файл Minecraft item
+vanilla.small_dripleaf,vanilla,Малий краплелист,Маленькая бросянка,Small Dripleaf,офіційний мовний файл Minecraft block
+vanilla.snowball,vanilla,Сніжка,Снежок,Snowball,офіційний мовний файл Minecraft item
+vanilla.snow_block,vanilla,Сніговий блок,Блок снега,Snow Block,офіційний мовний файл Minecraft block
+vanilla.spider_eye,vanilla,Павуче око,Паучий глаз,Spider Eye,офіційний мовний файл Minecraft item
+vanilla.sponge,vanilla,Губка,Губка,Sponge,офіційний мовний файл Minecraft block
+vanilla.spore_blossom,vanilla,Спороцвіт,Спороцвет,Spore Blossom,офіційний мовний файл Minecraft block
+vanilla.spruce_leaves,vanilla,Смерекове листя,Хвоя,Spruce Leaves,офіційний мовний файл Minecraft block
+vanilla.spruce_log,vanilla,Смерекова колода,Еловое бревно,Spruce Log,офіційний мовний файл Minecraft block
+vanilla.spruce_sapling,vanilla,Паросток смереки,Саженец ели,Spruce Sapling,офіційний мовний файл Minecraft block
+vanilla.stone,vanilla,Камінь,Камень,Stone,офіційний мовний файл Minecraft block
+vanilla.string,vanilla,Нитка,Нить,String,офіційний мовний файл Minecraft item
+vanilla.sugar_cane,vanilla,Цукрова тростина,Сахарный тростник,Sugar Cane,офіційний мовний файл Minecraft block
+vanilla.sunflower,vanilla,Соняшник,Подсолнух,Sunflower,офіційний мовний файл Minecraft block
+vanilla.sweet_berries,vanilla,Солодкі ягоди,Сладкие ягоды,Sweet Berries,офіційний мовний файл Minecraft item
+vanilla.tall_dry_grass,vanilla,Висока суха трава,Высокая сухая трава,Tall Dry Grass,офіційний мовний файл Minecraft block
+vanilla.tall_grass,vanilla,Висока трава,Высокая трава,Tall Grass,офіційний мовний файл Minecraft block
+vanilla.terracotta,vanilla,Кераміка,Терракота,Terracotta,офіційний мовний файл Minecraft block
+vanilla.torchflower,vanilla,Смолоскипник,Факельник,Torchflower,офіційний мовний файл Minecraft block
+vanilla.torchflower_seeds,vanilla,Насіння смолоскипника,Семена факельника,Torchflower Seeds,офіційний мовний файл Minecraft item
+vanilla.trident,vanilla,Тризубець,Трезубец,Trident,офіційний мовний файл Minecraft item
+vanilla.tuff,vanilla,Туф,Туф,Tuff,офіційний мовний файл Minecraft block
+vanilla.turtle_egg,vanilla,Яйце черепахи,Черепашье яйцо,Turtle Egg,офіційний мовний файл Minecraft block
+vanilla.turtle_scute,vanilla,Щиток черепахи,Черепаший щиток,Turtle Scute,офіційний мовний файл Minecraft item
+vanilla.vine,vanilla,Лози,Лианы,Vines,офіційний мовний файл Minecraft block
+vanilla.wheat,vanilla,Пшениця,Пшеница,Wheat,офіційний мовний файл Minecraft item
+vanilla.wheat_seeds,vanilla,Насіння пшениці,Семена пшеницы,Wheat Seeds,офіційний мовний файл Minecraft item
+vanilla.white_tulip,vanilla,Білий тюльпан,Белый тюльпан,White Tulip,офіційний мовний файл Minecraft block
+vanilla.wildflowers,vanilla,Польові квіти,Полевые цветы,Wildflowers,офіційний мовний файл Minecraft block
+vanilla.yellow_poplar_leaves,vanilla,Жовте тополеве листя,Жёлтые тополиные листья,Yellow Poplar Leaves,офіційний мовний файл Minecraft block
+vanilla.iron_ingot,vanilla,Залізний злиток,Железный слиток,Iron Ingot,офіційний мовний файл Minecraft item
+vanilla.gold_ingot,vanilla,Золотий злиток,Золотой слиток,Gold Ingot,офіційний мовний файл Minecraft item
+vanilla.netherite_ingot,vanilla,Незеритовий злиток,Незеритовый слиток,Netherite Ingot,офіційний мовний файл Minecraft item
+vanilla.glass_bottle,vanilla,Скляна пляшка,Бутылочка,Glass Bottle,офіційний мовний файл Minecraft item
+vanilla.paper,vanilla,Папір,Бумага,Paper,офіційний мовний файл Minecraft item
+vanilla.totem_of_undying,vanilla,Тотем безсмертя,Тотем бессмертия,Totem of Undying,офіційний мовний файл Minecraft item
+vanilla.elytra,vanilla,Елітри,Элитры,Elytra,офіційний мовний файл Minecraft item
+vanilla.obsidian,vanilla,Обсидіан,Обсидиан,Obsidian,офіційний мовний файл Minecraft block
+vanilla.book,vanilla,Книга,Книга,Book,офіційний мовний файл Minecraft item
+vanilla.iron_boots,vanilla,Залізні чоботи,Железные ботинки,Iron Boots,офіційний мовний файл Minecraft item
+vanilla.diamond_boots,vanilla,Діамантові чоботи,Алмазные ботинки,Diamond Boots,офіційний мовний файл Minecraft item
+vanilla.diamond_pickaxe,vanilla,Діамантове кайло,Алмазная кирка,Diamond Pickaxe,офіційний мовний файл Minecraft item
+vanilla.crossbow,vanilla,Арбалет,Арбалет,Crossbow,офіційний мовний файл Minecraft item
+vanilla.clock,vanilla,Годинник,Часы,Clock,офіційний мовний файл Minecraft item
+vanilla.campfire,vanilla,Багаття,Костёр,Campfire,офіційний мовний файл Minecraft block
+vanilla.lantern,vanilla,Ліхтар,Фонарь,Lantern,офіційний мовний файл Minecraft block
+vanilla.piston,vanilla,Поршень,Поршень,Piston,офіційний мовний файл Minecraft block
+vanilla.powered_rail,vanilla,Електризовані рейки,Энергорельсы,Powered Rail,офіційний мовний файл Minecraft block
+vanilla.flint_and_steel,vanilla,Кресало,Огниво,Flint and Steel,офіційний мовний файл Minecraft item
+vanilla.shears,vanilla,Ножиці,Ножницы,Shears,офіційний мовний файл Minecraft item
+vanilla.cauldron,vanilla,Казан,Котёл,Cauldron,офіційний мовний файл Minecraft item

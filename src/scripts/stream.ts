@@ -9,7 +9,9 @@ const move = (el: Element, frames: Keyframe[], ms: number, easing = 'steps(8)') 
   still.matches ? undefined : el.animate(frames, { duration: ms, easing });
 
 let viewers = 2;
-const nextViewer = () => `Глядач_${(viewers = (viewers % 9) + 1)}`;
+const nextViewer = (root: HTMLElement) => root.dataset.msgViewer!.replace('{n}', String((viewers = (viewers % 9) + 1)));
+/** Рядок з data-атрибута з підставленими {nick}, {what}… (мову сторінки дає сервер). */
+const fill = (s: string | undefined, v: Record<string, string | number>) => (s ?? '').replace(/\{(\w+)\}/g, (m, k) => String(v[k] ?? m));
 
 function weighted(chances: number[]) {
   let x = Math.random() * chances.reduce((a, b) => a + b, 0);
@@ -134,7 +136,7 @@ $$(document, '[data-demo]').forEach((root) => {
     } else {
       clear('.item');
       if (kind === 'cage' || kind === 'skull') clear('.unit');
-      el = unit(img, `item${kind === 'cage' || kind === 'skull' ? ' full' : ''}`, kind === 'cage' ? `Клітка від ${nick}` : '');
+      el = unit(img, `item${kind === 'cage' || kind === 'skull' ? ' full' : ''}`, kind === 'cage' ? fill((root as HTMLElement).dataset.msgCage, { nick }) : '');
     }
     units.append(el);
     drop(el);
@@ -146,10 +148,10 @@ $$(document, '[data-demo]').forEach((root) => {
     const id = btn.dataset.gift!;
     if (id === 'crown' || id === 'perfume' || id === 'kill') wave++;
     const tone = btn.dataset.tone!;
-    const nick = nextViewer();
+    const nick = nextViewer(root as HTMLElement);
     say.textContent = btn.dataset.text!;
     say.style.setProperty('--say-tone', tone);
-    head(btn.dataset.title!, `від ${nick}`, tone);
+    head(btn.dataset.title!, fill((root as HTMLElement).dataset.msgFrom, { nick }), tone);
     line(`${nick}: ${btn.dataset.name}`);
     clear('.full');
     if (wheel) wheel.hidden = true;
@@ -164,9 +166,9 @@ $$(document, '[data-demo]').forEach((root) => {
       await spinTo($<SVGElement>(wheel, '[data-disc]')!, odds.map((o) => o[0]), i);
       if (my !== turn) return;
       wheel.hidden = true;
-      head(`${what}!`, `Колесо долі · від ${nick}`, 'var(--gold)');
-      line(`Колесо долі від ${nick}: ${what}`);
-      say.textContent = `Випало «${what}», шанс ${chance} %.`;
+      head(`${what}!`, fill((root as HTMLElement).dataset.msgWheelFrom, { nick }), 'var(--gold)');
+      line(fill((root as HTMLElement).dataset.msgWheelLine, { nick, what }));
+      say.textContent = fill((root as HTMLElement).dataset.msgSay, { what, chance });
       if (kind === 'heart') {
         health(0.1);
         hit(0.55);
@@ -176,8 +178,8 @@ $$(document, '[data-demo]').forEach((root) => {
     }
     const name = await put(KIND[id], nick, my);
     if (my !== turn) return;
-    if (name) line(`${name} від ${nick}!`);
-    if (id === 'sunglasses') line('Усі стволи заряджені повністю');
+    if (name) line(fill((root as HTMLElement).dataset.msgGift, { name, nick }));
+    if (id === 'sunglasses') line((root as HTMLElement).dataset.msgAmmo!);
     if (id === 'boss' || id === 'corgi') {
       hit(0.3);
       move($(root, '[data-scene]')!, [{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 240, 'steps(3)');
@@ -212,11 +214,11 @@ $$(document, '[data-roulette]').forEach((root) => {
     if (btn.getAttribute('aria-disabled') === 'true') return;
     btn.setAttribute('aria-disabled', 'true');
     rows.forEach((r) => r.classList.remove('hit'));
-    out.textContent = 'Крутиться…';
+    out.textContent = (root as HTMLElement).dataset.msgSpinning!;
     const i = weighted(chances);
     await spinTo($<SVGElement>(root, '[data-disc]')!, chances, i);
     rows[i].classList.add('hit');
-    out.textContent = `Випало: ${rows[i].dataset.what}`;
+    out.textContent = fill((root as HTMLElement).dataset.msgResult, { what: rows[i].dataset.what! });
     btn.removeAttribute('aria-disabled');
   });
 });
@@ -258,7 +260,7 @@ $$(document, '[data-flow]').forEach((root) => {
     btn.addEventListener('focus', () => art.warm(kind));
     btn.addEventListener('click', async () => {
       const my = ++turn;
-      const nick = nextViewer();
+      const nick = nextViewer(root as HTMLElement);
       root.style.setProperty('--tone', btn.dataset.tone!);
       chat.textContent = `${nick}: ${btn.dataset.event}`;
       move(chat, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 200, 'steps(4)');

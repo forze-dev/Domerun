@@ -1,11 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import WikiShell from '../components/wiki/WikiShell.astro';
-import WikiSearch from '../components/wiki/WikiSearch.astro';
-import { SECTIONS, getWikiEntries, urlOf, sectionUrl, data, titleOf, descOf, articles } from '../lib/wiki';
-import { SITE } from '../config';
+import WikiShell from '../../components/wiki/WikiShell.astro';
+import WikiSearch from '../../components/wiki/WikiSearch.astro';
+import { SECTIONS, getWikiEntries, urlOf, sectionUrl, data, titleOf, descOf, articles } from '../../lib/wiki';
+import { SITE } from '../../config';
+import { langPaths, langOf } from '../../i18n/config.mjs';
 
-const entries = await getWikiEntries();
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url.pathname);
+
+const entries = await getWikiEntries(lang);
 const abs = (p: string) => new URL(p, Astro.site).href;
 const title = 'Вікі Domerun: зброя, моби й боси майнкрафт-сервера';
 const description = `Вікі українського майнкрафт-сервера зі зброєю: ${data.weapons.length} стволів із цифрами, моби, боси, кімнати рану, острів, ринок і паті. ${articles(entries.length)}.`;

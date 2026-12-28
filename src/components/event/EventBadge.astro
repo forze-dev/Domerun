@@ -1,7 +1,8 @@
 ---
+import { langOf } from '../../i18n/config.mjs';
 // Значок події у hero головної.
 import { getEvents } from '../../lib/events';
-const e = (await getEvents()).find((x) => x.id === 'new-year-2027');
+const e = (await getEvents(langOf(Astro.url.pathname))).find((x) => x.id === 'new-year-2027');
 ---
 
 {

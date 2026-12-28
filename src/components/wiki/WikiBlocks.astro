@@ -169,7 +169,7 @@ const phaseRow = (b: typeof gol) =>
             ))}
           </div>
           <div class="hud-scroll" tabindex="0" role="region" aria-label="Таблиця зброї, прокручується по горизонталі">
-            <table data-sortable>
+            <table data-sortable data-sort-title="Сортувати">
               <caption class="sr-only">Характеристики всіх стволів. Клікни на заголовок колонки, щоб відсортувати.</caption>
               <thead>
                 <tr>
@@ -938,7 +938,7 @@ const phaseRow = (b: typeof gol) =>
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.innerHTML = th.innerHTML;
-      btn.title = 'Сортувати';
+      btn.title = table.dataset.sortTitle!;
       th.replaceChildren(btn);
       btn.addEventListener('click', () => {
         const asc = th.getAttribute('aria-sort') !== 'ascending';

@@ -1,23 +1,32 @@
 ---
 import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Kicker from '../../components/Kicker.astro';
-import Delta from '../../components/Delta.astro';
-import Prose from '../../components/Prose.astro';
-import CategoryChips from '../../components/CategoryChips.astro';
-import { CATEGORIES, getUpdates, formatDate, isoDate } from '../../lib/updates';
-import { SITE } from '../../config';
+import Base from '../../../layouts/Base.astro';
+import Kicker from '../../../components/Kicker.astro';
+import Delta from '../../../components/Delta.astro';
+import Prose from '../../../components/Prose.astro';
+import CategoryChips from '../../../components/CategoryChips.astro';
+import { CATEGORIES, getUpdates, formatDate, isoDate } from '../../../lib/updates';
+import { SITE } from '../../../config';
+import { LANGS, langOf, withLang } from '../../../i18n/config.mjs';
+import { keep } from '../../../i18n/engine.mjs';
 
 export async function getStaticPaths() {
-  const all = await getUpdates();
-  return all.map((entry, i) => ({
-    params: { slug: entry.id },
-    props: { entry, newer: all[i - 1], older: all[i + 1] },
-  }));
+  const paths = await Promise.all(
+    LANGS.map(async (l) => {
+      const all = (await getUpdates(l)).filter((entry) => entry.translated);
+      return all.map((entry, i) => ({
+        params: { lang: l === 'uk' ? undefined : l, slug: entry.id },
+        props: { entry, newer: all[i - 1], older: all[i + 1] },
+      }));
+    }),
+  );
+  return paths.flat();
 }
 
 const { entry, newer, older } = Astro.props;
+const lang = langOf(Astro.url.pathname);
 const { Content, headings } = await render(entry);
+if (lang !== 'uk') keep(headings.map((h) => h.text));
 const d = entry.data;
 const toc = [
   ...(d.changes.length > 0 ? [{ slug: 'changes', text: 'Було → стало' }] : []),
@@ -49,7 +58,7 @@ const jsonLd = {
       description: d.summary,
       datePublished: isoDate(d.date),
       dateModified: isoDate(d.date),
-      inLanguage: 'uk',
+      inLanguage: lang,
       url,
       mainEntityOfPage: url,
       image: new URL('/og/home.jpg', Astro.site).href,
@@ -62,7 +71,7 @@ const jsonLd = {
 ---
 
 <Base title={title} description={description} type="article" jsonLd={jsonLd}>
-  <link slot="head" rel="alternate" type="application/rss+xml" title="Оновлення Domerun" href="/updates/rss.xml" />
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Оновлення Domerun" href={withLang('/updates/rss.xml', lang)} />
   <article class="page">
     <header class="top">
       <div class="container">
@@ -100,7 +109,7 @@ const jsonLd = {
         }
         <div class="share panel" data-share hidden>
           <h2 class="mono">Поділитись</h2>
-          <button type="button" data-copy-link={url}>Скопіювати посилання</button>
+          <button type="button" data-copy-link={url} data-label="Скопіювати посилання" data-done="Посилання скопійовано" data-fail="Не вийшло скопіювати">Скопіювати посилання</button>
           <span class="sr-only" aria-live="polite" data-share-status></span>
         </div>
       </aside>
@@ -118,7 +127,7 @@ const jsonLd = {
             </section>
           )
         }
-        <Prose>
+        <Prose skip={lang !== 'uk'}>
           <Content />
         </Prose>
       </div>
@@ -159,17 +168,17 @@ const jsonLd = {
     const status = box.querySelector('[data-share-status]');
     let timer = 0;
     btn.addEventListener('click', async () => {
-      let message = 'Посилання скопійовано';
+      let message = btn.dataset.done!;
       try {
         await navigator.clipboard.writeText(btn.dataset.copyLink ?? location.href);
       } catch {
-        message = 'Не вийшло скопіювати';
+        message = btn.dataset.fail!;
       }
       btn.textContent = message;
       if (status) status.textContent = message;
       clearTimeout(timer);
       timer = window.setTimeout(() => {
-        btn.textContent = 'Скопіювати посилання';
+        btn.textContent = btn.dataset.label!;
         if (status) status.textContent = '';
       }, 2000);
     });

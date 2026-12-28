@@ -1,4 +1,5 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { getLocalized, type Localized } from '../i18n/content';
 import type { ImageMetadata } from 'astro';
 import wiki from '../data/wiki.json';
 import iconQuests from '../assets/icon-quests.png';
@@ -36,12 +37,12 @@ export const urlOf = (e: WikiEntry) => `/wiki/${e.data.section}/${slugOf(e)}`;
 export const sectionUrl = (id: string) => `/wiki/${id}`;
 
 /** Усі статті, відсортовані за розділом (як у SECTIONS), порядком і назвою. */
-export async function getWikiEntries(): Promise<WikiEntry[]> {
-  const all = await getCollection('wiki');
+export async function getWikiEntries(lang = 'uk'): Promise<Localized<'wiki'>[]> {
+  const all = await getLocalized('wiki', lang);
   const rank = (id: string) => SECTIONS.findIndex((s) => s.id === id);
   return all.sort(
     (a, b) =>
-      rank(a.data.section) - rank(b.data.section) || a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'uk'),
+      rank(a.data.section) - rank(b.data.section) || a.data.order - b.data.order || (a.data.title ?? '').localeCompare(b.data.title ?? '', lang),
   );
 }
 

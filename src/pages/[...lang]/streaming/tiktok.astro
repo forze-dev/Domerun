@@ -1,26 +1,30 @@
 ---
 // Лендинг для стрімерів: TikTok LIVE на сервері. Цифри й FAQ з data/streaming, факти з вікі start/tiktok-live.
 import { Image } from 'astro:assets';
-import Base from '../../layouts/Base.astro';
-import Button from '../../components/Button.astro';
-import CopyField from '../../components/CopyField.astro';
-import Kicker from '../../components/Kicker.astro';
-import GiftArt from '../../components/streaming/GiftArt.astro';
-import LiveDemo from '../../components/streaming/LiveDemo.astro';
-import PixelIcon, { type IconName } from '../../components/streaming/PixelIcon.astro';
-import Wheel from '../../components/streaming/Wheel.astro';
-import { DEV_TG, HUB_PATH, SERVER_ADDRESS, SITE, STREAM_PATH, TG_BOT } from '../../config';
-import { GIFTS, STREAM, STREAM_FAQ, WHEEL } from '../../data/streaming';
-import game from '../../data/game.json';
-import { BOSSES } from '../../lib/bosses';
-import overlay from '../../assets/stream/overlay-grid.png';
-import island from '../../assets/island.png';
-import rotwalker from '../../assets/mobs/rotwalker-forest.png';
-import bonebow from '../../assets/mobs/bonebow-jungle.png';
-import husk from '../../assets/mobs/husk-desert.png';
-import brute from '../../assets/mobs/brute-winter.png';
-import elite from '../../assets/mobs/elite-stone-desert.png';
-import hisser from '../../assets/mobs/hisser.png';
+import Base from '../../../layouts/Base.astro';
+import Button from '../../../components/Button.astro';
+import CopyField from '../../../components/CopyField.astro';
+import Kicker from '../../../components/Kicker.astro';
+import GiftArt from '../../../components/streaming/GiftArt.astro';
+import LiveDemo from '../../../components/streaming/LiveDemo.astro';
+import PixelIcon, { type IconName } from '../../../components/streaming/PixelIcon.astro';
+import Wheel from '../../../components/streaming/Wheel.astro';
+import { DEV_TG, HUB_PATH, SERVER_ADDRESS, SITE, STREAM_PATH, TG_BOT } from '../../../config';
+import { GIFTS, STREAM, STREAM_FAQ, WHEEL } from '../../../data/streaming';
+import game from '../../../data/game.json';
+import { BOSSES } from '../../../lib/bosses';
+import overlay from '../../../assets/stream/overlay-grid.png';
+import island from '../../../assets/island.png';
+import rotwalker from '../../../assets/mobs/rotwalker-forest.png';
+import bonebow from '../../../assets/mobs/bonebow-jungle.png';
+import husk from '../../../assets/mobs/husk-desert.png';
+import brute from '../../../assets/mobs/brute-winter.png';
+import elite from '../../../assets/mobs/elite-stone-desert.png';
+import hisser from '../../../assets/mobs/hisser.png';
+import { langPaths, langOf } from '../../../i18n/config.mjs';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url.pathname);
 
 const bot = `https://t.me/${TG_BOT}`;
 const big = BOSSES.filter((b) => b.kind === 'big').length;
@@ -254,7 +258,7 @@ const diff: [what: string, mod: string, bridge: string, us: string][] = [
           </table>
         </div>
 
-        <div class="panel box luck" id="roulette" data-roulette>
+        <div class="panel box luck" id="roulette" data-roulette data-msg-spinning="Крутиться…" data-msg-result="Випало: {what}">
           <h3>Рулетка за <span style="white-space:nowrap">99–100</span> монет</h3>
           <p class="luck-note">Little Crown або Tsar крутять «Колесо долі». Десять варіантів, кожен із шансом 10 %.</p>
           <div class="luck-wheel"><Wheel /></div>

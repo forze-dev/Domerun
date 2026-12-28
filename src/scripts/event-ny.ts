@@ -26,7 +26,7 @@ all(document, '[data-skins]').forEach((root) => {
     const pair = sideOf(gun);
     const idx = pair.findIndex((b) => b.dataset.show === skin);
     tGun.textContent = items.find((i) => i.dataset.pair === gun)!.dataset.name!;
-    tSkin.textContent = idx < 0 ? 'Стандартний вигляд' : pair[idx].dataset.skinName!;
+    tSkin.textContent = idx < 0 ? root.dataset.msgDefault! : pair[idx].dataset.skinName!;
     seg.forEach((b, i) => {
       if (i) b.textContent = pair[i - 1].dataset.skinName!;
       b.setAttribute('aria-pressed', String(i === idx + 1));
@@ -195,7 +195,8 @@ all(document, '[data-music]').forEach((root) => {
   const VOL = 0.8;
   const words = () => {
     const name = cur && !audio.paused ? one(cur, 'h3').textContent : '';
-    state.textContent = own ? (name ? `Грає твоя платівка, «${name}» стих` : 'Грає твоя платівка, новорічна музика мовчить') : name ? `Тихо грає «${name}»` : 'На острові тихо грає новорічна музика';
+    const msg = root.dataset;
+    state.textContent = (own ? (name ? msg.msgOwn! : msg.msgOwnSilent!) : name ? msg.msgPlaying! : msg.msgIdle!).replace('{n}', name ?? '');
   };
   const sync = () => {
     rows.forEach((r) => {
@@ -228,10 +229,10 @@ all(document, '[data-music]').forEach((root) => {
         cur = r;
         audio.src = `/events/music/${r.dataset.track}.m4a`;
       }
-      if (own) (own = false), box.classList.remove('own'), put.setAttribute('aria-pressed', 'false'), (put.textContent = 'Покласти свою платівку');
+      if (own) (own = false), box.classList.remove('own'), put.setAttribute('aria-pressed', 'false'), (put.textContent = root.dataset.msgPut!);
       audio.muted = false;
       audio.volume = VOL;
-      audio.play().catch(() => (state.textContent = 'Не вдалося ввімкнути звук'));
+      audio.play().catch(() => (state.textContent = root.dataset.msgError!));
     }),
   );
   for (const e of ['play', 'pause', 'ended']) audio.addEventListener(e, sync);
@@ -241,7 +242,7 @@ all(document, '[data-music]').forEach((root) => {
     own = !own;
     box.classList.toggle('own', own);
     put.setAttribute('aria-pressed', String(own));
-    put.textContent = own ? 'Забрати платівку' : 'Покласти свою платівку';
+    put.textContent = own ? root.dataset.msgTake! : root.dataset.msgPut!;
     fade(own ? 0 : VOL);
     words();
   });

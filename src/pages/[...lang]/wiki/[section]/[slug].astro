@@ -1,31 +1,38 @@
 ---
 import { render } from 'astro:content';
-import WikiShell from '../../../components/wiki/WikiShell.astro';
-import WikiBlocks from '../../../components/wiki/WikiBlocks.astro';
-import SpecCard from '../../../components/wiki/SpecCard.astro';
+import WikiShell from '../../../../components/wiki/WikiShell.astro';
+import WikiBlocks from '../../../../components/wiki/WikiBlocks.astro';
+import SpecCard from '../../../../components/wiki/SpecCard.astro';
 import {
   data, SECTIONS, sectionById, getWikiEntries, urlOf, slugOf, sectionUrl, BLOCK_TITLES, blockSlug, weaponById, mobById, gunImg,
   CATEGORY, FIRE_MODE, AMMO, fmt, pct, dps, totalDamage, weaponTraits, spawnShare, bossHp, titleOf, descOf, type WikiEntry,
-} from '../../../lib/wiki';
-import { bossByRef, bossArt, hpSummary, bigHp, LEVELS, fmtInt } from '../../../lib/bosses';
-import MobArt from '../../../components/wiki/MobArt.astro';
-import { cardById, cards, mobDmg, TIER_MOBS } from '../../../lib/bestiary';
-import { rankScale } from '../../../lib/bars';
-import { SITE } from '../../../config';
+} from '../../../../lib/wiki';
+import { bossByRef, bossArt, hpSummary, bigHp, LEVELS, fmtInt } from '../../../../lib/bosses';
+import MobArt from '../../../../components/wiki/MobArt.astro';
+import { cardById, cards, mobDmg, TIER_MOBS } from '../../../../lib/bestiary';
+import { rankScale } from '../../../../lib/bars';
+import { SITE } from '../../../../config';
+import { LANGS, langOf } from '../../../../i18n/config.mjs';
+import { keep } from '../../../../i18n/engine.mjs';
 
 export async function getStaticPaths() {
-  const entries = await getWikiEntries();
-  return entries.map((entry) => ({
-    params: { section: entry.data.section, slug: slugOf(entry) },
-    props: { entry },
-  }));
+  const paths = await Promise.all(
+    LANGS.map(async (l) =>
+      (await getWikiEntries(l))
+        .filter((entry) => entry.translated)
+        .map((entry) => ({ params: { lang: l === 'uk' ? undefined : l, section: entry.data.section, slug: slugOf(entry) }, props: { entry } })),
+    ),
+  );
+  return paths.flat();
 }
 
+const lang = langOf(Astro.url.pathname);
 const { entry } = Astro.props as { entry: WikiEntry };
 const { Content, headings } = await render(entry);
+if (lang !== 'uk') keep(headings.map((h) => h.text));
 const d = entry.data;
 const section = sectionById(d.section)!;
-const all = (await getWikiEntries()).filter((e) => e.data.section === d.section);
+const all = (await getWikiEntries(lang)).filter((e) => e.data.section === d.section && e.translated);
 const i = all.findIndex((e) => e.id === entry.id);
 const prev = all[i - 1];
 const next = all[i + 1];
@@ -67,7 +74,7 @@ const jsonLd = [
     '@type': 'TechArticle',
     headline: title,
     description,
-    inLanguage: 'uk',
+    inLanguage: lang,
     url: abs(url),
     mainEntityOfPage: abs(url),
     articleSection: section.title,
@@ -223,7 +230,7 @@ if (d.kind === 'weapon' && d.ref) {
     </div>
   )}
 
-  <article class="wk-prose">
+  <article class="wk-prose" data-i18n-skip={lang !== 'uk' || undefined}>
     <Content />
   </article>
 

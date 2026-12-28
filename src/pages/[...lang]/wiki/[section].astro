@@ -1,15 +1,16 @@
 ---
 import { Image } from 'astro:assets';
-import WikiShell from '../../components/wiki/WikiShell.astro';
-import WikiSearch from '../../components/wiki/WikiSearch.astro';
-import { SECTIONS, sectionById, getWikiEntries, urlOf, sectionUrl, gunImg, titleOf, descOf, articles } from '../../lib/wiki';
-import { SITE } from '../../config';
+import WikiShell from '../../../components/wiki/WikiShell.astro';
+import WikiSearch from '../../../components/wiki/WikiSearch.astro';
+import { SECTIONS, sectionById, getWikiEntries, urlOf, sectionUrl, gunImg, titleOf, descOf, articles } from '../../../lib/wiki';
+import { SITE } from '../../../config';
+import { langPaths, langOf } from '../../../i18n/config.mjs';
 
 export function getStaticPaths() {
-  return SECTIONS.map((s) => ({ params: { section: s.id } }));
+  return langPaths().flatMap(({ params }) => SECTIONS.map((s) => ({ params: { ...params, section: s.id } })));
 }
 const section = sectionById(Astro.params.section!)!;
-const items = (await getWikiEntries()).filter((e) => e.data.section === section.id);
+const items = (await getWikiEntries(langOf(Astro.url.pathname))).filter((e) => e.data.section === section.id);
 const abs = (p: string) => new URL(p, Astro.site).href;
 const url = sectionUrl(section.id);
 const title = `${section.title}: вікі майнкрафт-сервера Domerun`;

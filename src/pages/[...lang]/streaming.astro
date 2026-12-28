@@ -2,25 +2,29 @@
 // Хаб для стрімерів: загальне про стріми на сервері, платформи, що стрімити, з чого почати.
 // Деталі TikTok LIVE (таблиця подарунків, ризики, FAQ) живуть на /streaming/tiktok, тут їх не повторюємо.
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import Button from '../components/Button.astro';
-import Kicker from '../components/Kicker.astro';
-import FlowMap from '../components/streaming/FlowMap.astro';
-import GiftArt from '../components/streaming/GiftArt.astro';
-import { DEV_TG, HUB_PATH, STREAM_PATH, TG_BOT } from '../config';
-import { STREAM, type GiftId } from '../data/streaming';
-import { BIG, MINI } from '../lib/bosses';
-import game from '../data/game.json';
-import mob from '../assets/faq-mob-chest.png';
-import portal from '../assets/cta-portal.png';
-import locked from '../assets/portal-end-locked.png';
-import rooms from '../assets/what-rooms.png';
-import bossArt from '../assets/what-boss.png';
-import islandArt from '../assets/icon-island.png';
-import husk from '../assets/mobs/husk-jungle.png';
-import bonebow from '../assets/mobs/bonebow-winter.png';
-import brute from '../assets/mobs/brute-forest.png';
-import overlay from '../assets/stream/overlay-grid.png';
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Kicker from '../../components/Kicker.astro';
+import FlowMap from '../../components/streaming/FlowMap.astro';
+import GiftArt from '../../components/streaming/GiftArt.astro';
+import { DEV_TG, HUB_PATH, STREAM_PATH, TG_BOT } from '../../config';
+import { STREAM, type GiftId } from '../../data/streaming';
+import { BIG, MINI } from '../../lib/bosses';
+import game from '../../data/game.json';
+import mob from '../../assets/faq-mob-chest.png';
+import portal from '../../assets/cta-portal.png';
+import locked from '../../assets/portal-end-locked.png';
+import rooms from '../../assets/what-rooms.png';
+import bossArt from '../../assets/what-boss.png';
+import islandArt from '../../assets/icon-island.png';
+import husk from '../../assets/mobs/husk-jungle.png';
+import bonebow from '../../assets/mobs/bonebow-winter.png';
+import brute from '../../assets/mobs/brute-forest.png';
+import overlay from '../../assets/stream/overlay-grid.png';
+import { langPaths, langOf } from '../../i18n/config.mjs';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.url.pathname);
 
 const title = 'Minecraft-сервер для стрімерів: що й де стрімити | Domerun';
 const description =
@@ -236,7 +240,7 @@ const start = [
 </Base>
 
 <script>
-  import '../scripts/particles.ts';
+  import '../../scripts/particles.ts';
 </script>
 
 <style>

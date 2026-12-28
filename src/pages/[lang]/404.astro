@@ -1,0 +1,9 @@
+---
+// /en/404 і /ru/404: та сама сторінка, що й коренева, перекладає її словник.
+import NotFound from '../404.astro';
+import { TRANSLATED } from '../../i18n/config.mjs';
+
+export const getStaticPaths = () => TRANSLATED.map((lang) => ({ params: { lang } }));
+---
+
+<NotFound />
