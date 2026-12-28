@@ -10,6 +10,7 @@
     "dev": "astro dev --port 4321",
     "build": "astro build",
     "preview": "astro preview --port 4321",
+    "check:i18n": "astro build && node scripts/check-i18n.mjs",
     "sync": "node scripts/sync.mjs",
     "sync:wiki": "node scripts/sync-wiki.mjs"
   },
@@ -17,5 +18,8 @@
     "@astrojs/sitemap": "3.7.8",
     "@vercel/analytics": "2.0.1",
     "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
   }
 }
