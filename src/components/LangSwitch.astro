@@ -1,6 +1,7 @@
 ---
-// Перемикач мови: звичайні посилання на ту саму сторінку іншою мовою, працює без JS.
-import { basePath, langOf, withLang, SWITCH_LABEL, LANG_NAME } from '../i18n/config.mjs';
+// Випадний список мов. Основа <details>: без JS відкривається, всередині звичайні посилання
+// на ту саму сторінку іншою мовою. Скрипт додає стрілки, Esc і закриття.
+import { basePath, langOf, withLang, LANGS, SWITCH_LABEL, LANG_NAME } from '../i18n/config.mjs';
 import { hasPage } from '../i18n/pages.mjs';
 
 const current = langOf(Astro.url.pathname);
@@ -11,43 +12,188 @@ const href = (l: string) => {
   while (path !== '/' && !hasPage(l, path)) path = path.replace(/\/[^/]*$/, '') || '/';
   return withLang(path, l);
 };
-const order = ['uk', 'ru', 'en'] as const;
 ---
 
-<div class="langs" data-i18n-skip data-i18n-nolink>
-  {order.map((l) => (
-    <a href={href(l)} hreflang={l} lang={l} aria-label={LANG_NAME[l]} aria-current={l === current ? 'true' : undefined}>{SWITCH_LABEL[l]}</a>
-  ))}
-</div>
+<details class="langs" data-i18n-nolink>
+  <summary aria-controls="lang-list">
+    <span class="sr-only">Мова: </span>{SWITCH_LABEL[current]}
+    <svg class="arrow" viewBox="0 0 5 3" width="15" height="9" aria-hidden="true" shape-rendering="crispEdges">
+      <path d="M0 0h5v1H4v1H3v1H2V2H1V1H0z" fill="currentColor" />
+    </svg>
+  </summary>
+  <ul id="lang-list" role="list" data-i18n-skip>
+    {LANGS.map((l) => (
+      <li>
+        <a href={href(l)} hreflang={l} lang={l} aria-current={l === current ? 'true' : undefined}>
+          {LANG_NAME[l]}
+          <svg viewBox="0 0 5 4" width="15" height="12" aria-hidden="true" shape-rendering="crispEdges">
+            <path d="M4 0h1v1H4zM3 1h1v1H3zM0 1h1v1H0zM1 2h1v1H1zM2 2h1v1H2zM1 3h1v1H1z" fill="currentColor" />
+          </svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  const box = document.querySelector<HTMLDetailsElement>('details.langs');
+  const summary = box?.querySelector<HTMLElement>('summary');
+  if (box && summary) {
+    const links = [...box.querySelectorAll<HTMLAnchorElement>('a')];
+    const sync = () => summary.setAttribute('aria-expanded', String(box.open));
+    const close = (refocus = false) => {
+      box.open = false;
+      sync();
+      if (refocus) summary.focus({ preventScroll: true });
+    };
+    sync();
+    box.addEventListener('toggle', sync);
+    box.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'Escape') {
+        if (!box.open) return;
+        // інакше той самий Esc закрив би й мобільне меню
+        e.stopPropagation();
+        return close(true);
+      }
+      const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+      const n = links.length;
+      let to: number;
+      if (e.key === 'ArrowDown') to = (i + 1) % n;
+      else if (e.key === 'ArrowUp') to = i < 0 ? n - 1 : (i + n - 1) % n;
+      else if (box.open && e.key === 'Home') to = 0;
+      else if (box.open && e.key === 'End') to = n - 1;
+      else return;
+      e.preventDefault();
+      box.open = true;
+      sync();
+      links[to].focus();
+    });
+    box.addEventListener('focusout', (e) => {
+      // Safari не фокусує посилання після тапу (relatedTarget = null): тоді закриває pointerdown нижче
+      if (e.relatedTarget && !box.contains(e.relatedTarget as Node)) close();
+    });
+    // pointerdown, а не click: iOS не шле click на document за тапом по звичайному тексту
+    document.addEventListener('pointerdown', (e) => {
+      if (box.open && !box.contains(e.target as Node)) close();
+    });
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) close();
+    });
+  }
+</script>
 
 <style>
   .langs {
+    position: relative;
+    /* список лежить поверх мобільного меню */
+    z-index: 3;
+  }
+  summary {
+    --lt: rgb(255 255 255 / 0.2);
+    --dk: rgb(0 0 0 / 0.5);
     display: flex;
-    border: 2px solid #000;
-    background: var(--panel-2);
-  }
-  a {
-    display: grid;
-    place-items: center;
-    min-width: 34px;
-    min-height: 36px;
-    padding: 0 6px;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s2);
+    min-width: 64px;
+    height: 44px;
+    padding: 0 10px;
+    list-style: none;
+    cursor: pointer;
     font-family: var(--font-mono), monospace;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 700;
-    text-decoration: none;
-    color: var(--text-2);
-  }
-  a:hover {
     color: var(--text);
+    background: var(--panel-2);
+    border: 2px solid #000;
+    box-shadow:
+      inset 3px 3px 0 var(--lt),
+      inset -3px -3px 0 var(--dk);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:active {
+    box-shadow:
+      inset 3px 3px 0 var(--dk),
+      inset -3px -3px 0 var(--lt);
+  }
+  .langs[open] summary {
     background: var(--portal);
   }
+  .langs[open] .arrow {
+    color: var(--emerald);
+    rotate: 180deg;
+  }
+  ul {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 176px;
+    background: var(--panel-2);
+    border: 2px solid #000;
+    box-shadow: 0 4px 0 rgb(0 0 0 / 0.45);
+  }
+  li + li {
+    border-top: 2px solid #000;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    min-height: 46px;
+    padding: 0 var(--s3);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--text);
+  }
+  a svg {
+    flex: none;
+    visibility: hidden;
+  }
   a[aria-current] {
-    color: var(--bg);
-    background: var(--emerald);
+    color: var(--emerald);
+    background: var(--bg);
+  }
+  a[aria-current] svg {
+    visibility: visible;
+  }
+  @media (hover: hover) {
+    summary:hover {
+      background: var(--portal);
+    }
+    a:hover {
+      color: var(--text);
+      background: var(--portal);
+    }
   }
   a:focus-visible {
     outline: 2px solid var(--text);
-    outline-offset: -2px;
+    outline-offset: -4px;
+  }
+  @media (max-width: 1023px) {
+    /* висота кнопки меню поруч */
+    summary {
+      height: 48px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .arrow {
+      transition: rotate 160ms steps(4, jump-end);
+    }
+    .langs[open] ul {
+      animation: lang-drop 160ms steps(4, jump-end) both;
+    }
+  }
+  @keyframes lang-drop {
+    from {
+      opacity: 0;
+      translate: 0 -8px;
+    }
   }
 </style>

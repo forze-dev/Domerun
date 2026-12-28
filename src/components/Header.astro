@@ -35,7 +35,6 @@ const path = basePath(Astro.url.pathname);
             <a href={item.href} style={`--i:${i}`} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
           ))}
           <a href="/#start" class="accent" style={`--i:${NAV.length}`}>Як зайти</a>
-          <div class="menu-langs"><LangSwitch /></div>
         </nav>
         </div>
       </details>
@@ -99,7 +98,8 @@ const path = basePath(Astro.url.pathname);
       if (!menu.open) return;
       if (e.key === 'Escape') return close(true);
       if (e.key !== 'Tab') return;
-      const items = [...document.querySelectorAll<HTMLElement>('.header .home'), summary, ...menu.querySelectorAll<HTMLElement>('.overlay a')];
+      const top = document.querySelectorAll<HTMLElement>('.header .home, .header .langs summary, .header .langs[open] a');
+      const items = [...top, summary, ...menu.querySelectorAll<HTMLElement>('.overlay a')];
       const i = items.indexOf(document.activeElement as HTMLElement);
       e.preventDefault();
       items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
@@ -164,15 +164,6 @@ const path = basePath(Astro.url.pathname);
     display: flex;
     align-items: center;
     gap: var(--s2);
-  }
-  .menu-langs {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--s2);
-  }
-  .menu-langs :global(a) {
-    min-width: 56px;
-    min-height: 44px;
   }
   .mobile {
     display: none;
@@ -352,7 +343,7 @@ const path = basePath(Astro.url.pathname);
       display: none;
     }
   }
-  /* три мови: довші пункти меню en і ru на вузькому десктопі та перемикач на 320 px */
+  /* довші пункти меню en і ru на вузькому десктопі; тісний ряд на 320 px */
   .cta {
     white-space: nowrap;
   }
@@ -365,10 +356,6 @@ const path = basePath(Astro.url.pathname);
     .row,
     .actions {
       gap: 6px;
-    }
-    .actions > :global(.langs a) {
-      min-width: 26px;
-      padding: 0 2px;
     }
   }
 

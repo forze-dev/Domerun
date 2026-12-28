@@ -9,7 +9,7 @@ import { getUpdates, isoDate } from './updates';
 import { getEventGroups } from './events';
 import { tr, localizeHref } from '../i18n/engine.mjs';
 import { anchorsOf } from '../i18n/anchors';
-import { withLang, TRANSLATED, LANG_NAME } from '../i18n/config.mjs';
+import { withLang, LANGS, LANG_NAME } from '../i18n/config.mjs';
 
 export async function buildLlms(site: URL, full: boolean, lang = 'uk'): Promise<string> {
   const anchors = await anchorsOf(lang);
@@ -58,7 +58,7 @@ export async function buildLlms(site: URL, full: boolean, lang = 'uk'): Promise<
       `${page('Оновлення', '/updates', 'історія версій сервера')} ([RSS](${abs('/updates/rss.xml')}))`,
       page('Події', '/events', 'дати, правила й нагороди подій сервера'),
       page('Повний текст сайту для LLM', '/llms-full.txt', 'FAQ, усі статті вікі й оновлення одним файлом'),
-      ...TRANSLATED.concat('uk').filter((l) => l !== lang).map((l) => `- [${LANG_NAME[l as keyof typeof LANG_NAME]}](${new URL(withLang('/llms.txt', l), site).href})`),
+      ...LANGS.filter((l) => l !== lang).map((l) => `- [${LANG_NAME[l as keyof typeof LANG_NAME]}](${new URL(withLang('/llms.txt', l), site).href})`),
       '',
     );
     for (const s of SECTIONS) {
