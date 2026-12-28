@@ -21,7 +21,7 @@ The game has two different currencies. **Raid coins** only exist inside a raid a
 | [Bar quest](/wiki/run/bar-quests) | 10, 20 or 30 | everyone who completed their quest |
 | [Slot machine](/wiki/run/bar-slots) prize | 25, 40 or 100 | whoever spun |
 | Mobs from [TikTok LIVE gifts](/wiki/start/tiktok-live#монети-за-мобів-від-подарунків) | the same as for regular ones, big boss 100 / 150 / 200 | the same as for regular ones |
-| Double coin | 5% chance per Luck level, up to 25% | on a kill |
+| Double coin | 5% chance per Luck level, up to 15% | on a kill |
 
 ## Raid levels
 

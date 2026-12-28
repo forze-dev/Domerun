@@ -20,7 +20,7 @@ Hearts are shown as icons in the right panel and on screen. Each broken heart co
 |---|---|
 | Entering a [safe zone](/wiki/run/safe-zones) | HP to full |
 | Medkit | 10 HP over a second (you’re slowed meanwhile); medkits come from the stand (1 to 5 depending on its level), and you can carry up to 6 in a raid; works from your hand from any slot, Q passes it to a teammate |
-| Vigor trait | raises max HP and heals slowly (½ heart every 10 s on the first level, every 6 s on the third) |
+| Vigor trait | raises max HP and heals slowly (½ heart every 10 s on the first level, every 8 s on the third) |
 | Level boss drop | one life: restores a lost heart, if you have one |
 | Well in a room | 10 HP to everyone nearby, once |
 | Little heart from a room boss | 1–2 HP when your HP isn’t full |
