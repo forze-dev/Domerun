@@ -1,5 +1,5 @@
 {
- "version": "0.17.0",
+ "version": "0.17.1",
  "mobDamageScale": 0.5,
  "weapons": [
   {
@@ -1304,7 +1304,7 @@
    "firstRoom": 1,
    "hpBase": 14,
    "dmgBase": 2,
-   "speedBps": 5,
+   "speedBps": 4.2,
    "attack": "melee_leap",
    "attackRange": 1.5,
    "attackCdS": 1.2,
