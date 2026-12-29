@@ -6,7 +6,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Kicker from '../../components/Kicker.astro';
 import Gem from '../../components/shop/Gem.astro';
-import { SHOP } from '../../config';
+import { DEV_TG, SHOP } from '../../config';
 import keyArt from '../../assets/shop/key.png';
 import caseArt from '../../assets/shop/case.png';
 import { langPaths } from '../../i18n/config.mjs';
@@ -80,12 +80,15 @@ const text = {
               <span class="sr-only" id="copy-status" aria-live="polite"></span>
             </div>
             <p class="fine">Не підставився? Скопіюй нік і встав у коментар сам.</p>
-            <p class="warn">Рубіни отримає той, чий нік у коментарі. Без ніка або з помилкою платіж доведеться розбирати вручну: напиши <a href="https://t.me/forzeoldgg" rel="noopener">@forzeoldgg</a></p>
           </section>
 
           <section class="step" aria-labelledby="step-3">
             <h2 id="step-3"><span class="num mono" aria-hidden="true">3</span>Оплати</h2>
             <p class="line"><span>Переказати</span> <strong class="mono"><span id="total">{SHOP.amount}</span> грн</strong></p>
+            <div class="help">
+              <p><strong>Твій банк не дає написати коментар?</strong> Плати без нього й напиши в Telegram <a href={`https://t.me/${DEV_TG}`} rel="noopener">@{DEV_TG}</a>: свій нік, суму й час оплати. Рубіни зарахуємо вручну.</p>
+              <p>Помилився в ніку? Напиши туди ж: рубіни отримує той, чий нік у коментарі.</p>
+            </div>
             <a class="pay" id="pay" href={SHOP.jarUrl || undefined} target="_blank" rel="noopener noreferrer" hidden={!SHOP.jarUrl}><span>Оплатити</span></a>
             <button type="button" class="pay" id="pay-off" disabled hidden={Boolean(SHOP.jarUrl)}><span>Оплата ще не працює</span></button>
             <p class="fine">Відкриється Банка monobank у новій вкладці. Рубіни прийдуть у гру самі за кілька хвилин.</p>
@@ -294,6 +297,26 @@ const text = {
   .warn {
     color: var(--text-2);
     font-size: 0.9375rem;
+  }
+  /* банк без коментаря або помилка в ніку: помітно, перед кнопкою оплати */
+  .help {
+    display: grid;
+    gap: var(--s2);
+    padding: var(--s3) var(--s4);
+    border-left: 4px solid var(--gold);
+    background: rgb(250 195 36 / 0.1);
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .help strong {
+    display: block;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+  .help a {
+    color: var(--text);
+    font-weight: 650;
   }
   .line {
     display: flex;
