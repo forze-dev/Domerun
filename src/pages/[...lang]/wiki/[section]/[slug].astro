@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { render } from 'astro:content';
 import WikiShell from '../../../../components/wiki/WikiShell.astro';
 import WikiBlocks from '../../../../components/wiki/WikiBlocks.astro';
@@ -26,6 +27,8 @@ export async function getStaticPaths() {
   return paths.flat();
 }
 
+const caseArts = import.meta.glob<ImageMetadata>('../../../../assets/cases/*/case.png', { eager: true, import: 'default' });
+
 const lang = langOf(Astro.url.pathname);
 const { entry } = Astro.props as { entry: WikiEntry };
 const { Content, headings } = await render(entry);
@@ -37,6 +40,9 @@ const i = all.findIndex((e) => e.id === entry.id);
 const prev = all[i - 1];
 const next = all[i + 1];
 const url = urlOf(entry);
+const caseArt = d.kind === 'case' ? caseArts[`../../../../assets/cases/${d.ref}/case.png`] : undefined;
+// скіни кейсів для цього ствола: посилання зі сторінки зброї
+const gunSkins = d.kind === 'weapon' ? data.cases.list.flatMap((c) => c.skins.filter((s) => s.weapon === d.ref).map((s) => ({ set: c.id, name: s.nameUk }))) : [];
 const title = titleOf(entry);
 const description = descOf(entry);
 // Назви зброї, мобів і босів самі по собі короткі: додаємо, що це, щоб заголовок у видачі був змістовним.
@@ -219,6 +225,8 @@ if (d.kind === 'weapon' && d.ref) {
 
   {spec && <SpecCard {...spec} />}
 
+  {caseArt && <img class="case-art" src={caseArt.src} width="256" height="176" alt={`Кейс «${data.cases.list.find((c) => c.id === d.ref)!.nameUk}»`} />}
+
   {entry.id === 'mobs/elites' && (
     <div class="elite-art">
       {cards.filter((c) => c.group === 'elite' && c.art.img).map((c) => (
@@ -234,7 +242,14 @@ if (d.kind === 'weapon' && d.ref) {
     <Content />
   </article>
 
-  {d.blocks.length > 0 && <WikiBlocks ids={d.blocks} bossRef={d.ref} />}
+  {gunSkins.length > 0 && (
+    <p class="gun-skins">
+      <span>Скін із кейса:</span>
+      {gunSkins.map((s) => <a href={`/wiki/cases/${s.set}`}>{s.name}</a>)}
+    </p>
+  )}
+
+  {d.blocks.length > 0 && <WikiBlocks ids={d.blocks} refId={d.ref} />}
 
   <p class="wk-src">Числа взяті з балансу гри (версія {data.version}) і оновлюються разом із грою.</p>
 
@@ -245,6 +260,19 @@ if (d.kind === 'weapon' && d.ref) {
 </WikiShell>
 
 <style>
+  .case-art {
+    display: block;
+    width: min(100%, 256px);
+    height: auto;
+    margin: 0 auto var(--s5);
+    image-rendering: pixelated;
+  }
+  .gun-skins {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+    margin-block: var(--s5);
+  }
   .elite-art {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 340px));

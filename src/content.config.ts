@@ -55,10 +55,10 @@ const wiki = defineCollection({
     /** Для зброї й мобів не пишеться: бере назву й опис із src/data/wiki.json */
     title: z.string().optional(),
     description: z.string().optional(),
-    section: z.enum(['start', 'run', 'island', 'weapons', 'mobs', 'bosses', 'party']),
+    section: z.enum(['start', 'run', 'island', 'weapons', 'cases', 'mobs', 'bosses', 'party']),
     order: z.number().default(100),
-    kind: z.enum(['article', 'weapon', 'mob', 'boss', 'table']).default('article'),
-    /** id зброї або моба в wiki.json */
+    kind: z.enum(['article', 'weapon', 'mob', 'boss', 'table', 'case']).default('article'),
+    /** id зброї, моба чи кейса в wiki.json */
     ref: z.string().optional(),
     /** Блоки з числами з гри, які шаблон виводить після тексту */
     blocks: z.array(z.string()).default([]),

@@ -33,7 +33,7 @@ Place the Gunsmith Table and open it. Put the part into its own cell and lay the
 
 A new gun comes with **one full magazine**. It has no upgrades.
 
-If a skin for that gun is equipped in your Inventory, the new gun comes out already wearing it. While it’s with you the skin is on it; in other hands it stays for [2 more hours](/wiki/island/cases#скін-на-зброї-2-години).
+If a skin for that gun is equipped in your Inventory, the new gun comes out already wearing it. While it’s with you the skin is on it; in other hands it stays for [2 more hours](/wiki/cases/overview#скін-на-зброї-2-години).
 
 ## Step 5. Make ammo
 

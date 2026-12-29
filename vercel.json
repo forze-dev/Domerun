@@ -3,6 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/wiki/island/cases", "destination": "/wiki/cases/overview", "statusCode": 301 },
+    { "source": "/:lang(en|ru)/wiki/island/cases", "destination": "/:lang/wiki/cases/overview", "statusCode": 301 },
     {
       "source": "/(.*)",
       "has": [

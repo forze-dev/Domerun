@@ -116,14 +116,14 @@ const data = {
       Object.entries({ ...level.blocks, ...level.crops, ...level.columns, ...level.mobs, ...level.animals, ...level.actions, LOG: level.logs }).map(([k, v]) => [k, v / 2]),
     ),
   },
-  // 0.20.0: кейси. Легендарні скіни на сайт не копіюються взагалі: для гравців це таємниця.
+  // 0.20.0: кейси. На сайт ідуть лише ці рідкості: інших скінів і їхніх шансів тут не має бути взагалі.
   cases: {
-    rules: pick(cases.rules, ['purpleStart', 'purpleStep', 'redStart', 'redStep', 'goldStart', 'goldStep', 'maxUps']),
+    rules: pick(cases.rules, ['purpleStart', 'purpleStep', 'redStart', 'redStep', 'maxUps']),
     calendarFrom: cases.calendarFrom,
     list: cases.cases.map((c) => ({
       id: c.id,
       nameUk: c.nameUk,
-      skins: skins.filter((s) => s.set === c.id && s.rarity !== 'legendary').map((s) => ({ id: s.id, weapon: s.weapon, rarity: s.rarity, nameUk: s.name.uk })),
+      skins: skins.filter((s) => s.set === c.id && ['common', 'rare', 'epic'].includes(s.rarity)).map((s) => ({ id: s.id, weapon: s.weapon, rarity: s.rarity, nameUk: s.name.uk })),
     })),
   },
   mines: {

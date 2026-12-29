@@ -35,4 +35,4 @@ Blocks, harvest, mobs, animals, fishing, the furnace and trading give experience
 
 ## A case for a level
 
-A new level can bring a [case with skins](/wiki/island/cases), but no more than one per calendar month.
+A new level can bring a [case with skins](/wiki/cases/overview), no more than one per calendar month, and with VIP no more than one a week.

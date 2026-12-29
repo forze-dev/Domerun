@@ -4342,8 +4342,6 @@
    "purpleStep": 0.05,
    "redStart": 0.05,
    "redStep": 0.02,
-   "goldStart": 0.01,
-   "goldStep": 0.01,
    "maxUps": 9
   },
   "calendarFrom": "2027-01",

@@ -36,7 +36,7 @@ After the exchange the skin is equipped automatically. From then on you manage i
 
 - A skin only changes the look. Damage, fire rate and ammo stay the same.
 - It’s yours forever, even after January 14.
-- An equipped skin is on all your guns of that kind. If a gun leaves your inventory, the skin stays on it for 2 more hours: [a skin on a gun](/wiki/island/cases#скін-на-зброї-2-години).
+- An equipped skin is on all your guns of that kind. If a gun leaves your inventory, the skin stays on it for 2 more hours: [a skin on a gun](/wiki/cases/overview#скін-на-зброї-2-години).
 
 ## After January 14
 

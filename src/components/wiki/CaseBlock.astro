@@ -1,0 +1,257 @@
+---
+// Блоки вікі про кейси: список кейсів і скіни одного кейса з 3D-вітриною. Усе з даних (wiki.json, асети scripts/render_case_skins.py),
+// тож новий кейс тут коду не потребує. Без JS і без WebGL лишаються плоскі картинки з назвами.
+import type { ImageMetadata } from 'astro';
+import { data, pct, weaponUrl } from '../../lib/wiki';
+
+interface Props {
+  id: 'case-list' | 'case-skins';
+  /** id кейса (frontmatter `ref`), для case-skins */
+  caseId?: string;
+}
+const { id, caseId } = Astro.props;
+
+const art = import.meta.glob<ImageMetadata>('../../assets/cases/*/*.png', { eager: true, import: 'default' });
+const artOf = (set: string, name: string) => {
+  const f = art[`../../assets/cases/${set}/${name}.png`];
+  if (!f) throw new Error(`Немає картинки кейса ${set}/${name}`);
+  return f;
+};
+const rules = data.cases.rules;
+const RARITY = [
+  { id: 'common', one: 'Звичайний', many: 'Звичайні', note: 'Кожне відкриття дає один із них, без повторів, поки не випадуть усі.', chance: 'один із кожного відкриття' },
+  { id: 'rare', one: 'Рідкісний', many: 'Рідкісні', note: `Шанс на старті ${pct(rules.purpleStart)}, росте, поки не випаде.`, chance: `шанс ${pct(rules.purpleStart)}, росте до ${pct(rules.purpleStart + rules.maxUps * rules.purpleStep)}` },
+  { id: 'epic', one: 'Епічний', many: 'Епічні', note: `Шанс на старті ${pct(rules.redStart)}, росте, поки не випаде.`, chance: `шанс ${pct(rules.redStart)}, росте до ${pct(rules.redStart + rules.maxUps * rules.redStep)}` },
+];
+const gunName = (weapon: string) => data.weapons.find((w) => w.id === weapon)!.nameUk;
+const one = id === 'case-skins' ? data.cases.list.find((c) => c.id === caseId) : undefined;
+if (id === 'case-skins' && !one) throw new Error(`wiki: немає кейса ${caseId}`);
+const groups = one ? RARITY.map((r) => ({ ...r, skins: one.skins.filter((s) => s.rarity === r.id) })).filter((g) => g.skins.length) : [];
+const first = groups[0]?.skins[0];
+---
+
+{id === 'case-list' && (
+  <ul class="cases" role="list">
+    {data.cases.list.map((c) => (
+      <li>
+        <a href={`/wiki/cases/${c.id}`}>
+          <img src={artOf(c.id, 'case').src} width="128" height="88" alt="" loading="lazy" decoding="async" />
+          <span><strong>Кейс «{c.nameUk}»</strong><span>Скіни й шанси</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+{one && first && (
+  <div class="show">
+    <div class="stage" data-stage data-base={`/cases/${one.id}`}>
+      <div class="glass">
+        <img src={artOf(one.id, first.id).src} width="256" height="176" alt={`Скін «${first.nameUk}»`} data-still />
+        <canvas data-gl hidden tabindex="0" role="img" aria-label="3D-модель скіна, крути стрілками вліво й вправо"></canvas>
+      </div>
+      <p class={`plate cs-${first.rarity}`} data-plate aria-live="polite">
+        <strong data-t-name>{first.nameUk}</strong>
+        <span data-t-gun>{gunName(first.weapon)}</span>
+        <span class="rar"><span data-t-rar>{RARITY[0].one}</span>: <span data-t-chance>{RARITY[0].chance}</span></span>
+      </p>
+    </div>
+
+    {groups.map((g) => (
+      <div class={`group cs-${g.id}`} data-group={g.id}>
+        <h3>{g.many}</h3>
+        <p class="note">{g.note}</p>
+        <span hidden data-one>{g.one}</span>
+        <span hidden data-chance>{g.chance}</span>
+        <ul role="list">
+          {g.skins.map((s) => (
+            <li>
+              <button type="button" data-pick data-gun={s.weapon} data-skin={s.id} aria-pressed={s.id === first.id ? 'true' : 'false'}>
+                <img src={artOf(one.id, s.id).src} width="256" height="176" alt={`Скін «${s.nameUk}»`} loading="lazy" decoding="async" />
+                <b>{s.nameUk}</b>
+              </button>
+              <a href={weaponUrl(s.weapon)}>{gunName(s.weapon)}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+)}
+
+<script>
+  import '../../scripts/case-stage';
+</script>
+
+<style>
+  img {
+    image-rendering: pixelated;
+  }
+  .cs-common { --rar: #b9b9c6; }
+  .cs-rare { --rar: #a970ff; }
+  .cs-epic { --rar: #ff5d5d; }
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: var(--s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cases a {
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+    padding: var(--s3) var(--s4);
+    background: var(--panel);
+    border: 2px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .cases a:hover {
+    border-color: var(--emerald);
+  }
+  .cases a > span {
+    display: grid;
+    gap: 2px;
+  }
+  .cases a > span > span {
+    color: var(--text-2);
+    font-size: var(--fs-small);
+  }
+
+  /* вітрина тримається зверху, поки гортаєш картки */
+  .stage {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 5;
+    margin-bottom: var(--s5);
+    background: var(--panel);
+    border: 2px solid var(--line);
+    box-shadow: 0 12px 24px rgb(5 3 16 / 0.5);
+  }
+  .glass {
+    position: relative;
+    height: clamp(200px, 36svh, 340px);
+    overflow: clip;
+    background:
+      radial-gradient(60% 60% at 50% 46%, rgb(190 170 255 / 0.28), transparent),
+      linear-gradient(rgb(255 255 255 / 0.05) 2px, transparent 2px) 0 0 / 28px 28px,
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 2px, transparent 2px) 0 0 / 28px 28px;
+  }
+  .glass img,
+  .glass canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .glass img {
+    padding: var(--s5);
+  }
+  .glass canvas {
+    cursor: grab;
+    touch-action: pan-y; /* вертикальний рух пальцем гортає сторінку, горизонтальний крутить */
+  }
+  .glass canvas:active {
+    cursor: grabbing;
+  }
+  .glass [hidden] {
+    display: none;
+  }
+  .plate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px var(--s4);
+    margin: 0;
+    padding: var(--s2) var(--s3);
+    border-top: 3px solid var(--rar);
+    text-align: center;
+  }
+  .plate strong {
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.25rem;
+    color: var(--rar);
+  }
+  .plate span {
+    color: var(--text-2);
+    font-size: var(--fs-small);
+  }
+
+  .group {
+    margin-top: var(--s5);
+  }
+  .group h3 {
+    margin: 0;
+    color: var(--rar);
+    font-size: 1.125rem;
+  }
+  .note {
+    margin: 2px 0 var(--s3);
+    color: var(--text-2);
+    font-size: var(--fs-small);
+  }
+  .group ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .group li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    min-width: 0;
+    border: 2px solid var(--rar);
+    background: color-mix(in srgb, var(--rar) 10%, transparent);
+    text-align: center;
+    overflow-wrap: anywhere;
+    scroll-margin-top: calc(var(--header-h) + 340px);
+  }
+  .group button {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    width: 100%;
+    padding: var(--s3) var(--s2) var(--s1);
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .group button[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--rar) 25%, transparent);
+  }
+  .group button img {
+    width: 100%;
+    max-width: 192px;
+    height: auto;
+  }
+  .group li > a {
+    padding: 4px var(--s2) var(--s2);
+    font-size: var(--fs-small);
+  }
+  @media (max-width: 560px) {
+    .group ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .glass {
+      height: 220px;
+    }
+    .glass img {
+      padding: var(--s3);
+    }
+  }
+  @media (max-height: 640px) {
+    .stage {
+      position: static;
+    }
+  }
+</style>

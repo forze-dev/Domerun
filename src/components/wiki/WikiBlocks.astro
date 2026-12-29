@@ -5,14 +5,15 @@ import {
   data, BLOCK_TITLES, blockSlug, CATEGORY, CATEGORY_PLURAL, FIRE_MODE, fmt, pct, mmss, dps, sustainedDps, gunImg, weaponUrl, bossHp,
 } from '../../lib/wiki';
 import Bestiary from './Bestiary.astro';
+import CaseBlock from './CaseBlock.astro';
 import { bigRows, miniRows, bigPhases, bigHp, miniHp, escortHp, LEVELS as BL, MINI_PLACES, fmtInt, BIG } from '../../lib/bosses';
 
 interface Props {
   ids: string[];
-  /** id боса зі статті (frontmatter `ref`), для блоку boss-skills */
-  bossRef?: string;
+  /** `ref` зі статті: id боса (boss-skills) чи кейса (case-skins) */
+  refId?: string;
 }
-const { ids, bossRef } = Astro.props;
+const { ids, refId } = Astro.props;
 const cfg = data.config;
 const CAT_ORDER = Object.keys(CATEGORY);
 // Порядок у weapons.json не збігається з порядком класів (ПП додані в кінець), тому сортуємо за класом; усередині класу порядок файлу.
@@ -37,18 +38,13 @@ const FOOD: Record<string, string> = {
 };
 const range = (a: number, b: number) => (a === b ? String(a) : `${a}–${b}`);
 
-// 0.20.0: кейс і рівень. Картинки скінів з гри; легендарних тут нема: замість них одна картка «?».
-const skinArt = import.meta.glob<ImageMetadata>('../../assets/cases/sands/*.png', { eager: true, import: 'default' });
-const artOf = (id: string) => skinArt[`../../assets/cases/sands/${id}.png`];
-const sandsCase = data.cases.list.find((c) => c.id === 'sands')!;
+// 0.20.0: шанси кейса (скіни й вітрина в CaseBlock.astro) і рівень.
 const odds = data.cases.rules;
 const CASE_RARITY = [
-  { id: 'common', name: 'Звичайна', chance: null },
-  { id: 'rare', name: 'Рідкісна', chance: { start: odds.purpleStart, step: odds.purpleStep } },
-  { id: 'epic', name: 'Епічна', chance: { start: odds.redStart, step: odds.redStep } },
-  { id: 'legendary', name: 'Легендарна', chance: { start: odds.goldStart, step: odds.goldStep } },
+  { name: 'Звичайна', chance: null },
+  { name: 'Рідкісна', chance: { start: odds.purpleStart, step: odds.purpleStep } },
+  { name: 'Епічна', chance: { start: odds.redStart, step: odds.redStep } },
 ];
-const rarity = (id: string) => CASE_RARITY.find((r) => r.id === id)!;
 const xpLevel = data.level;
 const needXp = (n: number) => xpLevel.base + xpLevel.step * n;
 const thousands = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
@@ -851,48 +847,32 @@ const phaseRow = (b: typeof gol) =>
           </div>
         </div>
       )}
-      {id === 'case-sands' && (
-        <>
-          <ul class="cs-grid">
-            {sandsCase.skins.map((s) => (
-              <li class={`cs-card cs-${s.rarity}`}>
-                <img src={artOf(s.id).src} width="256" height="176" alt={`Скін «${s.nameUk}»`} loading="lazy" decoding="async" />
-                <b>{s.nameUk}</b>
-                <span><a href={weaponUrl(s.weapon)}>{data.weapons.find((w) => w.id === s.weapon)!.nameUk}</a></span>
-                <span class="cs-rar">{rarity(s.rarity).name}</span>
-              </li>
-            ))}
-            <li class="cs-card cs-legendary">
-              <span class="cs-q" aria-hidden="true">?</span>
-              <b>Таємний легендарний скін</b>
-              <span>Побачиш, коли випаде</span>
-              <span class="cs-rar">{rarity('legendary').name}</span>
-            </li>
-          </ul>
-          <div class="hud cs-fit">
-            <div class="hud-scroll" tabindex="0" role="region" aria-label="Шанси кейса, таблиця">
-              <table>
-                <thead><tr><th scope="col">Рідкість</th><th scope="col" class="n">На старті</th><th scope="col" class="n">За відкриття без неї</th><th scope="col" class="n">Найбільше</th></tr></thead>
-                <tbody>
-                  {CASE_RARITY.map((r) => (
-                    <tr>
-                      <th scope="row">{r.name}</th>
-                      {r.chance ? (
-                        <>
-                          <td class="n">{pct(r.chance.start)}</td>
-                          <td class="n">+{pct(r.chance.step)}</td>
-                          <td class="n gold">{pct(r.chance.start + odds.maxUps * r.chance.step)}</td>
-                        </>
-                      ) : (
-                        <td class="wrap" colspan="3">1 скін із кожного відкриття</td>
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+      {(id === 'case-list' || id === 'case-skins') && <CaseBlock id={id} caseId={refId} />}
+
+      {id === 'case-odds' && (
+        <div class="hud cs-fit">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Шанси кейса, таблиця">
+            <table>
+              <thead><tr><th scope="col">Рідкість</th><th scope="col" class="n">На старті</th><th scope="col" class="n">За відкриття без неї</th><th scope="col" class="n">Найбільше</th></tr></thead>
+              <tbody>
+                {CASE_RARITY.map((r) => (
+                  <tr>
+                    <th scope="row">{r.name}</th>
+                    {r.chance ? (
+                      <>
+                        <td class="n">{pct(r.chance.start)}</td>
+                        <td class="n">+{pct(r.chance.step)}</td>
+                        <td class="n gold">{pct(r.chance.start + odds.maxUps * r.chance.step)}</td>
+                      </>
+                    ) : (
+                      <td class="wrap" colspan="3">1 скін із кожного відкриття</td>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </>
+        </div>
       )}
 
       {id === 'level-steps' && (
@@ -1106,24 +1086,24 @@ const phaseRow = (b: typeof gol) =>
         </div>
       )}
 
-      {id === 'boss-skills' && bossRef && (
+      {id === 'boss-skills' && refId && (
         <div class="hud">
           <div class="hud-scroll" tabindex="0" role="region" aria-label="Вміння боса, таблиця">
             <table>
               <thead><tr><th scope="col">Вміння</th><th scope="col" class="n">Шкода</th><th scope="col">Параметри</th><th scope="col" class="n">Перезарядка, с</th></tr></thead>
               <tbody>
-                {(bigRows(bossRef).length ? bigRows(bossRef) : miniRows(bossRef)).map((r) => (
+                {(bigRows(refId).length ? bigRows(refId) : miniRows(refId)).map((r) => (
                   <tr><th scope="row">{r.name}</th><td class="n">{r.dmg}</td><td class="wrap">{r.text}</td><td class="n">{r.cd}</td></tr>
                 ))}
               </tbody>
             </table>
           </div>
-          {bigPhases(bossRef).length > 0 && (
+          {bigPhases(refId).length > 0 && (
             <div class="hud-scroll" tabindex="0" role="region" aria-label="Фази боса, таблиця">
               <table>
                 <thead><tr><th scope="col">Фаза</th><th scope="col" class="n">HP боса</th><th scope="col">Вміння</th><th scope="col" class="n">Швидкість</th><th scope="col" class="n">Перезарядки</th></tr></thead>
                 <tbody>
-                  {bigPhases(bossRef).map((p) => (
+                  {bigPhases(refId).map((p) => (
                     <tr><th scope="row">{p.phase}</th><td class="n">{p.range}</td><td class="wrap">{p.attacks}</td><td class="n">x{p.speed}</td><td class="n">x{p.cd}</td></tr>
                   ))}
                 </tbody>
@@ -1132,7 +1112,7 @@ const phaseRow = (b: typeof gol) =>
           )}
           <p class="hud-note">
             Шкода в одиницях HP гравця (у гравця {cfg.playerBaseHp} HP; смертельний удар розбиває серце).
-            {bigRows(bossRef).length > 0 ? ` У великого боса шкода росте з рівнем рейду: x${fmt(cfg.raidDmgMult1, 1)} … x${fmt(cfg.raidDmgMult3, 1)}.` : ''}
+            {bigRows(refId).length > 0 ? ` У великого боса шкода росте з рівнем рейду: x${fmt(cfg.raidDmgMult1, 1)} … x${fmt(cfg.raidDmgMult3, 1)}.` : ''}
           </p>
         </div>
       )}
@@ -1195,56 +1175,6 @@ const phaseRow = (b: typeof gol) =>
   }
   .wk-two :global(.hud) {
     margin-block: 0;
-  }
-  .cs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s3);
-    margin: 0 0 var(--s5);
-    padding: 0;
-    list-style: none;
-  }
-  .cs-card {
-    --rar: #b9b9c6;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    margin: 0;
-    padding: var(--s3) var(--s2);
-    border: 2px solid var(--rar);
-    background: color-mix(in srgb, var(--rar) 10%, transparent);
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-  .cs-rare { --rar: #a970ff; }
-  .cs-epic { --rar: #ff5d5d; }
-  .cs-legendary { --rar: var(--gold); }
-  .cs-card img {
-    width: 100%;
-    max-width: 192px;
-    height: auto;
-    image-rendering: pixelated;
-  }
-  .cs-q {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    max-width: 192px;
-    aspect-ratio: 64 / 44;
-    font-size: clamp(2rem, 9vw, 4rem);
-    font-weight: 700;
-    color: var(--gold);
-  }
-  .cs-rar {
-    color: var(--rar);
-    font-size: 0.85em;
-  }
-  @media (max-width: 480px) {
-    .cs-card {
-      padding: var(--s2) 2px;
-      font-size: 0.8rem;
-    }
   }
   /* Таблиці кейса й рівня вміщаються в телефон: текст переноситься, а не їде вбік. */
   .cs-fit table {
