@@ -13,7 +13,7 @@ Just type in chat: there is nothing to switch. The tag before a name shows **whe
 | `[Raid]` | the player is in a raid |
 | `[PM]` | a private message |
 
-The nickname of a player with [VIP](/wiki/island/shop) is golden: in chat, private messages and TAB it has a VIP tag with a crown in front, and a crown above the head. Without the resource pack you see `[VIP]` instead of the crown.
+The nickname of a player with [VIP](/wiki/island/shop) is golden: in chat, private messages and TAB it has a crown and a tag without brackets in front: `VIP - nickname`. Above the head there is only the crown and the nickname. Without the resource pack the crown isn’t visible, just `VIP - nickname`.
 
 ## Who hears whom
 
