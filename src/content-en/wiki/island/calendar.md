@@ -39,4 +39,6 @@ Months are generated automatically. A week goes like this: coins, supplies, coin
 | 28 | 55 coins, 12 diamonds and 3 netherite ingots |
 | Last | **grand prize:** 120 coins, 2 totems, 16 diamonds and 4 netherite ingots |
 
+From January 2027 a [case with skins](/wiki/island/cases) comes with the grand prize: it goes straight to your Inventory.
+
 February works a bit differently: it has fewer days, and in a non-leap year the 28th is both the weekly and the grand reward.

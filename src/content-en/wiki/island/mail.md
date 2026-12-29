@@ -22,6 +22,7 @@ Mail is closed during a raid.
 | Voting bonus | those who voted for the New Year skins | 10 candies of each kind |
 | Daily quest | those who completed a daily quest and didn’t claim the reward before 05:00 | 10, 15 or 25 island coins |
 | Duel ticket | everyone who already had an account when 0.19.1 came out | 1 duel ticket |
+| A case for level | those who reached a new level, no more than one a month | 1 [case with skins](/wiki/island/cases) |
 
 Did you vote? Then you have two letters, 11 candies of each kind in total. What to spend them on: [Santa and candies](/wiki/island/did-moroz).
 

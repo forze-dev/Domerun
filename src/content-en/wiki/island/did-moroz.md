@@ -32,11 +32,11 @@ You can trade while visiting, too: you pay with your own candies. If everything 
 
 ## How to change or remove a skin
 
-After the exchange the skin is equipped automatically. From then on you manage it on the [tablet](/wiki/island/tablet): **“Inventory”** → **“Skins”**, with the “Equip” and “Unequip” buttons.
+After the exchange the skin is equipped automatically. From then on you manage it on the [tablet](/wiki/island/tablet): **“Inventory”**, click the skin, the “Equip” and “Unequip” buttons.
 
 - A skin only changes the look. Damage, fire rate and ammo stay the same.
 - It’s yours forever, even after January 14.
-- Since 0.16.0 the skin stays on the gun. A weapon gets its look when the game gives it to you: with your skin or without one. Hand it to a teammate, drop it or put it in the Stash, and the look doesn’t change. “Equip” and “Unequip” only repaint guns you received yourself.
+- An equipped skin is on all your guns of that kind. If a gun leaves your inventory, the skin stays on it for 2 more hours: [a skin on a gun](/wiki/island/cases#скін-на-зброї-2-години).
 
 ## After January 14
 
