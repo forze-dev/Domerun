@@ -599,7 +599,7 @@ const phaseRow = (b: typeof gol) =>
               </tbody>
             </table>
           </div>
-          <p class="hud-note">Купівля шахтаря: {mines.buyOverworld} монет для звичайної шахти, {mines.buySpecial} для особливої. Інтервал кожного рівня x{fmt(mines.overworldIntervalFactor)} від попереднього. Незер і Енд поки без шахтарів (множники цін x{mines.priceNetherMult} і x{mines.priceEndMult}, коли відкриються).</p>
+          <p class="hud-note">Найм: шахтар за {mines.buyOverworld} монет, ремісник за {mines.buySpecial}. Інтервал кожного рівня x{fmt(mines.overworldIntervalFactor)} від попереднього. Незер і Енд поки без шахтарів (множники цін x{mines.priceNetherMult} і x{mines.priceEndMult}, коли відкриються).</p>
         </div>
       )}
 
@@ -661,8 +661,8 @@ const phaseRow = (b: typeof gol) =>
       {id === 'mine-special' && (
         <div class="wk-two">
           <div class="hud">
-            <div class="hud-cap"><span>Особлива шахта</span><b>рівень 1 → 10</b></div>
-            <div class="hud-scroll" tabindex="0" role="region" aria-label="Особлива шахта, таблиця">
+            <div class="hud-cap"><span>Майстерня ремісника</span><b>рівень 1 → 10</b></div>
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Майстерня ремісника, таблиця">
               <table>
                 <thead><tr><th scope="col">Предмет</th><th scope="col" class="n">Кожні, хв (рівень 1)</th><th scope="col" class="n">Кожні, хв (рівень 10)</th></tr></thead>
                 <tbody>
@@ -674,8 +674,8 @@ const phaseRow = (b: typeof gol) =>
             </div>
           </div>
           <div class="hud">
-            <div class="hud-cap"><span>Речі за прокачку</span><b>особливі шахтарі</b></div>
-            <div class="hud-scroll" tabindex="0" role="region" aria-label="Речі за прокачку особливого шахтаря, таблиця">
+            <div class="hud-cap"><span>Речі за прокачку</span><b>ремісники</b></div>
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Речі за прокачку ремісника, таблиця">
               <table>
                 <thead><tr><th scope="col" class="n">Рівень</th>{Object.keys(mines.special).map((k) => <th scope="col">{SPECIAL[k]}</th>)}</tr></thead>
                 <tbody>
@@ -691,8 +691,8 @@ const phaseRow = (b: typeof gol) =>
             <p class="hud-note">Ціна в монетах і час такі самі, як у звичайного шахтаря (таблиця рівнів вище).</p>
           </div>
           <div class="hud">
-            <div class="hud-cap"><span>Їжа шахтаря</span><b>хвилин роботи</b></div>
-            <div class="hud-scroll" tabindex="0" role="region" aria-label="Їжа шахтаря, таблиця">
+            <div class="hud-cap"><span>Їжа шахтаря й ремісника</span><b>хвилин роботи</b></div>
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Їжа шахтаря й ремісника, таблиця">
               <table>
                 <thead><tr><th scope="col">Їжа</th><th scope="col" class="n">На скільки вистачає, хв</th></tr></thead>
                 <tbody>

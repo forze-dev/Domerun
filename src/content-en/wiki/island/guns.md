@@ -92,8 +92,8 @@ How many shots into the same block break it:
 
 ## What is protected
 
-**The temple, portals, mines and dome** can’t be broken by anything. Everything else on an island can be wrecked, **even while the owner is offline**: it’s enough to come [through the Nether](/wiki/island/overview#незер). The defense is simple: break your portal while you’re away.
+**The temple, portals, mines, workshop and dome** can’t be broken by anything. Everything else on an island can be wrecked, **even while the owner is offline**: it’s enough to come [through the Nether](/wiki/island/overview#незер). The defense is simple: break your portal while you’re away.
 
 ## Supplies on the island
 
-Medkits, grenades and Molotovs now work on islands and in the Nether: take one in your hand and use it the same way as in a raid. They are the same supplies that sit in your [Storage](/wiki/island/loadout#припаси-поза-рейдом) or come from the special mine. More about them: [Grenade and Molotov](/wiki/weapons/grenades).
+Medkits, grenades and Molotovs now work on islands and in the Nether: take one in your hand and use it the same way as in a raid. They are the same supplies that sit in your [Storage](/wiki/island/loadout#припаси-поза-рейдом) or come from the craftsman’s workshop. More about them: [Grenade and Molotov](/wiki/weapons/grenades).

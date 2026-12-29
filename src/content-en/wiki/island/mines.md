@@ -1,31 +1,31 @@
 ---
-title: "Mines and miners"
-description: "Domerun island miners: Mole, Wormwood, Temper and Ember. Hiring, upgrades to level 10, any food, what to dig at level 10. Prices and times in tables."
-keywords: [mine, miner, Mole, Wormwood, Temper, Ember, alchemist, gunsmith, demolitionist, mining, food, special mine, totem, chest, level, upgrade, what to dig]
+title: "Mine and craftsmen"
+description: "The miner and the craftsmen of a Domerun island: Mole, Wormwood, Temper and Ember. Hiring, upgrades to level 10, any food, what to dig at level 10. Prices and times in tables."
+keywords: [mine, miner, Mole, Wormwood, Temper, Ember, alchemist, gunsmith, demolitionist, craftsman, workshop, mining, food, totem, chest, level, upgrade, what to dig]
 ---
 
-There are four mine plots on your island. A miner (NPC) is hired for island coins, “digs” at the rock face and puts what he mines into a chest. He works even when you’re not on the server.
+Your island has mines and a craftsman’s workshop. The miner “digs” at the rock face, the craftsman works at his trade. Both are hired for island coins, put what they make into their own chest and keep working even when you’re not on the server.
 
 ## Who works here
 
-| Miner | Who he is | What he makes |
+| Name | Who he is | What he makes |
 |---|---|---|
-| Mole | regular mine miner | dirt, stone, wood, ore and other Overworld resources |
-| Wormwood | alchemist, special mine | medkits |
-| Temper | gunsmith, special mine | grenades |
-| Ember | demolitionist, special mine | Molotov cocktails |
+| Mole | miner | dirt, stone, wood, ore and other Overworld resources |
+| Wormwood | alchemist, craftsman | medkits |
+| Temper | gunsmith, craftsman | grenades |
+| Ember | demolitionist, craftsman | Molotov cocktails |
 
-You get **one special mine** per player, so only one of Wormwood, Temper and Ember works for you. The game decides which one: new players get whichever kind is currently the rarest, to keep the numbers even. The kind doesn’t change. There’s no separate “totem mine” since 0.16.0: whoever had it got one of the three kinds, and kept the level.
+You get **one craftsman** per player, so only one of Wormwood, Temper and Ember works for you. The game decides which one: new players get whichever trade is currently the rarest, to keep the numbers even. The trade doesn’t change. There’s no separate “totem mine” since 0.16.0: whoever had it got one of the three trades, and kept the level.
 
 The Nether and End plots have no miners yet: there’s a sign there: “A miner is coming soon”.
 
-## The miner window
+## The miner’s and the craftsman’s window
 
-The miner windows are new since 0.16.0.
+These windows are new since 0.16.0.
 
 - **Not hired yet:** a portrait, a few words about him and a **“Buy”** button.
-- **Hired:** a portrait, his state, **“Working”** or **“Resting”** (out of food), the **“Feed”** button, the “Speed”, “Eats”, “Digs” and “Chest” plates, and a level row with the **“Upgrade”** button.
-- **“Digs”** opens a plain-text page: what he does now and what gets added at level 10.
+- **Hired:** a portrait, his state, **“Working”** or **“Resting”** (out of food), the **“Feed”** button, the “Speed”, “Eats”, “Digs” (“Makes” for a craftsman) and “Chest” plates, and a level row with the **“Upgrade”** button.
+- **“Digs”** (**“Makes”**) opens a plain-text page: what he does now and what gets added at level 10.
 
 ## Upgrades
 
@@ -35,17 +35,17 @@ Since 0.16.0 a level doesn’t go up instantly. You need three things:
 2. **one item** from the list: a pickaxe, shovel, axe or something themed (tables below);
 3. **time**: from 1 minute for the first upgrade to 9 hours for the last.
 
-Press “Upgrade”: the “Upgrade” window opens with what will change and one slot. Keep the required item in your inventory and click it. The item and coins are taken once the upgrade starts. The miner won’t accept enchanted or renamed items.
+Press “Upgrade”: the “Upgrade” window opens with what will change and one slot. Keep the required item in your inventory and click it. The item and coins are taken once the upgrade starts. Neither the miner nor the craftsman accepts enchanted or renamed items.
 
-While upgrading, the miner keeps working at his old level, and the timer runs even without you. If you don’t want to wait, the **“Finish”** button completes the level at once: 1 coin per every 2 minutes left (rounded up, at least 1). You can upgrade both miners at the same time. Levels you already bought are kept, and no items are asked for them.
+While upgrading, the miner or craftsman keeps working at his old level, and the timer runs even without you. If you don’t want to wait, the **“Finish”** button completes the level at once: 1 coin per every 2 minutes left (rounded up, at least 1). You can upgrade the miner and the craftsman at the same time. Levels you already bought are kept, and no items are asked for them.
 
 ## Food
 
-A miner only works while he has food.
+The miner and the craftsman only work while they have food.
 
 - **He eats any Minecraft food.** Bread, potatoes, meat, fish, golden carrots and cake have their own values (table below), and since 0.16.0 they give twice as much time. Other food gives 4 minutes per hunger point it restores.
 - **“Feed”** takes food from your inventory: the simplest first, and no more than fits in the stock. It doesn’t touch golden apples, including enchanted ones. Bowls and bottles are returned.
-- **The food stock** has a cap that grows with level: from 4 hours at level one to 8 hours at level ten. A new miner starts hungry. Food above the cap isn’t lost.
+- **The food stock** has a cap that grows with level: from 4 hours at level one to 8 hours at level ten. A newly hired one starts hungry. Food above the cap isn’t lost.
 
 | Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -65,12 +65,12 @@ Instead of “Upgrade” you get the **“What to dig”** button: five rows, on
 - Clicking a slot with an item removes it. Another item of the same rarity replaces the old one, and that row’s timer starts over.
 - Gunpowder counts as epic here. You can’t pick Nether or End items, lava or obsidian.
 
-## Special mine
+## The craftsman’s workshop
 
 Medkits, grenades and Molotov cocktails all take the same time: **1 hour at level 1, 30 minutes at level 10**, with the time dropping evenly in between.
 
-**From level 10 every special miner also makes Totems of Undying**: 1 per 4 hours, alongside the main item. They share the same food.
+**From level 10 every craftsman also makes Totems of Undying**: 1 per 4 hours, alongside the main item. They share the same food.
 
-## The miner’s bottomless chest
+## The bottomless chest
 
-The chest has no space limit: everything the miner digs is kept, and identical items stack up. Open it from the “Chest” plate in the miner window or by right-clicking the chest block next to the mine. Items are laid out as real stacks: 76 Molotovs are 64 and 12 in two slots. A click picks up a stack onto the cursor, a right-click takes half, Shift+click moves it to your inventory, a number key puts it in the hotbar, and a **double-click gathers identical items from all pages and your inventory**. “Take all” takes everything, and whatever doesn’t fit stays in the chest. Only the island’s owner can open the chest.
+The chest has no space limit: everything the miner digs or the craftsman makes is kept, and identical items stack up. Open it from the “Chest” plate in his window or by right-clicking the chest block on his plot. Items are laid out as real stacks: 76 Molotovs are 64 and 12 in two slots. A click picks up a stack onto the cursor, a right-click takes half, Shift+click moves it to your inventory, a number key puts it in the hotbar, and a **double-click gathers identical items from all pages and your inventory**. “Take all” takes everything, and whatever doesn’t fit stays in the chest. Only the island’s owner can open the chest.

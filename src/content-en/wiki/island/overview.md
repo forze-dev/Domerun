@@ -1,10 +1,10 @@
 ---
 title: "Island: dome and temple"
-description: "Your own island in Domerun: a glass dome, a temple with three portals, four mine plots, a diamond vein and the freedom to build."
+description: "Your own island in Domerun: a glass dome, a temple with three portals, mines and a workshop, a diamond vein and the freedom to build."
 keywords: [island, dome, temple, building, home, protection, diamond vein, spawn, Nether portal]
 ---
 
-Every player has **their own island** in a shared world. It’s your home between raids: here you prepare your loadout, hire miners, trade and build.
+Every player has **their own island** in a shared world. It’s your home between raids: here you prepare your loadout, hire a miner and a craftsman, trade and build.
 
 ## Where the island is
 
@@ -14,7 +14,7 @@ Since 0.17.5 the islands hang in the sky above a real Minecraft world and stand 
 
 - **A glass dome** over the whole island (a hemisphere with a radius of 38 blocks). It can’t be broken.
 - **A 10×10 temple** with three portals on three walls and the entrance on the fourth. In the center stand the [Priest](/wiki/island/gunsmith) and the Storage, a chest with your raid rewards. The temple also holds an altar for boss heads. Each portal has a Loadout Stand next to it, and the first one also has the [Runestone](/wiki/run/skryzhal) on its other side.
-- **Four 4×4 mine plots**: the Overworld and Nether to the west, the End and the special mine to the east. More in [Mines and miners](/wiki/island/mines).
+- **Four 4×4 plots**: the Overworld and Nether mines to the west, the End mine and the craftsman’s workshop to the east. More in [Mine and craftsmen](/wiki/island/mines).
 - **A diamond vein** of 3–5 diamond ore blocks, buried at a random spot under the surface. It’s created once per island.
 - **The spawn point** on the side of the island opposite the temple.
 
@@ -26,10 +26,10 @@ Inside the dome you can break and place any blocks except:
 
 - the glass dome;
 - the temple;
-- the four mines;
+- the mines and the workshop;
 - one layer of blocks under and around them (a protective shell).
 
-Only the island’s owner can open the mine chests and the Storage (the temple chest). Guests you invite can also break and place blocks and use ordinary chests, but they have no access to the temple and mines: see [Island guests and invites](/wiki/island/guests).
+Only the island’s owner can open the miner’s and craftsman’s chests and the Storage (the temple chest). Guests you invite can also break and place blocks and use ordinary chests, but they have no access to the temple, mines and workshop: see [Island guests and invites](/wiki/island/guests).
 
 ## Nether
 
@@ -43,7 +43,7 @@ Portals work like this:
 - **The island portal and the Nether portal are a pair.** Break the last portal on your island and the one in the Nether disappears; light it again and it returns to the same spot. Break the portal in the Nether and every portal on the island goes out.
 - **You can’t break someone else’s portal,** on the island or in the Nether. Explosions don’t affect a lit portal either.
 - **You can reach someone else’s island without an invite**, even when the owner is offline. That’s a raid: ordinary chests can be looted and builds can be wrecked.
-- **The dome, temple, mines and stands are protected:** nobody can take the rewards from the Storage (the temple chest).
+- **The dome, temple, mines, workshop and stands are protected:** nobody can take the rewards from the Storage (the temple chest).
 - **Not only players go through the portal:** items, animals, mobs, minecarts and boats do too, riders included. They come out of the same portal as a player. If the island already has too many mobs or vehicles, new ones won’t get through. NPCs, raid items and the tablet don’t pass.
 - **Bullets and explosions break blocks.** With a [gun from the Gunsmith Table](/wiki/island/guns) a guest from the Nether can wreck your buildings, even while you’re offline.
 - **Protection: break your portal.** While no portal is lit on your island, no one else can get in. Once you’re back, rebuild and relight it. You can always get home yourself.

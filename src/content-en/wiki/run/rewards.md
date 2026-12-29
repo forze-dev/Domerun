@@ -10,9 +10,9 @@ For every raid boss and every cleared room you get island coins and resources. T
 
 The ranges for each room are in the table below. The reward includes:
 
-- **Island coins.** The island’s regular currency (miners, weapon parts, market). For every cleared room on **every** level: 4-5 for the first, 5-6 for the second, 6-7 for the third; 8-9 for the level boss. A level gives 23-27, the whole raid 69-81.
+- **Island coins.** The island’s regular currency (miner and craftsman, weapon parts, market). For every cleared room on **every** level: 4-5 for the first, 5-6 for the second, 6-7 for the third; 8-9 for the level boss. A level gives 23-27, the whole raid 69-81.
 - **Iron ingots and diamonds.** On the first level only.
-- **Food**: random ordinary food, some of which suits the miners. Only for rooms 1 and 2 of the first level.
+- **Food**: random ordinary food, some of which suits the miner and the craftsman. Only for rooms 1 and 2 of the first level.
 - **Coal and a random ore** (iron, copper, gold, redstone or lapis): room 3 of the first level only.
 - **Level boss** (1-4, 2-4, 3-4): island coins, iron, diamonds, obsidian, coal, ore and an enchanted book. What exactly and how much depends on the level: see [The 3-level raid](/wiki/run/raid). Since 0.17.0 a boss can also give a **Netherite Ingot**, and [Runestone](/wiki/run/skryzhal) tiers multiply island coins and add resources.
 

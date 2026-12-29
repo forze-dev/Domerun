@@ -144,7 +144,7 @@ export const BLOCK_TITLES: Record<string, string> = {
   mines: 'Шахтар: рівні й ціни',
   'mine-drops': 'Що видобуває звичайна шахта',
   'mine-slots': 'Звичайна шахта 10 рівня: час на обраний предмет',
-  'mine-special': 'Особлива шахта та їжа шахтаря',
+  'mine-special': 'Майстерня ремісника та їжа',
   'daily-quests': 'Щоденні квести: повний список',
   quests: 'Разові квести',
   'bar-quests': 'Усі квести бару',

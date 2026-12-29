@@ -214,7 +214,7 @@ island.protection,island,Захист,Защита,Protection,
 island.upgrade,island,Покращити,Улучшить,Upgrade,кнопка
 island.mine,island,шахта,шахта,mine,
 island.mine_normal,island,звичайна шахта,обычная шахта,regular mine,
-island.mine_special,island,особлива шахта,особая шахта,special mine,
+island.mine_special,island,майстерня ремісника,мастерская ремесленника,craftsman’s workshop,
 island.diamond_vein,island,алмазна жила,алмазная жила,diamond vein,
 island.miner_chest,island,скриня шахтаря без дна,бездонный сундук шахтёра,miner's bottomless chest,
 island.food,island,їжа,еда,food,

@@ -4,7 +4,7 @@ description: "Where raid coins come from and how players split them: a coin per 
 keywords: [raid coins, coins, assist, kill, elite, split, bonus, waiting room, shop currency]
 ---
 
-The game has two different currencies. **Raid coins** only exist inside a raid and go on purchases in the bartender’s shop. **Island coins** (your balance in the database) come as rewards and are spent on miners, energy and the market. This article is about the former.
+The game has two different currencies. **Raid coins** only exist inside a raid and go on purchases in the bartender’s shop. **Island coins** (your balance in the database) come as rewards and are spent on the miner, the craftsman, energy and the market. This article is about the former.
 
 ## Where they come from
 

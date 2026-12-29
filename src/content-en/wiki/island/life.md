@@ -53,8 +53,8 @@ When the island loads again, wheat, carrots, potatoes, beetroot, trees, sugar ca
 - up to 8 hours; less than a minute doesn’t count;
 - as in normal Minecraft, plants need light;
 - mob farms and redstone don’t run without a player;
-- miners work as before.
+- the miner and the craftsman work as before.
 
 Until January 14 the islands also have [winter with a snowman](/wiki/island/winter).
 
-See also [Island: dome and temple](/wiki/island/overview), [Mines and miners](/wiki/island/mines) and [Guests and invites](/wiki/island/guests).
+See also [Island: dome and temple](/wiki/island/overview), [Mine and craftsmen](/wiki/island/mines) and [Guests and invites](/wiki/island/guests).
