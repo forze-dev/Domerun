@@ -5,7 +5,7 @@
 
 const DEFAULT_BASE = 'http://149.50.101.237:25717';
 const METHODS = new Set([
-  'me', 'link/code', 'online', 'records', 'market', 'gifts',
+  'me', 'link/code', 'online', 'records', 'market', 'cases', 'gifts',
   'tiktok/set', 'tiktok/clear', 'tiktok/claim', 'live/start', 'live/stop',
   // Лише для адміна (перевіряє сервер гри при кожному виклику).
   'admin/requests', 'admin/approve', 'admin/reject', 'admin/revoke',
