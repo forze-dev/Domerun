@@ -1,0 +1,30 @@
+---
+// Піксельний синій рубін 12x12. Декоративний.
+interface Props {
+  size?: number;
+}
+const { size = 24 } = Astro.props;
+const palette: Record<string, string> = { k: '#0b1a4a', d: '#1d4fbf', m: '#2f7cff', l: '#7cc0ff', w: '#e3f4ff' };
+const rows = [
+  '............',
+  '...kkkkkk...',
+  '..kwllllmk..',
+  '.kwlllmmmdk.',
+  'kllllmmmmddk',
+  'kkkkkkkkkkkk',
+  '.klmmmmdddk.',
+  '..klmmmddk..',
+  '...klmmdk...',
+  '....klmk....',
+  '.....kk.....',
+  '............',
+];
+const d: Record<string, string> = {};
+rows.forEach((row, y) => {
+  for (const run of row.matchAll(/([a-z])\1*/g)) d[palette[run[1]]] = `${d[palette[run[1]]] ?? ''}M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`;
+});
+---
+
+<svg viewBox="0 0 12 12" width={size} height={size} shape-rendering="crispEdges" aria-hidden="true">
+  {Object.entries(d).map(([fill, path]) => <path fill={fill} d={path} />)}
+</svg>
