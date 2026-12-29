@@ -13,7 +13,7 @@ Since 0.19.1 two players can fight on a canyon map with their own inventory and 
 ![The duel ticket: a golden ticket with crossed pistols](../../../assets/duel/ticket.png)
 
 - The ticket is needed by **the one who challenges**, and it has to be in their inventory. A ticket in a chest or in the Storage doesn’t count.
-- It drops from the bosses **1-4, 2-4 and 3-4**: one to everyone who gets the reward for the boss. It arrives in the Storage with the raid loot.
+- It drops from the bosses **1-4, 2-4 and 3-4**: one to everyone who gets the reward for the boss, two each with [VIP](/wiki/island/shop). It arrives in the Storage with the raid loot.
 - It’s an ordinary item: you can put it in a chest or sell it on the [market](/wiki/island/market).
 - The ticket burns the moment both players are moved to the map.
 
@@ -41,7 +41,7 @@ The challenged player accepts or declines: in “Players” or with the **[Accep
 
 | Result | Island coins |
 |---|---|
-| Win | +20 |
+| Win | +20, with [VIP](/wiki/island/shop) +40 |
 | Loss | -10 (if you have fewer, all you have is taken) |
 | Draw | no change |
 

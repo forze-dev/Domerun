@@ -1,18 +1,19 @@
 ---
 title: "Tablet"
-description: "The tablet in your last hotbar slot: Profile, Players, Quests, Inventory, Market, Bonus, Home and Options buttons, and how to invite friends."
-keywords: [tablet, menu, profile, stats, statistics, inventory, skins, chest, storage, bonus, mail, calendar, players, market, quests, daily quests, home, options, language, game language, invite, icons, invite to island, kick, duel]
+description: "The tablet in your last hotbar slot: Profile, Shop, Players, Quests, Inventory, Market, Bonus, Home and Options buttons, and how to invite friends."
+keywords: [tablet, menu, shop, profile, stats, statistics, inventory, skins, chest, storage, bonus, mail, calendar, players, market, quests, daily quests, home, options, language, game language, invite, icons, invite to island, kick, duel]
 ---
 
-The **tablet** is an item in the last, ninth hotbar slot. It’s always with you on the island and isn’t dropped even [after death](/wiki/island/death). Since 0.14.2 it’s also in your raid inventory, in the ninth slot too: there you can’t move it or throw it away. `/dr menu` opens the same menu. The main page has **eight buttons** with pictures, with the three biggest in the middle: “Quests”, “Inventory” and “Market”. Hover over any part of a picture to see a tooltip. The game’s windows share one style: crisp slots, a header with the title on top, and page and back-to-tablet buttons at the bottom. The new miner and craftsman windows have their own portraits: [Mine and craftsmen](/wiki/island/mines).
+The **tablet** is an item in the last, ninth hotbar slot. It’s always with you on the island and isn’t dropped even [after death](/wiki/island/death). Since 0.14.2 it’s also in your raid inventory, in the ninth slot too: there you can’t move it or throw it away. `/dr menu` opens the same menu. The main page has **nine buttons** with pictures, with the three biggest in the middle: “Quests”, “Inventory” and “Market”. Hover over any part of a picture to see a tooltip. The game’s windows share one style: crisp slots, a header with the title on top, and page and back-to-tablet buttons at the bottom. The new miner and craftsman windows have their own portraits: [Mine and craftsmen](/wiki/island/mines).
 
 Since 0.19.1 the tablet and all its windows have a new look: bigger buttons, crisp slots, page arrows at the bottom.
 
-![The tablet in its new look: eight big buttons with pictures](../../../assets/tablet/tablet-en.png)
+![The tablet in its new look: nine big buttons with pictures](../../../assets/tablet/tablet-en.png)
 
 | Button | What it is |
 |---|---|
 | Profile | your profile: level and stats, the Overview, Raids, Combat and Duels tabs (see below) |
+| Shop | [VIP and case keys for rubies](/wiki/island/shop). In a raid the button is gray |
 | Players | all registered players on the server: status, party, island and [duel](/wiki/island/duels); clicking a head opens that player’s profile. The button has a red badge with the number of invites |
 | Quests | the “Activity” window with four tabs: **Daily** (3 quests a day), **Quests** (nine regular ones), **Bosses** (16 “kill a boss” quests) and **Records**. The button has a red badge with the number of rewards ready. Details: [quests](/wiki/island/quests) and [records](/wiki/run/records) |
 | Inventory | your [cases, keys and skins](/wiki/cases/overview): this is where you equip and unequip a skin. The Storage doesn’t open here: use the chest in the temple or `/dr storage`. In a raid the button opens your raid items, and the button at the bottom right returns to the tablet |

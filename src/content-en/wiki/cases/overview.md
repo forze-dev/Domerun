@@ -13,7 +13,7 @@ Gun skins drop from **cases**. A skin only changes the look: damage, fire rate a
 
 ## Where to get a key
 
-1 **case key** opens 1 case and is used up. A key costs 10 rubies: [tablet](/wiki/island/tablet) → the **shop** button. Cases don’t go anywhere and wait in your Inventory.
+1 **case key** opens 1 case and is used up. A key costs 10 rubies: [tablet](/wiki/island/tablet) → [**Shop**](/wiki/island/shop). Cases don’t go anywhere and wait in your Inventory.
 
 ## How opening works
 

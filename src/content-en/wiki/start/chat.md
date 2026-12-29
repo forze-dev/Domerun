@@ -13,6 +13,8 @@ Just type in chat: there is nothing to switch. The tag before a name shows **whe
 | `[Raid]` | the player is in a raid |
 | `[PM]` | a private message |
 
+The nickname of a player with [VIP](/wiki/island/shop) is golden: in chat, private messages and TAB it has a VIP tag with a crown in front, and a crown above the head. Without the resource pack you see `[VIP]` instead of the crown.
+
 ## Who hears whom
 
 - Everyone who isn’t in a raid shares **one chat**: on the islands and in the Nether.
