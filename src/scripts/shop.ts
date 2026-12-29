@@ -14,8 +14,24 @@ const copy = $<HTMLButtonElement>('copy');
 const comment = $('comment');
 const quick = [...form.querySelectorAll<HTMLButtonElement>('button[data-amount]')];
 
-/** Ціле додатне число з рядка; null, якщо це не воно. */
-const parseAmount = (value: string | null) => (value && /^\d{1,9}$/.test(value.trim()) && Number(value) > 0 ? Number(value) : null);
+// Межі платежу в Банку.
+const min = Number(form.dataset.min);
+const max = Number(form.dataset.max);
+
+/** Ціле невід’ємне число з рядка; null, якщо це не воно. */
+const parseInteger = (value: string | null) => (value && /^\d+$/.test(value.trim()) ? Number(value) : null);
+
+/** Сума, яку прийме Банка; null, якщо в полі не вона. */
+const parseAmount = (value: string) => {
+  const n = parseInteger(value);
+  return n !== null && n >= min && n <= max ? n : null;
+};
+
+function amountProblem() {
+  const n = parseInteger(amount.value);
+  if (n === null) return text.badAmount;
+  return n < min ? text.tooSmall : n > max ? text.tooBig : '';
+}
 
 /** Посилання з налаштувань: лише https на send.monobank.ua/jar/…, інакше оплати нема. */
 function jarUrl() {
@@ -32,8 +48,9 @@ $('pay-off').hidden = Boolean(jar);
 
 const params = new URLSearchParams(location.search);
 nick.value = (params.get('nick') ?? '').slice(0, 32);
-const asked = parseAmount(params.get('amount'));
-if (asked) amount.value = String(asked);
+// Гра передає, скільки бракує: це може бути менше за мінімум Банки, тоді підставляємо мінімум (і так само з максимумом).
+const asked = parseInteger(params.get('amount'));
+if (asked !== null) amount.value = String(Math.min(max, Math.max(min, asked)));
 
 function fieldError(input: HTMLInputElement, id: string, message: string) {
   $(id).textContent = message;
@@ -46,7 +63,7 @@ function update() {
   const value = parseAmount(amount.value);
   const name = validNick();
   for (const b of quick) b.setAttribute('aria-pressed', String(Number(b.dataset.amount) === value));
-  fieldError(amount, 'amount-error', value ? '' : text.badAmount);
+  fieldError(amount, 'amount-error', amountProblem());
   $('total').textContent = value ? String(value) : '0';
   comment.textContent = name || text.noNick;
   comment.dataset.empty = String(!name);

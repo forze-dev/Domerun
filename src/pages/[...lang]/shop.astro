@@ -15,7 +15,7 @@ export const getStaticPaths = langPaths;
 
 // Що дає VIP (рішення власника). Числа мають збігатися з грою.
 const vipPerks = [
-  'Золотий нік і мітка VIP: у чаті, в TAB і над головою',
+  'Золотий нік і корона: у чаті, в TAB і над головою',
   'Кейс за новий рівень: до 1 на тиждень замість 1 на місяць',
   'Удвічі більше білетів дуелі з рейду',
   'Подвійна нагорода за перемогу в дуелі',
@@ -24,7 +24,9 @@ const vipPerks = [
 
 // Рядки, які показує скрипт: лежать у JSON, щоб /en і /ru перекладались разом зі сторінкою.
 const text = {
-  badAmount: 'Впиши суму цілим числом, більшим за нуль.',
+  badAmount: 'Впиши суму цілим числом.',
+  tooSmall: `Замало: найменше ${SHOP.minAmount} грн.`,
+  tooBig: `Забагато: найбільше ${String(SHOP.maxAmount).replace(/\B(?=(\d{3})+$)/g, '\u00a0')} грн.`,
   badNick: 'Нік: від 3 до 16 знаків, лише латинські літери, цифри та _.',
   noNick: 'впиши нік вище',
   copy: 'Скопіювати',
@@ -47,7 +49,7 @@ const text = {
       </header>
 
       <div class="grid">
-        <form class="buy panel" id="buy" data-jar={SHOP.jarUrl} novalidate>
+        <form class="buy panel" id="buy" data-jar={SHOP.jarUrl} data-min={SHOP.minAmount} data-max={SHOP.maxAmount} novalidate>
           <section class="step" aria-labelledby="step-1">
             <h2 id="step-1"><span class="num mono" aria-hidden="true">1</span>Нік і сума</h2>
             <div class="field">
@@ -59,11 +61,12 @@ const text = {
               <label for="amount">Скільки рубінів</label>
               <div class="sum">
                 <Gem size={28} />
-                <input id="amount" name="amount" class="mono" type="text" inputmode="numeric" maxlength="9" autocomplete="off" value={SHOP.amount} aria-describedby="amount-error" />
+                <input id="amount" name="amount" class="mono" type="text" inputmode="numeric" maxlength="9" autocomplete="off" value={SHOP.amount} aria-describedby="amount-hint amount-error" />
               </div>
               <div class="quick" role="group" aria-label="Швидкі суми">
                 {SHOP.quick.map((n) => <button type="button" class="mono" data-amount={n} aria-pressed={n === SHOP.amount ? 'true' : 'false'}>{n}</button>)}
               </div>
+              <p class="fine" id="amount-hint">Банка приймає від {SHOP.minAmount} грн.</p>
               <p class="error" id="amount-error" aria-live="polite"></p>
             </div>
           </section>

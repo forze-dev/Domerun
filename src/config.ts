@@ -23,6 +23,9 @@ export const SHOP = {
   keyPrice: 10,
   quick: [10, 49, 100, 200, 500],
   amount: 49, // коли в адресі суми нема
+  // Межі платежу в Банку, грн (написані на її сторінці).
+  minAmount: 10,
+  maxAmount: 29999,
 } as const;
 
 export const SITE = {
