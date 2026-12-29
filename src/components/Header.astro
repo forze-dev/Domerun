@@ -2,9 +2,10 @@
 import Logo from './Logo.astro';
 import Button from './Button.astro';
 import LangSwitch from './LangSwitch.astro';
-import { basePath } from '../i18n/config.mjs';
-import { NAV } from '../config';
+import { basePath, langOf } from '../i18n/config.mjs';
+import { NAV, navLabel } from '../config';
 const path = basePath(Astro.url.pathname);
+const lang = langOf(Astro.url.pathname);
 ---
 
 <header class="header">
@@ -13,7 +14,7 @@ const path = basePath(Astro.url.pathname);
     <a class="home" href="/" aria-label="Domerun: на головну"><Logo /></a>
     <nav class="desktop" aria-label="Головне меню">
       {NAV.map((item) => (
-        <a href={item.href} aria-current={path === item.href ? 'page' : !item.href.includes('#') && item.href.length > 1 && path.startsWith(item.href + '/') ? 'true' : undefined}>{item.label}</a>
+        <a href={item.href} aria-current={path === item.href ? 'page' : !item.href.includes('#') && item.href.length > 1 && path.startsWith(item.href + '/') ? 'true' : undefined}>{navLabel(item, lang)}</a>
       ))}
     </nav>
     <div class="actions">
@@ -32,7 +33,7 @@ const path = basePath(Astro.url.pathname);
         <div class="overlay" id="mobile-menu">
         <nav aria-label="Головне меню, мобільне">
           {NAV.map((item, i) => (
-            <a href={item.href} style={`--i:${i}`} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} style={`--i:${i}`} aria-current={path === item.href ? 'page' : undefined}>{navLabel(item, lang)}</a>
           ))}
           <a href="/#start" class="accent" style={`--i:${NAV.length}`}>Як зайти</a>
         </nav>
@@ -347,9 +348,16 @@ const path = basePath(Astro.url.pathname);
   .cta {
     white-space: nowrap;
   }
-  @media (min-width: 1024px) and (max-width: 1099px) {
+  /* вісім пунктів на вузькому десктопі */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .desktop a {
+      padding: 0 10px;
+    }
+    :global(html:not([lang='uk'])) .desktop {
+      gap: 0;
+    }
     :global(html:not([lang='uk'])) .desktop a {
-      padding: 0 8px;
+      padding: 0 7px;
     }
   }
   @media (max-width: 359px) {

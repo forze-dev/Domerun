@@ -55,4 +55,7 @@ export const NAV = [
   { label: 'Оновлення', href: '/updates' },
   { label: 'Події', href: '/events' },
   { label: 'Стрімерам', href: HUB_PATH },
+  // en тут, а не в словнику: там «Магазин» це Magazine з таблиці зброї
+  { label: 'Магазин', en: 'Shop', href: '/shop' },
 ] as const;
+export const navLabel = (item: (typeof NAV)[number], lang: string) => (lang === 'en' && 'en' in item ? item.en : item.label);
