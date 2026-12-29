@@ -1,5 +1,5 @@
 {
- "version": "0.18.2",
+ "version": "0.19.0",
  "sidearm": "glock17",
  "mobDamageScale": 0.5,
  "weapons": [
@@ -102,7 +102,7 @@
    "magazine": 30,
    "reloadS": 2.1,
    "spreadDeg": 1.5,
-   "range": 45,
+   "range": 40,
    "projectile": "hitscan",
    "pierce": 0,
    "aoeRadius": 0,
@@ -2957,6 +2957,198 @@
    ]
   }
  ],
+ "armory": {
+  "altarNetherite": 5,
+  "weapons": [
+   {
+    "id": "glock17",
+    "shape": [
+     "##...",
+     "#...."
+    ],
+    "portion": 12,
+    "ammoCost": 12,
+    "powder": 1,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "beretta_m9",
+    "shape": [
+     "##...",
+     "#...."
+    ],
+    "portion": 15,
+    "ammoCost": 15,
+    "powder": 2,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "revolver",
+    "shape": [
+     "##...",
+     "#...."
+    ],
+    "portion": 9,
+    "ammoCost": 9,
+    "powder": 3,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "deagle",
+    "shape": [
+     "##...",
+     "#...."
+    ],
+    "portion": 7,
+    "ammoCost": 7,
+    "powder": 3,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "ak47",
+    "shape": [
+     "#####",
+     ".##.."
+    ],
+    "portion": 30,
+    "ammoCost": 30,
+    "powder": 10,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "m4a1",
+    "shape": [
+     "#####",
+     ".##.."
+    ],
+    "portion": 30,
+    "ammoCost": 30,
+    "powder": 10,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "scar_h",
+    "shape": [
+     "#####",
+     ".##.."
+    ],
+    "portion": 22,
+    "ammoCost": 44,
+    "powder": 12,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "remington870",
+    "shape": [
+     "#####",
+     "#...."
+    ],
+    "portion": 6,
+    "ammoCost": 6,
+    "powder": 3,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "spas12",
+    "shape": [
+     "#####",
+     "#...."
+    ],
+    "portion": 6,
+    "ammoCost": 6,
+    "powder": 3,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "aa12",
+    "shape": [
+     "#####",
+     "#...."
+    ],
+    "portion": 8,
+    "ammoCost": 8,
+    "powder": 4,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "uzi",
+    "shape": [
+     "###..",
+     "##..."
+    ],
+    "portion": 40,
+    "ammoCost": 40,
+    "powder": 9,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "mp5",
+    "shape": [
+     "###..",
+     "##..."
+    ],
+    "portion": 40,
+    "ammoCost": 40,
+    "powder": 9,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "vector",
+    "shape": [
+     "###..",
+     "##..."
+    ],
+    "portion": 35,
+    "ammoCost": 35,
+    "powder": 8,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "p90",
+    "shape": [
+     "###..",
+     "##..."
+    ],
+    "portion": 50,
+    "ammoCost": 50,
+    "powder": 10,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "rpg7",
+    "shape": [
+     "#####",
+     "#####"
+    ],
+    "portion": 1,
+    "ammoCost": 12,
+    "powder": 12,
+    "ammoItem": "DIAMOND"
+   },
+   {
+    "id": "m32",
+    "shape": [
+     "#####",
+     "#.##."
+    ],
+    "portion": 1,
+    "ammoCost": 3,
+    "powder": 6,
+    "ammoItem": "DIAMOND"
+   },
+   {
+    "id": "minigun",
+    "shape": [
+     "###..",
+     "#####"
+    ],
+    "portion": 50,
+    "ammoCost": 50,
+    "powder": 16,
+    "ammoItem": "IRON_NUGGET"
+   }
+  ]
+ },
  "quests": [
   {
    "id": "miner",

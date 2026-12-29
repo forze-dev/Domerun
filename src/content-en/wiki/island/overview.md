@@ -13,7 +13,7 @@ Since 0.17.5 the islands hang in the sky above a real Minecraft world and stand 
 ## What’s on the island
 
 - **A glass dome** over the whole island (a hemisphere with a radius of 38 blocks). It can’t be broken.
-- **A 10×10 temple** with three portals on three walls and the entrance on the fourth. In the center stand the Energy Trader and the Storage, a chest with your raid rewards. Each portal has a Loadout Stand next to it, and the first one also has the [Runestone](/wiki/run/skryzhal) on its other side.
+- **A 10×10 temple** with three portals on three walls and the entrance on the fourth. In the center stand the [Priest](/wiki/island/gunsmith) and the Storage, a chest with your raid rewards. The temple also holds an altar for boss heads. Each portal has a Loadout Stand next to it, and the first one also has the [Runestone](/wiki/run/skryzhal) on its other side.
 - **Four 4×4 mine plots**: the Overworld and Nether to the west, the End and the special mine to the east. More in [Mines and miners](/wiki/island/mines).
 - **A diamond vein** of 3–5 diamond ore blocks, buried at a random spot under the surface. It’s created once per island.
 - **The spawn point** on the side of the island opposite the temple.
@@ -45,6 +45,7 @@ Portals work like this:
 - **You can reach someone else’s island without an invite**, even when the owner is offline. That’s a raid: ordinary chests can be looted and builds can be wrecked.
 - **The dome, temple, mines and stands are protected:** nobody can take the rewards from the Storage (the temple chest).
 - **Not only players go through the portal:** items, animals, mobs, minecarts and boats do too, riders included. They come out of the same portal as a player. If the island already has too many mobs or vehicles, new ones won’t get through. NPCs, raid items and the tablet don’t pass.
+- **Bullets and explosions break blocks.** With a [gun from the Gunsmith Table](/wiki/island/guns) a guest from the Nether can wreck your buildings, even while you’re offline.
 - **Protection: break your portal.** While no portal is lit on your island, no one else can get in. Once you’re back, rebuild and relight it. You can always get home yourself.
 
 Don’t keep valuables in ordinary chests if you leave your portal lit.
@@ -60,6 +61,7 @@ The vanilla Overworld and the End aren’t available to players for now: if you 
 ## Where to next
 
 - [Portals](/wiki/island/portals): how to get into a raid.
+- [The Priest, the altar and the Gunsmith Table](/wiki/island/gunsmith) and [guns on the island](/wiki/island/guns).
 - [Energy](/wiki/island/energy): what you need for every raid.
 - [Tablet](/wiki/island/tablet): the menu that’s always with you.
 - [Island guests and invites](/wiki/island/guests) and [Day, night and mobs](/wiki/island/life).

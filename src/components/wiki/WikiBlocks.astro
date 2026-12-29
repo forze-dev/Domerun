@@ -132,6 +132,16 @@ const TIERS: [string, string, number][] = [
   ['medium', 'Середній', data.daily.rules.rewardMedium],
   ['hard', 'Складний', data.daily.rules.rewardHard],
 ];
+// Зброярний стіл (0.19.0): від найдешевшої деталі, як у вікні Жреця. Ціна деталі дорівнює ціні ствола в рейді.
+const armoryRows = data.armory.weapons
+  .map((a) => {
+    const w = W.find((x) => x.id === a.id)!;
+    const cells = a.shape.join('').split('').map((c) => c === '#');
+    const top = a.shape[0].split('#').length - 1;
+    const bottom = a.shape[1].split('#').length - 1;
+    return { ...a, w, cells, top, bottom };
+  })
+  .sort((a, b) => a.w.price - b.w.price);
 const ARMOR: [string, number][] = [
   ['Шкіра', cfg.armorLeather], ['Золото', cfg.armorGold], ['Мідь', cfg.armorCopper], ['Кольчуга', cfg.armorChain],
   ['Залізо', cfg.armorIron], ['Алмаз', cfg.armorDiamond], ['Незерит', cfg.armorNetherite],
@@ -225,6 +235,80 @@ const phaseRow = (b: typeof gol) =>
             Стійка шкода/с = шкода x шротини x магазин / ((магазин − 1) / темп + перезарядка): враховує перезарядку.
             Для вибухових (RPG-7, M32) це шкода по одному мобу; вибух б’є по площі, тож по групі виходить більше.
             Смарагдовим виділено найкраще значення в колонці. Ціна в монетах рейду; Glock 17 вже є на старті.
+          </p>
+        </div>
+      )}
+
+      {id === 'armory' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Деталі зброї й незерит, таблиця">
+            <table data-sortable data-sort-title="Сортувати">
+              <caption class="sr-only">Ціна деталі й форма корпусу з незериту для кожного ствола.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-sort="text">Ствол</th>
+                  <th scope="col" class="n" data-sort="num">Деталь, монет</th>
+                  <th scope="col" class="n" data-sort="num">Незерит і форма</th>
+                </tr>
+              </thead>
+              <tbody>
+                {armoryRows.map((r) => (
+                  <tr>
+                    <th scope="row" data-v={r.w.nameUk}>
+                      <Image class="thumb" src={gunImg(r.id)} alt="" width={112} height={56} quality={60} loading="lazy" />
+                      <a href={weaponUrl(r.id)}>{r.w.nameUk}</a>
+                    </th>
+                    <td class="n gold" data-v={r.w.price}>{r.w.price}</td>
+                    <td class="n" data-v={r.top + r.bottom}>
+                      <b class="ar-count">{r.top + r.bottom}</b>
+                      <span class="ar-grid" role="img" aria-label={`Зверху ${r.top}, знизу ${r.bottom}`}>
+                        {r.cells.map((on) => <i class={on ? 'on' : ''}></i>)}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">
+            Ціна деталі в монетах острова. Маленька сітка показує комірки столу: 2 ряди по 5. Зафарбовані комірки займає незерит, решта лишаються порожні. Деталь кладеться в окрему комірку й витрачається разом зі злитками.
+          </p>
+        </div>
+      )}
+
+      {id === 'armory-ammo' && (
+        <div class="hud">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Набої зі столу, таблиця">
+            <table data-sortable data-sort-title="Сортувати">
+              <caption class="sr-only">Ціна однієї порції набоїв для кожного ствола.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-sort="text">Ствол</th>
+                  <th scope="col" class="n" data-sort="num">Набоїв</th>
+                  <th scope="col" class="n" data-sort="num">Самородки</th>
+                  <th scope="col" class="n" data-sort="num">Алмази</th>
+                  <th scope="col" class="n" data-sort="num">Порох</th>
+                </tr>
+              </thead>
+              <tbody>
+                {armoryRows.map((r) => {
+                  const iron = r.ammoItem === 'IRON_NUGGET' ? r.ammoCost : 0;
+                  const gems = r.ammoItem === 'DIAMOND' ? r.ammoCost : 0;
+                  return (
+                    <tr>
+                      <th scope="row" data-v={r.w.nameUk}><a href={weaponUrl(r.id)}>{r.w.nameUk}</a></th>
+                      <td class="n" data-v={r.portion}>{r.portion}</td>
+                      <td class={`n ${iron ? '' : 'muted'}`} data-v={iron}>{iron || '—'}</td>
+                      <td class={`n ${gems ? '' : 'muted'}`} data-v={gems}>{gems || '—'}</td>
+                      <td class="n" data-v={r.powder}>{r.powder}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p class="hud-note">
+            Один рядок це одна порція: скільки набоїв вона дає й скільки залізних самородків (або алмазів) і пороху забирає.
           </p>
         </div>
       )}
@@ -926,6 +1010,25 @@ const phaseRow = (b: typeof gol) =>
   }
   .wk-two :global(.hud) {
     margin-block: 0;
+  }
+  .ar-count {
+    display: inline-block;
+    min-width: 2.5ch;
+    margin-right: var(--s3);
+  }
+  .ar-grid {
+    display: inline-grid;
+    grid-template-columns: repeat(5, 12px);
+    grid-auto-rows: 12px;
+    gap: 2px;
+    vertical-align: middle;
+  }
+  .ar-grid i {
+    border: 1px solid var(--line);
+  }
+  .ar-grid i.on {
+    border-color: #c3b3bd;
+    background: #9a8791;
   }
 </style>
 

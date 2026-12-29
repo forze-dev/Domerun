@@ -4,13 +4,13 @@ description: "What you get after a raid: resources and island coins for rooms an
 keywords: [reward, rewards, loot, resources, death, risk, continue, iron, diamond, obsidian, island coins]
 ---
 
-For every raid boss and every cleared room you get island coins and resources. They go into the **Storage**: the chest in the middle of the temple on your island, next to the Energy Trader. You can only take them out there or with the `/dr storage` command. Identical items stack in the chest, and a double click gathers a stack from all pages and from your inventory.
+For every raid boss and every cleared room you get island coins and resources. They go into the **Storage**: the chest in the middle of the temple on your island, next to the [Priest](/wiki/island/gunsmith). You can only take them out there or with the `/dr storage` command. Identical items stack in the chest, and a double click gathers a stack from all pages and from your inventory.
 
 ## What’s in the reward
 
 The ranges for each room are in the table below. The reward includes:
 
-- **Island coins.** The island’s regular currency (miners, energy, market). For every cleared room on **every** level: 4-5 for the first, 5-6 for the second, 6-7 for the third; 8-9 for the level boss. A level gives 23-27, the whole raid 69-81.
+- **Island coins.** The island’s regular currency (miners, weapon parts, market). For every cleared room on **every** level: 4-5 for the first, 5-6 for the second, 6-7 for the third; 8-9 for the level boss. A level gives 23-27, the whole raid 69-81.
 - **Iron ingots and diamonds.** On the first level only.
 - **Food**: random ordinary food, some of which suits the miners. Only for rooms 1 and 2 of the first level.
 - **Coal and a random ore** (iron, copper, gold, redstone or lapis): room 3 of the first level only.

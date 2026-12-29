@@ -29,6 +29,7 @@ const mobs = balance('mobs');
 const rooms = balance('rooms');
 const boss = balance('boss');
 const mines = balance('mines');
+const armory = balance('armory');
 
 const mobFields = ['id', 'nameUk', 'entity', 'kind', 'firstRoom', 'hpBase', 'dmgBase', 'speedBps', 'attack', 'attackRange', 'attackCdS', 'armorPct', 'weights', 'hpRoom', 'dmgRoom', 'splitCount'];
 const finalBoss = (id) => {
@@ -91,6 +92,8 @@ const data = {
   finalBosses: Object.fromEntries(boss.apex.map((a) => [a.id, finalBoss(a.id)])),
   boosters: balance('boosters').boosters,
   shop: balance('shop').shops,
+  // 0.19.0: незерит на вівтар, форми корпусів і патрони Зброярного столу
+  armory: pick(armory, ['altarNetherite', 'weapons']),
   quests: balance('quests').quests.sort((a, b) => a.order - b.order).map((q) => pick(quest('quest', q), ['id', 'order', 'nameUk', 'descriptionUk', 'target', 'reward'])),
   // 0.14.0: квести бару й правила роздачі
   barQuests: balance('bar_quests').quests.map((q) => pick(q, ['id', 'npc', 'type', 'mob', 'nameUk', 'goalUk', 'sizes', 'simple'])),

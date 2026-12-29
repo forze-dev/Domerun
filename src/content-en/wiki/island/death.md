@@ -6,6 +6,8 @@ keywords: [death, died, items, inventory, experience, dropped items, 5 minutes, 
 
 **Heads up: since 0.14.0 your items drop when you die on an island.** Your whole inventory and XP fall where you died. Before that you kept everything.
 
+**A gun from the [Gunsmith Table](/wiki/island/gunsmith) drops like any other thing:** whoever shot you can take it.
+
 ## What to do
 
 Head back to the same spot: your items stay there for **5 minutes**. Hurry: since 0.14.1 any player can pick them up, not just you.

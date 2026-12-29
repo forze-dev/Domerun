@@ -6,6 +6,8 @@ keywords: [weapons, weapon table, comparison, stats, dps, damage per second, gun
 
 The game has **17 guns** in five classes: pistols, SMGs (submachine guns), rifles, shotguns and “extras”. You start with a [knife](/wiki/weapons/knife) and the **Glock 17** (both free) and buy the rest in the raid shop with raid coins. Below are all the guns together: click a column header to sort, or a class to filter.
 
+Since 0.19.0 the same guns can be assembled for the island and the Nether at the [Gunsmith Table](/wiki/island/gunsmith). Such a gun doesn’t go into raids.
+
 ## How to read the table
 
 - **Damage**: a single shot. For shotguns it’s the damage of one pellet, and **Pellets** shows how many fly at once.

@@ -79,6 +79,10 @@ Enchantments: Protection adds 1% per level per piece; Projectile, Blast and Fire
 
 The stand’s limits apply to what you take **at the start** of a raid. During the raid itself you can carry **no more than 6 medkits, 9 grenades and 9 Molotov cocktails**. Anything beyond what the stand gave you is picked up from drops, chests and bosses during the raid. Whoever already had more in reserve lost nothing: they just don’t get any more.
 
+## Supplies outside raids
+
+Since 0.19.0 medkits, grenades and Molotovs from Storage also work [on the island and in the Nether](/wiki/island/guns#припаси-на-острові): just take one in your hand.
+
 ## Moving to leveled stands
 
 When upgrading arrived (version 0.11.0), everything on players’ stands moved to **Storage** on their first login, and the stand became level 1. The move happened once; if Storage didn’t have room, the leftovers were given separately, as a raid reward. Check your Storage and put back what you need, as far as your level allows.

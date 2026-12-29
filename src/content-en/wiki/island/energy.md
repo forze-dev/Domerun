@@ -1,7 +1,7 @@
 ---
 title: "Energy"
-description: "Energy limits how many raids you can run: 6 max, each raid costs 1, +1 restores every hour, and the temple trader sells more for island coins."
-keywords: [energy, limit, regeneration, energy trader, battery]
+description: "Energy limits how many raids you can run: 6 max, each raid costs 1, +1 restores every hour. You can’t buy more for coins."
+keywords: [energy, limit, regeneration, buy energy, energy trader, battery]
 ---
 
 To start a raid you need **energy**. It keeps you from playing nonstop and encourages you to spend time on your island between raids.
@@ -11,9 +11,9 @@ To start a raid you need **energy**. It keeps you from playing nonstop and encou
 - **6** units maximum.
 - **1 raid = 1 energy**. It’s taken the moment the portal countdown hits zero.
 - It restores at **+1 per hour**. While your energy is full, regeneration is paused.
-- The Energy Trader in the middle of the temple sells **+1 energy for 10 island coins**. He won’t sell above the maximum: you’ll see “Energy full”.
+- **You can’t buy energy for coins.** Since 0.19.0 there is no energy trader in the temple, the [Priest](/wiki/island/gunsmith) stands in his place.
 
-Your current energy and the timer until the next unit are shown in the right info panel, and the trader has a window with battery cells.
+Your current energy and the timer until the next unit are shown in the right info panel.
 
 ## Losing early
 
@@ -21,4 +21,4 @@ If all three of your hearts break in the first **five minutes** of a raid, the e
 
 ## If you’re out of energy
 
-The portal won’t start a raid and will tell you that you don’t have enough energy. You can wait an hour or buy +1 from the trader.
+The portal won’t start a raid and will tell you that you don’t have enough energy. Wait until the next unit restores.

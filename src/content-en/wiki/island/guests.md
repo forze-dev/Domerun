@@ -23,6 +23,8 @@ The invite shows up in the “Players” list as an envelope: ✔ accept, ✖ de
 
 On someone else’s island a guest **can** break and place blocks, and open and take from ordinary chests. A guest **can’t** use the Storage (the temple chest), loadout stands or mines (doors, levers, chests and signs next to them), or hang, remove, rotate or empty item frames, paintings and armor stands in the temple and mines. So only invite people you trust.
 
+**Careful with guns.** A [gun from the Gunsmith Table](/wiki/island/guns) hurts both the guest and the owner, and bullets and explosions wreck buildings.
+
 ## When access ends
 
 Going home, starting a raid, dying, walking off the island or leaving the game all end your access. To come back you need a new invite. If you died while visiting, [your items stay there](/wiki/island/death) for 5 minutes and anyone can pick them up: ask the host to invite you again.
