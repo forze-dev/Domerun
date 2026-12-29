@@ -34,6 +34,8 @@ The challenged player accepts or declines: in “Players” or with the **[Accep
 - **First to 2 wins.** A round lasts 3 minutes; if the time runs out, nobody scores. There are no more than 3 counted rounds, then whoever has more wins, and an equal score is a draw.
 - Died on your own (your grenade, a fall, lava): the point goes to your opponent. Both killed by one explosion: the round is played again.
 - Everything except the dome can be destroyed. Every new duel gets a whole map.
+- The map’s **launch pads** throw you, just like in a raid. Landing after a launch pad doesn’t hurt you, other falls do. They don’t throw during the countdown or a pause, and a broken pad doesn’t either.
+- **The well** instantly heals everyone standing on its plate to full. It goes off as soon as a wounded player steps on the plate. Then it’s dry, and a new round fills it again. If everyone on the plates is at full health, it isn’t used up. It doesn’t restore hunger, and a broken plate doesn’t work.
 
 ## Coins
 

@@ -21,6 +21,8 @@ The things have to be in your inventory: take the head out of the Storage, and b
 
 When everything is in place, press **“Join”**. After that nothing can be taken back. A **“Take the table”** button appears at the bottom of the altar window (that’s your **Gunsmith Table**), and clicking the Priest opens the **gun parts**.
 
+The altar, the pedestals and the boss heads on them are **solid**: you can’t walk through them, you bump into them and can stand on them. You can’t break them.
+
 ## Step 3. Buy a part
 
 The Priest sells a **part** for every gun for island coins: as much as the gun costs in a raid. A part is single-use: one part makes one gun. You can buy as many as you like, including several of the same. The [knife](/wiki/island/guns#ніж) part is the cheapest. Prices are in the table below.
