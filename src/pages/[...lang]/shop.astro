@@ -1,12 +1,11 @@
 ---
-// Поповнення рубінів через Tebex. Гра відкриває /shop?nick=…&amount=…; кошик створює функція api/shop.js,
-// рубіни нараховує плагін Tebex на сервері гри, не сайт. Посилання в меню поки немає; сторінка noindex і не в sitemap,
-// доки власник не скаже (astro.config.mjs, `soon`).
+// Поповнення рубінів переказом на гривневу Банку monobank. Гра відкриває /shop?nick=…&amount=…; бекенду тут нема:
+// нік із коментаря до платежу й суму гра сама читає з виписки Банки. Посилання в меню поки немає; сторінка noindex
+// і не в sitemap, доки власник не скаже (astro.config.mjs, `soon`).
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Kicker from '../../components/Kicker.astro';
 import Gem from '../../components/shop/Gem.astro';
-import { DEFAULT_AMOUNT, MAX_AMOUNT, MIN_AMOUNT, PACK, QUICK_AMOUNTS } from '../../../api/_shop-rules.js';
 import { SHOP } from '../../config';
 import keyArt from '../../assets/shop/key.png';
 import caseArt from '../../assets/shop/case.png';
@@ -23,25 +22,21 @@ const vipPerks = [
   'Енергія: +1 за 2 години замість 4',
 ];
 
-// Рядки, які показує скрипт: лежать у JSON, щоб /en і /ru перекладались разом зі сторінкою. %…% заповнює скрипт.
+// Рядки, які показує скрипт: лежать у JSON, щоб /en і /ru перекладались разом зі сторінкою.
 const text = {
-  rounded: 'Рубіни продаються пачками по %pack%, тому нарахуємо %total%.',
-  belowMin: 'Найменше поповнення: %min% рубінів.',
-  aboveMax: 'Найбільше за один раз: %max% рубінів.',
-  badAmount: 'Впиши кількість рубінів цифрами.',
+  badAmount: 'Впиши суму цілим числом, більшим за нуль.',
   badNick: 'Нік: від 3 до 16 знаків, лише латинські літери, цифри та _.',
-  price: 'Ціна в магазині Tebex: %price%',
-  pay: 'Оплатити',
-  opening: 'Відкриваємо оплату…',
-  unavailable: 'Оплата ще не працює. Ми її підключаємо, зайди трохи пізніше.',
-  failed: 'Не вийшло відкрити оплату. Спробуй ще раз за хвилину.',
+  noNick: 'впиши нік вище',
+  copy: 'Скопіювати',
+  copied: 'Скопійовано',
+  copyFail: 'Не вийшло, виділи й скопіюй сам',
 };
 ---
 
 <Base
   title="Поповнити рубіни | Domerun"
   noindex
-  description="Поповнення балансу синіх рубінів на сервері Domerun: впиши нік і кількість, оплата через Tebex. За рубіни в грі купують VIP і кейсові ключі."
+  description="Поповнення балансу синіх рубінів на сервері Domerun: впиши нік і суму, оплата на Банку monobank. За рубіни в грі купують VIP і кейсові ключі."
 >
   <section class="shop" aria-labelledby="page-title">
     <div class="container">
@@ -51,49 +46,47 @@ const text = {
         <p class="lead">1 рубін = 1 гривня. Після оплати рубіни самі з’являться на балансі в грі.</p>
       </header>
 
-      <div class="done panel" id="done" hidden tabindex="-1">
-        <Gem size={72} />
-        <h2>Дякуємо за оплату</h2>
-        <p>Щойно Tebex її підтвердить, рубіни з’являться на балансі в грі, зазвичай за кілька хвилин. Нічого вводити не треба.</p>
-        <p class="who" data-show="nick" hidden>Нік: <strong class="mono" data-nick></strong></p>
-        <p class="fine">Якщо рубінів довго немає, напиши нам у Telegram: <a href="https://t.me/forzeoldgg" rel="noopener">@forzeoldgg</a></p>
-        <button type="button" class="more" id="more">Поповнити ще</button>
-      </div>
-
-      <div class="grid" id="grid">
-        <form class="buy panel" id="buy" novalidate>
-          <p class="cancelled" id="cancelled" role="status" hidden>Оплату скасовано. Можна спробувати ще раз.</p>
-
-          <div class="field">
-            <label for="nick">Нік у грі</label>
-            <input id="nick" name="nick" class="mono" type="text" maxlength="16" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="nick-hint nick-error" />
-            <p class="hint" id="nick-hint">Пиши точно як у грі: рубіни прийдуть саме на цей нік.</p>
-            <p class="error" id="nick-error" aria-live="polite"></p>
-          </div>
-
-          <div class="field">
-            <label for="amount">Скільки рубінів</label>
-            <div class="sum">
-              <Gem size={28} />
-              <input id="amount" name="amount" class="mono" type="text" inputmode="numeric" maxlength="7" autocomplete="off" value={DEFAULT_AMOUNT} aria-describedby="amount-note amount-error" />
+      <div class="grid">
+        <form class="buy panel" id="buy" data-jar={SHOP.jarUrl} novalidate>
+          <section class="step" aria-labelledby="step-1">
+            <h2 id="step-1"><span class="num mono" aria-hidden="true">1</span>Нік і сума</h2>
+            <div class="field">
+              <label for="nick">Нік у грі</label>
+              <input id="nick" name="nick" class="mono" type="text" maxlength="16" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="nick-error" />
+              <p class="error" id="nick-error" aria-live="polite"></p>
             </div>
-            <div class="quick" role="group" aria-label="Швидкі суми">
-              {QUICK_AMOUNTS.map((n) => <button type="button" class="mono" data-amount={n} aria-pressed={n === DEFAULT_AMOUNT ? 'true' : 'false'}>{n}</button>)}
+            <div class="field">
+              <label for="amount">Скільки рубінів</label>
+              <div class="sum">
+                <Gem size={28} />
+                <input id="amount" name="amount" class="mono" type="text" inputmode="numeric" maxlength="9" autocomplete="off" value={SHOP.amount} aria-describedby="amount-error" />
+              </div>
+              <div class="quick" role="group" aria-label="Швидкі суми">
+                {SHOP.quick.map((n) => <button type="button" class="mono" data-amount={n} aria-pressed={n === SHOP.amount ? 'true' : 'false'}>{n}</button>)}
+              </div>
+              <p class="error" id="amount-error" aria-live="polite"></p>
             </div>
-            <p class="error" id="amount-error" aria-live="polite"></p>
-          </div>
+          </section>
 
-          <div class="total">
-            <p class="line"><span>Нарахуємо на баланс</span> <strong class="mono"><Gem size={20} /><span id="total">{DEFAULT_AMOUNT}</span></strong></p>
-            <p class="note" id="amount-note" aria-live="polite"></p>
-            <p class="price mono" id="price" hidden></p>
-            <p class="fine">Tebex не рахує в гривнях, тому точну суму у своїй валюті ти побачиш на сторінці оплати.</p>
-          </div>
+          <section class="step" aria-labelledby="step-2">
+            <h2 id="step-2"><span class="num mono" aria-hidden="true">2</span>Скопіюй нік</h2>
+            <div class="comment">
+              <p class="must">У коментарі до платежу напиши свій нік</p>
+              <p class="value mono" id="comment" data-empty="true">впиши нік вище</p>
+              <button type="button" class="copy" id="copy">Скопіювати</button>
+              <span class="sr-only" id="copy-status" aria-live="polite"></span>
+            </div>
+            <p class="warn">Рубіни отримає той, чий нік у коментарі. Без ніка або з помилкою платіж доведеться розбирати вручну: напиши <a href="https://t.me/forzeoldgg" rel="noopener">@forzeoldgg</a></p>
+          </section>
 
-          <p class="state" id="state" role="status" hidden></p>
-          <button type="submit" class="pay" id="pay" disabled><span>Оплатити</span></button>
-          <p class="fine">Оплату приймає Tebex, він же продавець. Дані картки сайт Domerun не бачить.</p>
-          <noscript><p class="state">Для оплати потрібно увімкнути JavaScript.</p></noscript>
+          <section class="step" aria-labelledby="step-3">
+            <h2 id="step-3"><span class="num mono" aria-hidden="true">3</span>Оплати</h2>
+            <p class="line"><span>Переказати</span> <strong class="mono"><span id="total">{SHOP.amount}</span> грн</strong></p>
+            <a class="pay" id="pay" href={SHOP.jarUrl || undefined} target="_blank" rel="noopener noreferrer" hidden={!SHOP.jarUrl}><span>Оплатити</span></a>
+            <button type="button" class="pay" id="pay-off" disabled hidden={Boolean(SHOP.jarUrl)}><span>Оплата ще не працює</span></button>
+            <p class="fine">Відкриється Банка monobank у новій вкладці. Рубіни прийдуть у гру самі за кілька хвилин.</p>
+          </section>
+          <noscript><p class="warn">Для оплати потрібно увімкнути JavaScript.</p></noscript>
         </form>
 
         <aside class="goods" aria-labelledby="goods-title">
@@ -127,7 +120,6 @@ const text = {
         </aside>
       </div>
     </div>
-    <script type="application/json" id="shop-config" set:html={JSON.stringify({ pack: PACK, min: MIN_AMOUNT, max: MAX_AMOUNT, fallback: DEFAULT_AMOUNT }).replace(/</g, '\\u003c')} />
     <script type="application/json" id="shop-text" set:html={JSON.stringify(text).replace(/</g, '\\u003c')} />
   </section>
 </Base>
@@ -162,6 +154,30 @@ const text = {
     display: grid;
     gap: var(--s5);
     padding: var(--s6);
+  }
+  .step {
+    display: grid;
+    gap: var(--s4);
+  }
+  .step + .step {
+    padding-top: var(--s5);
+    border-top: 2px solid var(--line);
+  }
+  .step h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    font-size: var(--fs-h3);
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: var(--portal);
+    color: #fff;
+    font-size: 1rem;
+    clip-path: var(--cut);
   }
   .field {
     display: grid;
@@ -217,29 +233,66 @@ const text = {
     background: var(--portal);
     color: #fff;
   }
-  .hint,
   .fine,
-  .note,
   .where {
     color: var(--text-3);
     font-size: var(--fs-small);
   }
-  .note:empty,
   .error:empty {
     display: none;
-  }
-  .note {
-    color: var(--gold);
   }
   .error {
     color: var(--danger);
     font-size: var(--fs-small);
   }
-  .total {
+  .comment {
     display: grid;
-    gap: var(--s2);
-    padding-top: var(--s4);
-    border-top: 2px solid var(--line);
+    justify-items: center;
+    gap: var(--s3);
+    padding: var(--s5) var(--s4);
+    text-align: center;
+    border: 3px solid var(--gold);
+    background: rgb(250 195 36 / 0.1);
+  }
+  .must {
+    font-size: var(--fs-lead);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .value {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold);
+    user-select: all;
+  }
+  .value[data-empty='true'] {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-3);
+    user-select: none;
+  }
+  .copy {
+    min-height: 48px;
+    min-width: 180px;
+    padding: 0 var(--s5);
+    cursor: pointer;
+    color: var(--bg);
+    background: var(--gold);
+    border: 0;
+    box-shadow: var(--bevel);
+    clip-path: var(--cut);
+    font: inherit;
+    font-weight: 700;
+  }
+  .copy:focus-visible {
+    outline: 0;
+    box-shadow: inset 0 0 0 3px var(--bg);
+  }
+  .warn {
+    color: var(--text-2);
+    font-size: 0.9375rem;
   }
   .line {
     display: flex;
@@ -249,29 +302,17 @@ const text = {
     gap: var(--s2);
   }
   .line strong {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s2);
     font-size: 1.5rem;
   }
-  .price {
-    color: var(--text-2);
-    font-size: var(--fs-small);
-  }
-  .state,
-  .cancelled {
-    padding: var(--s3) var(--s4);
-    border-left: 4px solid var(--gold);
-    background: rgb(250 195 36 / 0.1);
-    font-size: 0.9375rem;
-  }
   .pay {
+    display: block;
     padding: 0;
     border: 0;
     background: none;
     cursor: pointer;
     font: inherit;
     font-weight: 650;
+    text-decoration: none;
     filter: drop-shadow(0 0 18px rgb(45 244 182 / 0.28));
   }
   .pay span {
@@ -284,6 +325,9 @@ const text = {
     font-size: 1.125rem;
     clip-path: var(--cut);
     box-shadow: var(--bevel);
+  }
+  .pay:focus-visible {
+    outline: 0;
   }
   .pay:focus-visible span {
     box-shadow: inset 0 0 0 3px var(--bg);
@@ -376,33 +420,6 @@ const text = {
     padding-inline: var(--s5);
     color: var(--text-3);
     font-size: var(--fs-small);
-  }
-  .done {
-    display: grid;
-    justify-items: center;
-    gap: var(--s4);
-    padding: var(--s7) var(--s5);
-    text-align: center;
-  }
-  .done p {
-    max-width: 52ch;
-  }
-  .done h2 {
-    font-size: var(--fs-px-m);
-  }
-  .who strong {
-    color: var(--emerald);
-  }
-  .more {
-    min-height: 48px;
-    padding: 0 var(--s5);
-    cursor: pointer;
-    color: var(--text);
-    background: var(--panel-2);
-    border: 2px solid #000;
-    box-shadow: var(--bevel);
-    font: inherit;
-    font-weight: 650;
   }
   @media (max-width: 899px) {
     .grid {

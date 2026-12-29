@@ -12,8 +12,18 @@ export const DEV_TG = 'forzeoldgg';
 export const HUB_PATH = '/streaming';
 export const STREAM_PATH = '/streaming/tiktok';
 
-// Ціни в ігровому магазині (рубіни), показуються на /shop. Мають збігатися з грою.
-export const SHOP = { vipPrice: 49, vipDays: 30, keyPrice: 10 } as const;
+// Сторінка поповнення /shop.
+export const SHOP = {
+  // Посилання на гривневу Банку monobank, вигляду https://send.monobank.ua/jar/XXXXXXXX. Воно публічне, не секрет.
+  // Поки порожнє, кнопка оплати неактивна.
+  jarUrl: '',
+  // Ціни в ігровому магазині (рубіни). Мають збігатися з грою. 1 рубін = 1 гривня.
+  vipPrice: 49,
+  vipDays: 30,
+  keyPrice: 10,
+  quick: [10, 49, 100, 200, 500],
+  amount: 49, // коли в адресі суми нема
+} as const;
 
 export const SITE = {
   name: 'Domerun',
