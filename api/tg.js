@@ -10,6 +10,7 @@ const METHODS = new Set([
   // Лише для адміна (перевіряє сервер гри при кожному виклику).
   'admin/requests', 'admin/approve', 'admin/reject', 'admin/revoke',
   'admin/events', 'admin/event', 'admin/event-votes', 'admin/players', 'admin/accounts',
+  'admin/payments', 'admin/payment-credit', 'admin/payment-reject', 'admin/payment-reopen', 'admin/rubies',
   // Голосування (v1.3).
   'event/current', 'event/vote',
 ]);
