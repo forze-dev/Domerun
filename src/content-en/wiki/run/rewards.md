@@ -4,7 +4,7 @@ description: "What you get after a raid: resources and island coins for rooms an
 keywords: [reward, rewards, loot, resources, death, risk, continue, iron, diamond, obsidian, island coins]
 ---
 
-For every raid boss and every cleared room you get island coins and resources. They go into the **Storage**: the chest in the middle of the temple on your island, next to the [Priest](/wiki/island/gunsmith). You can only take them out there or with the `/dr storage` command. Identical items stack in the chest, and a double click gathers a stack from all pages and from your inventory.
+For every raid boss and every cleared room you get island coins and resources. They go into the **Storage**: the chest in the temple on your island, next to the [Priest](/wiki/island/gunsmith). You can only take them out there or with the `/dr storage` command. Identical items stack in the chest, and a double click gathers a stack from all pages and from your inventory.
 
 ## What’s in the reward
 

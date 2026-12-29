@@ -4,7 +4,7 @@ description: "How to get a gun on your island: the Priest in the temple, an alta
 keywords: [priest, altar, gunsmith table, workbench, weapon part, netherite, boss head, crafting, craft a gun, ammo, gunpowder, nuggets]
 ---
 
-Since 0.19.0 you can have guns not only in a raid but on your island too. A **Priest** now stands in the temple where the energy trader was, and he is your way to the guns.
+Since 0.19.0 you can have guns not only in a raid but on your island too. Instead of the energy trader a **Priest** now walks the temple, and he is your way to the guns. When you come closer than 3 blocks, he stops and turns to you.
 
 ## Step 1. Bring a boss head
 
@@ -17,19 +17,21 @@ Once you have a head, the Priest takes you to the altar. It needs:
 - **the heads of all 5 different bosses**: every boss has a place of its own. They are the Stone Golem Guardian, the Warden, the Dune Reaper, the Thicket Mother and the Frost Sovereign;
 - **5 netherite ingots** in the center.
 
-The things have to be in your inventory: take the head out of the Storage, and break it first if you’ve placed it on the island. **What you put down can’t be taken back.** You don’t have to bring everything at once, the altar remembers what’s already there.
+The things have to be in your inventory: take the head out of the Storage, and break it first if you’ve placed it on the island. To put something down, click the head or the ingots in your inventory. You don’t have to bring everything at once, the altar remembers what’s already there. Until the altar is joined, you can take things back by clicking their slot.
 
-When everything is in place, press **“Join”**. The Priest gives you a **Gunsmith Table** and starts selling weapon parts.
+When everything is in place, press **“Join”**. After that nothing can be taken back. A **“Take the table”** button appears at the bottom of the altar window (that’s your **Gunsmith Table**), and clicking the Priest opens the **gun parts**.
 
 ## Step 3. Buy a part
 
-The Priest sells a **part** for every gun for island coins: as much as the gun costs in a raid. A part is single-use: one part makes one gun. Prices are in the table below.
+The Priest sells a **part** for every gun for island coins: as much as the gun costs in a raid. A part is single-use: one part makes one gun. You can buy as many as you like, including several of the same. The [knife](/wiki/island/guns#ніж) part is the cheapest. Prices are in the table below.
 
 ## Step 4. Assemble the gun
 
 Place the Gunsmith Table and open it. Put the part into its own cell and lay the netherite ingots out **in the shape of the gun** on a grid of 2 rows by 5. The shape has to match exactly, it’s drawn in the table below. Heavier guns need more netherite: a pistol takes 3 ingots, the RPG-7 fills all 10.
 
 A new gun comes with **one full magazine**. It has no upgrades.
+
+If you have a skin equipped for that gun under “Inventory” → “Skins”, the gun comes out already wearing it and **keeps it forever**, in other players’ hands too. Equipping or removing a skin later doesn’t change a gun that’s already made.
 
 ## Step 5. Make ammo
 
@@ -45,6 +47,6 @@ From the Nether (ancient debris) and from the [big raid bosses](/wiki/run/skryzh
 
 ## About the table
 
-The Gunsmith Table behaves like an ordinary crafting table: **anyone can break it and take it**, and it can burn in lava. There is no protection. If you have no table in your inventory, the Priest gives you a new one for free once your altar is joined.
+The Gunsmith Table behaves like an ordinary crafting table: **anyone can break it and take it**, and it can burn in lava. There is no protection. An explosion destroys it along with other blocks. If there’s no table in your inventory, the “Take the table” button gives you a new one for free once your altar is joined.
 
 Next: [Guns on the island and in the Nether](/wiki/island/guns), that is, what they do to players, armor and blocks.

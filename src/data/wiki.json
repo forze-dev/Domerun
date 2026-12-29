@@ -2959,9 +2959,17 @@
  ],
  "armory": {
   "altarNetherite": 5,
+  "knife": {
+   "price": 1,
+   "shape": [
+    "#....",
+    "#...."
+   ]
+  },
   "weapons": [
    {
     "id": "glock17",
+    "group": "pistol",
     "shape": [
      "##...",
      "#...."
@@ -2973,6 +2981,7 @@
    },
    {
     "id": "beretta_m9",
+    "group": "pistol",
     "shape": [
      "##...",
      "#...."
@@ -2984,6 +2993,7 @@
    },
    {
     "id": "revolver",
+    "group": "pistol",
     "shape": [
      "##...",
      "#...."
@@ -2995,6 +3005,7 @@
    },
    {
     "id": "deagle",
+    "group": "pistol",
     "shape": [
      "##...",
      "#...."
@@ -3005,73 +3016,8 @@
     "ammoItem": "IRON_NUGGET"
    },
    {
-    "id": "ak47",
-    "shape": [
-     "#####",
-     ".##.."
-    ],
-    "portion": 30,
-    "ammoCost": 30,
-    "powder": 10,
-    "ammoItem": "IRON_NUGGET"
-   },
-   {
-    "id": "m4a1",
-    "shape": [
-     "#####",
-     ".##.."
-    ],
-    "portion": 30,
-    "ammoCost": 30,
-    "powder": 10,
-    "ammoItem": "IRON_NUGGET"
-   },
-   {
-    "id": "scar_h",
-    "shape": [
-     "#####",
-     ".##.."
-    ],
-    "portion": 22,
-    "ammoCost": 44,
-    "powder": 12,
-    "ammoItem": "IRON_NUGGET"
-   },
-   {
-    "id": "remington870",
-    "shape": [
-     "#####",
-     "#...."
-    ],
-    "portion": 6,
-    "ammoCost": 6,
-    "powder": 3,
-    "ammoItem": "IRON_NUGGET"
-   },
-   {
-    "id": "spas12",
-    "shape": [
-     "#####",
-     "#...."
-    ],
-    "portion": 6,
-    "ammoCost": 6,
-    "powder": 3,
-    "ammoItem": "IRON_NUGGET"
-   },
-   {
-    "id": "aa12",
-    "shape": [
-     "#####",
-     "#...."
-    ],
-    "portion": 8,
-    "ammoCost": 8,
-    "powder": 4,
-    "ammoItem": "IRON_NUGGET"
-   },
-   {
     "id": "uzi",
+    "group": "smg",
     "shape": [
      "###..",
      "##..."
@@ -3083,6 +3029,7 @@
    },
    {
     "id": "mp5",
+    "group": "smg",
     "shape": [
      "###..",
      "##..."
@@ -3094,6 +3041,7 @@
    },
    {
     "id": "vector",
+    "group": "smg",
     "shape": [
      "###..",
      "##..."
@@ -3105,6 +3053,7 @@
    },
    {
     "id": "p90",
+    "group": "smg",
     "shape": [
      "###..",
      "##..."
@@ -3115,18 +3064,92 @@
     "ammoItem": "IRON_NUGGET"
    },
    {
-    "id": "rpg7",
+    "id": "remington870",
+    "group": "shotgun",
     "shape": [
      "#####",
+     "#...."
+    ],
+    "portion": 6,
+    "ammoCost": 6,
+    "powder": 3,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "spas12",
+    "group": "shotgun",
+    "shape": [
+     "#####",
+     "#...."
+    ],
+    "portion": 6,
+    "ammoCost": 6,
+    "powder": 3,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "aa12",
+    "group": "shotgun",
+    "shape": [
+     "#####",
+     "#...."
+    ],
+    "portion": 8,
+    "ammoCost": 8,
+    "powder": 4,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "ak47",
+    "group": "rifle",
+    "shape": [
+     "#####",
+     ".##.."
+    ],
+    "portion": 30,
+    "ammoCost": 30,
+    "powder": 10,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "m4a1",
+    "group": "rifle",
+    "shape": [
+     "#####",
+     ".##.."
+    ],
+    "portion": 30,
+    "ammoCost": 30,
+    "powder": 10,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "scar_h",
+    "group": "rifle",
+    "shape": [
+     "#####",
+     ".##.."
+    ],
+    "portion": 22,
+    "ammoCost": 44,
+    "powder": 12,
+    "ammoItem": "IRON_NUGGET"
+   },
+   {
+    "id": "minigun",
+    "group": "minigun",
+    "shape": [
+     "###..",
      "#####"
     ],
-    "portion": 1,
-    "ammoCost": 12,
-    "powder": 12,
-    "ammoItem": "DIAMOND"
+    "portion": 50,
+    "ammoCost": 50,
+    "powder": 16,
+    "ammoItem": "IRON_NUGGET"
    },
    {
     "id": "m32",
+    "group": "m32",
     "shape": [
      "#####",
      "#.##."
@@ -3137,15 +3160,16 @@
     "ammoItem": "DIAMOND"
    },
    {
-    "id": "minigun",
+    "id": "rpg7",
+    "group": "rpg7",
     "shape": [
-     "###..",
+     "#####",
      "#####"
     ],
-    "portion": 50,
-    "ammoCost": 50,
-    "powder": 16,
-    "ammoItem": "IRON_NUGGET"
+    "portion": 1,
+    "ammoCost": 12,
+    "powder": 12,
+    "ammoItem": "DIAMOND"
    }
   ]
  },

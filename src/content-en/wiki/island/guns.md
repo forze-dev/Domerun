@@ -12,8 +12,11 @@ A gun [assembled at the Gunsmith Table](/wiki/island/gunsmith) shoots **on any i
 - When you die it drops with your other things: you have 5 minutes to get it back. It burns in lava.
 - The ammo is stored on the gun itself and shown in its description.
 - **It doesn’t go into raids.** Only the bartender’s guns work in a raid.
+- **The skin stays on it forever.** A gun made with a skin equipped keeps it, even after it’s given away or stolen.
 
 ## Shots against players
+
+A gun hits everyone, party members included. Your own rocket, grenade or Molotov hurts you too.
 
 Where you hit is what counts: **head 100% of the damage, body and arms 70%, legs 40%**. Armor works piece by piece: only the piece the bullet lands in matters.
 
@@ -74,15 +77,25 @@ It doesn’t knock armor off. Without armor it takes **4 HP per second**, in any
 
 ## Breaking blocks
 
-How many shots into the same block break it:
+Glass, leaves, flowers, plants and ice break from one bullet of any gun. For the rest, this is how many shots the same block takes:
 
-| Block | Pistols, SMGs | Rifles | Shotguns | Minigun |
+| Gun | Planks, doors, fences | Logs and trees | Dirt, sand, gravel | Stone, bricks |
 |---|---|---|---|---|
-| Glass, leaves, flowers, ice | 1 | 1 | 1 | 1 |
-| Planks, doors, fences | no | 5 | 2 | 5 |
-| Dirt, sand | no | no | no | 10 |
-| Stone, bricks | no | no | no | 20 |
-| Obsidian | no | no | no | no |
+| Pistols, revolver | 12 | 18 | no | no |
+| Desert Eagle | 4 | 5 | no | no |
+| SMGs | 8 | 12 | no | no |
+| Rifles | 4 | 6 | no | no |
+| Minigun | 4 | 6 | 6 | 12 |
+| Shotguns | by pellets | by pellets | no | no |
+
+**Shotguns against wood** count every pellet that hits the block. A log breaks once it has taken as many pellets as one shot fires; planks, doors and fences need two thirds of that:
+
+| Shotgun | Log, pellets | Planks, pellets |
+|---|---|---|
+| Remington 870 | 7 | 5 |
+| SPAS-12, AA-12 | 6 | 4 |
+
+So point blank, with every pellet in one block, one shot is enough, and from a distance it takes several. A damaged block is whole again after 10 seconds without hits.
 
 - A **grenade** makes a small hole, weaker than a creeper’s. The **M32** blows up like a creeper, the **RPG-7** like TNT.
 - A **Molotov** sets wood, leaves and wool on fire, and the fire spreads.
@@ -93,6 +106,12 @@ How many shots into the same block break it:
 ## What is protected
 
 **The temple, portals, mines, workshop and dome** can’t be broken by anything. Everything else on an island can be wrecked, **even while the owner is offline**: it’s enough to come [through the Nether](/wiki/island/overview#незер). The defense is simple: break your portal while you’re away.
+
+## The knife
+
+The knife for the island and the Nether is also made at the [Gunsmith Table](/wiki/island/gunsmith). Its slash and stab, damage, reach and speed are the same as those of the [raid knife](/wiki/weapons/knife). It doesn’t wear out, doesn’t break blocks and doesn’t go into raids.
+
+It knocks armor off a player like a bullet to the body: hits always count against the chestplate, with no zones and no crits. To kill a player with 20 HP it takes: 2 hits with no armor, 2 in iron, 3 in diamond, 4 in netherite.
 
 ## Supplies on the island
 

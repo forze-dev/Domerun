@@ -4,7 +4,7 @@ description: "Everyone in Domerun has a knife from the start of a raid: slash 14
 keywords: [knife, melee, slash, stab, LMB, RMB, inspect]
 ---
 
-Everyone has a knife from the very start of a raid, in the first hotbar slot. It’s the only melee weapon in the game, and it needs no ammo. It exists only in a raid: you can’t take it to your island.
+Everyone has a knife from the very start of a raid, in the first hotbar slot. It’s the only melee weapon in the game, and it needs no ammo. This knife exists only in a raid: you can’t take it to your island. A separate knife for the island and the Nether is made at the [Gunsmith Table](/wiki/island/gunsmith): see [The knife on the island](/wiki/island/guns#ніж).
 
 ## How to strike
 

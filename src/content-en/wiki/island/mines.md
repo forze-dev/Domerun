@@ -17,7 +17,14 @@ Your island has mines and a craftsman’s workshop. The miner “digs” at the 
 
 You get **one craftsman** per player, so only one of Wormwood, Temper and Ember works for you. The game decides which one: new players get whichever trade is currently the rarest, to keep the numbers even. The trade doesn’t change. There’s no separate “totem mine” since 0.16.0: whoever had it got one of the three trades, and kept the level.
 
-The Nether and End plots have no miners yet: there’s a sign there: “A miner is coming soon”.
+## Where the mines and workshop are
+
+Since 0.19.0, instead of four separate plots there are:
+
+- **to the left of the temple**, a shared yard for two miners with one “Mine” sign: Mole with his rock face is closer to you, behind him is the Nether miner’s place (closed for now, “soon”);
+- **to the right**, a workshop for one craftsman. He doesn’t dig: he holds what he makes and works at a bench or stand.
+
+There’s no longer a place for an End mine on the island. Your hired miner and craftsman, their levels, food and chests stay after the rebuild.
 
 ## The miner’s and the craftsman’s window
 

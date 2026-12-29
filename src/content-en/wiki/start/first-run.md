@@ -10,7 +10,7 @@ A **raid** is one attempt to get through World Roots: three levels, each with th
 
 1. On your island, take armor, medkits and grenades out of Storage (the chest in the temple) and put them on the **Loadout Stand** by the portal. Exactly what’s on the stand goes into the raid; how much room it has and which armor is allowed depends on the stand’s level, and you can upgrade it (more in the article about the [stand and armor](/wiki/island/loadout)).
 2. Make sure you have at least one **energy**: entering the portal takes 1 energy (more about [energy](/wiki/island/energy)).
-3. Step into the left portal. The party leader starts the raid, and everyone sees the countdown. If there are no free raid rooms, the portal shows “All rooms are busy”: come back a bit later.
+3. Step into the green portal in the center of the temple. The party leader starts the raid, and everyone sees the countdown. If there are no free raid rooms, the portal shows “All rooms are busy”: come back a bit later.
 
 ## How the raid goes
 

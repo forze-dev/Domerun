@@ -20,7 +20,7 @@ The leader can **kick a member from the party** with a button in their row (then
 
 ## The leader and starting
 
-The **leader** starts the raid, and the others don’t need to stand in the portal. The leader steps into the left portal and sees “Stay in the portal to start the raid”. The rest of the party only sees the countdown and “the raid starts soon”, wherever they are: the same seconds and sound. If the leader leaves the portal or the game, or the party lineup changes, the countdown is cancelled for everyone.
+The **leader** starts the raid, and the others don’t need to stand in the portal. The leader steps into the green portal in the center of the temple and sees “Stay in the portal to start the raid”. The rest of the party only sees the countdown and “the raid starts soon”, wherever they are: the same seconds and sound. If the leader leaves the portal or the game, or the party lineup changes, the countdown is cancelled for everyone.
 
 ## Kicking during a raid
 

@@ -4,19 +4,19 @@ description: "The three temple portals: “World Roots” (open), “Ashen Forge
 keywords: [portal, World Roots, Ashen Forges, Starry Abyss, Nether, End, start a raid, countdown]
 ---
 
-The temple has three portals. Seen from the entrance, left to right:
+The temple has three portals. Seen from the entrance:
 
-| Portal | Mode | State | Color |
+| Where | Mode | State | Color |
 |---|---|---|---|
-| Left | **World Roots** (Overworld theme) | open | green |
-| Center | **Ashen Forges** (Nether theme) | closed, “Soon” | red |
-| Right | **Starry Abyss** (End theme) | closed, “Soon” | purple |
+| Center, one step above the hall | **World Roots** (Overworld theme) | open | green |
+| Left wing | **Ashen Forges** (Nether theme) | closed, “Soon” | red |
+| Right wing | **Starry Abyss** (End theme) | closed, “Soon” | purple |
 
 The Overworld and the End are closed to players: you can’t get there, see [Island: dome and temple](/wiki/island/overview). The names Nether and End remain only as themes: the modes themselves have their own names. Each portal has its name hanging above it, and the closed ones say “Soon”. The frames are made of themed blocks from their world.
 
 ## How to start a raid
 
-1. Stand in the left portal. The raid is started by the **party leader** (or by you, if you’re solo).
+1. Stand in the green portal in the center. The raid is started by the **party leader** (or by you, if you’re solo).
 2. A countdown begins. The whole launch group sees it wherever they are on the server, with the same titles, seconds and sound.
 3. At zero your loadout is taken from the stand, **1 energy** is spent, and you arrive in the starting safe zone.
 

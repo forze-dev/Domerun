@@ -33,4 +33,4 @@ After you log in, the game finds your skin on its own from a licensed account, T
 
 ## Where you’ll end up
 
-After logging in you appear on **your own island**: it’s your home under a glass dome, with a temple and three portals. The left portal, World Roots, is open: step into it and a [raid](/wiki/start/first-run) begins. Shoot with RMB, reload with F, and don’t forget to check the tablet in the ninth slot. More in the article about [controls](/wiki/start/controls).
+After logging in you appear on **your own island**: it’s your home under a glass dome, with a temple and three portals. The green portal in the center, World Roots, is open: step into it and a [raid](/wiki/start/first-run) begins. Shoot with RMB, reload with F, and don’t forget to check the tablet in the ninth slot. More in the article about [controls](/wiki/start/controls).

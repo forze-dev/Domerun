@@ -132,7 +132,11 @@ const TIERS: [string, string, number][] = [
   ['medium', 'Середній', data.daily.rules.rewardMedium],
   ['hard', 'Складний', data.daily.rules.rewardHard],
 ];
-// Зброярний стіл (0.19.0): від найдешевшої деталі, як у вікні Жреця. Ціна деталі дорівнює ціні ствола в рейді.
+// Зброярний стіл (0.19.0): від найдешевшої деталі, як у вікні Жреця. Ціна деталі дорівнює ціні ствола в рейді, ніж має свою.
+const knife = data.armory.knife;
+const knifeCells = knife.shape.join('').split('').map((c) => c === '#');
+const knifeTop = knife.shape[0].split('#').length - 1;
+const knifeBottom = knife.shape[1].split('#').length - 1;
 const armoryRows = data.armory.weapons
   .map((a) => {
     const w = W.find((x) => x.id === a.id)!;
@@ -243,15 +247,25 @@ const phaseRow = (b: typeof gol) =>
         <div class="hud">
           <div class="hud-scroll" tabindex="0" role="region" aria-label="Деталі зброї й незерит, таблиця">
             <table data-sortable data-sort-title="Сортувати">
-              <caption class="sr-only">Ціна деталі й форма корпусу з незериту для кожного ствола.</caption>
+              <caption class="sr-only">Ціна деталі й форма корпусу з незериту для ножа й кожного ствола.</caption>
               <thead>
                 <tr>
-                  <th scope="col" data-sort="text">Ствол</th>
+                  <th scope="col" data-sort="text">Зброя</th>
                   <th scope="col" class="n" data-sort="num">Деталь, монет</th>
                   <th scope="col" class="n" data-sort="num">Незерит і форма</th>
                 </tr>
               </thead>
               <tbody>
+                <tr>
+                  <th scope="row" data-v="Ніж"><a href={weaponUrl('knife')}>Ніж</a></th>
+                  <td class="n gold" data-v={knife.price}>{knife.price}</td>
+                  <td class="n" data-v={knifeTop + knifeBottom}>
+                    <b class="ar-count">{knifeTop + knifeBottom}</b>
+                    <span class="ar-grid" role="img" aria-label={`Зверху ${knifeTop}, знизу ${knifeBottom}`}>
+                      {knifeCells.map((on) => <i class={on ? 'on' : ''}></i>)}
+                    </span>
+                  </td>
+                </tr>
                 {armoryRows.map((r) => (
                   <tr>
                     <th scope="row" data-v={r.w.nameUk}>

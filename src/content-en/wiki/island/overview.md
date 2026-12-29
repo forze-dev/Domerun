@@ -1,6 +1,6 @@
 ---
 title: "Island: dome and temple"
-description: "Your own island in Domerun: a glass dome, a temple with three portals, mines and a workshop, a diamond vein and the freedom to build."
+description: "Your own island in Domerun: a glass dome, a great temple with three portals, a mine yard and a craftsman’s workshop, a diamond vein and the freedom to build."
 keywords: [island, dome, temple, building, home, protection, diamond vein, spawn, Nether portal]
 ---
 
@@ -12,13 +12,21 @@ Since 0.17.5 the islands hang in the sky above a real Minecraft world and stand 
 
 ## What’s on the island
 
+<!-- TEMPLE-SCREENSHOT: put a real in-game shot of the new temple here as ![alt](../../../assets/temple/temple.png) -->
+
 - **A glass dome** over the whole island (a hemisphere with a radius of 38 blocks). It can’t be broken.
-- **A 10×10 temple** with three portals on three walls and the entrance on the fourth. In the center stand the [Priest](/wiki/island/gunsmith) and the Storage, a chest with your raid rewards. The temple also holds an altar for boss heads. Each portal has a Loadout Stand next to it, and the first one also has the [Runestone](/wiki/run/skryzhal) on its other side.
-- **Four 4×4 plots**: the Overworld and Nether mines to the west, the End mine and the craftsman’s workshop to the east. More in [Mine and craftsmen](/wiki/island/mines).
+- **A great temple** (since 0.19.0) with stained glass in the middle of the island. The [server records](/wiki/run/records) board hangs above the entrance. Inside, in the center and one step above the hall, is the green World Roots portal; the left wing holds Ashen Forges and the right wing Starry Abyss (both closed for now). The [Priest](/wiki/island/gunsmith) walks the hall, which also holds the altar for boss heads, the [Runestone](/wiki/run/skryzhal) and the Storage, a chest with your raid rewards. Each portal has a Loadout Stand next to it.
+- **The mine yard** to the left of the temple (two places: the regular miner and the Nether miner, closed for now) and **the craftsman’s workshop** to the right. More in [Mine and craftsmen](/wiki/island/mines).
 - **A diamond vein** of 3–5 diamond ore blocks, buried at a random spot under the surface. It’s created once per island.
 - **The spawn point** on the side of the island opposite the temple.
 
 The island has day and night, animals and hostile mobs appear, and plants keep growing while you’re away: see [Day, night and mobs on the island](/wiki/island/life).
+
+## If you already had an island
+
+Since 0.19.0 the old temple and mine plots are replaced with new ones. Your island is rebuilt on its own when you first visit it. Your Storage, the miner’s and craftsman’s chests, their levels and food, the stands, the Runestone and everything you built outside the new temple and yards stay.
+
+If your blocks, chests or things in item frames were where a new building now stands, all of it moves to your **Storage**. Whatever doesn’t fit waits in the Storage queue. Leaves under the new building are simply removed, and animals are moved to the temple doorstep.
 
 ## What you can break and build
 
@@ -26,8 +34,10 @@ Inside the dome you can break and place any blocks except:
 
 - the glass dome;
 - the temple;
-- the mines and the workshop;
-- one layer of blocks under and around them (a protective shell).
+- the mine yard and the workshop;
+- one layer of blocks under them.
+
+You can build right up against them. Trees and plants near the temple don’t grow into the protected space: a sapling grows without that part of its crown.
 
 Only the island’s owner can open the miner’s and craftsman’s chests and the Storage (the temple chest). Guests you invite can also break and place blocks and use ordinary chests, but they have no access to the temple, mines and workshop: see [Island guests and invites](/wiki/island/guests).
 

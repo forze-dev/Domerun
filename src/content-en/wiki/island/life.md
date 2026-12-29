@@ -40,7 +40,7 @@ Since 0.17.0 the difficulty on islands and in the Nether is **Hard**, as in norm
 
 ## Creepers break blocks
 
-A creeper explosion **breaks island blocks**. Only the temple with its portals and the mines (with a shell around them) are protected: explosions break nothing there. Build your own structures outside the temple and mine zones, and keep a roof and lanterns so mobs don’t spawn.
+A creeper explosion **breaks island blocks**. Only the temple with its portals, the mine yard and the workshop are protected: explosions break nothing there. Build your own structures outside the temple and mine zones, and keep a roof and lanterns so mobs don’t spawn.
 
 ## TNT and the Wither too
 
