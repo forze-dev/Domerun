@@ -1,5 +1,5 @@
 {
- "version": "0.19.2",
+ "version": "0.20.0",
  "sidearm": "glock17",
  "mobDamageScale": 0.5,
  "weapons": [
@@ -4229,6 +4229,181 @@
    "chance": 1
   }
  ],
+ "level": {
+  "base": 10000,
+  "step": 1000,
+  "raidPercent": [
+   10,
+   20,
+   30
+  ],
+  "xp": {
+   "DIRT": 1,
+   "GRASS_BLOCK": 1,
+   "COARSE_DIRT": 1,
+   "PODZOL": 1,
+   "ROOTED_DIRT": 1,
+   "MYCELIUM": 1,
+   "DIRT_PATH": 1,
+   "FARMLAND": 1,
+   "SAND": 1,
+   "RED_SAND": 1,
+   "GRAVEL": 1,
+   "STONE": 1,
+   "COBBLESTONE": 1,
+   "ANDESITE": 1,
+   "DIORITE": 1,
+   "GRANITE": 1,
+   "TUFF": 1,
+   "DEEPSLATE": 1,
+   "COBBLED_DEEPSLATE": 1,
+   "NETHERRACK": 0.5,
+   "OBSIDIAN": 7,
+   "COAL_ORE": 4,
+   "DEEPSLATE_COAL_ORE": 4,
+   "COPPER_ORE": 4,
+   "DEEPSLATE_COPPER_ORE": 4,
+   "IRON_ORE": 6,
+   "DEEPSLATE_IRON_ORE": 6,
+   "GOLD_ORE": 10,
+   "DEEPSLATE_GOLD_ORE": 10,
+   "REDSTONE_ORE": 6,
+   "DEEPSLATE_REDSTONE_ORE": 6,
+   "LAPIS_ORE": 8,
+   "DEEPSLATE_LAPIS_ORE": 8,
+   "DIAMOND_ORE": 40,
+   "DEEPSLATE_DIAMOND_ORE": 40,
+   "EMERALD_ORE": 40,
+   "DEEPSLATE_EMERALD_ORE": 40,
+   "NETHER_QUARTZ_ORE": 5,
+   "NETHER_GOLD_ORE": 5,
+   "ANCIENT_DEBRIS": 100,
+   "PUMPKIN": 4,
+   "MELON": 4,
+   "WHEAT": 2,
+   "CARROTS": 2,
+   "POTATOES": 2,
+   "BEETROOTS": 2,
+   "NETHER_WART": 2,
+   "SUGAR_CANE": 2,
+   "CACTUS": 2,
+   "BAMBOO": 0.5,
+   "ZOMBIE": 30,
+   "ZOMBIE_VILLAGER": 30,
+   "SKELETON": 30,
+   "SPIDER": 30,
+   "CREEPER": 40,
+   "ENDERMAN": 60,
+   "WITCH": 60,
+   "ZOMBIFIED_PIGLIN": 10,
+   "PIGLIN": 25,
+   "PIGLIN_BRUTE": 60,
+   "HOGLIN": 40,
+   "MAGMA_CUBE": 15,
+   "GHAST": 100,
+   "BLAZE": 20,
+   "WITHER_SKELETON": 60,
+   "BOGGED": 30,
+   "BREEZE": 30,
+   "CAVE_SPIDER": 30,
+   "CREAKING": 30,
+   "DROWNED": 30,
+   "ENDERMITE": 30,
+   "EVOKER": 30,
+   "GIANT": 30,
+   "GUARDIAN": 30,
+   "HUSK": 30,
+   "ILLUSIONER": 30,
+   "PARCHED": 30,
+   "PHANTOM": 30,
+   "PILLAGER": 30,
+   "RAVAGER": 30,
+   "SHULKER": 30,
+   "SILVERFISH": 30,
+   "SLIME": 30,
+   "STRAY": 30,
+   "VEX": 30,
+   "VINDICATOR": 30,
+   "ZOGLIN": 30,
+   "COW": 10,
+   "PIG": 10,
+   "SHEEP": 10,
+   "CHICKEN": 10,
+   "fish": 15,
+   "breed": 15,
+   "smelt": 1,
+   "trade": 6,
+   "LOG": 3
+  }
+ },
+ "cases": {
+  "rules": {
+   "purpleStart": 0.1,
+   "purpleStep": 0.05,
+   "redStart": 0.05,
+   "redStep": 0.02,
+   "goldStart": 0.01,
+   "goldStep": 0.01,
+   "maxUps": 9
+  },
+  "calendarFrom": "2027-01",
+  "list": [
+   {
+    "id": "sands",
+    "nameUk": "Піски Жнеця",
+    "skins": [
+     {
+      "id": "dune",
+      "weapon": "glock17",
+      "rarity": "common",
+      "nameUk": "Дюна"
+     },
+     {
+      "id": "scorpion",
+      "weapon": "revolver",
+      "rarity": "common",
+      "nameUk": "Скорпіон"
+     },
+     {
+      "id": "cactus",
+      "weapon": "aa12",
+      "rarity": "common",
+      "nameUk": "Кактус"
+     },
+     {
+      "id": "sandstone",
+      "weapon": "spas12",
+      "rarity": "common",
+      "nameUk": "Пісковик"
+     },
+     {
+      "id": "barchan",
+      "weapon": "mp5",
+      "rarity": "common",
+      "nameUk": "Бархан"
+     },
+     {
+      "id": "mirage",
+      "weapon": "m4a1",
+      "rarity": "rare",
+      "nameUk": "Міраж"
+     },
+     {
+      "id": "sandstorm",
+      "weapon": "ak47",
+      "rarity": "rare",
+      "nameUk": "Піщана буря"
+     },
+     {
+      "id": "anubis",
+      "weapon": "scar_h",
+      "rarity": "epic",
+      "nameUk": "Анубіс"
+     }
+    ]
+   }
+  ]
+ },
  "mines": {
   "maxLevel": 10,
   "buyOverworld": 20,

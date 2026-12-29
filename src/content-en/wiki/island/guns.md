@@ -13,7 +13,7 @@ A gun [assembled at the Gunsmith Table](/wiki/island/gunsmith) shoots **on any i
 - The ammo is stored on the gun itself and shown in its description.
 - **It doesn’t go into raids.** Only the bartender’s guns work in a raid.
 - **It works in a [duel](/wiki/island/duels) too**, with its ammo.
-- **The skin stays on it forever.** A gun made with a skin equipped keeps it, even after it’s given away or stolen.
+- **The skin follows the [2-hour rule](/wiki/island/cases#скін-на-зброї-2-години).** Gave the gun away or had it stolen — it keeps your skin for 2 more hours, then turns plain and shows the skin of whoever holds it.
 
 ## Shots against players
 

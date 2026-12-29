@@ -12,10 +12,10 @@ Since 0.19.1 the tablet and all its windows have a new look: bigger buttons, cri
 
 | Button | What it is |
 |---|---|
-| Profile | your profile and stats: the General, Combat and Records tabs (see below) |
+| Profile | your profile: level and stats, the Overview, Raids, Combat and Duels tabs (see below) |
 | Players | all registered players on the server: status, party, island and [duel](/wiki/island/duels); clicking a head opens that player’s profile. The button has a red badge with the number of invites |
 | Quests | the “Activity” window with four tabs: **Daily** (3 quests a day), **Quests** (nine regular ones), **Bosses** (16 “kill a boss” quests) and **Records**. The button has a red badge with the number of rewards ready. Details: [quests](/wiki/island/quests) and [records](/wiki/run/records) |
-| Inventory | on the island, a window with the **“Skins”** tab (your gun skins, “Equip” or “Unequip” button). The Storage doesn’t open here: use the chest in the temple or `/dr storage`. In a raid the button opens your raid items, and the button at the bottom right returns to the tablet |
+| Inventory | your [cases, keys and skins](/wiki/island/cases): this is where you equip and unequip a skin. The Storage doesn’t open here: use the chest in the temple or `/dr storage`. In a raid the button opens your raid items, and the button at the bottom right returns to the tablet |
 | Market | [the trading post](/wiki/island/market). In a raid the button is gray |
 | Bonus | **“Mail”** with [letters and gifts](/wiki/island/mail) and the reward **“Calendar”** ([details](/wiki/island/calendar)); a red badge on the button shows how many letters are waiting. “Referrals” will start working later. In a raid the button is gray |
 | Home | teleport to your island. In a raid it asks “Leave the raid?”: mid-level you leave with no reward. After the boss on stages 1-4 and 2-4 it takes you out right away **with the reward**. `/dr home` does the same |
@@ -23,19 +23,18 @@ Since 0.19.1 the tablet and all its windows have a new look: bigger buttons, cri
 
 ## Profile
 
-The **“Profile”** button opens a profile window with three tabs. The rows have icons, and hovering a row shows the details.
+The **“Profile”** button opens the profile window with four tabs. Its tooltips show the details.
 
 | Tab | What’s there |
 |---|---|
-| General | registration date, time spent in raids, total and full raids, rooms cleared, island coins, stand level, completed quests |
-| Combat | kills, K/D (kills per death), assists, damage dealt, favorite weapon, most common enemy, elites, mini-bosses and big bosses killed, parties |
-| Records | your best raid results: icon, name and value, and below them the server record and who holds it, for example “Server: 4-2, Kira” (see [Records](/wiki/run/records)) |
-
-Long lists are split into pages, with arrows and a back-to-tablet button at the bottom.
+| Overview | your [level](/wiki/island/level) and the experience to the next one, full raids, mobs killed, duel wins, time in the game; your own profile also has a line about the level case |
+| Raids | stages passed on every difficulty, raids started, deepest stage, fastest full raid, kill record |
+| Combat | mobs killed, assists, hearts lost, favorite weapon, big bosses and mini-bosses (a boss counts for everyone who fought it) |
+| Duels | wins, losses, draws, win streaks and rounds |
 
 ### Another player’s profile
 
-In the **“Players”** window, clicking a **player’s head** opens **their profile** with the same tabs. It works for offline players too. The **“Back”** arrow button in the last slot returns to the same page of the list. The party, island and duel buttons in the row work separately from clicking the head.
+In the **“Players”** window, clicking a **player’s head** opens **their profile** with the same tabs. It works for offline players too. The **“Back”** arrow button returns to the same page of the list. The party, island and duel buttons in the row work separately from clicking the head.
 
 ## Players
 
@@ -74,4 +73,4 @@ Settings are saved for you and kept between logins.
 
 ## Right panel
 
-Besides the tablet, there’s a right info panel on screen: the world name or “Room 2/3”, energy and timer, party names, hearts in a raid, coin balance and K/D/A (kills, deaths and assists) for the **current raid**. On the island, newcomers also see a **“First steps”** block below it with five steps ([details](/wiki/run/records)). The panel name and block title are in bold.
+Besides the tablet, there’s a right info panel on screen: the world name or “Room 2/3”, energy and timer, party names, hearts in a raid, coin balance and K/D/A (kills, deaths and assists) for the **current raid**. On the island, newcomers also see a **“First steps”** block below it with five steps ([details](/wiki/run/records)). The panel name and block title are in bold. On the islands and in the Nether it also has a [level](/wiki/island/level) bar: a star, ten squares and the number.

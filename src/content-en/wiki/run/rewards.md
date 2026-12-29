@@ -17,6 +17,7 @@ The ranges for each room are in the table below. The reward includes:
 - **Level boss** (1-4, 2-4, 3-4): island coins, iron, diamonds, obsidian, coal, ore and an enchanted book. What exactly and how much depends on the level: see [The 3-level raid](/wiki/run/raid). Since 0.17.0 a boss can also give a **Netherite Ingot**, and [Runestone](/wiki/run/skryzhal) tiers multiply island coins and add resources.
 - **Duel ticket:** 1 from each of the bosses 1-4, 2-4 and 3-4, also into the Storage. What it’s for: [Duels](/wiki/island/duels).
 - **Banner:** for the first clear of 3-4 on each difficulty: [Banners](/wiki/run/flags).
+- **Level experience:** 10 % of your current level for passing 1-4, 20 % for 2-4 and 30 % for the whole raid. It doesn’t go to the Storage, you get it right away: [Player level](/wiki/island/level).
 
 You can build your own Nether portal on the island out of the obsidian.
 

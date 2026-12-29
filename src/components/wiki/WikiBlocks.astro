@@ -37,6 +37,91 @@ const FOOD: Record<string, string> = {
 };
 const range = (a: number, b: number) => (a === b ? String(a) : `${a}–${b}`);
 
+// 0.20.0: кейс і рівень. Картинки скінів з гри; легендарних тут нема: замість них одна картка «?».
+const skinArt = import.meta.glob<ImageMetadata>('../../assets/cases/sands/*.png', { eager: true, import: 'default' });
+const artOf = (id: string) => skinArt[`../../assets/cases/sands/${id}.png`];
+const sandsCase = data.cases.list.find((c) => c.id === 'sands')!;
+const odds = data.cases.rules;
+const CASE_RARITY = [
+  { id: 'common', name: 'Звичайна', chance: null },
+  { id: 'rare', name: 'Рідкісна', chance: { start: odds.purpleStart, step: odds.purpleStep } },
+  { id: 'epic', name: 'Епічна', chance: { start: odds.redStart, step: odds.redStep } },
+  { id: 'legendary', name: 'Легендарна', chance: { start: odds.goldStart, step: odds.goldStep } },
+];
+const rarity = (id: string) => CASE_RARITY.find((r) => r.id === id)!;
+const xpLevel = data.level;
+const needXp = (n: number) => xpLevel.base + xpLevel.step * n;
+const thousands = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const XP_GROUPS: { title: string; rows: { name: string; ids: string[]; per?: boolean }[] }[] = [
+  {
+    title: 'Блоки',
+    rows: [
+      { name: 'Земля, пісок, гравій', ids: ['DIRT', 'SAND', 'GRAVEL'] },
+      { name: 'Камінь, кругляк, андезит, діорит, граніт, туф', ids: ['STONE', 'COBBLESTONE', 'ANDESITE', 'DIORITE', 'GRANITE', 'TUFF'] },
+      { name: 'Глибинний сланець', ids: ['DEEPSLATE', 'COBBLED_DEEPSLATE'] },
+      { name: 'Незерак', ids: ['NETHERRACK'], per: true },
+      { name: 'Колода або стебло Незеру', ids: ['LOG'] },
+      { name: 'Обсидіан', ids: ['OBSIDIAN'] },
+    ],
+  },
+  {
+    title: 'Руда',
+    rows: [
+      { name: 'Вугільна й мідна', ids: ['COAL_ORE', 'COPPER_ORE'] },
+      { name: 'Кварц і золото Незеру', ids: ['NETHER_QUARTZ_ORE', 'NETHER_GOLD_ORE'] },
+      { name: 'Залізна й редстоунова', ids: ['IRON_ORE', 'REDSTONE_ORE'] },
+      { name: 'Лазуритова', ids: ['LAPIS_ORE'] },
+      { name: 'Золота', ids: ['GOLD_ORE'] },
+      { name: 'Алмазна й смарагдова', ids: ['DIAMOND_ORE', 'EMERALD_ORE'] },
+      { name: 'Давні уламки', ids: ['ANCIENT_DEBRIS'] },
+    ],
+  },
+  {
+    title: 'Ферма',
+    rows: [
+      { name: 'Зріла пшениця, морква, картопля, буряк, незерський наріст', ids: ['WHEAT', 'CARROTS', 'POTATOES', 'BEETROOTS', 'NETHER_WART'] },
+      { name: 'Гарбуз і кавун', ids: ['PUMPKIN', 'MELON'] },
+      { name: 'Тростина й кактус, за кожен блок', ids: ['SUGAR_CANE', 'CACTUS'] },
+      { name: 'Бамбук', ids: ['BAMBOO'], per: true },
+      { name: 'Доросла корова, свиня, вівця, курка', ids: ['COW', 'PIG', 'SHEEP', 'CHICKEN'] },
+    ],
+  },
+  {
+    title: 'Моби',
+    rows: [
+      { name: 'Зомбі, скелет, павук', ids: ['ZOMBIE', 'SKELETON', 'SPIDER'] },
+      { name: 'Кріпер', ids: ['CREEPER'] },
+      { name: 'Ендермен і відьма', ids: ['ENDERMAN', 'WITCH'] },
+      { name: 'Зомбіфікований піглін', ids: ['ZOMBIFIED_PIGLIN'] },
+      { name: 'Магмовий куб', ids: ['MAGMA_CUBE'] },
+      { name: 'Іфрит', ids: ['BLAZE'] },
+      { name: 'Піглін', ids: ['PIGLIN'] },
+      { name: 'Хоглін', ids: ['HOGLIN'] },
+      { name: 'Брутальний піглін і візер-скелет', ids: ['PIGLIN_BRUTE', 'WITHER_SKELETON'] },
+      { name: 'Гаст', ids: ['GHAST'] },
+      {
+        name: 'Інші вороги: утопленик, кадавр, фантом, печерний павук, слиз (кожен куб) тощо',
+        ids: ['BOGGED', 'BREEZE', 'CAVE_SPIDER', 'CREAKING', 'DROWNED', 'ENDERMITE', 'EVOKER', 'GIANT', 'GUARDIAN', 'HUSK', 'ILLUSIONER', 'PARCHED', 'PHANTOM', 'PILLAGER', 'RAVAGER', 'SHULKER', 'SILVERFISH', 'SLIME', 'STRAY', 'VEX', 'VINDICATOR', 'ZOGLIN'],
+      },
+    ],
+  },
+  {
+    title: 'Інше',
+    rows: [
+      { name: 'Улов з вудки', ids: ['fish'] },
+      { name: 'Народжене звірятко', ids: ['breed'] },
+      { name: 'Предмет, забраний із печі', ids: ['smelt'] },
+      { name: 'Угода з жителем чи торговцем', ids: ['trade'] },
+    ],
+  },
+];
+// Один рядок таблиці — одне число: якщо в грі вони розійдуться, збірка скаже, який рядок ділити.
+const xpOf = (ids: string[]) => {
+  const all = [...new Set(ids.map((id) => (xpLevel.xp as Record<string, number>)[id]))];
+  if (all.length !== 1 || all[0] === undefined) throw new Error(`wiki: у рядку досвіду різні або відсутні числа: ${ids.join(', ')}`);
+  return all[0];
+};
+
 // --- розрахунки
 const rooms = data.rooms;
 const loot = (source: string, item: string) => data.loot.find((l) => l.source === source && l.item === item);
@@ -766,6 +851,92 @@ const phaseRow = (b: typeof gol) =>
           </div>
         </div>
       )}
+      {id === 'case-sands' && (
+        <>
+          <ul class="cs-grid">
+            {sandsCase.skins.map((s) => (
+              <li class={`cs-card cs-${s.rarity}`}>
+                <img src={artOf(s.id).src} width="256" height="176" alt={`Скін «${s.nameUk}»`} loading="lazy" decoding="async" />
+                <b>{s.nameUk}</b>
+                <span><a href={weaponUrl(s.weapon)}>{data.weapons.find((w) => w.id === s.weapon)!.nameUk}</a></span>
+                <span class="cs-rar">{rarity(s.rarity).name}</span>
+              </li>
+            ))}
+            <li class="cs-card cs-legendary">
+              <span class="cs-q" aria-hidden="true">?</span>
+              <b>Таємний легендарний скін</b>
+              <span>Побачиш, коли випаде</span>
+              <span class="cs-rar">{rarity('legendary').name}</span>
+            </li>
+          </ul>
+          <div class="hud cs-fit">
+            <div class="hud-scroll" tabindex="0" role="region" aria-label="Шанси кейса, таблиця">
+              <table>
+                <thead><tr><th scope="col">Рідкість</th><th scope="col" class="n">На старті</th><th scope="col" class="n">За відкриття без неї</th><th scope="col" class="n">Найбільше</th></tr></thead>
+                <tbody>
+                  {CASE_RARITY.map((r) => (
+                    <tr>
+                      <th scope="row">{r.name}</th>
+                      {r.chance ? (
+                        <>
+                          <td class="n">{pct(r.chance.start)}</td>
+                          <td class="n">+{pct(r.chance.step)}</td>
+                          <td class="n gold">{pct(r.chance.start + odds.maxUps * r.chance.step)}</td>
+                        </>
+                      ) : (
+                        <td class="wrap" colspan="3">1 скін із кожного відкриття</td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
+      )}
+
+      {id === 'level-steps' && (
+        <div class="hud cs-fit">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Досвід на рівень, таблиця">
+            <table>
+              <thead><tr><th scope="col">З рівня</th><th scope="col" class="n">Досвід на наступний</th>{xpLevel.raidPercent.map((p, i) => <th scope="col" class="n">{['Пройшов 1-4', 'Пройшов 2-4', 'Увесь рейд'][i]}</th>)}</tr></thead>
+              <tbody>
+                {[0, 1, 2, 3, 4, 9, 19].map((n) => (
+                  <tr>
+                    <th scope="row">{n}</th>
+                    <td class="n gold">{thousands(needXp(n))}</td>
+                    {xpLevel.raidPercent.map((p) => <td class="n">{thousands((needXp(n) * p) / 100)}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {id === 'level-xp' && (
+        <div class="hud cs-fit">
+          <div class="hud-scroll" tabindex="0" role="region" aria-label="Досвід за заняття, таблиця">
+            <table>
+              <thead><tr><th scope="col">Що зробив</th><th scope="col" class="n">Досвід</th></tr></thead>
+              <tbody>
+                {XP_GROUPS.map((g) => (
+                  <>
+                    <tr><th scope="rowgroup" colspan="2" class="gold">{g.title}</th></tr>
+                    {g.rows.map((r) => (
+                      <tr>
+                        <th scope="row" class="wrap">{r.name}</th>
+                        <td class="n">{r.per ? `${Math.round(xpOf(r.ids) * 2)} за 2 блоки` : xpOf(r.ids)}</td>
+                      </tr>
+                    ))}
+                  </>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
       {id === 'bar-quests' && (
         <div class="hud">
           <div class="hud-scroll" tabindex="0" role="region" aria-label="Квести бару, таблиця">
@@ -1024,6 +1195,74 @@ const phaseRow = (b: typeof gol) =>
   }
   .wk-two :global(.hud) {
     margin-block: 0;
+  }
+  .cs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s3);
+    margin: 0 0 var(--s5);
+    padding: 0;
+    list-style: none;
+  }
+  .cs-card {
+    --rar: #b9b9c6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: var(--s3) var(--s2);
+    border: 2px solid var(--rar);
+    background: color-mix(in srgb, var(--rar) 10%, transparent);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .cs-rare { --rar: #a970ff; }
+  .cs-epic { --rar: #ff5d5d; }
+  .cs-legendary { --rar: var(--gold); }
+  .cs-card img {
+    width: 100%;
+    max-width: 192px;
+    height: auto;
+    image-rendering: pixelated;
+  }
+  .cs-q {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 192px;
+    aspect-ratio: 64 / 44;
+    font-size: clamp(2rem, 9vw, 4rem);
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .cs-rar {
+    color: var(--rar);
+    font-size: 0.85em;
+  }
+  @media (max-width: 480px) {
+    .cs-card {
+      padding: var(--s2) 2px;
+      font-size: 0.8rem;
+    }
+  }
+  /* Таблиці кейса й рівня вміщаються в телефон: текст переноситься, а не їде вбік. */
+  .cs-fit table {
+    min-width: 0;
+  }
+  .cs-fit thead th,
+  .cs-fit tbody th,
+  .cs-fit tbody td.wrap {
+    min-width: 0;
+    white-space: normal;
+  }
+  @media (max-width: 480px) {
+    .cs-fit thead th,
+    .cs-fit tbody th,
+    .cs-fit tbody td {
+      padding: 8px 6px;
+      letter-spacing: 0;
+    }
   }
   .ar-count {
     display: inline-block;

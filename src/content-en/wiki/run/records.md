@@ -30,7 +30,7 @@ The game keeps separate records for **solo and parties of two, three and four**,
 - the most kills in one raid;
 - the number of full raids.
 
-In the window every record is its own row: an **icon**, the name with the value and, under them, a note about the **server record**: for example “Server: 4-2, Kira” (who holds it) or a green “Your server record” if it’s yours. If nobody has set the record yet, it says “Server: nobody yet”. The same rows are shown on the “Records” tab of the **Profile**, your own and other players’ ([Tablet](/wiki/island/tablet)).
+In the window every record is its own row: an **icon**, the name with the value and, under them, a note about the **server record**: for example “Server: 4-2, Kira” (who holds it) or a green “Your server record” if it’s yours. If nobody has set the record yet, it says “Server: nobody yet”. The fastest full raid and the kill record are also shown in the **Profile**, your own and other players’, on the “Raids” tab ([Tablet](/wiki/island/tablet)).
 
 ### Tiers in records
 
@@ -42,7 +42,7 @@ Since 0.17.0 a result set on a [Runestone](/wiki/run/skryzhal) tier carries a ma
 
 Time is counted from the start of the timer in the first room, 1-1, to the boss kill. The starting bar is not included, but the time in the bars between rooms is, so don’t linger at the bartender.
 
-Records open on the tablet: the **“Quests”** button (the “Activity” window), the **“Records”** tab, or the **“Profile”** button, “Records” tab. At the top are four party-size buttons, below them your results in rows. You can also open them with the “Records” button in the summary and with the `/dr records` command. Records started from zero in 0.13.0: old five-level raids don’t count.
+Records open on the tablet: the **“Quests”** button (the “Activity” window), the **“Records”** tab. At the top are four party-size buttons, below them your results in rows. You can also open them with the “Records” button in the summary and with the `/dr records` command. Records started from zero in 0.13.0: old five-level raids don’t count.
 
 A raid in which even one [gift from TikTok LIVE](/wiki/start/tiktok-live) fired, or in which the streamer got supplies for likes, isn’t written into the records.
 

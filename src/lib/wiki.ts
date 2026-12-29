@@ -23,7 +23,7 @@ export interface Section {
 export const SECTIONS: Section[] = [
   { id: 'start', title: 'Початок', blurb: 'Як зайти на сервер, команди, клавіші, чат, скіни, перший рейд, Telegram-бот і TikTok LIVE.', img: iconQuests, accent: 'var(--emerald)' },
   { id: 'run', title: 'Рейд', blurb: 'Рейд на 3 рівні, ступені Скрижалі, дари Мари, кімнати, бар із квестами, Тайником та ігровими автоматами, магазин, прокачка, серця, чекальня, монети, стяги й рекорди.', img: iconRooms, accent: 'var(--portal-text)' },
-  { id: 'island', title: 'Острів', blurb: 'Купол, храм, Жрець і зброя на острові, зима, смерть, гості, дуелі, шахти, ринок, квести, календар нагород і енергія.', img: iconIsland, accent: 'var(--gold)' },
+  { id: 'island', title: 'Острів', blurb: 'Купол, храм, Жрець і зброя на острові, кейси зі скінами, рівень гравця, зима, смерть, гості, дуелі, шахти, ринок, квести, календар нагород і енергія.', img: iconIsland, accent: 'var(--gold)' },
   { id: 'weapons', title: 'Зброя', blurb: '17 стволів із цифрами з гри, прокачка кожного, гранати й коктейль Молотова.', img: ak47, accent: 'var(--emerald)' },
   { id: 'mobs', title: 'Моби', blurb: 'Бестіарій, еліти й те, як моби з’являються в кімнаті.', img: iconRoom, accent: 'var(--danger)' },
   { id: 'bosses', title: 'Боси', blurb: '5 великих босів арен і 11 мінібосів кімнат: вміння, фази, HP за місцем і поради.', img: iconBoss, accent: 'var(--ember)' },
@@ -149,6 +149,9 @@ export const BLOCK_TITLES: Record<string, string> = {
   quests: 'Разові квести',
   'bar-quests': 'Усі квести бару',
   'holiday-prices': 'Ціни новорічних скінів',
+  'case-sands': 'Скіни й шанси кейса',
+  'level-steps': 'Досвід на рівень',
+  'level-xp': 'Досвід за заняття',
   armor: 'Броня в цифрах',
   armory: 'Деталі й незерит',
   'armory-ammo': 'Набої зі столу',

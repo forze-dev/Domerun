@@ -30,6 +30,9 @@ const rooms = balance('rooms');
 const boss = balance('boss');
 const mines = balance('mines');
 const armory = balance('armory');
+const level = balance('level');
+const cases = balance('cases');
+const skins = balance('skins').skins;
 
 const mobFields = ['id', 'nameUk', 'entity', 'kind', 'firstRoom', 'hpBase', 'dmgBase', 'speedBps', 'attack', 'attackRange', 'attackCdS', 'armorPct', 'weights', 'hpRoom', 'dmgRoom', 'splitCount'];
 const finalBoss = (id) => {
@@ -106,6 +109,23 @@ const data = {
   // 0.14.2: цукерки й ціни новорічних скінів (зима 2026/27)
   holiday: (({ rules, skins }) => ({ rules, skins }))(balance('holiday')),
   loot: balance('loot').entries,
+  // 0.20.0: рівень гравця. Досвід за заняття гра тримає в половинках (незерак: 1 за 2 блоки), тут уже цілий досвід.
+  level: {
+    ...level.rules,
+    xp: Object.fromEntries(
+      Object.entries({ ...level.blocks, ...level.crops, ...level.columns, ...level.mobs, ...level.animals, ...level.actions, LOG: level.logs }).map(([k, v]) => [k, v / 2]),
+    ),
+  },
+  // 0.20.0: кейси. Легендарні скіни на сайт не копіюються взагалі: для гравців це таємниця.
+  cases: {
+    rules: pick(cases.rules, ['purpleStart', 'purpleStep', 'redStart', 'redStep', 'goldStart', 'goldStep', 'maxUps']),
+    calendarFrom: cases.calendarFrom,
+    list: cases.cases.map((c) => ({
+      id: c.id,
+      nameUk: c.nameUk,
+      skins: skins.filter((s) => s.set === c.id && s.rarity !== 'legendary').map((s) => ({ id: s.id, weapon: s.weapon, rarity: s.rarity, nameUk: s.name.uk })),
+    })),
+  },
   mines: {
     ...pick(mines, ['maxLevel', 'buyOverworld', 'buySpecial', 'priceNetherMult', 'priceEndMult', 'upgradePrices', 'overworldIntervalMin', 'overworldIntervalFactor', 'groups', 'special', 'food', 'upgradeMinutes', 'slotLevel', 'slotIntervalMin', 'totemLevel', 'totemIntervalMin', 'eatPointMin', 'upgradeItems']),
   },
