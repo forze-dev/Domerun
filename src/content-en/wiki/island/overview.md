@@ -12,7 +12,7 @@ Since 0.17.5 the islands hang in the sky above a real Minecraft world and stand 
 
 ## What’s on the island
 
-<!-- TEMPLE-SCREENSHOT: put a real in-game shot of the new temple here as ![alt](../../../assets/temple/temple.png) -->
+![The new temple on an island in winter: garlands and wreaths at the entrance, the server records board above it, the workshop on the right](../../../assets/temple/temple.jpg)
 
 - **A glass dome** over the whole island (a hemisphere with a radius of 38 blocks). It can’t be broken.
 - **A great temple** (since 0.19.0) with stained glass in the middle of the island. The [server records](/wiki/run/records) board hangs above the entrance. Inside, in the center and one step above the hall, is the green World Roots portal; the left wing holds Ashen Forges and the right wing Starry Abyss (both closed for now). The [Priest](/wiki/island/gunsmith) walks the hall, which also holds the altar for boss heads, the [Runestone](/wiki/run/skryzhal) and the Storage, a chest with your raid rewards. Each portal has a Loadout Stand next to it.
