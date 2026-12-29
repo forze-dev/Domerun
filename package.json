@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "astro preview --port 4321",
     "check:i18n": "astro build && node scripts/check-i18n.mjs",
+    "test": "node --test test/*.test.mjs",
     "sync": "node scripts/sync.mjs",
     "sync:wiki": "node scripts/sync-wiki.mjs"
   },

@@ -1,6 +1,7 @@
 ---
 // Поповнення рубінів через Tebex. Гра відкриває /shop?nick=…&amount=…; кошик створює функція api/shop.js,
-// рубіни нараховує плагін Tebex на сервері гри, не сайт. Посилання в меню поки немає.
+// рубіни нараховує плагін Tebex на сервері гри, не сайт. Посилання в меню поки немає; сторінка noindex і не в sitemap,
+// доки власник не скаже (astro.config.mjs, `soon`).
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Kicker from '../../components/Kicker.astro';
@@ -12,6 +13,15 @@ import caseArt from '../../assets/shop/case.png';
 import { langPaths } from '../../i18n/config.mjs';
 
 export const getStaticPaths = langPaths;
+
+// Що дає VIP (рішення власника). Числа мають збігатися з грою.
+const vipPerks = [
+  'Золотий нік і мітка VIP: у чаті, в TAB і над головою',
+  'Кейс за новий рівень: до 1 на тиждень замість 1 на місяць',
+  'Удвічі більше білетів дуелі з рейду',
+  'Подвійна нагорода за перемогу в дуелі',
+  'Енергія: +1 за 2 години замість 4',
+];
 
 // Рядки, які показує скрипт: лежать у JSON, щоб /en і /ru перекладались разом зі сторінкою. %…% заповнює скрипт.
 const text = {
@@ -30,6 +40,7 @@ const text = {
 
 <Base
   title="Поповнити рубіни | Domerun"
+  noindex
   description="Поповнення балансу синіх рубінів на сервері Domerun: впиши нік і кількість, оплата через Tebex. За рубіни в грі купують VIP і кейсові ключі."
 >
   <section class="shop" aria-labelledby="page-title">
@@ -43,7 +54,7 @@ const text = {
       <div class="done panel" id="done" hidden tabindex="-1">
         <Gem size={72} />
         <h2>Дякуємо за оплату</h2>
-        <p>Щойно Tebex її підтвердить, рубіни з’являться на балансі в грі. Нічого вводити не треба.</p>
+        <p>Щойно Tebex її підтвердить, рубіни з’являться на балансі в грі, зазвичай за кілька хвилин. Нічого вводити не треба.</p>
         <p class="who" data-show="nick" hidden>Нік: <strong class="mono" data-nick></strong></p>
         <p class="fine">Якщо рубінів довго немає, напиши нам у Telegram: <a href="https://t.me/forzeoldgg" rel="noopener">@forzeoldgg</a></p>
         <button type="button" class="more" id="more">Поповнити ще</button>
@@ -81,7 +92,7 @@ const text = {
 
           <p class="state" id="state" role="status" hidden></p>
           <button type="submit" class="pay" id="pay" disabled><span>Оплатити</span></button>
-          <p class="fine">Оплата відбувається на сторінці Tebex. Дані картки сайт Domerun не бачить.</p>
+          <p class="fine">Оплату приймає Tebex, він же продавець. Дані картки сайт Domerun не бачить.</p>
           <noscript><p class="state">Для оплати потрібно увімкнути JavaScript.</p></noscript>
         </form>
 
@@ -92,10 +103,12 @@ const text = {
           <article class="good panel">
             <div class="art"><span class="vip mono">VIP</span></div>
             <div>
-              <h3>VIP</h3>
-              <p>Косметичні прикраси в грі, наприклад особливий вигляд ніка в чаті.</p>
+              <h3>VIP на {SHOP.vipDays} днів</h3>
               <p class="cost mono"><Gem size={18} /> {SHOP.vipPrice}</p>
             </div>
+            <ul class="perks" role="list">
+              {vipPerks.map((perk) => <li>{perk}</li>)}
+            </ul>
           </article>
 
           <article class="good panel">
@@ -315,6 +328,26 @@ const text = {
     color: var(--text);
     font-size: 1.25rem;
     font-weight: 700;
+  }
+  .perks {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--s2);
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .perks li {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    gap: var(--s3);
+  }
+  .perks li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    margin-top: 0.4em;
+    background: var(--gold);
   }
   .art {
     display: grid;

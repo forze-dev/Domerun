@@ -13,7 +13,7 @@ export const HUB_PATH = '/streaming';
 export const STREAM_PATH = '/streaming/tiktok';
 
 // Ціни в ігровому магазині (рубіни), показуються на /shop. Мають збігатися з грою.
-export const SHOP = { vipPrice: 49, keyPrice: 10 } as const;
+export const SHOP = { vipPrice: 49, vipDays: 30, keyPrice: 10 } as const;
 
 export const SITE = {
   name: 'Domerun',

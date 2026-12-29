@@ -70,7 +70,8 @@ const serialize = (item) => {
 const site = process.env.SITE_URL || 'https://domerun.com';
 
 // Розділи-заглушки «Скоро»: noindex і не в sitemap. Коли розділ готовий, прибрати його звідси.
-const soon = [];
+// /shop: ховаємо від пошуку, доки власник не скаже (тоді прибрати звідси й noindex у pages/[...lang]/shop.astro).
+const soon = ['/shop', '/en/shop', '/ru/shop'];
 
 const font = (name, cssVariable, weights, fallbacks) => ({
   name,
