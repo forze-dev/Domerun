@@ -15,8 +15,8 @@ export const STREAM_PATH = '/streaming/tiktok';
 // Сторінка поповнення /shop.
 export const SHOP = {
   // Посилання на гривневу Банку monobank, вигляду https://send.monobank.ua/jar/XXXXXXXX. Воно публічне, не секрет.
-  // Поки порожнє, кнопка оплати неактивна.
-  jarUrl: '',
+  // Якщо порожнє, кнопка оплати неактивна.
+  jarUrl: 'https://send.monobank.ua/jar/6TV7KhBv4T',
   // Ціни в ігровому магазині (рубіни). Мають збігатися з грою. 1 рубін = 1 гривня.
   vipPrice: 49,
   vipDays: 30,

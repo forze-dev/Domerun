@@ -51,7 +51,8 @@ function update() {
   comment.textContent = name || text.noNick;
   comment.dataset.empty = String(!name);
   if (jar) {
-    // ?a= (сума) і ?t= (коментар) Банка офіційно не описує: якщо не спрацюють, гравець впише сам.
+    // ?a= (сума) і ?t= (коментар): Банка підставляє їх у форму (перевірено вручну), але офіційно не описує.
+    // Тому на сторінці лишається «перевір нік» і запасна кнопка копіювання.
     const url = new URL(jar);
     if (value) url.searchParams.set('a', String(value));
     if (name) url.searchParams.set('t', name);

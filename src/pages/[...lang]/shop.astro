@@ -69,13 +69,14 @@ const text = {
           </section>
 
           <section class="step" aria-labelledby="step-2">
-            <h2 id="step-2"><span class="num mono" aria-hidden="true">2</span>Скопіюй нік</h2>
+            <h2 id="step-2"><span class="num mono" aria-hidden="true">2</span>Перевір нік</h2>
+            <p class="check">Сума й нік підставляться самі. Перед оплатою перевір, що в коментарі твій нік.</p>
             <div class="comment">
-              <p class="must">У коментарі до платежу напиши свій нік</p>
               <p class="value mono" id="comment" data-empty="true">впиши нік вище</p>
               <button type="button" class="copy" id="copy">Скопіювати</button>
               <span class="sr-only" id="copy-status" aria-live="polite"></span>
             </div>
+            <p class="fine">Не підставився? Скопіюй нік і встав у коментар сам.</p>
             <p class="warn">Рубіни отримає той, чий нік у коментарі. Без ніка або з помилкою платіж доведеться розбирати вручну: напиши <a href="https://t.me/forzeoldgg" rel="noopener">@forzeoldgg</a></p>
           </section>
 
@@ -245,24 +246,24 @@ const text = {
     color: var(--danger);
     font-size: var(--fs-small);
   }
+  .check {
+    font-weight: 600;
+    line-height: 1.45;
+  }
   .comment {
-    display: grid;
-    justify-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--s3);
-    padding: var(--s5) var(--s4);
-    text-align: center;
-    border: 3px solid var(--gold);
+    padding: var(--s3) var(--s3) var(--s3) var(--s4);
+    border: 2px solid var(--gold);
     background: rgb(250 195 36 / 0.1);
   }
-  .must {
-    font-size: var(--fs-lead);
-    font-weight: 700;
-    line-height: 1.35;
-  }
   .value {
-    max-width: 100%;
+    min-width: 0;
     overflow-wrap: anywhere;
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 800;
     color: var(--gold);
     user-select: all;
@@ -273,22 +274,19 @@ const text = {
     color: var(--text-3);
     user-select: none;
   }
+  /* запасна кнопка: спокійніша за «Оплатити» */
   .copy {
-    min-height: 48px;
-    min-width: 180px;
-    padding: 0 var(--s5);
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0 var(--s4);
     cursor: pointer;
-    color: var(--bg);
-    background: var(--gold);
-    border: 0;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 2px solid #000;
     box-shadow: var(--bevel);
-    clip-path: var(--cut);
     font: inherit;
-    font-weight: 700;
-  }
-  .copy:focus-visible {
-    outline: 0;
-    box-shadow: inset 0 0 0 3px var(--bg);
+    font-size: 0.9375rem;
+    font-weight: 650;
   }
   .warn {
     color: var(--text-2);
