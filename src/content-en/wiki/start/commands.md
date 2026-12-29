@@ -1,7 +1,7 @@
 ---
 title: "Player commands"
 description: "Domerun player commands: account, /dr menu, /dr home, /dr storage, party, private messages, /skin, /sit and /hat, Telegram and TikTok LIVE."
-keywords: [commands, dr, sd, party, home, storage, menu, register, login, changepassword, msg, ignore, skin, sit, lay, crawl, hat]
+keywords: [commands, dr, sd, party, home, storage, menu, register, login, changepassword, msg, ignore, skin, sit, lay, crawl, hat, duel]
 ---
 
 Most game commands start with `/dr` (the old `/sd` works too). Account, chat, skin and island commands stand apart. Admin commands aren’t listed here.
@@ -76,3 +76,14 @@ These commands only work on islands. More: [Sitting and block hats](/wiki/island
 | `/dr party list` | show who is in the party |
 
 You can do the same on the tablet, on the “Players” page. An invite lasts 60 seconds. More in the [Party](/wiki/party) section.
+
+## Duel
+
+| Command | What it does |
+|---|---|
+| `/dr duel invite nick` | challenge to a duel; the ticket has to be in your inventory |
+| `/dr duel accept` | accept the invite |
+| `/dr duel decline` | decline |
+| `/dr duel cancel nick` | cancel your invite |
+
+All the rules: [Duels](/wiki/island/duels).

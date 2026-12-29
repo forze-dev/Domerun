@@ -15,6 +15,8 @@ The ranges for each room are in the table below. The reward includes:
 - **Food**: random ordinary food, some of which suits the miner and the craftsman. Only for rooms 1 and 2 of the first level.
 - **Coal and a random ore** (iron, copper, gold, redstone or lapis): room 3 of the first level only.
 - **Level boss** (1-4, 2-4, 3-4): island coins, iron, diamonds, obsidian, coal, ore and an enchanted book. What exactly and how much depends on the level: see [The 3-level raid](/wiki/run/raid). Since 0.17.0 a boss can also give a **Netherite Ingot**, and [Runestone](/wiki/run/skryzhal) tiers multiply island coins and add resources.
+- **Duel ticket:** 1 from each of the bosses 1-4, 2-4 and 3-4, also into the Storage. What it’s for: [Duels](/wiki/island/duels).
+- **Banner:** for the first clear of 3-4 on each difficulty: [Banners](/wiki/run/flags).
 
 You can build your own Nether portal on the island out of the obsidian.
 

@@ -30,6 +30,8 @@ There are five tiers, I to V, and they unlock one after another. To unlock the n
 
 Clearing 3-4 counts for everyone in the party who is still in the raid when the boss dies, even for those who lost their hearts and are waiting.
 
+Since 0.19.1 the first clear of 3-4 in a normal raid and on every tier also gives a [banner](/wiki/run/flags).
+
 ## How to choose
 
 Click an unlocked tier to select it. The **normal raid** is always available: click the stone itself in the middle. In a party the leader chooses, but no higher than what every member has unlocked. The tier is locked in when the raid starts and is shown in the right panel next to the stage, for example `[III]`.

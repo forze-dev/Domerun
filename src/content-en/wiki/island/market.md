@@ -17,6 +17,8 @@ The **Market** is a trading post between players. It opens with the “Market”
 
 The coins from a sale, minus the fee, go to the seller’s balance.
 
+Since 0.19.1 you can also sell [duel tickets](/wiki/island/duels) and [banners](/wiki/run/flags) on the market.
+
 ## How to list an item
 
 1. Open the “Market” and press “+ Add” (the “Sell item” window).

@@ -9,8 +9,8 @@ Since 0.10.0 you can **invite a friend to your island**. This is separate from p
 ## How to invite
 
 1. Open the [tablet](/wiki/island/tablet) and press “Players”.
-2. Click the island icon in your friend’s row. Any player can invite anyone who is also online and not in a raid.
-3. The invite lasts **60 seconds**. If your friend doesn’t accept in time, you have to invite again.
+2. Press the “Island” button in your friend’s row. Any player can invite anyone who is also online and not in a raid.
+3. The invite lasts **60 seconds**, clicking the yellow button again cancels it. If your friend doesn’t accept in time, you have to invite again.
 
 ## How to accept
 
@@ -35,7 +35,7 @@ People can also reach your island through the Nether without an invite, as long 
 
 ## Kicking out
 
-- **Kick from the island:** the host can send a guest back to their own island (button in the guest’s row).
+- **Kick from the island:** the host can send a guest back to their own island: the “Island” button in the guest’s row turns into “Kick”, and the game asks you to confirm.
 - **Kick from the party:** the party leader can remove a member, even during a raid. See [Party basics](/wiki/party/basics).
 
-In the “Players” list the icon color shows the status: green means you can invite, yellow with a clock means already invited, blue is a guest on your island, gray with a lock means unavailable (the reason is in the tooltip).
+In the “Players” list the button color shows the status: green means you can press it, yellow with a clock means already invited, red kicks a guest, gray with a lock is unavailable (the reason is in the tooltip).

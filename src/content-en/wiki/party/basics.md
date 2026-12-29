@@ -9,14 +9,14 @@ Domerun is a co-op game: you can raid **solo or in a party of up to 4 players**.
 ## How to form a party
 
 1. Open the [tablet](/wiki/island/tablet) (the last hotbar slot) and press the “Players” button. Your friend has to be online.
-2. Press the party icon next to their name (green means you can invite). Your friend gets a sound and a notification, and a red badge with a number appears on their “Players” tile.
+2. Press the “Party” button in their row (green means you can invite; clicking the yellow one again cancels the invite). Your friend gets a sound and a notification, and a red badge with a number appears on their “Players” tile.
 3. Your friend opens “Players” and presses “Accept” (✔) or “Decline” (✖).
 
 The same works with commands: `/dr party invite nick`, `/dr party accept`, `/dr party leave` and `/dr party list`.
 
-An invite lasts **60 seconds**. You can have several: `accept` takes the newest one. A gray icon with a lock means you can’t invite: the party is already at 4, you aren’t the leader, or the player is busy or offline (the tooltip says why). You can’t invite while either of you is in a raid, and you can’t invite a player who is in another party.
+An invite lasts **60 seconds**. You can have several: `accept` takes the newest one. A gray button with a lock means you can’t invite: the party is already at 4, you aren’t the leader, or the player is busy or offline (the tooltip says why). You can’t invite while either of you is in a raid, and you can’t invite a player who is in another party.
 
-The leader can **kick a member from the party** with a button in their row (then you have to confirm). You can also call a friend over to your island: see [Guests and island invites](/wiki/island/guests).
+The leader can **kick a member from the party**: the “Party” button in their row turns into “Kick” (then you have to confirm). You can also call a friend over to your island: see [Guests and island invites](/wiki/island/guests).
 
 ## The leader and starting
 
@@ -24,7 +24,7 @@ The **leader** starts the raid, and the others don’t need to stand in the port
 
 ## Kicking during a raid
 
-Someone stepped away from the computer and is keeping everyone waiting at the carpet or the portal? The leader opens “Players”, presses the button in their row and confirms “Kick”.
+Someone stepped away from the computer and is keeping everyone waiting at the carpet or the portal? The leader opens “Players”, presses “Kick” in their row and confirms.
 
 - The kicked player **returns to their island** with the full reward for everything they’ve cleared, and with the things they had on the island. The 30% coin penalty for leaving after “Continue” doesn’t apply to them. The room in progress doesn’t count for them.
 - The rest of the party **plays on** and no longer waits for them. The difficulty of the current room doesn’t change; from the next one it’s calculated for the smaller party.

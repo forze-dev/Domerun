@@ -268,7 +268,7 @@ button.spin,button,Крутити,Крутить,Spin,
 button.invite,button,Запросити,Пригласить,Invite,
 button.accept,button,Прийняти,Принять,Accept,
 button.decline,button,Відхилити,Отклонить,Decline,
-button.kick,button,Викинути,Выгнать,Kick,
+button.kick,button,Вигнати,Выгнать,Kick,
 button.leave,button,Вийти,Выйти,Leave,
 button.finish_now,button,Завершити зараз,Завершить сейчас,Finish now,
 button.refresh,button,Оновити,Обновить,Reroll,карти Мари
@@ -562,3 +562,6 @@ vanilla.powered_rail,vanilla,Електризовані рейки,Энерго�
 vanilla.flint_and_steel,vanilla,Кресало,Огниво,Flint and Steel,офіційний мовний файл Minecraft item
 vanilla.shears,vanilla,Ножиці,Ножницы,Shears,офіційний мовний файл Minecraft item
 vanilla.cauldron,vanilla,Казан,Котёл,Cauldron,офіційний мовний файл Minecraft item
+button.duel,button,Дуель,Дуэль,Duel,
+item.duel_ticket,item,Білет дуелі,Билет дуэли,Duel ticket,
+item.trophy_banner,item,Стяг,Стяг,Banner,трофей за 3-4; назви шести стягів як у lang/*/flags.yml гри

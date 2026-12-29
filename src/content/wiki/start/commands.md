@@ -3,7 +3,7 @@ title: "Команди гравця"
 description: "Команди звичайного гравця Domerun: акаунт, /dr menu, /dr home, /dr storage, паті, приватні повідомлення, /skin, /sit і /hat, Telegram та TikTok LIVE."
 section: start
 order: 4
-keywords: [команди, dr, sd, party, home, storage, menu, register, login, changepassword, msg, ignore, skin, sit, lay, crawl, hat]
+keywords: [команди, dr, sd, party, home, storage, menu, register, login, changepassword, msg, ignore, skin, sit, lay, crawl, hat, duel]
 ---
 
 Більшість ігрових команд починаються з `/dr` (стара `/sd` теж працює). Окремо стоять команди акаунта, чату, скіна й острова. Адміністративних команд тут немає.
@@ -78,3 +78,14 @@ keywords: [команди, dr, sd, party, home, storage, menu, register, login, 
 | `/dr party list` | показати склад паті |
 
 Те саме можна зробити в планшеті, на сторінці «Гравці». Запрошення діє 60 секунд. Докладніше в розділі [Паті](/wiki/party).
+
+## Дуель
+
+| Команда | Що робить |
+|---|---|
+| `/dr duel invite нік` | покликати на дуель; в інвентарі має бути білет |
+| `/dr duel accept` | прийняти запрошення |
+| `/dr duel decline` | відхилити |
+| `/dr duel cancel нік` | скасувати своє запрошення |
+
+Усі правила: [Дуелі](/wiki/island/duels).

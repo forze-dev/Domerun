@@ -81,7 +81,7 @@ The price is for one gift in TikTok coins, not game coins. An unknown gift works
 
 Since 0.17.0 the TNT, creeper and Wither from gifts are real on the island: TNT and the creeper explode and take blocks with them, and the Wither appears with an explosion, shoots skulls and breaks blocks around it when hit.
 
-- **These stay intact:** the temple (with the Storage, Loadout Stands and trader), the mines and the workshop with their workers and chests, the dome.
+- **These stay intact:** the temple (with the Storage, Loadout Stands and the Priest), the mines and the workshop with their workers and chests, the dome.
 - **Everything else can disappear**, including your builds, chests, farms and a Nether portal you placed yourself. Items from broken chests drop on the ground.
 - **Tip:** keep valuables in Storage (the temple chest): explosions don’t touch it (a gift [of 1000 coins or more](#подарунок-від-1000-монет-стирає-прогрес) wipes it too).
 - Gifts don’t hurt other players, animals, armor stands or item frames.

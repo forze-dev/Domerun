@@ -1,7 +1,7 @@
 ---
 title: "Mail and gifts"
 description: "Mail on the Domerun tablet: unclaimed daily quest coins, the Christmas gift and the voting bonus. How to claim them and why letters don’t expire."
-keywords: [mail, bonus, daily quests, coins, gift, letter, candies, claim, voting, Christmas, referrals]
+keywords: [mail, bonus, daily quests, coins, gift, letter, candies, claim, voting, Christmas, referrals, duel ticket]
 ---
 
 Since 0.14.2 gifts from the game arrive as letters, and since 0.16.0 so do unclaimed [daily quest](/wiki/island/quests) rewards. Everything in a letter is credited only when you press **“Accept”**.
@@ -21,10 +21,15 @@ Mail is closed during a raid.
 | Christmas gift | everyone who already had an account when 0.14.2 came out | 1 candy of each kind |
 | Voting bonus | those who voted for the New Year skins | 10 candies of each kind |
 | Daily quest | those who completed a daily quest and didn’t claim the reward before 05:00 | 10, 15 or 25 island coins |
+| Duel ticket | everyone who already had an account when 0.19.1 came out | 1 duel ticket |
 
 Did you vote? Then you have two letters, 11 candies of each kind in total. What to spend them on: [Santa and candies](/wiki/island/did-moroz).
 
 A letter waits until you claim it. But candies can only be exchanged through January 14.
+
+## The duel ticket
+
+After “Accept” the ticket goes into your inventory, or to the Storage if it’s full; the chat says which. What it’s for: [Duels](/wiki/island/duels).
 
 ## Calendar
 

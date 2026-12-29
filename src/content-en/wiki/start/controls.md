@@ -17,6 +17,7 @@ The game runs on standard Minecraft keys, there is nothing to rebind. Run into t
 | Inspect a gun or the knife | F (a gun when there’s nothing to reload: full magazine or 0 reserve) |
 | Drop a gun or consumable | Q (Ctrl+Q for the whole stack of consumables) |
 | Tablet | 9 (last slot) on the island and in a raid, then RMB; or `/dr menu` |
+| Challenge to a duel | RMB with a duel ticket in hand |
 
 Reloading starts on its own when the magazine is empty. F is for reloading earlier. If you’ve rebound your Minecraft keys, your “Use Item” button shoots and “Swap Item With Offhand” reloads.
 

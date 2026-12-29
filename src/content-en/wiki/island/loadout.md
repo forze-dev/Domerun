@@ -74,7 +74,7 @@ Enchantments: Protection adds 1% per level per piece; Projectile, Blast and Fire
 
 - **Armor and elytra** return to the stand. Armor comes back worn, and **broken pieces are gone**.
 - **The totem** returns to the stand if it didn’t trigger. If it triggered during the raid, it’s gone.
-- **Unused medkits, grenades and Molotovs** don’t return to the stand but go to **Storage** (the chest in the temple). You can get them on the [tablet](/wiki/island/tablet): “Inventory” → “Chest”.
+- **Unused medkits, grenades and Molotovs** don’t return to the stand but go to **Storage** (the chest in the temple). You can get them from the Storage: click the chest in the temple or use `/dr storage`.
 - **After death** medkits, grenades, Molotovs and the totem disappear, even unused ones. Only armor and elytra come back.
 
 The stand’s limits apply to what you take **at the start** of a raid. During the raid itself you can carry **no more than 6 medkits, 9 grenades and 9 Molotov cocktails**. Anything beyond what the stand gave you is picked up from drops, chests and bosses during the raid. Whoever already had more in reserve lost nothing: they just don’t get any more.

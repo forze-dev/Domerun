@@ -12,6 +12,7 @@ A gun [assembled at the Gunsmith Table](/wiki/island/gunsmith) shoots **on any i
 - When you die it drops with your other things: you have 5 minutes to get it back. It burns in lava.
 - The ammo is stored on the gun itself and shown in its description.
 - **It doesn’t go into raids.** Only the bartender’s guns work in a raid.
+- **It works in a [duel](/wiki/island/duels) too**, with its ammo.
 - **The skin stays on it forever.** A gun made with a skin equipped keeps it, even after it’s given away or stolen.
 
 ## Shots against players
