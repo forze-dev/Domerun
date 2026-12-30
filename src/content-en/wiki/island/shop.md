@@ -36,7 +36,7 @@ VIP lasts **30 days**. While it’s active you can’t buy another one: the wind
 
 | Perk | Without VIP | With VIP |
 |---|---|---|
-| Nickname | ordinary | golden: with a crown and `VIP -` in front in [chat and TAB](/wiki/start/chat), only the crown above the head |
+| Nickname | ordinary | golden with a crown in front: in [chat, TAB](/wiki/start/chat) and above the head |
 | [Case for a new level](/wiki/island/level) | no more than 1 a month | no more than 1 a week |
 | [Duel](/wiki/island/duels) tickets from a raid boss | 1 | 2 |
 | Coins for the duel winner | 20 | 40 |
