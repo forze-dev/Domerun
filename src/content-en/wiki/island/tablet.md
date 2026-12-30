@@ -31,7 +31,7 @@ The **“Profile”** button opens the profile window with four tabs. Its toolti
 | Overview | your [level](/wiki/island/level) and the experience to the next one, full raids, mobs killed, duel wins, time in the game; your own profile also has a line about the level case |
 | Raids | stages passed on every difficulty, raids started, deepest stage, fastest full raid, kill record |
 | Combat | mobs killed, assists, hearts lost, favorite weapon, big bosses and mini-bosses (a boss counts for everyone who fought it) |
-| Duels | wins, losses, draws, win streaks and rounds |
+| Duels | win rate (in another player’s profile “Player win rate: X%” is at the top), wins, losses, draws, win streaks and rounds |
 
 ### Another player’s profile
 

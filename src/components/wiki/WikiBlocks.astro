@@ -721,7 +721,7 @@ const phaseRow = (b: typeof gol) =>
         <div class="hud">
           <div class="hud-scroll" tabindex="0" role="region" aria-label="Час на обраний предмет, таблиця">
             <table>
-              <thead><tr><th scope="col">Рядок «Що копати»</th><th scope="col" class="n">1 предмет кожні</th></tr></thead>
+              <thead><tr><th scope="col">Рідкість обраного предмета</th><th scope="col" class="n">1 предмет кожні</th></tr></thead>
               <tbody>
                 {RARITY.map(([, label], i) => (
                   <tr><th scope="row">{label}</th><td class="n">{dur(mines.slotIntervalMin[i])}</td></tr>
@@ -729,7 +729,7 @@ const phaseRow = (b: typeof gol) =>
               </tbody>
             </table>
           </div>
-          <p class="hud-note">Лише звичайна шахта {mines.slotLevel} рівня. Заповнені рядки копаються одночасно, кожен у своєму темпі.</p>
+          <p class="hud-note">Лише звичайна шахта {mines.slotLevel} рівня. Заповнені слоти копаються одночасно, кожен зі своїм таймером.</p>
         </div>
       )}
 

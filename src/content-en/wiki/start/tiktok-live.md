@@ -1,7 +1,7 @@
 ---
 title: "TikTok LIVE: gifts in the game"
-description: "Streamer guide for Domerun: TikTok requests, /dr tiktok and /dr live, supplies for likes, stream images, the gift queue and what a 1000-coin gift wipes."
-keywords: [tiktok, live, stream, streamer, gifts, likes, broadcast, request, approval, images, overlay, dr live, dr tiktok, dr link, progress wipe]
+description: "Streamer guide for Domerun: TikTok requests, /dr tiktok and /dr live, a supply for a follow, mobs for likes, stream images, the gift queue and what a 1000-coin gift wipes."
+keywords: [tiktok, live, stream, streamer, gifts, follow, likes, broadcast, request, approval, images, overlay, dr live, dr tiktok, dr link, progress wipe]
 ---
 
 Your TikTok LIVE viewers send gifts, and something happens to you in the game: mobs and bosses show up or help drops. Gifts only affect someone who has connected their stream themselves. The feature is new and still being tested. Short and visual: [Minecraft server with TikTok LIVE for streamers](/streaming/tiktok).
@@ -35,7 +35,7 @@ One TikTok handle belongs to one player. If yours has already been taken, press 
 2. Join the server and type `/dr live` or press **“Start stream”** in the mini app.
 3. Wait for the “Stream connected” message. Connecting can take up to half a minute.
 
-If it doesn’t work the first time, the game tries again. Meanwhile `/dr live` shows the attempt number out of five, and the mini app shows the connection status. Gifts and likes do nothing until “Stream connected”.
+If it doesn’t work the first time, the game tries again. Meanwhile `/dr live` shows the attempt number out of five, and the mini app shows the connection status. Gifts, follows and likes do nothing until “Stream connected”.
 
 To stop: `/dr live stop` or the **“Stop”** button in the mini app. The stream disconnects on its own when the LIVE ends or you’ve been off the server for more than 5 minutes. A quick rejoin is fine. The whole server can have up to 5 streams at once.
 
@@ -46,7 +46,7 @@ So viewers can see what each gift does, send the bot `/overlay`. Your TikTok han
 - panels with gifts and their effects: in a column, a grid, one row and two rows, with prices, icons only or without a background;
 - a banner with the server name and address for the top of the frame;
 - a background with an island for the bottom;
-- separate “1000 likes” and “a follow calls a mob” images.
+- separate “400 likes” (a mob) and “Follow” (a supply) images.
 
 In TikTok LIVE Studio add the picture as an “Image” source, in OBS the same way. You can have them sent again after a minute.
 
@@ -56,8 +56,8 @@ The price is for one gift in TikTok coins, not game coins. An unknown gift works
 
 | Gift | In a raid | On the island |
 |---|---|---|
-| **Follow** of the streamer | a random mob, 1 time per stream per viewer | the same |
-| **1000 likes** on the stream (not a gift) | a grenade, medkit or Molotov into your inventory | the same |
+| **Follow** of the streamer (not a gift) | a medkit, grenade or Molotov into your inventory, 1 time per stream per viewer | the same |
+| **400 likes** from one viewer (not a gift) | a random mob | a skeleton, zombie or spider |
 | **1** · Rose | a random mob | a skeleton, zombie or spider |
 | **10** · Rosa | a chest: medkit, grenade, Molotov | the same |
 | **20** · Perfume | a cage for 10 s | the same |
@@ -68,14 +68,14 @@ The price is for one gift in TikTok coins, not game coins. An unknown gift works
 | **500–999** · Money Gun, Swan and others | a big boss (30% of arena HP) | a Wither or a Warden |
 | **1000+** · Galaxy, Lion and others | death and reset | death and reset |
 
-- Mobs and bosses come with the viewer’s name, and regular mobs also glow with a white outline. In a raid they [pay raid coins](#монети-за-мобів-від-подарунків).
+- Mobs and bosses come with the viewer’s name (the ones for likes too), and regular mobs also glow with a white outline. In a raid they [pay raid coins](#монети-за-мобів-від-подарунків).
 - Mobs can kill you: in a raid it’s an ordinary broken heart, on the island it’s an [ordinary death](/wiki/island/death): your items and experience drop, and a totem gets used up. In a party they can attack your friends too.
 - **On the island gifts break blocks**, as in regular Minecraft: [which ones](#подарунки-ламають-острів). Raid rooms stay intact.
 - TNT, the creeper and the Wither do damage as in regular Minecraft on Hard. Without armor, 5 TNT or a Wither appearing next to you can easily kill you. The roulette never finishes you off by itself.
 - On the island mobs disappear after 90 s, and in a raid when you move on.
-- No more than 20 living mobs from gifts at once: extra cheap gifts are lost.
+- No more than 20 living mobs from gifts and likes at once: extra cheap gifts are lost.
 - More Perfume extends the cage up to 30 s. Right-click to take from the chest, it stands for 60 s.
-- A raid in which even one gift fired doesn’t go into [records](/wiki/run/records).
+- A raid in which even one gift, a mob for likes or a supply for a follow fired doesn’t go into [records](/wiki/run/records).
 
 ### Gifts break the island
 
@@ -124,21 +124,31 @@ Since 0.14.3 they pay raid coins in a raid, like regular ones.
 - Nothing else: no drops, no candies, no quest progress, no stats.
 - On the island there are no coins for these mobs.
 
+## Follow
+
+A viewer follows you during the stream (a free follow), and you get one random item in your inventory: a **medkit, grenade or Molotov**, with equal chances.
+
+- One viewer gives such a supply once per stream.
+- The line “❤ Follow from <name>: grenade!” appears under the boss bars. Several follows at once go in one line.
+- If there is no room for the item, it lies at your feet.
+- The supply arrives in a safe zone too. When you can’t receive it (for example, you’re visiting or in creative mode), it waits up to 10 minutes.
+- A paid subscription and sharing the stream do nothing.
+- A raid in which you got such a supply doesn’t go into [records](/wiki/run/records).
+
 ## Likes
 
-For every **1000 likes** on the stream you immediately get one random item in your inventory: a **grenade, medkit or Molotov**, with equal chances. A short line under the boss bars shows what dropped.
+**400 likes from one viewer** call one mob with their name, the same kind as for a Rose.
 
-- The counter is shared by all viewers.
-- Counting starts from the number of likes at the moment of connection: if you connected at 4700, the first reward comes at 5000.
-- Each thousand counts once, even if the stream reconnected or you turned it off and on again.
-- No more than 5 items arrive at once.
-- If there is no room in your inventory, the item falls at your feet.
-- When you can’t receive a supply (for example, you’re visiting or in creative mode), it waits up to 10 minutes.
-- A raid in which you got such a supply doesn’t go into [records](/wiki/run/records).
+- Every viewer has their own counter. Likes count from the moment you connect to the stream, and the remainder stays with the viewer.
+- The counters survive reconnects. A new stream and a server restart start from zero.
+- TikTok doesn’t send every like message, so a viewer may need more than 400 taps.
+- No more than 5 mobs come from one TikTok message.
+- A “<name>: 400 likes” line appears in game chat.
+- Such a mob follows the same rules as a mob for a gift: it waits until you leave the safe zone, counts toward the living mob limit, and pays coins in a raid.
 
 ## Waiting in a safe zone
 
-While you can’t respond, dangerous gifts wait: in a safe zone, the waiting room, while a boss is appearing, with a window open, in creative mode, or visiting someone else’s island. On screen you see a line like “Waiting at the exit: ☠ Boss from <name>, +2”.
+While you can’t respond, dangerous gifts and mobs for likes wait: in a safe zone, the waiting room, while a boss is appearing, with a window open, in creative mode, or visiting someone else’s island. On screen you see a line like “Waiting at the exit: ☠ Boss from <name>, +2”.
 
 After you leave there are **5 seconds of calm**, then the gifts arrive one at a time, every 3.5 s.
 
@@ -146,7 +156,7 @@ Open the chest (Rosa) with the right button. In a raid the items scatter on the 
 
 The chest (Rosa) and ammo (Sunglasses) work right away in a raid safe zone, even with the shop open.
 
-Gifts cheaper than 99 coins wait no longer than 10 minutes. More expensive ones don’t expire, but the queue doesn’t survive a server restart.
+Gifts cheaper than 99 coins and mobs for likes wait no longer than 10 minutes. More expensive ones don’t expire, but the queue doesn’t survive a server restart.
 
 ## A gift of 1000 coins or more wipes your progress
 

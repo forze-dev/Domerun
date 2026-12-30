@@ -64,12 +64,12 @@ Up to level 10 Mole produces **one random item per interval**: any Overworld res
 
 ### Level 10: “What to dig”
 
-Instead of “Upgrade” you get the **“What to dig”** button: five rows, one item per rarity.
+Instead of “Upgrade” you get the **“What to dig”** button with **5 free slots**. Any allowed item can go into each one, the same items too.
 
-- Click an item in your inventory and it goes into the row of its rarity. It’s only a sample: the item stays with you.
-- **At least one row filled:** the miner digs only what you picked, all filled rows at once, each at its own pace.
-- **All rows empty:** he digs random loot, as before.
-- Clicking a slot with an item removes it. Another item of the same rarity replaces the old one, and that row’s timer starts over.
+- Click an item in your inventory and it goes into a slot. It’s only a sample: the item stays with you.
+- **At least one slot filled:** the miner digs only what you picked, all filled slots at once. Every slot has its own timer set by the rarity of its item: for example, gunpowder in all 5 slots gives 5 gunpowder per 40 minutes.
+- **All slots empty:** he digs random loot, as before.
+- Clicking a slot with an item removes it. If you change the item in a slot, its timer starts over.
 - Gunpowder counts as epic here. You can’t pick Nether or End items, lava or obsidian.
 
 ## The craftsman’s workshop

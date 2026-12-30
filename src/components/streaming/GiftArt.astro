@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import type { GiftId } from '../../data/streaming';
 import mob from '../../assets/stream/fx-mob.png';
 import chest from '../../assets/stream/fx-chest.png';
+import supplies from '../../assets/stream/fx-supplies.png';
 import cage from '../../assets/stream/fx-cage.png';
 import elite from '../../assets/stream/fx-elite.png';
 import wheel from '../../assets/stream/fx-wheel.png';
@@ -20,7 +21,7 @@ interface Props {
 }
 const { id, sizes = '60px' } = Astro.props;
 const images: Record<GiftId, ImageMetadata> = {
-  follow: mob,
+  follow: supplies,
   rose: mob,
   rosa: chest,
   perfume: cage,

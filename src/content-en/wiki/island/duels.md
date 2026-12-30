@@ -1,7 +1,7 @@
 ---
 title: "Duels"
-description: "1v1 duels in Domerun: how to challenge a player, what a duel ticket is, the fight to 2 wins on a canyon map, coins for the winner and what happens to items."
-keywords: [duel, duels, pvp, duel ticket, canyon, challenge, player versus player, give up]
+description: "1v1 duels in Domerun: how to challenge a player, what a duel ticket is, the fight to 2 wins on a canyon map, random spawn points, coins for the winner, the win rate and what happens to items."
+keywords: [duel, duels, pvp, duel ticket, canyon, challenge, player versus player, give up, win rate]
 ---
 
 Since 0.19.1 two players can fight on a canyon map with their own inventory and armor.
@@ -29,8 +29,10 @@ The challenged player accepts or declines: in “Players” or with the **[Accep
 
 ## How the fight goes
 
-- The map is a canyon in one of four themes (jungle, desert, winter, forest), with no mobs. Players appear in houses at opposite ends.
+- The map is a canyon in one of four themes (jungle, desert, winter, forest), with no mobs. There are 5 spawn points on each side of the canyon: every round each player gets a random point on their side.
+- The opponent’s name above their head is hidden, so you can’t see it through walls.
 - Before every round there is a 5 second countdown: you can’t move or shoot. Health and hunger are full, potion effects are removed.
+- **After a kill there is an 8 second pause:** the body of the killed player lies on the map. The survivor walks around freely but can’t shoot or hit; the killed player is invisible, stays in place and looks at their body. Then both appear at new points and the 5 second countdown runs again.
 - **First to 2 wins.** A round lasts 3 minutes; if the time runs out, nobody scores. There are no more than 3 counted rounds, then whoever has more wins, and an equal score is a draw.
 - Died on your own (your grenade, a fall, lava): the point goes to your opponent. Both killed by one explosion: the round is played again.
 - Everything except the dome can be destroyed. Every new duel gets a whole map.
@@ -44,6 +46,8 @@ The challenged player accepts or declines: in “Players” or with the **[Accep
 | Win | +20, with [VIP](/wiki/island/shop) +40 |
 | Loss | -10 (if you have fewer, all you have is taken) |
 | Draw | no change |
+
+Wins and losses go into the [duel win rate](/wiki/run/records): draws don’t count, and you get into the top on the temple board after 10 duels played.
 
 ## Items and armor
 

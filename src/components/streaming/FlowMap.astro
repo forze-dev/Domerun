@@ -10,26 +10,27 @@ import rotwalker from '../../assets/mobs/rotwalker-jungle.png';
 import bonebow from '../../assets/mobs/bonebow-desert.png';
 import hisser from '../../assets/mobs/hisser.png';
 import chest from '../../assets/stream/fx-chest.png';
+import supplies from '../../assets/stream/fx-supplies.png';
 import golem from '../../assets/bosses/golem.png';
 import dune from '../../assets/bosses/dune_reaper.png';
 
 const events = (
   [
-    ['follow', 'mob', 'у грі з’явився моб з ніком глядача'],
+    ['follow', 'supply', 'стрімер отримує аптечку, гранату або молотов'],
     ['rosa', 'chest', 'у грі впала скриня з припасами'],
     ['boss', 'big', 'у грі виходить великий бос з ніком глядача'],
   ] as [GiftId, string, string][]
 ).map(([id, kind, text]) => ({ g: GIFTS.find((g) => g.id === id)!, kind, text }));
-const pool: [string, ImageMetadata][] = [['mob', bonebow], ['mob', hisser], ['mob', rotwalker], ['chest', chest], ['big', golem], ['big', dune]];
+const pool: [string, ImageMetadata][] = [['mob', bonebow], ['mob', hisser], ['mob', rotwalker], ['chest', chest], ['supply', supplies], ['big', golem], ['big', dune]];
 ---
 
-<div class="flow" data-flow>
+<div class="flow" data-flow data-msg-viewer="Глядач_{n}">
   <ol role="list">
     <li>
       <div class="pic live" aria-hidden="true" data-stop>
         <p class="onair mono"><i></i>LIVE</p>
         <PixelIcon name="screen" size={88} />
-        <p class="msg mono" data-chat>Глядач_2: Підписка</p>
+        <p class="msg mono" data-chat>Глядач_2: Rose</p>
       </div>
       <h3>Твій ефір</h3>
       <p>Глядач підписується або дарує подарунок.</p>
@@ -53,7 +54,7 @@ const pool: [string, ImageMetadata][] = [['mob', bonebow], ['mob', hisser], ['mo
         </div>
       </div>
       <h3>Твоя гра</h3>
-      <p>Приходить моб чи бос із ніком глядача або падає скриня.</p>
+      <p>Приходить моб чи бос із ніком глядача, падає скриня або припас.</p>
     </li>
   </ol>
   <span class="packet" data-packet aria-hidden="true"></span>
@@ -66,7 +67,7 @@ const pool: [string, ImageMetadata][] = [['mob', bonebow], ['mob', hisser], ['mo
         </button>
       ))
     }
-    <p class="say" data-say aria-live="polite">Підписка: у грі з’явився моб з ніком глядача.</p>
+    <p class="say" data-say aria-live="polite">Rose: у грі з’явився моб з ніком глядача.</p>
   </div>
   {
     pool.map(([kind, img]) => (

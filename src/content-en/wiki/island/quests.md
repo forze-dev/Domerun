@@ -55,4 +55,4 @@ That’s 210 island coins in total. A boss you haven’t killed yet appears in t
 
 ## The “Records” tab
 
-Here are your best results, separately for solo and parties of two, three and four: deepest stage, fastest 1-4, fastest full raid, most kills and number of full raids. More in [Raid summary and records](/wiki/run/records).
+Here are your best results, separately for solo and parties of two, three and four: deepest stage, fastest 1-4, fastest full raid, most kills and number of full raids. The fifth row is the duel win rate. More in [Raid summary and records](/wiki/run/records).

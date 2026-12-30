@@ -81,7 +81,7 @@ function unit(img: HTMLImageElement, cls: string, nick: string, red = false, glo
 const drop = (el: Element) => move(el, [{ opacity: 0, transform: 'translateY(-60px) scale(.7)' }, { opacity: 1, transform: 'translateY(0) scale(1.06)', offset: 0.7 }, { opacity: 1, transform: 'none' }], 420);
 
 // ---------------------------------------------------------------- демо ефіру
-const KIND: Record<string, string> = { follow: 'mob', rose: 'mob', rosa: 'chest', perfume: 'cage', doughnut: 'elite', sunglasses: 'ammo', corgi: 'mini', boss: 'big', kill: 'skull', crown: 'ammo' };
+const KIND: Record<string, string> = { follow: 'supply', rose: 'mob', rosa: 'chest', perfume: 'cage', doughnut: 'elite', sunglasses: 'ammo', corgi: 'mini', boss: 'big', kill: 'skull', crown: 'ammo' };
 
 $$(document, '[data-demo]').forEach((root) => {
   const units = $(root, '[data-units]')!;
@@ -151,8 +151,9 @@ $$(document, '[data-demo]').forEach((root) => {
     const nick = nextViewer(root as HTMLElement);
     say.textContent = btn.dataset.text!;
     say.style.setProperty('--say-tone', tone);
-    head(btn.dataset.title!, fill((root as HTMLElement).dataset.msgFrom, { nick }), tone);
-    line(`${nick}: ${btn.dataset.name}`);
+    // за підписку гра не пише в чат, лише рядок під смугами босів із тим, що випало
+    head(btn.dataset.title!, fill((root as HTMLElement).dataset[id === 'follow' ? 'msgFollow' : 'msgFrom'], { nick }), tone);
+    if (id !== 'follow') line(`${nick}: ${btn.dataset.name}`);
     clear('.full');
     if (wheel) wheel.hidden = true;
     health(1);
@@ -271,7 +272,7 @@ $$(document, '[data-flow]').forEach((root) => {
       if (my !== turn) return;
       const { img } = await art.take(kind);
       if (my !== turn) return;
-      const item = kind === 'chest';
+      const item = kind === 'chest' || kind === 'supply';
       const el = unit(img, 'one', item ? '' : nick, kind === 'big', kind === 'mob');
       units.replaceChildren(el);
       drop(el);
