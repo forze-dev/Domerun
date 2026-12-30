@@ -202,7 +202,7 @@ npc.demolisher,npc,Підривник (шахтар),Подрывник,Demoliti
 npc.energy_trader,npc,Торговець енергії,Торговец энергией,Energy Trader,
 npc.block_trader,npc,Торговець блоків,Торговец блоками,Block Trader,
 npc.wandering_trader,npc,Мандрівний торговець,Странствующий торговец,Wandering Trader,
-npc.santa,npc,Дід Мороз,Дед Мороз,Santa,новорічний NPC
+npc.santa,npc,Дід Микола,Дед Мороз,Santa,новорічний NPC
 npc.snowman,npc,Сніговик,Снеговик,Snowman,
 island.stand,island,Стенд спорядження,Стенд снаряжения,Loadout Stand,
 island.armor,island,броня,броня,armor,

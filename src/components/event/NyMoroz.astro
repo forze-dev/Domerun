@@ -1,8 +1,8 @@
 ---
-// Дід Мороз: звідки цукерки, як обміняти й змінити скін. Числа з src/data/wiki.json (docs/balance/holiday*.csv гри).
+// Дід Микола: звідки цукерки, як обміняти й змінити скін. Числа з src/data/wiki.json (docs/balance/holiday*.csv гри).
 import { Image } from 'astro:assets';
 import Kicker from '../Kicker.astro';
-import moroz from '../../assets/events/did-moroz.png';
+import moroz from '../../assets/events/did-mykola.png';
 import wiki from '../../data/wiki.json';
 import cane from '../../assets/events/candy-cane.png';
 import stocking from '../../assets/events/candy-stocking.png';
@@ -24,12 +24,13 @@ const mobs = [
 ];
 ---
 
-<section class="section moroz" id="did-moroz" aria-labelledby="moroz-title" data-moroz>
+<section class="section moroz" id="did-mykola" aria-labelledby="moroz-title" data-moroz>
+  <span id="did-moroz"></span>
   <div class="container">
     <div class="head">
       <Kicker>Уже працює</Kicker>
-      <h2 id="moroz-title">Дід Мороз міняє цукерки на скіни</h2>
-      <p class="lead">Збирай цукерки в рейдах і неси їх Дідові Морозу на свій острів. Він там <b>до 14 січня включно</b>, а скіни лишаться в тебе назавжди.</p>
+      <h2 id="moroz-title">Дід Микола міняє цукерки на скіни</h2>
+      <p class="lead">Збирай цукерки в рейдах і неси їх Дідові Миколі на свій острів. Він там <b>до 14 січня включно</b>, а скіни лишаться в тебе назавжди.</p>
     </div>
 
     <div class="trade">
@@ -63,15 +64,15 @@ const mobs = [
       </div>
       <div class="man">
         <h3>3. Обмін</h3>
-        <p>Дід Мороз стоїть біля входу до храму, ліворуч. Клікни по ньому й обміняй цукерки на скін. <a href="#skins">Усі ціни</a>.</p>
-        <Image src={moroz} alt="Дід Мороз у червоному вбранні махає рукою" widths={[170, 340]} sizes="170px" quality={82} loading="lazy" />
+        <p>Дід Микола стоїть біля входу до храму, ліворуч. Клікни по ньому й обміняй цукерки на скін. <a href="#skins">Усі ціни</a>.</p>
+        <Image src={moroz} alt="Дід Микола у червоному вбранні махає рукою" widths={[170, 340]} sizes="170px" quality={82} loading="lazy" />
       </div>
     </div>
 
     <ol class="get" role="list">
       <li><h3>Скін одразу на зброї</h3><p>Обміняв, і він уже одягнений. Змінити або зняти: <a href="/wiki/island/tablet">планшет</a> → «Інвентар».</p></li>
       <li><h3>Забери подарунок</h3><p>Планшет → «Бонус» → «Пошта». Там по {rules.giftXmasEach} цукерці кожного виду, а хто голосував, отримає ще по {rules.giftVoteEach}.</p></li>
-      <li><h3>Не відкладай</h3><p>Після 14 січня цукерки не падають і обміну немає. Куплені скіни лишаються. <a href="/wiki/island/did-moroz">Усе про Діда Мороза у вікі</a>.</p></li>
+      <li><h3>Не відкладай</h3><p>Після 14 січня цукерки не падають і обміну немає. Куплені скіни лишаються. <a href="/wiki/island/did-mykola">Усе про Діда Миколи у вікі</a>.</p></li>
     </ol>
   </div>
 </section>

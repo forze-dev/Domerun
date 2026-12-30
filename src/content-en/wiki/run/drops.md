@@ -25,7 +25,7 @@ In a raid, guns and consumables are real items, so **Q drops them on the ground*
 - Something dropped in a safe zone lies there until the next room starts, then disappears: if you want to hand something over, do it before leaving the safe zone.
 - Only a member of this raid can pick up a dropped item.
 
-The candies that drop until January 14 don’t need picking up: they fly to whoever killed the mob on their own. What they’re for: [Santa](/wiki/island/did-moroz).
+The candies that drop until January 14 don’t need picking up: they fly to whoever killed the mob on their own. What they’re for: [Santa](/wiki/island/did-mykola).
 
 Don’t need it now but hate to throw it away? Put it in the [Stash](/wiki/run/stash) at the bar.
 

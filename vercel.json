@@ -5,6 +5,8 @@
   "redirects": [
     { "source": "/wiki/island/cases", "destination": "/wiki/cases/overview", "statusCode": 301 },
     { "source": "/:lang(en|ru)/wiki/island/cases", "destination": "/:lang/wiki/cases/overview", "statusCode": 301 },
+    { "source": "/wiki/island/did-moroz", "destination": "/wiki/island/did-mykola", "statusCode": 301 },
+    { "source": "/:lang(en|ru)/wiki/island/did-moroz", "destination": "/:lang/wiki/island/did-mykola", "statusCode": 301 },
     {
       "source": "/(.*)",
       "has": [

@@ -24,7 +24,7 @@ Mail is closed during a raid.
 | Duel ticket | everyone who already had an account when 0.19.1 came out | 1 duel ticket |
 | A case for level | those who reached a new level, no more than one a month, with VIP one a week | 1 [case with skins](/wiki/cases/overview) |
 
-Did you vote? Then you have two letters, 11 candies of each kind in total. What to spend them on: [Santa and candies](/wiki/island/did-moroz).
+Did you vote? Then you have two letters, 11 candies of each kind in total. What to spend them on: [Santa and candies](/wiki/island/did-mykola).
 
 A letter waits until you claim it. But candies can only be exchanged through January 14.
 

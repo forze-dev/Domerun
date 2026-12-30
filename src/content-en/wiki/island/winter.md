@@ -10,7 +10,7 @@ From December 1 to January 14 it’s winter on the islands. It arrived with upda
 
 - **White grass and leaves.** It’s only visual.
 - **Snowfall** under the dome. It doesn’t snow under a roof.
-- **A snowman** in a hat and two lanterns by the path to the temple, to the right of the entrance. On the left stands [Santa](/wiki/island/did-moroz), trading candies for skins. If the snowman’s spot is taken, he stands nearby, and if there’s no free spot, he doesn’t show up at all. He doesn’t break anything of yours.
+- **A snowman** in a hat and two lanterns by the path to the temple, to the right of the entrance. On the left stands [Santa](/wiki/island/did-mykola), trading candies for skins. If the snowman’s spot is taken, he stands nearby, and if there’s no free spot, he doesn’t show up at all. He doesn’t break anything of yours.
 - **Garlands and wreaths** on the temple entrance and the frames of the three portals, and presents by Santa. Garlands were added in 0.14.2.
 - **Quiet music**: “Shchedryk” (Carol of the Bells), Jingle Bells and our own “Quiet Blizzard”. There’s a 20-second pause between tunes.
 

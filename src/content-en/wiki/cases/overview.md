@@ -47,4 +47,4 @@ An equipped skin is on **all** your guns of that kind: both on the island and in
 - Then the gun turns plain, and whoever holds it sees their own skin on it, if they equipped one.
 - Took your gun back — your skin returns right away and the countdown starts over. While you’re offline and the gun is in your inventory, the time doesn’t run.
 
-The same rule works for the [New Year skins](/wiki/island/did-moroz). An epic skin from a case shines once when you draw the gun.
+The same rule works for the [New Year skins](/wiki/island/did-mykola). An epic skin from a case shines once when you draw the gun.

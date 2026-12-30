@@ -25,7 +25,7 @@ The game has two different currencies. **Raid coins** only exist inside a raid a
 
 ## Raid levels
 
-Until January 14 mobs also drop candies. They’re counted separately, for [Santa](/wiki/island/did-moroz).
+Until January 14 mobs also drop candies. They’re counted separately, for [Santa](/wiki/island/did-mykola).
 
 A kill on a regular mob is worth **one** coin everywhere. Coins for elites, mini-bosses and bosses, however, are multiplied by the raid level: ×1.0 / ×1.2 / ×1.4. The bonus for a cleared room grows by 10% of the base per level: ×1.0 / ×1.1 / ×1.2. Raid coins **carry over** to the next level. See [The 3-level raid](/wiki/run/raid).
 
