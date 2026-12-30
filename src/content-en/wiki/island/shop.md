@@ -15,7 +15,7 @@ keywords: [shop, rubies, donate, top up, vip, crown, case key, key, buy key, jar
 
 ## Rubies
 
-Rubies are a separate currency of the Shop. Island coins don’t mix with them, and you can’t buy rubies with coins. **1 hryvnia = 1 ruby.**
+Rubies are a separate currency of the Shop. Island coins don’t mix with them, and you can’t buy rubies with coins. **1 hryvnia = 1 ruby.** You can also earn rubies by selling a skin, a case or a key on the [market](/wiki/island/market), and spend them there on other players’ listings.
 
 You can top up on the [top-up page](/shop) or from the game: when you don’t have enough rubies, the Shop shows how many are missing and a **“Top up”** button that opens that page with your nickname.
 

@@ -4,7 +4,7 @@ description: "The three temple portals: “World Roots” (open), “Ashen Forge
 keywords: [portal, World Roots, Ashen Forges, Starry Abyss, Nether, End, start a raid, countdown]
 ---
 
-The temple has three portals. Seen from the entrance:
+The temple has three portals. Your own portals between islands are described separately: [Player portals](/wiki/island/player-portals). Seen from the entrance:
 
 | Where | Mode | State | Color |
 |---|---|---|---|

@@ -97,7 +97,7 @@ function checkFile(collection, id) {
     const n = diff(flat('uk', uk), flat(lang, tr));
     if (n.missing.length || n.extra.length) fail('Числа не збігаються', `${name}: бракує [${n.missing.join(' ')}], зайві [${n.extra.join(' ')}]`);
     // знімок інтерфейсу своєю мовою (назва-en.png замість назва-uk.png) рахується тим самим зображенням
-    const sameShot = (s) => s.replace(new RegExp(`(assets/.+)-${lang}\\.(png|jpe?g)$`), '$1-uk.$2');
+    const sameShot = (s) => s.replace(new RegExp(`(assets/.+)-${lang}\\.(png|jpe?g|webp)$`), '$1-uk.$2');
     const l = diff(targets(uk.body), targets(tr.body).map(sameShot));
     if (l.missing.length || l.extra.length) fail('Посилання й картинки не як в оригіналі', `${name}: бракує [${l.missing.join(' ')}], зайві [${l.extra.join(' ')}]`);
     if (headings(uk.body) !== headings(tr.body)) fail('Заголовки не як в оригіналі (рівні ##, ###)', `${name}: ${headings(uk.body)} / ${headings(tr.body)}`);

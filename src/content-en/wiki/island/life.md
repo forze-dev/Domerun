@@ -14,7 +14,10 @@ The islands have a day-night cycle instead of eternal night. The time is **share
 
 - Mobs don’t spawn around the temple and mines.
 - Islands get **animals** (cows, sheep, pigs…) and **hostile mobs in the dark** (zombies, skeletons, spiders, creepers).
-- There are **not many** natural monsters on an island: no more than 8 per player, and spawn attempts are rare (once every 2 seconds). There aren’t many animals either (up to 4), and no bats. Before 0.11.2 there were far more mobs.
+- Hostile mobs appear **only in the dark**: under the open sky at night, and in a closed dark room at any time. Nothing appears on a lit island by day: if you want mobs, build a dark room.
+- A dome with a player in it gets **about 50** hostile mobs an hour. The island’s height, the room’s size and the neighbours don’t change that, and several players don’t multiply the rate.
+- **Up to 8** can be alive per dome at once. They don’t appear within 24 blocks of a player.
+- There aren’t many animals (up to 4 per player), and no bats.
 - Hostile mobs don’t spawn naturally **within 16 blocks of the island spawn point**, so it’s safe when you arrive.
 - **Died on the island? Your items drop.** You have 5 minutes to get them back: [Dying on the island](/wiki/island/death).
 - There are no phantoms, patrols or pillager raids on the islands.

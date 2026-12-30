@@ -1,35 +1,49 @@
 ---
 title: "Market"
-description: "A player-to-player marketplace for island coins: 5% fee, listings last 30 days, up to 10 active listings. How to list, buy and take down items."
-keywords: [market, fee, listing, trading, sell, buy, price]
+description: "Two player markets: items for island coins (5% fee) and skins, cases and keys for rubies (20% fee), listings last 30 days, one shared History."
+keywords: [market, fee, listing, trading, sell, buy, price, rubies, skins, cases, keys, sell skin, history]
 ---
 
-The **Market** is a trading post between players. It opens with the “Market” button on the [tablet](/wiki/island/tablet). Everything is sold and bought for island coins.
+The **Market** opens with the “Market” button on the [tablet](/wiki/island/tablet), on the islands. There are three tabs at the top of the window:
+
+- **“Item market”**: items from your inventory for island coins;
+- **“Ruby market”**: skins, cases and case keys from the Inventory for [rubies](/wiki/island/shop);
+- **“History”**: your buys, sales and returns.
 
 ## Rules
 
-| What | How |
-|---|---|
-| Fee | **5%** of the sale, rounded down; listings cheaper than 20 coins have no fee |
-| Listing duration | **30 days** |
-| Listings at once | up to 10 active per player |
-| Price | from 1 to 1,000,000 coins, with the −10, −1, +1 and +10 buttons (Shift multiplies the step by 10) |
+| What | For coins | For rubies |
+|---|---|---|
+| Fee on a sale, rounded down | **5%**, none for listings cheaper than 20 coins | **20%** |
+| Price | from 1 to 1,000,000 | from 5 to 1,000,000, starts at 10 |
+| Listings at once | up to 10 | up to 10, separate from coin listings |
+| Listing duration | 30 days | 30 days |
+| An unsold listing goes back to | Storage (the chest in the temple) | the Inventory |
 
-The coins from a sale, minus the fee, go to the seller’s balance.
+You set the price with the −10, −1, +1 and +10 buttons; with Shift the step is 10 times bigger.
 
-Since 0.19.1 you can also sell [duel tickets](/wiki/island/duels) and [banners](/wiki/run/flags) on the market.
+## Item market
 
-## How to list an item
+**Selling:** press “+ Add”, click an item in your inventory (a right click takes one), set the price and confirm. The tablet and the game’s guns can’t be sold. [Duel tickets](/wiki/island/duels) and [banners](/wiki/run/flags) can.
 
-1. Open the “Market” and press “+ Add” (the “Sell item” window).
-2. Drag an item from your inventory.
-3. Set the price with the buttons and confirm.
+**Buying:** click a listing and confirm. Your own listings come first, on a green slot: clicking one opens “Your listing” with the “Remove listing” button.
 
-## How to buy
+Coins from a sale, minus the fee, go to your balance even if you aren’t in the game. Items that don’t fit in your inventory wait in Storage.
 
-The window has two tabs: “Market” (other players’ listings) and “My lots”. There are 36 listings per page. Your balance is shown at the top. Clicking a listing opens a “Buy?” confirmation, and the purchase itself goes through as a single database transaction, so neither the item nor the coins can get lost.
+## Ruby market
 
-## Taking down and getting back
+**What you can sell:** [skins, cases and case keys](/wiki/cases/overview). New Year skins can’t be sold.
 
-- You can take down your own listing at any time: the item returns to you.
-- Unsold or withdrawn items, and items bought with a full inventory, go to **Storage** (the chest in the temple).
+**From where:** the **“+ Sell”** button on the market, or **“Sell”** in the window of a skin or a case in the Inventory.
+
+- While a thing is listed, it isn’t in your Inventory.
+- If you sell the last copy of an equipped skin, the gun turns plain, and the skin won’t equip itself when it comes back. A gun with it that is no longer in your inventory keeps the skin for up to 2 more hours.
+- You can buy a skin you already have.
+- When you don’t have enough rubies, the game shows how many are missing and a **“Top up”** button.
+- When your listing is bought, the game tells you at once, or when you log in.
+
+Rubies from a sale are the same as topped-up ones: you spend them here and in the [Shop](/wiki/island/shop).
+
+## History
+
+Only your own deals of the last 30 days, coins and rubies together: what it was, “Bought”, “Sold” or “Returned”, with whom, the sum (for a sale, without the fee) and when. History starts with update 0.21.0; earlier deals aren’t in it.

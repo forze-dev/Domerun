@@ -10,6 +10,7 @@ Gun skins drop from **cases**. A skin only changes the look: damage, fire rate a
 
 - **For a new [level](/wiki/island/level)**: no more than one per calendar month, and with VIP no more than one a week (the week starts on Monday). The case arrives as the “A case for level” letter in your [mail](/wiki/island/mail): press “Accept” and it’s in the Inventory.
 - **For the last day of a month** in the [reward calendar](/wiki/island/calendar), if you haven’t missed a single day. This works from January 2027.
+- **On the [market](/wiki/island/market) for rubies**: from other players. Keys and skins are sold there too.
 
 ## Where to get a key
 
@@ -34,7 +35,7 @@ An example with a rare skin: the first opening is 10%. It didn’t drop, so the 
 Open the [tablet](/wiki/island/tablet) → **“Inventory”**. Everything of yours is here: cases, keys and skins, the New Year ones too. They aren’t items, so you can’t drop or lose them. It isn’t the Storage either: that is still the chest in the temple.
 
 - Click a skin to get a good look at it, then choose **“Equip”** or **“Unequip”**. You can equip a skin even if you don’t have that gun yet.
-- The **“Sell”** button doesn’t work yet: selling isn’t open.
+- The **“Sell”** button lists a skin or a case on the [ruby market](/wiki/island/market). New Year skins can’t be sold.
 - In a raid the “Inventory” button shows your raid things, not the skins.
 
 ## A skin on a gun: 2 hours
