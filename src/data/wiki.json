@@ -1,5 +1,5 @@
 {
- "version": "0.21.2",
+ "version": "0.21.3",
  "sidearm": "glock17",
  "mobDamageScale": 0.5,
  "weapons": [
@@ -1477,9 +1477,9 @@
    "entity": "RAVAGER",
    "kind": "regular",
    "firstRoom": 1,
-   "hpBase": 60,
+   "hpBase": 78,
    "dmgBase": 6,
-   "speedBps": 3.4,
+   "speedBps": 5.3,
    "attack": "charge",
    "attackRange": 2,
    "attackCdS": 1.2,

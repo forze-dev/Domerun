@@ -1,7 +1,7 @@
 ---
 title: "Raid summary and records"
-description: "The Raid summary window after a win or loss, personal records for solo and party, duel win rate, /dr top, the board of solo tops on the temple and the First Steps block."
-keywords: [tier, runestone, raid summary, records, dr top, records board, win rate, boss heads, leaderboard, first steps, fastest raid, deepest level, activity]
+description: "The Raid summary window after a win or loss, personal records for solo and party, duel win rate, /dr top, the board of tops on the temple and the First Steps block."
+keywords: [tier, runestone, raid summary, records, dr top, records board, win rate, raids completed, leaderboard, first steps, fastest raid, deepest level, activity]
 ---
 
 Since 0.13.0 the game remembers how far you got and how fast you cleared the raid. You can see it all in a window, with a command and on the board in the temple.
@@ -37,14 +37,14 @@ In the window every record is its own row: an **icon**, the name with the value 
 Since 0.17.0 a result set on a [Runestone](/wiki/run/skryzhal) tier carries a mark, for example `[V]`. A normal raid has none.
 
 - **Time:** a higher tier always ranks higher, and only then the faster time. 13 minutes on I ranks above 10 minutes on a normal raid.
-- **Depth:** depth first, then tier.
+- **Depth:** depth first, then tier (on the tablet and in `/dr top`; the board above the temple does it the other way round).
 - **Kills:** only the number counts.
 
 Time is counted from the start of the timer in the first room, 1-1, to the boss kill. The starting bar is not included, but the time in the bars between rooms is, so don’t linger at the bartender.
 
 Records open on the tablet: the **“Quests”** button (the “Activity” window), the **“Records”** tab. At the top are the “Solo / x2 / x3 / x4” buttons, below them your results in rows: four records of the chosen party size and a fifth row, **“Duel win rate”**. You can also open them with the “Records” button in the summary and with the `/dr records` command. Records started from zero in 0.13.0: old five-level raids don’t count.
 
-A raid in which even one [gift from TikTok LIVE](/wiki/start/tiktok-live), a mob for likes or a supply for a follow fired isn’t written into the records.
+A raid in which even one [gift from TikTok LIVE](/wiki/start/tiktok-live), a mob for likes or a supply for a follow fired isn’t written into the tablet records or `/dr top`. The board above the temple does count such raids.
 
 ### Duel win rate
 
@@ -59,12 +59,12 @@ The win rate is your wins divided by the sum of wins and losses in [duels](/wiki
 
 The `/dr top [1-4]` command shows two top-ten lists in chat: the deepest level and the fastest full raid for the chosen party size: `/dr top 1` is solo, `/dr top 3` is a party of three. Without a number it shows all party sizes together.
 
-On the island, the **“Server records”** board hangs **above the temple entrance, on the outside** (since 0.13.1 you can see it before going in, not from inside). It has three tops of three players, **all for solo only**: party raids don’t count.
+On the island, the **“Server records”** board hangs **above the temple entrance, on the outside** (since 0.13.1 you can see it before going in, not from inside). It has three tops of three players. Raids with TikTok gifts count here.
 
 | Top on the board | What counts |
 |---|---|
-| Deepest stage | the furthest stage of a solo raid; with an equal stage the higher [tier](/wiki/run/skryzhal) ranks first |
-| Boss heads | how many solo raids you cleared in full, old ones included; raids with TikTok gifts don’t count |
+| Deepest stage | solo only: the higher [tier](/wiki/run/skryzhal) first, then the last room cleared, so 1-4 on II ranks above 3-4 on I. With a tie, the better result on a lower tier ranks higher, then the faster full raid |
+| Raids completed | how many times 3-4 was cleared: any tier, solo, party and streams. With equal numbers, whoever reached it first ranks higher |
 | Duel win rate | the best win rate among those who played at least 10 duels |
 
 And when someone clears the full raid for the first time or beats a server record, chat announces it to everyone online.

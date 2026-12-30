@@ -75,7 +75,7 @@ The price is for one gift in TikTok coins, not game coins. An unknown gift works
 - On the island mobs disappear after 90 s, and in a raid when you move on.
 - No more than 20 living mobs from gifts and likes at once: extra cheap gifts are lost.
 - More Perfume extends the cage up to 30 s. Right-click to take from the chest, it stands for 60 s.
-- A raid in which even one gift, a mob for likes or a supply for a follow fired doesn’t go into [records](/wiki/run/records).
+- A raid in which even one gift, a mob for likes or a supply for a follow fired doesn’t go into personal [records](/wiki/run/records); the board above the temple does count it.
 
 ### Gifts break the island
 
@@ -133,7 +133,7 @@ A viewer follows you during the stream (a free follow), and you get one random i
 - If there is no room for the item, it lies at your feet.
 - The supply arrives in a safe zone too. When you can’t receive it (for example, you’re visiting or in creative mode), it waits up to 10 minutes.
 - A paid subscription and sharing the stream do nothing.
-- A raid in which you got such a supply doesn’t go into [records](/wiki/run/records).
+- A raid in which you got such a supply doesn’t go into personal [records](/wiki/run/records).
 
 ## Likes
 
