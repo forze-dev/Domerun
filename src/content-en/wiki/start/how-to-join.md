@@ -9,7 +9,7 @@ Domerun runs on a regular Minecraft Java server. You don’t need to install mod
 ## What you need
 
 - Minecraft **Java Edition**. The server runs version 26.3, and the recommended client minimum is **1.21.6**. ViaVersion lets older clients in, and the resource pack is optional for them, although without it weapons and menus look plainer.
-- Server address: `149.50.101.237:25949`. You can copy it with one button in the “How to join” block on the [home page](/#start).
+- Server address: `mc.domerun.com`. You can copy it with one button in the “How to join” block on the [home page](/#start). If the domain doesn’t open, try `149.50.101.237:25949`.
 
 ## First login
 

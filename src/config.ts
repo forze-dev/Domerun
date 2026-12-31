@@ -1,6 +1,6 @@
 // Адреса сервера для блоку «Як зайти» (публікуємо за рішенням власника). Та сама адреса вписана в текст
 // src/content/wiki/start/how-to-join.md: при зміні правити обидва місця.
-export const SERVER_ADDRESS = '149.50.101.237:25949';
+export const SERVER_ADDRESS = 'mc.domerun.com';
 
 // Бот сервера в Telegram (посилання у футері).
 export const TG_BOT = 'domerun_bot';
