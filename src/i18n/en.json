@@ -2158,5 +2158,6 @@
  "Цей браузер не показує {0}D-графіку (WebGL). Увімкніть апаратне прискорення або відкрийте карту в іншому браузері.": "This browser cannot show {0}D graphics (WebGL). Turn on hardware acceleration or open the map in another browser.",
  "Карта працює лише з увімкненим JavaScript.": "The map needs JavaScript.",
  "Завантажуємо текстури:": "Loading textures:",
- "Малюємо купол:": "Drawing the dome:"
+ "Малюємо купол:": "Drawing the dome:",
+ "Кейс і ключ за перший голос місяця": "A case and a key for your first vote of the month"
 }

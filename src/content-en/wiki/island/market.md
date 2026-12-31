@@ -1,7 +1,7 @@
 ---
 title: "Market"
 description: "Two player markets: items for island coins (5% fee) and skins, cases and keys for rubies (20% fee), listings last 30 days, one shared History."
-keywords: [market, fee, listing, trading, sell, buy, price, rubies, skins, cases, keys, sell skin, history]
+keywords: [market, fee, listing, trading, sell, buy, price, rubies, skins, cases, keys, sell skin, history, AI players]
 ---
 
 The **Market** opens with the “Market” button on the [tablet](/wiki/island/tablet), on the islands. There are three tabs at the top of the window:
@@ -29,6 +29,12 @@ You set the price with the −10, −1, +1 and +10 buttons; with Shift the step 
 **Buying:** click a listing and confirm. Your own listings come first, on a green slot: clicking one opens “Your listing” with the “Remove listing” button.
 
 Coins from a sale, minus the fee, go to your balance even if you aren’t in the game. Items that don’t fit in your inventory wait in Storage.
+
+## AI players
+
+Cheap lots that stay unsold for a long time are bought up by the server's AI players: cactus04ka, lenus1k, _ch3rn. During their hours they are in the in-game player list and count in its online number.
+
+They buy only for coins and only some of the listings: those cheaper than 20 coins that have stayed a day without a buyer. One seller gets no more than 50 coins a day from all the AI players together.
 
 ## Ruby market
 

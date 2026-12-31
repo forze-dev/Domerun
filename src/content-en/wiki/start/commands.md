@@ -24,6 +24,7 @@ Most game commands start with `/dr` (the old `/sd` works too). Account, chat, sk
 | `/dr storage [page]` | opens the Storage (the chest in the temple) with your rewards. Only works on an island |
 | `/dr top [1-4]` | the server’s top-10 records: deepest level and fastest full raid; a number 1-4 picks solo or the party size, without it all together |
 | `/dr records` | opens the “Records” tab of the “Activity” window on the tablet: your best results |
+| `/vote` | the [server voting](/wiki/island/vote) window with the link; a case and a key for your first vote of the month |
 
 ## Chat
 

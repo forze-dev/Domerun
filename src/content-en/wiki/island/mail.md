@@ -23,6 +23,7 @@ Mail is closed during a raid.
 | Daily quest | those who completed a daily quest and didn’t claim the reward before 05:00 | 10, 15 or 25 island coins |
 | Duel ticket | everyone who already had an account when 0.19.1 came out | 1 duel ticket |
 | A case for level | those who reached a new level, no more than one a month, with VIP one a week | 1 [case with skins](/wiki/cases/overview) |
+| Thanks for voting! | those who [voted for the server](/wiki/island/vote), once a month | 1 random [case](/wiki/cases/overview) and 1 case key |
 
 Did you vote? Then you have two letters, 11 candies of each kind in total. What to spend them on: [Santa and candies](/wiki/island/did-mykola).
 

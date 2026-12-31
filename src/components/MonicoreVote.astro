@@ -7,7 +7,10 @@ import { MONICORE } from '../config';
 
 <div class="vote">
   <div class="slot" data-monicore={MONICORE.id}></div>
-  <a href={MONICORE.url} target="_blank" rel="noopener">Проголосувати за сервер</a>
+  <p>
+    <a href={MONICORE.url} target="_blank" rel="noopener">Проголосувати за сервер</a>
+    <span>Кейс і ключ за перший голос місяця</span>
+  </p>
 </div>
 
 <script>
@@ -69,11 +72,20 @@ import { MONICORE } from '../config';
   .slot :global([data-uuc-widget] > div) {
     display: none;
   }
-  a {
+  p {
+    display: grid;
+    gap: 2px;
+    justify-items: start;
+  }
+  p span {
+    font-size: var(--fs-small);
+    color: var(--gold);
+  }
+  p a {
     color: var(--text-2);
     text-underline-offset: 3px;
   }
-  a:hover {
+  p a:hover {
     color: var(--emerald);
   }
   .slot :global(a) {
