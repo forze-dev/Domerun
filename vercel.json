@@ -47,6 +47,24 @@
       ]
     },
     {
+      "source": "/map/(maps/.*|settings\\.json)",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "source": "/map/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/app",
       "headers": [
         {
@@ -70,6 +88,14 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/map/settings.json",
+      "destination": "http://149.50.101.237:25717/map/settings.json"
+    },
+    {
+      "source": "/map/maps/:path*",
+      "destination": "http://149.50.101.237:25717/map/maps/:path*"
+    },
     {
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml"

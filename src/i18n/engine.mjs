@@ -199,7 +199,7 @@ export function tr(lang, text, where = '') {
 }
 
 // ---------- посилання ----------
-const NOT_A_PAGE = /^\/(app|_astro|_vercel|api|assets|og|fonts)(\/|$)|\.(?!html)(?!xml$)(?!txt$)[a-z0-9]{2,5}$/i;
+const NOT_A_PAGE = /^\/(app|map|_astro|_vercel|api|assets|og|fonts)(\/|$)|\.(?!html)(?!xml$)(?!txt$)[a-z0-9]{2,5}$/i;
 
 /** Внутрішнє посилання -> та сама мова, якщо така сторінка є. anchors: Map<український шлях, Map<якір, якір>>. */
 export function localizeHref(lang, href, { anchors, ukPath } = {}) {
