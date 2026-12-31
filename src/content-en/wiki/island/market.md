@@ -32,7 +32,7 @@ Coins from a sale, minus the fee, go to your balance even if you aren’t in the
 
 ## AI players
 
-Cheap lots that stay unsold for a long time are bought up by the server's AI players: cactus04ka, lenus1k, _ch3rn. During their hours they are in the in-game player list and count in its online number.
+Cheap lots that stay unsold for a long time are bought up by the server's AI players: cactus04ka, lenus1k, _ch3rn. During their hours they are in the player list, count in the online number (also in the server list and on listing sites) and take up a slot.
 
 They buy only for coins and only some of the listings: those cheaper than 20 coins that have stayed a day without a buyer. One seller gets no more than 50 coins a day from all the AI players together.
 
