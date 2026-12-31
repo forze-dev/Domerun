@@ -2,6 +2,9 @@
 // src/content/wiki/start/how-to-join.md: при зміні правити обидва місця.
 export const SERVER_ADDRESS = 'mc.domerun.com';
 
+// Наша сторінка на monicore (моніторинг серверів): віджет і голосування в блоці «Як зайти».
+export const MONICORE = { id: '893', url: 'https://monicore.com.ua/server/893/domerun/' };
+
 // Бот сервера в Telegram (посилання у футері).
 export const TG_BOT = 'domerun_bot';
 

@@ -2,6 +2,7 @@
 // Інструкція «Як зайти»: одне джерело для секції на головній і для вікна StartDialog.
 // Клавіші стандартні, без переназначень у Minecraft: стрільба = «Використати предмет» (ПКМ), перезарядка = «друга рука» (F).
 import CopyField from './CopyField.astro';
+import MonicoreVote from './MonicoreVote.astro';
 import { SERVER_ADDRESS, SITE } from '../config';
 
 interface Props {
@@ -26,6 +27,7 @@ const reveal = variant === 'section';
         : 'Адресу сервера скоро опублікуємо тут. Далі все просто: Мережева гра → Додати сервер.'}
     </p>
     <CopyField value={SERVER_ADDRESS} />
+    {variant === 'section' && <MonicoreVote />}
   </li>
   <li class:list={['step panel', { reveal }]}>
     <span class="num" aria-hidden="true">03</span>

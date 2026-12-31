@@ -1,0 +1,82 @@
+---
+// Картка нашого сервера з monicore (їхній widget.js) і посилання на голосування. Лише в блоці «Як зайти» на головній.
+// Скрипт вантажиться, коли блок близько до екрана, і сам малює картку одразу після свого тега, тому він усередині .slot.
+// Не завантажився (сайт лежить, блокувальник) або малює помилку: місце під картку ховається, посилання лишається.
+import { MONICORE } from '../config';
+---
+
+<div class="vote">
+  <div class="slot" data-monicore={MONICORE.id}></div>
+  <a href={MONICORE.url} target="_blank" rel="noopener">Проголосувати за сервер</a>
+</div>
+
+<script>
+  const slot = document.querySelector<HTMLElement>('[data-monicore]');
+  if (slot && 'IntersectionObserver' in window) {
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        near.disconnect();
+        load(slot);
+      },
+      { rootMargin: '600px 0px' },
+    );
+    near.observe(slot);
+  } else if (slot) slot.hidden = true;
+
+  function load(box: HTMLElement) {
+    const hide = () => {
+      box.hidden = true;
+      watch.disconnect();
+      clearTimeout(timer);
+    };
+    // Картка віджета: <a> коли дані прийшли, <div> з текстом помилки коли ні.
+    const watch = new MutationObserver(() => {
+      const card = box.querySelector('[data-uuc-widget]')?.firstElementChild;
+      if (!card) return;
+      if (card.tagName !== 'A') return hide();
+      watch.disconnect();
+      clearTimeout(timer);
+    });
+    watch.observe(box, { childList: true, subtree: true });
+    const timer = window.setTimeout(hide, 10000);
+    const script = document.createElement('script');
+    script.src = 'https://monicore.com.ua/static/widget.js';
+    script.dataset.serverId = box.dataset.monicore;
+    script.onerror = hide;
+    box.append(script);
+  }
+</script>
+
+<style>
+  .vote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3) var(--s4);
+    min-width: 0;
+  }
+  /* висота картки віджета зарезервована заздалегідь, щоб сторінка не стрибала */
+  .slot {
+    flex: 0 1 360px;
+    min-width: 0;
+    height: 98px;
+  }
+  .slot[hidden] {
+    display: none;
+  }
+  /* текст помилки самого віджета не показуємо навіть на мить */
+  .slot :global([data-uuc-widget] > div) {
+    display: none;
+  }
+  a {
+    color: var(--text-2);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--emerald);
+  }
+  .slot :global(a) {
+    color: #eef2f3;
+  }
+</style>
