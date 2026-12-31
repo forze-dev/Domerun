@@ -47,7 +47,7 @@
       ]
     },
     {
-      "source": "/map/(maps/.*|settings\\.json)",
+      "source": "/map/(maps/.*|domes\\.json)",
       "headers": [
         {
           "key": "x-vercel-enable-rewrite-caching",
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "source": "/map/assets/(.*)",
+      "source": "/map/(land-1/.*|island-1\\.bin)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -89,8 +89,8 @@
   ],
   "rewrites": [
     {
-      "source": "/map/settings.json",
-      "destination": "http://149.50.101.237:25717/map/settings.json"
+      "source": "/map/domes.json",
+      "destination": "http://149.50.101.237:25717/map/domes.json"
     },
     {
       "source": "/map/maps/:path*",

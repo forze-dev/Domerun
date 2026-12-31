@@ -1,0 +1,130 @@
+---
+// 3D-карта куполів (M286). Сторінка сайту, сцена на three.js (src/scripts/map). Дані куполів віддає ігровий сервер
+// (/map/domes.json і плитки BlueMap під /map/maps, rewrite у vercel.json), земля лежить тут: public/map/land-1.
+import Base from '../../layouts/Base.astro';
+import { langPaths } from '../../i18n/config.mjs';
+
+export const getStaticPaths = langPaths;
+
+// Рядки, які показує скрипт: у JSON, щоб /en і /ru перекладались разом зі сторінкою.
+const text = { textures: 'Завантажуємо текстури:', dome: 'Малюємо купол:' };
+---
+
+<Base title="Карта куполів | Domerun" description="3D-карта сервера Domerun: куполи гравців над природним світом. Крутіть, наближайте й заглядайте всередину." bare>
+  <div class="map3d" id="map3d">
+    <h1 class="sr-only">Карта куполів</h1>
+    <canvas data-ui="canvas" tabindex="0" aria-label="3D-карта куполів"></canvas>
+
+    <div class="loading" data-ui="loading" role="status">
+      <p>Завантажуємо карту</p>
+      <div class="track"><div data-ui="bar"></div></div>
+      <p class="percent" data-ui="percent">0%</p>
+    </div>
+
+    <div class="views" role="toolbar" aria-label="Вигляд карти">
+      <button type="button" data-ui="home">Центр</button>
+      <button type="button" data-ui="all">Усі куполи</button>
+      <button type="button" data-ui="world">Увесь світ</button>
+    </div>
+
+    <div class="status" data-ui="status" role="status" hidden></div>
+
+    <div class="card" data-ui="card" hidden>
+      <p>Купол гравця</p>
+      <button type="button" class="primary" data-ui="open">Відкрити</button>
+      <button type="button" data-ui="close">Закрити</button>
+    </div>
+
+    <button type="button" class="back" data-ui="back" hidden>Назад</button>
+
+    <div class="pad" data-ui="pad" hidden>
+      <button type="button" data-move="KeyW" style="--c:2;--r:1" aria-label="Уперед">▲</button>
+      <button type="button" data-move="KeyA" style="--c:1;--r:2" aria-label="Ліворуч">◀</button>
+      <button type="button" data-move="KeyS" style="--c:2;--r:2" aria-label="Назад">▼</button>
+      <button type="button" data-move="KeyD" style="--c:3;--r:2" aria-label="Праворуч">▶</button>
+      <button type="button" data-move="KeyE" style="--c:5;--r:1" aria-label="Вище">＋</button>
+      <button type="button" data-move="KeyQ" style="--c:5;--r:2" aria-label="Нижче">－</button>
+    </div>
+
+    <p class="help">
+      <span class="mouse out">Ліва кнопка: крутити. Права: рухати. Коліщатко: ближче й далі. Клік по куполу: вибрати.</span>
+      <span class="mouse in">Тягніть мишкою, щоб роззирнутися. WASD і стрілки: ходити, Q та E: нижче й вище.</span>
+      <span class="finger out">Один палець: крутити. Два: ближче, далі й рухати. Торкніться купола, щоб вибрати.</span>
+      <span class="finger in">Ведіть пальцем, щоб роззирнутися. Кнопки внизу: ходити.</span>
+    </p>
+
+    <div class="notice" data-ui="offline" role="alert" hidden>
+      <p>Ігровий сервер перезапускається або вимкнений, тому куполи зараз не видно. Спробуйте за кілька хвилин.</p>
+      <button type="button" data-ui="retry">Спробувати ще раз</button>
+    </div>
+    <div class="notice" data-ui="nogl" role="alert" hidden>
+      <p>Цей браузер не показує 3D-графіку (WebGL). Увімкніть апаратне прискорення або відкрийте карту в іншому браузері.</p>
+    </div>
+    <noscript><div class="notice"><p>Карта працює лише з увімкненим JavaScript.</p></div></noscript>
+
+    <script type="application/json" id="map-text" set:html={JSON.stringify(text)}></script>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/map/main';
+</script>
+
+<style is:global>
+  html:has(.map3d), html:has(.map3d) body { overflow: hidden; }
+  .map3d { position: fixed; inset: var(--header-h) 0 0; background: #bcd6fb; user-select: none; -webkit-user-select: none; }
+  .map3d [hidden] { display: none !important; }
+  .map3d canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+  .map3d canvas:focus-visible { outline: 2px solid var(--emerald); outline-offset: -2px; }
+  .map3d button {
+    min-height: 44px; padding: 0 var(--s4); cursor: pointer; font: 600 0.9375rem var(--font-body), sans-serif;
+    color: var(--text); background: var(--panel-2); border: 2px solid #000; box-shadow: var(--bevel);
+  }
+  .map3d button:hover { background: #3b315f; }
+  .map3d button:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+  .map3d button:disabled { opacity: 0.6; cursor: progress; }
+  .map3d button.primary { background: var(--emerald); color: var(--bg); }
+  .map3d .views { position: absolute; top: var(--s3); right: var(--s3); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); }
+  .map3d .loading, .map3d .card, .map3d .notice, .map3d .status, .map3d .help {
+    position: absolute; background: rgb(20 17 31 / 0.92); border: 2px solid #000; color: var(--text);
+  }
+  .map3d .loading { left: 50%; top: 50%; translate: -50% -50%; width: min(320px, 86vw); padding: var(--s4); text-align: center; z-index: 3; }
+  .map3d .track { height: 12px; margin: var(--s3) 0; background: var(--panel); }
+  .map3d .track div { height: 100%; width: 0; background: var(--emerald); transition: width 200ms; }
+  .map3d .percent { color: var(--text-2); font-family: var(--font-mono), monospace; }
+  .map3d .status { left: var(--s3); top: var(--s3); padding: var(--s2) var(--s3); font-size: var(--fs-small); max-width: 45%; }
+  .map3d .card {
+    left: 50%; bottom: calc(var(--s4) + 48px); translate: -50% 0; display: flex; align-items: center; gap: var(--s3);
+    padding: var(--s3); white-space: nowrap; z-index: 2; width: max-content; max-width: calc(100% - 2 * var(--s2));
+  }
+  .map3d .card p { padding: 0 var(--s2); font-weight: 600; }
+  .map3d .back { position: absolute; left: var(--s3); top: var(--s3); z-index: 2; }
+  .map3d .help { left: var(--s3); bottom: var(--s3); right: var(--s3); width: fit-content; max-width: calc(100% - 2 * var(--s3)); padding: var(--s2) var(--s3); font-size: var(--fs-small); color: var(--text-2); pointer-events: none; }
+  .map3d .help span { display: none; }
+  .map3d .help .mouse.out { display: inline; }
+  .map3d.inside .help .mouse.out { display: none; }
+  .map3d.inside .help .mouse.in { display: inline; }
+  .map3d.inside .views { display: none; }
+  .map3d.inside .status { top: calc(var(--s3) + 56px); }
+  @media (pointer: coarse) {
+    .map3d .help .mouse.out, .map3d.inside .help .mouse.in { display: none; }
+    .map3d .help .finger.out, .map3d.inside .help .finger.in { display: inline; }
+    .map3d.inside .help .finger.out { display: none; }
+    .map3d.touched .help { display: none; }
+    .map3d.inside .help { bottom: auto; top: var(--s3); left: auto; max-width: 60%; }
+  }
+  .map3d.nogl .views, .map3d.nogl .help, .map3d.nogl canvas { display: none; }
+  .map3d .notice { left: 50%; top: 24%; translate: -50% 0; width: min(440px, 92vw); padding: var(--s4); text-align: center; z-index: 4; }
+  .map3d .notice button { margin-top: var(--s3); }
+  .map3d .pad { position: absolute; left: var(--s3); right: var(--s3); bottom: var(--s3); display: grid; grid-template-columns: repeat(3, 56px) 1fr 56px; gap: var(--s2); }
+  .map3d .pad button { grid-column: var(--c); grid-row: var(--r); min-height: 56px; padding: 0; font-size: 1.25rem; touch-action: none; }
+  @media (max-width: 600px) {
+    .map3d .views { left: var(--s2); right: var(--s2); top: var(--s2); justify-content: center; }
+    .map3d .views button { flex: 1; padding: 0 var(--s2); font-size: 0.8125rem; }
+    .map3d .status { top: 64px; left: var(--s2); max-width: 80%; }
+    .map3d.inside .status { top: auto; bottom: 144px; }
+    .map3d .card { bottom: calc(var(--s3) + 76px); gap: var(--s2); padding: var(--s2); }
+    .map3d .card p { padding: 0; font-size: var(--fs-small); }
+    .map3d .help { left: var(--s2); right: var(--s2); bottom: var(--s2); max-width: none; width: auto; }
+  }
+</style>

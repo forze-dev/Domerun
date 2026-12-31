@@ -12,7 +12,8 @@ import { langOf, withLang } from '../i18n/config.mjs';
 const lang = langOf(Astro.url.pathname);
 const ico = WINTER ? '-winter' : '';
 
-type Props = SeoProps;
+// bare: сторінка на весь екран (карта) без футера
+type Props = SeoProps & { bare?: boolean };
 ---
 
 <!doctype html>
@@ -59,7 +60,7 @@ type Props = SeoProps;
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    {!Astro.props.bare && <Footer />}
     <StartDialog />
     <LangHint />
     {/* Vercel Web Analytics. Не в head: кастомний елемент компонента закрив би head завчасно.

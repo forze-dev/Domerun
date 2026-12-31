@@ -54,7 +54,7 @@ export const NAV = [
   { label: 'Гра', href: '/#run' },
   { label: 'Зброя', href: '/#arsenal' },
   { label: 'Боси', href: '/#bosses' },
-  // 3D-карта куполів (public/map, дані з сервера гри): не сторінка Astro, мови префіксом не має
+  // 3D-карта куполів (pages/[...lang]/map.astro, дані куполів із сервера гри)
   { label: 'Карта', en: 'Map', href: '/map' },
   { label: 'Вікі', href: '/wiki' },
   { label: 'Оновлення', href: '/updates' },
