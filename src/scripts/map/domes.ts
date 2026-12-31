@@ -113,6 +113,8 @@ export class DomeView {
   private readonly materials: THREE.ShaderMaterial[] = [];
   private fade = 1;
   full?: THREE.Group;
+  /** Плиток цього купола ще нема: показуємо простий острів. */
+  plain = false;
 
   constructor(readonly dome: Dome) {
     this.group.position.set(dome.x, equator(dome), dome.z);

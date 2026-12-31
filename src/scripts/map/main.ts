@@ -136,6 +136,7 @@ function start() {
     fly(at, to, () => {
       const d = to.clone().sub(at).normalize();
       inside = { view, yaw: Math.atan2(-d.x, -d.z), pitch: Math.asin(d.y), back };
+      view.picked = false;
       root.classList.remove('touched');
       root.classList.add('inside');
       ui('back').hidden = false;
@@ -241,7 +242,7 @@ function start() {
   let busy = 0, texturesReady: Promise<void> | null = null;
 
   function load(view: DomeView, show = false): Promise<boolean> {
-    if (view.full) return Promise.resolve(true);
+    if (view.full || view.plain) return Promise.resolve(true);
     let job = jobs.get(view);
     if (!job) {
       busy++;
@@ -251,6 +252,13 @@ function start() {
         await texturesReady;
         const built = await buildDome(view.dome, atlas, (p) => status(text.dome, p), signal);
         if (!built) return false;
+        // купол, якого BlueMap ще не намалював (новий), лишається простим: інакше всередині було б порожньо
+        if (built.solid.attributes.position.count + built.soft.attributes.position.count < 3000) {
+          built.solid.dispose();
+          built.soft.dispose();
+          view.plain = true;
+          return true;
+        }
         const full = new THREE.Group();
         const soft = new THREE.Mesh(built.soft, softMaterial);
         soft.renderOrder = 2;
@@ -293,7 +301,7 @@ function start() {
       loaded.splice(i, 1)[0].setFull(null);
       dirty = true;
     }
-    const next = [...keep].find((v) => !v.full);
+    const next = [...keep].find((v) => !v.full && !v.plain);
     if (next) {
       if (loaded.length >= maxFull) {
         const i = loaded.findIndex((v) => !keep.has(v));
