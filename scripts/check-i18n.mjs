@@ -160,7 +160,7 @@ function checkDist(dist) {
   for (const file of walk(dist, '.html')) {
     const rel = '/' + path.relative(dist, file).replace(/\\/g, '/');
     const url = rel.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
-    if (/^\/app(\/|$)/.test(url)) continue;
+    if (/^\/(app|map)(\/|$)/.test(url)) continue; // міні-ап і карта: не сторінки сайту трьома мовами
     const page = { url, ids: new Set(), links: [], alternates: new Map(), texts: [], lang: '', noindex: false };
     const visit = (node, silent) => {
       if (node.comment !== undefined) return;
