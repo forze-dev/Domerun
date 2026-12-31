@@ -210,7 +210,7 @@ export async function buildDome(dome: Dome, atlas: Atlas, progress: (part: numbe
         const light = (0.45 + 0.55 * Math.min(15, Math.max(sun, lamp)) / 15) * face;
         for (let k = v; k < v + 3; k++) {
           out.position.push(p[k * 3] + ox, p[k * 3 + 1] + oy, p[k * 3 + 2] + oz);
-          out.uv.push(slot.u + uv.data[k * 2] * slot.h, slot.v + (1 - uv.data[k * 2 + 1]) * slot.h);
+          out.uv.push(slot.u + uv.data[k * 2] * slot.h, slot.v + uv.data[k * 2 + 1] * slot.h);
           const shade = light * (ao ? 0.35 + 0.65 * ao.data[k * ao.size] * ao.scale : 1);
           for (let c = 0; c < 3; c++) out.color.push(srgbToLinear(Math.min(1, color.data[k * color.size + c] * color.scale * shade)));
         }
