@@ -5,6 +5,8 @@ import { DEV_TG, STREAM_PATH, TG_BOT } from '../config';
 
 export const STREAM = {
   maxStreams: 5,
+  energyMin: 20,
+  energyBonus: 10,
   maxGiftMobs: 20,
   islandMobS: 90,
   cageS: 10,

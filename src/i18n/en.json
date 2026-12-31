@@ -2159,5 +2159,6 @@
  "Карта працює лише з увімкненим JavaScript.": "The map needs JavaScript.",
  "Завантажуємо текстури:": "Loading textures:",
  "Малюємо купол:": "Drawing the dome:",
- "Кейс і ключ за перший голос місяця": "A case and a key for your first vote of the month"
+ "Кейс і ключ за перший голос місяця": "A case and a key for your first vote of the month",
+ "За {0} хвилин ефіру ти отримуєш +{1} енергії понад будь-який запас, раз на день. <0>Що таке енергія</0>.": "For {0} minutes on air you get +{1} energy above any reserve, once a day. <0>What energy is</0>."
 }

@@ -39,6 +39,10 @@ If it doesn’t work the first time, the game tries again. Meanwhile `/dr live` 
 
 To stop: `/dr live stop` or the **“Stop”** button in the mini app. The stream disconnects on its own when the LIVE ends or you’ve been off the server for more than 5 minutes. A quick rejoin is fine. The whole server can have up to 5 streams at once.
 
+## Energy for a stream
+
+When a live connected through `/dr live` or Telegram has run for **20 minutes**, you get **+10 energy** above any reserve. No more than once a day (Kyiv time). About energy: [Energy](/wiki/island/energy).
+
 ## Stream images
 
 So viewers can see what each gift does, send the bot `/overlay`. Your TikTok handle has to be entered already. You get 12 PNGs as files, with transparency preserved:

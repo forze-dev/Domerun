@@ -15,6 +15,10 @@ To start a raid you need **energy**. It keeps you from playing nonstop and encou
 
 Your current energy and the timer until the next unit are shown in the right info panel.
 
+## Energy for a stream
+
+For [TikTok LIVE](/wiki/start/tiktok-live) streamers: when a live connected to the game has run for **20 minutes**, you get **+10 energy** above any reserve, even above the maximum. No more than once a day (Kyiv time).
+
 ## Losing early
 
 If all three of your hearts break in the first **five minutes** of a raid, the energy for that raid is **refunded**: you lose nothing. This works no more than **twice per calendar day**; after that, energy isn’t refunded.
