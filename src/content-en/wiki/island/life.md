@@ -1,7 +1,7 @@
 ---
 title: "Day, night and mobs on the island"
 description: "Your island is a normal Minecraft world: day and night, animals and hostile mobs in the dark, block-breaking creepers, crops that grow while you’re away."
-keywords: [island, day, night, mobs, creeper, TNT, wither, explosion, plants, farm, wheat, offline growth, time of day]
+keywords: [island, day, night, mobs, creeper, TNT, wither, explosion, plants, farm, mob farm, nether, wheat, offline growth, time of day]
 ---
 
 Since 0.10.0 the island lives like a normal world.
@@ -21,6 +21,15 @@ The islands have a day-night cycle instead of eternal night. The time is **share
 - Hostile mobs don’t spawn naturally **within 16 blocks of the island spawn point**, so it’s safe when you arrive.
 - **Died on the island? Your items drop.** You have 5 minutes to get them back: [Dying on the island](/wiki/island/death).
 - There are no phantoms, patrols or pillager raids on the islands.
+
+## Mob farms in the Nether
+
+In the Nether mobs spawn as in normal Minecraft. To make a farm work well:
+
+- stand **24–128 blocks** away from it: hostile mobs don’t spawn any closer, and the Nether freezes farther out;
+- fill in the caves nearby: up to **70** hostile mobs live around a player, and otherwise they end up there and not in the farm;
+- lure the mobs, with a turtle egg for example: far from the player they hardly wander;
+- several players close together get in each other’s way, because the mobs near them count together.
 
 ## Wandering Trader
 
